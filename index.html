@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprechen Practice</title>
+<style>
+
+:root{
+  --bg:#f7f5f0;--card:#ffffff;--ink:#1d1b18;--muted:#6b665d;--line:#e4dfd5;
+  --accent:#2f5d50;--accent-ink:#ffffff;--ok:#2e7d4f;--ok-bg:#e3f3e8;
+  --near:#9a6a00;--near-bg:#fbf0d4;--bad:#b23b3b;--bad-bg:#f8e1e1;--soft:#efece5;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#161513;--card:#201f1c;--ink:#ece8e0;--muted:#a39d92;--line:#34312c;
+  --accent:#7fbfa9;--accent-ink:#10201b;--ok:#7fd19e;--ok-bg:#1d3326;
+  --near:#e6c26a;--near-bg:#3a3020;--bad:#f09090;--bad-bg:#3d2222;--soft:#2a2925;}}
+:root[data-theme="dark"]{
+  --bg:#161513;--card:#201f1c;--ink:#ece8e0;--muted:#a39d92;--line:#34312c;
+  --accent:#7fbfa9;--accent-ink:#10201b;--ok:#7fd19e;--ok-bg:#1d3326;
+  --near:#e6c26a;--near-bg:#3a3020;--bad:#f09090;--bad-bg:#3d2222;--soft:#2a2925;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.stats{color:var(--muted);font-size:14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+select,button,input{font:inherit;color:inherit}
+select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mode{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prompt{font-size:26px;line-height:1.3;margin:6px 0 4px;font-weight:600}
+.sub{color:var(--muted);font-size:15px;min-height:1.5em}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.mic{font-size:18px;padding:14px 22px}
+.heard{margin-top:16px;min-height:1.5em;font-size:18px}
+.heard .partial{color:var(--muted);font-style:italic}
+.typed{display:flex;gap:8px;margin-top:12px}
+.typed input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.result{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:none}
+.verdict{font-size:20px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.near{color:var(--near)}.verdict.bad{color:var(--bad)}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.w{padding:3px 9px;border-radius:999px;font-size:15px}
+.w.ok{background:var(--ok-bg);color:var(--ok)}
+.w.near{background:var(--near-bg);color:var(--near)}
+.w.miss{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.w.extra{background:var(--soft);color:var(--muted)}
+.tips{margin:8px 0 0;padding-left:20px}
+.tips li{margin:4px 0}
+.answer{color:var(--muted);font-size:15px;margin-top:8px}
+.note{color:var(--muted);font-size:13px;margin-top:20px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+[hidden]{display:none!important}
+main{max-width:720px}
+.tabs{display:flex;gap:4px;margin:14px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--muted);font-weight:600}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.muted{color:var(--muted);font-size:13px}
+h2{font-size:20px;margin:0 0 4px}
+/* setup */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}
+.modes button{text-align:left;padding:14px;border-radius:14px;background:var(--card)}
+.modes button b{display:block;font-size:16px;margin-bottom:4px}
+.modes button span{color:var(--muted);font-size:13.5px;line-height:1.4;display:block}
+.modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{padding:6px 12px;border-radius:999px;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.field{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.field input{flex:1;min-width:180px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.notice{background:var(--near-bg);color:var(--near);border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+/* chat */
+.convhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.convhead .row{margin:0}
+.convhead button{padding:7px 11px;font-size:14px}
+.chat{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:92%;border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.msg.t{background:var(--card);align-self:flex-start}
+.msg.u{background:var(--soft);align-self:flex-end}
+.msg .who{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.msg .say{font-size:18px;line-height:1.5}
+.msg .en{color:var(--muted);font-size:14.5px;margin-top:6px}
+.msg .fb{background:var(--near-bg);color:var(--ink);border-left:3px solid var(--near);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14.5px}
+.msg .tip{font-size:14px;margin-top:8px;color:var(--ok)}
+.msg .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.msg .acts button{padding:5px 10px;font-size:13px}
+.msg.reading{max-width:100%;align-self:stretch}
+.msg.reading h3{margin:0 0 8px;font-size:18px}
+.msg.reading p{margin:0 0 10px;font-size:17px;line-height:1.6}
+.msg.reading p.en{font-size:14px;color:var(--muted);margin-top:-6px}
+.thinking{color:var(--muted);font-style:italic}
+.compose{position:sticky;bottom:0;background:var(--bg);padding:12px 0 6px;margin-top:14px;display:flex;gap:8px;align-items:flex-end}
+.compose textarea{flex:1;min-width:0;resize:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;min-height:46px;max-height:140px}
+.compose .partial{color:var(--muted);font-style:italic}
+.opts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px}
+.opts label{display:flex;gap:5px;align-items:center}
+/* read-along */
+.rd-s{border-radius:4px;cursor:pointer}
+.rd-s.now{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.rd-w.now{background:var(--accent);color:var(--accent-ink);border-radius:3px}
+.rd-p.now{box-shadow:-8px 0 0 var(--near-bg);background:var(--near-bg);border-radius:4px}
+body.reading main{padding-bottom:150px}
+body.reading .compose{position:static}
+.reader{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.reader-in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.reader-ctl{display:flex;gap:6px}
+.reader-ctl button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0}
+.reader-ctl button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.reader-ctl svg{width:18px;height:18px;fill:currentColor}
+.reader-info{flex:1 1 150px;min-width:0}
+.reader-info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-info span{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.reader select{padding:6px 8px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Sprechen Practice</h1>
+    <div class="stats" id="stats"></div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="talk" aria-selected="true">Conversation</button>
+    <button role="tab" data-view="drill" aria-selected="false">Pronunciation drill</button>
+  </nav>
+
+  <!-- ===== Conversation: setup ===== -->
+  <section id="setupView">
+    <div class="notice" id="aiNotice" hidden></div>
+    <div class="modes" role="group" aria-label="Lesson type">
+      <button data-mode="grammar" aria-pressed="true"><b>📘 Grammar class</b><span>The teacher explains one point step by step, then gives you short exercises and corrects you.</span></button>
+      <button data-mode="theme" aria-pressed="false"><b>💬 Theme practice</b><span>A guided conversation about a topic, with new words and corrections as you go.</span></button>
+      <button data-mode="situation" aria-pressed="false"><b>🎭 Situation roleplay</b><span>The teacher plays the other person in a real-life scene. You speak your part.</span></button>
+    </div>
+    <div class="card">
+      <h2 id="topicTitle">Topic</h2>
+      <div class="chips" id="topicChips" role="group" aria-label="Topic"></div>
+      <div class="field"><input id="customTopic" placeholder="…or type your own topic" autocomplete="off"></div>
+      <div class="field">
+        <label class="muted">Level <select id="levelSel"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option></select></label>
+        <button class="primary" id="startBtn">Start lesson →</button>
+        <button id="resumeBtn" hidden>Continue last lesson</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Conversation: chat ===== -->
+  <section id="chatView" hidden>
+    <div class="convhead">
+      <div><div class="mode" id="convMode"></div><h2 id="convTitle"></h2></div>
+      <div class="row">
+        <button id="readingBtn" title="The teacher writes a short text on this topic for you to read along">📖 Reading text</button>
+        <button id="newBtn">New lesson</button>
+      </div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="compose">
+      <button class="primary mic" id="talkMic" title="Speak your answer">🎤</button>
+      <textarea id="talkInput" rows="1" placeholder="Speak or type in German (English questions are fine too)…" lang="de"></textarea>
+      <button class="primary" id="sendBtn">Send</button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optSpeak" checked> Read teacher replies aloud</label>
+      <label><input type="checkbox" id="optAutoSend" checked> Send when I stop talking</label>
+      <label><input type="checkbox" id="optEn" checked> Show English</label>
+    </div>
+  </section>
+
+  <!-- ===== Pronunciation drill (original prototype) ===== -->
+  <section id="drillView" hidden>
+  <div class="controls">
+    <select id="modeSel" aria-label="Exercise type">
+      <option value="all">All exercises</option>
+      <option value="repeat">Repeat after me</option>
+      <option value="translate">Say it in German</option>
+      <option value="answer">Answer the question</option>
+    </select>
+    <select id="topicSel" aria-label="Topic"><option value="all">All topics</option></select>
+  </div>
+  <section class="card">
+    <div class="mode" id="modeLabel"></div>
+    <div class="prompt" id="prompt"></div>
+    <div class="sub" id="sub"></div>
+    <div class="row">
+      <button id="playBtn" title="Hear the German">🔊 Listen</button>
+      <button id="slowBtn" title="Hear it slowly">🐢 Slow</button>
+      <button id="hintBtn">Hint</button>
+    </div>
+    <div class="row">
+      <button class="primary mic" id="micBtn">🎤 Speak</button>
+    </div>
+    <div class="heard" id="heard"></div>
+    <div class="typed">
+      <input id="typed" placeholder="…or type your answer" autocomplete="off" spellcheck="false" lang="de">
+      <button id="checkBtn">Check</button>
+    </div>
+    <div class="result" id="result">
+      <div class="verdict" id="verdict"></div>
+      <div class="words" id="words"></div>
+      <div class="legend"><span>🟢 correct</span><span>🟡 close (check pronunciation)</span><span>🔴 missing</span><span>⚪ extra</span></div>
+      <ul class="tips" id="tips"></ul>
+      <div class="answer" id="answer"></div>
+      <div class="row">
+        <button id="retryBtn">Try again</button>
+        <button class="primary" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <p class="note" id="engineNote"></p>
+</main>
+
+<div class="reader" id="reader" role="region" aria-label="Read-along player" hidden>
+  <div class="reader-in">
+    <div class="reader-ctl">
+      <button id="rdPrev" aria-label="Previous paragraph"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5.5v13a.8.8 0 0 1-1.25.66l-9.3-6.5a.8.8 0 0 1 0-1.32l9.3-6.5A.8.8 0 0 1 20 5.5z"/></svg></button>
+      <button class="main" id="rdToggle" aria-label="Pause"><svg viewBox="0 0 24 24" id="rdIcon"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button id="rdNext" aria-label="Next paragraph"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5.5v13a.8.8 0 0 0 1.25.66l9.3-6.5a.8.8 0 0 0 0-1.32l-9.3-6.5A.8.8 0 0 0 4 5.5z"/></svg></button>
+      <button id="rdStop" aria-label="Stop"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+    </div>
+    <div class="reader-info"><b id="rdTitle">Reading</b><span id="rdPos" aria-live="polite"></span></div>
+    <label class="muted">Speed <select id="rdRate"><option value="0.8">0.8×</option><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label>
+    <label class="muted">Voice <select id="voiceSel"></select></label>
+  </div>
+</div>
+
+<script>
+/* ---------------- Content (level guess: A1–A2) ---------------- */
+// mode: repeat = hear and repeat; translate = English shown, say German; answer = German question, reply.
+// accept: accepted answers. "*" matches any one word (e.g. a name).
+const ITEMS = [
+  // Greetings & intro
+  {t:"Basics",m:"repeat",de:"Guten Morgen, wie geht es dir?",en:"Good morning, how are you?"},
+  {t:"Basics",m:"repeat",de:"Ich heiße Anna und ich komme aus Spanien.",en:"My name is Anna and I come from Spain."},
+  {t:"Basics",m:"translate",en:"Nice to meet you.",de:"Freut mich.",accept:["Freut mich","Freut mich sehr","Schön dich kennenzulernen","Schön Sie kennenzulernen","Sehr erfreut"]},
+  {t:"Basics",m:"translate",en:"Thank you very much!",de:"Vielen Dank!",accept:["Vielen Dank","Danke schön","Danke sehr","Herzlichen Dank"]},
+  {t:"Basics",m:"answer",de:"Wie heißt du?",en:"What's your name?",accept:["Ich heiße *","Mein Name ist *","Ich bin *"],hint:"Ich heiße …"},
+  {t:"Basics",m:"answer",de:"Woher kommst du?",en:"Where are you from?",accept:["Ich komme aus *","Aus *"],hint:"Ich komme aus …"},
+  {t:"Basics",m:"answer",de:"Wie geht es dir?",en:"How are you?",accept:["Mir geht es gut","Mir geht's gut","Gut danke","Sehr gut danke","Es geht","Nicht so gut","Mir geht es gut danke und dir"],hint:"Mir geht es …"},
+  // Café
+  {t:"Café",m:"repeat",de:"Ich hätte gern einen Kaffee, bitte.",en:"I'd like a coffee, please."},
+  {t:"Café",m:"repeat",de:"Die Rechnung, bitte.",en:"The bill, please."},
+  {t:"Café",m:"translate",en:"A glass of water, please.",de:"Ein Glas Wasser, bitte.",accept:["Ein Glas Wasser bitte","Ich hätte gern ein Glas Wasser","Ich möchte ein Glas Wasser bitte","Ich hätte gern ein Glas Wasser bitte"]},
+  {t:"Café",m:"translate",en:"How much does that cost?",de:"Wie viel kostet das?",accept:["Wie viel kostet das","Was kostet das"]},
+  {t:"Café",m:"answer",de:"Was möchten Sie trinken?",en:"What would you like to drink?",accept:["Ich möchte *","Ich hätte gern *","Einen Kaffee bitte","Einen Tee bitte","Ein Wasser bitte","Ich nehme *"],hint:"Ich möchte einen Tee, bitte."},
+  // Directions
+  {t:"Unterwegs",m:"repeat",de:"Entschuldigung, wo ist der Bahnhof?",en:"Excuse me, where is the train station?"},
+  {t:"Unterwegs",m:"repeat",de:"Gehen Sie geradeaus und dann links.",en:"Go straight ahead and then left."},
+  {t:"Unterwegs",m:"translate",en:"I don't understand.",de:"Ich verstehe das nicht.",accept:["Ich verstehe das nicht","Ich verstehe nicht","Das verstehe ich nicht"]},
+  {t:"Unterwegs",m:"translate",en:"Can you speak more slowly, please?",de:"Können Sie bitte langsamer sprechen?",accept:["Können Sie bitte langsamer sprechen","Können Sie langsamer sprechen bitte","Kannst du bitte langsamer sprechen","Können Sie bitte etwas langsamer sprechen"]},
+  // Pronunciation focus
+  {t:"Aussprache",m:"repeat",de:"Zwölf Zwerge züchten Zucchini.",en:"Twelve dwarfs grow zucchini. (z = ts)"},
+  {t:"Aussprache",m:"repeat",de:"Ich möchte die Brötchen für München.",en:"I'd like the rolls for Munich. (ch, ö, ü)"},
+  {t:"Aussprache",m:"repeat",de:"Wir wohnen in Wien.",en:"We live in Vienna. (w = v)"},
+  {t:"Aussprache",m:"repeat",de:"Das Mädchen spielt Schach im Garten.",en:"The girl plays chess in the garden. (sp, sch)"},
+  {t:"Aussprache",m:"repeat",de:"Die Straße ist schön und breit.",en:"The street is nice and wide. (ß, ei, st)"},
+];
+const MODE_LABEL={repeat:"Repeat after me",translate:"Say it in German",answer:"Answer the question"};
+
+/* ---------------- Text matching ---------------- */
+function norm(s){
+  return s.toLowerCase()
+    .replace(/[’']/g,"").replace(/[.,!?;:¿¡"„“”«»()\-–—]/g," ")
+    .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
+    .split(/\s+/).filter(Boolean);
+}
+function lev(a,b){
+  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];
+    for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur;}
+  return prev[n];
+}
+function sim(a,b){ if(a==="*") return 1; return 1-lev(a,b)/Math.max(a.length,b.length); }
+
+// Token alignment with fuzzy substitutions. Returns ops + score in [0,1].
+function align(targetRaw, heardRaw){
+  const T=norm(targetRaw), H=norm(heardRaw), dT=targetRaw.replace(/[.,!?;:„“"]/g," ").split(/\s+/).filter(Boolean);
+  const m=T.length,n=H.length, D=[...Array(m+1)].map(()=>Array(n+1).fill(0)), B=[...Array(m+1)].map(()=>Array(n+1).fill(""));
+  for(let i=1;i<=m;i++){D[i][0]=i;B[i][0]="del";}
+  for(let j=1;j<=n;j++){D[0][j]=j*0.5;B[0][j]="ins";}
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){
+    const s=sim(T[i-1],H[j-1]); const sub=D[i-1][j-1]+(s>=0.5?1-s:1.2);
+    const del=D[i-1][j]+1, ins=D[i][j-1]+0.5;
+    if(sub<=del&&sub<=ins){D[i][j]=sub;B[i][j]="sub";} else if(del<=ins){D[i][j]=del;B[i][j]="del";} else {D[i][j]=ins;B[i][j]="ins";}
+  }
+  const ops=[]; let i=m,j=n;
+  while(i>0||j>0){
+    const b=B[i][j];
+    if(b==="sub"){const s=sim(T[i-1],H[j-1]);
+      ops.unshift({type:s>=0.999?"ok":s>=0.5?"near":"miss",target:T[i-1]==="*"?H[j-1]:(dT[i-1]||T[i-1]),heard:H[j-1],wild:T[i-1]==="*",s:T[i-1]==="*"?1:s});
+      if(s<0.5) ops.splice(1,0,{type:"extra",heard:H[j-1]});
+      i--;j--;}
+    else if(b==="del"){ops.unshift({type:"miss",target:dT[i-1]||T[i-1]});i--;}
+    else {ops.unshift({type:"extra",heard:H[j-1]});j--;}
+  }
+  let got=0; ops.forEach(o=>{if(o.type==="ok")got+=1; else if(o.type==="near")got+=o.s*0.7;});
+  const extras=ops.filter(o=>o.type==="extra").length;
+  const score=m?Math.max(0,(got-extras*0.25)/m):0;
+  return {ops,score};
+}
+function bestMatch(item, heard){
+  const targets = item.m==="repeat" ? [item.de] : (item.accept||[item.de]);
+  let best=null;
+  for(const t of targets){const r=align(t,heard); r.target=t; if(!best||r.score>best.score) best=r;}
+  return best;
+}
+
+/* ---------------- Pronunciation tips ---------------- */
+const SOUND_TIPS=[
+  [/ü/,"ü: say “ee” while rounding your lips like “oo”."],
+  [/ö/,"ö: say “eh” with rounded lips, as in a French “eu”."],
+  [/ä/,"ä: an open “eh”, like in English “bed”."],
+  [/(^|[^s])ch/,"ch: after i/e/ü/ö/ä/ei it is a soft hiss (ich); after a/o/u/au it is a throaty sound (Bach)."],
+  [/^z|z/,"z is always “ts”, as in “cats”."],
+  [/^w/,"w sounds like English “v”."],
+  [/^v/,"v usually sounds like English “f” (Vater)."],
+  [/ei/,"ei sounds like English “eye”."],
+  [/ie/,"ie is a long “ee”."],
+  [/eu|äu/,"eu/äu sounds like “oy” in “boy”."],
+  [/^st|^sp/,"st/sp at the start of a word: “sht”/“shp”."],
+  [/sch/,"sch is “sh”."],
+  [/r/,"German r is made at the back of the throat; at word end it softens toward “ah”."],
+  [/[bdg]$/,"b/d/g at the end of a word harden to p/t/k."],
+  [/h$|[aeiouäöü]h/,"h after a vowel is silent and makes the vowel long."],
+];
+function tipsFor(ops){
+  const words=ops.filter(o=>(o.type==="near"||o.type==="miss")&&o.target&&!o.wild).map(o=>o.target.toLowerCase());
+  const out=[], seen=new Set();
+  for(const w of words) for(const [re,tip] of SOUND_TIPS){ if(re.test(w)&&!seen.has(tip)){seen.add(tip);out.push({w,tip});break;} }
+  return out.slice(0,3);
+}
+
+
+/* ================= Shared helpers ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={
+  get(k,d){ try{ const v=localStorage.getItem("sprechen_"+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("sprechen_"+k,JSON.stringify(v)); }catch(e){} },
+};
+
+/* ================= Claude capabilities (artifact runtime) =================
+   sample = the AI teacher, tts = Claude's voices, dictation = speech input. All included with the viewer's plan.
+   Each is null outside claude.ai (or when not offered); the page degrades to the device voice / Web Speech. */
+let ctts=null, cdict=null, csample=null, capsChecked=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+/* ================= Voices ================= */
+// Device voices: best German one first (Natural/Premium/Enhanced/Google); never the macOS novelty voices.
+const VJUNK=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Junior|Organ|Princess|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Kathy|Victoria|Vicki|Bruce|Agnes|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
+function vScore(v){
+  const n=v.name; if(VJUNK.test(n)&&!/premium|enhanced|natural/i.test(n)) return -1;
+  let s=0;
+  if(/natural|neural/i.test(n)) s+=60; if(/premium/i.test(n)) s+=55; if(/enhanced|siri/i.test(n)) s+=45; if(/^Google/i.test(n)) s+=32;
+  if(/\b(Anna|Helena|Petra|Markus|Yannick|Viktor|Katja|Conrad|Amala|Seraphina|Florian|Killian|Louisa)\b/i.test(n)) s+=12;
+  if(/de[-_]DE/i.test(v.lang)) s+=4;
+  return s;
+}
+function germanVoice(){
+  if(!("speechSynthesis" in window)) return null;
+  return speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).map(v=>({v,s:vScore(v)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s).map(x=>x.v)[0]||null;
+}
+const CLAUDE_VOICES=["buttery","airy","glassy","rounded"];
+let voicePref=LS.get("voice","");
+function voiceOptions(){
+  const o=[]; if(ctts) CLAUDE_VOICES.forEach(v=>o.push(["claude:"+v,"Claude · "+v]));
+  o.push(["device","Device voice"]); return o;
+}
+function currentVoice(){ const o=voiceOptions().map(x=>x[0]); return o.includes(voicePref)?voicePref:o[0]; }
+function renderVoiceSel(){
+  const sel=$("voiceSel"); sel.innerHTML="";
+  voiceOptions().forEach(([v,l])=>{ const op=document.createElement("option"); op.value=v; op.textContent=l; sel.append(op); });
+  sel.value=currentVoice();
+}
+
+/* ================= Speech engine =================
+   speakLines(lines, handlers, rate): reads a list of German sentences as ONE reading.
+   handlers.onLine(i) when sentence i starts, onWord(i, charIndex) for word highlighting, onEnd(reason).
+   Claude's voice gives line starts and milliseconds heard (no word timings), so the word is estimated from
+   elapsed time; the device voice reports real word boundaries. */
+const SP={token:0,h:null,mode:null,cur:-1,rate:1,lines:[],paused:false};
+const CPS=14; // German characters per second at 1x, for the word estimate with Claude's voice
+function spEnd(my,reason){ if(my!==SP.token) return; const h=SP.h; SP.h=null; SP.token++; h&&h.onEnd&&h.onEnd(reason); }
+function speakLines(lines, h, rate){
+  const old=SP.h; SP.h=null; SP.token++; old&&old.onEnd&&old.onEnd("replaced");
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const my=++SP.token; Object.assign(SP,{h,cur:-1,rate:rate||1,lines,paused:false});
+  const v=currentVoice();
+  if(v.startsWith("claude:")&&ctts){
+    SP.mode="claude";
+    ctts.speak(lines.map((t,i)=>({text:t,id:my+":"+i})),{voice:v.slice(7),language:"de-DE",rate:SP.rate})
+      .then(()=>spEnd(my,"done"))
+      .catch(e=>{
+        if(my!==SP.token) return;
+        const c=e&&e.code;
+        if(c==="stopped"){ spEnd(my,e.reason==="viewer_stopped"?"stopped":"stopped"); return; }
+        // The viewer turned Claude's voice off: respect it and don't read the text another way.
+        if(c==="not_granted"){ ctts=null; renderVoiceSel(); updateEngineNote(); spEnd(my,"not_granted"); return; }
+        if(c==="busy"||c==="rate_limited"||c==="invalid_argument"){ spEnd(my,"error"); return; }
+        deviceSpeak(my, Math.max(0,SP.cur)); // no_gesture / unavailable / upstream_error: device voice takes over
+      });
+    return;
+  }
+  deviceSpeak(my,0);
+}
+function deviceSpeak(my, from){
+  SP.mode="device";
+  if(!("speechSynthesis" in window)){ spEnd(my,"error"); return; }
+  speechSynthesis.cancel();
+  const v=germanVoice(), lines=SP.lines;
+  for(let i=from;i<lines.length;i++){
+    const u=new SpeechSynthesisUtterance(lines[i]); u.lang="de-DE"; if(v){u.voice=v;u.lang=v.lang;} u.rate=SP.rate*0.95;
+    u.onstart=()=>{ if(my!==SP.token) return; SP.cur=i; SP.h&&SP.h.onLine&&SP.h.onLine(i); };
+    u.onboundary=e=>{ if(my===SP.token&&(!e.name||e.name==="word")) SP.h&&SP.h.onWord&&SP.h.onWord(i,e.charIndex); };
+    u.onerror=e=>{ if(my!==SP.token||e.error==="interrupted"||e.error==="canceled") return; spEnd(my,"error"); };
+    if(i===lines.length-1) u.onend=()=>spEnd(my,"done");
+    speechSynthesis.speak(u);
+  }
+}
+function stopSpeech(){
+  const my=SP.token; const wasClaude=SP.mode==="claude";
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(wasClaude&&ctts&&ctts.active&&ctts.active()) ctts.stop().catch(()=>{});
+  spEnd(my,"stopped");
+}
+function pauseSpeech(){ SP.paused=true; if(SP.mode==="claude"&&ctts) ctts.pause().catch(()=>{}); else try{speechSynthesis.pause();}catch(e){} }
+function resumeSpeech(){ SP.paused=false; if(SP.mode==="claude"&&ctts) ctts.resume().catch(()=>{}); else try{speechSynthesis.resume();}catch(e){} }
+function setSpeechRate(r){ SP.rate=r; if(SP.mode==="claude"&&ctts&&ctts.setRate) ctts.setRate(r).catch(()=>{}); }
+function wireClaudeVoice(){
+  ctts.onLine(({id})=>{ const [tok,i]=String(id||"").split(":"); if(+tok!==SP.token) return; SP.cur=+i; SP.h&&SP.h.onLine&&SP.h.onLine(+i); });
+  ctts.onPosition(({ms,id})=>{ const [tok,i]=String(id||"").split(":"); if(+tok!==SP.token||!SP.h||!SP.h.onWord) return; SP.h.onWord(+i, Math.floor(ms/1000*CPS*SP.rate)); });
+}
+// One-off phrase (pronunciation drill).
+function speak(text, slow){ speakLines([text],{},slow?0.7:1); }
+
+/* ================= Read-along =================
+   Any element with .rd-p paragraphs made by rdFill() can be read along: sentence + word highlighting,
+   page scrolls along, click a sentence to jump, bottom player with prev/next paragraph, play/pause, stop, speed. */
+const SENT=/[^.!?…]+(?:[.!?…]+["“”»')\]]*|$)\s*/g;
+function rdFill(el, text){
+  el.textContent="";
+  const sents=(text.match(SENT)||[text]).filter(s=>s.trim());
+  sents.forEach(s=>{
+    const lead=s.match(/^\s*/)[0]; if(lead) el.append(lead);
+    const body=s.trim(), span=document.createElement("span"); span.className="rd-s";
+    body.split(/(\s+)/).forEach(part=>{ if(!part) return; if(/^\s+$/.test(part)) span.append(part); else { const w=document.createElement("span"); w.className="rd-w"; w.textContent=part; span.append(w); } });
+    el.append(span); el.append(" ");
+  });
+}
+const RD={flat:[],root:null,title:"",state:"idle",tok:0,base:0,i:0,word:null};
+function rdIndex(root){
+  const flat=[]; [...root.querySelectorAll(".rd-p")].forEach((p,pi)=>[...p.querySelectorAll(".rd-s")].forEach(s=>{
+    const words=[]; let off=0; [...s.querySelectorAll(".rd-w")].forEach(w=>{ const t=s.textContent; const st=t.indexOf(w.textContent,off); words.push({el:w,start:st,end:st+w.textContent.length}); off=st+w.textContent.length; });
+    flat.push({p:pi,pEl:p,el:s,text:s.textContent.replace(/\s+/g," ").trim(),words});
+  }));
+  return flat;
+}
+function rdClear(){ document.querySelectorAll(".rd-s.now,.rd-w.now,.rd-p.now").forEach(e=>e.classList.remove("now")); }
+function rdMark(k){
+  const f=RD.flat[k]; if(!f) return;
+  RD.i=k; rdClear(); f.el.classList.add("now"); f.pEl.classList.add("now"); RD.word=null;
+  const r=f.el.getBoundingClientRect(); if(r.top<90||r.bottom>innerHeight-140) f.el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  rdUI();
+}
+function rdWord(k,ci){
+  const f=RD.flat[k]; if(!f||!f.words.length) return;
+  let w=f.words[0]; for(const x of f.words){ if(x.start<=ci) w=x; else break; }
+  if(RD.word===w.el) return; if(RD.word) RD.word.classList.remove("now"); w.el.classList.add("now"); RD.word=w.el;
+}
+function rdPlay(from){
+  from=Math.max(0,Math.min(from,RD.flat.length-1));
+  const tok=++RD.tok; RD.base=from; RD.state="playing"; rdMark(from);
+  speakLines(RD.flat.slice(from).map(x=>x.text),{
+    onLine:i=>{ if(tok===RD.tok) rdMark(from+i); },
+    onWord:(i,ci)=>{ if(tok===RD.tok&&RD.i===from+i) rdWord(from+i,ci); },
+    onEnd:r=>{ if(tok!==RD.tok||r==="replaced") return; rdClose(); },
+  }, +$("rdRate").value||1);
+}
+function rdStart(root, title, fromEl){
+  stopMic();
+  RD.root=root; RD.title=title; RD.flat=rdIndex(root); if(!RD.flat.length) return;
+  $("rdRate").value=String(LS.get("rate",1));
+  rdPlay(fromEl?Math.max(0,RD.flat.findIndex(f=>f.el===fromEl)):0);
+}
+function rdClose(){ RD.tok++; RD.state="idle"; rdClear(); rdUI(); }
+function rdStop(){ RD.tok++; stopSpeech(); rdClose(); }
+function rdToggle(){
+  if(RD.state==="playing"){ RD.state="paused"; pauseSpeech(); rdUI(); }
+  else if(RD.state==="paused"){ RD.state="playing"; resumeSpeech(); rdUI(); }
+}
+function rdPrev(){ if(RD.state==="idle") return; const cur=RD.flat[RD.i]; const firstOfP=RD.flat.findIndex(f=>f.p===cur.p);
+  rdPlay(RD.i>firstOfP?firstOfP:Math.max(0,RD.flat.findIndex(f=>f.p===cur.p-1))); }
+function rdNext(){ if(RD.state==="idle") return; const cur=RD.flat[RD.i]; const k=RD.flat.findIndex(f=>f.p===cur.p+1); if(k>=0) rdPlay(k); }
+function rdUI(){
+  const on=RD.state!=="idle"; $("reader").hidden=!on; document.body.classList.toggle("reading",on); if(!on) return;
+  const f=RD.flat[RD.i]||{p:0}, nP=RD.flat.length?RD.flat[RD.flat.length-1].p+1:0;
+  $("rdTitle").textContent=RD.title;
+  $("rdPos").textContent=`Paragraph ${f.p+1} of ${nP} · sentence ${RD.i+1} of ${RD.flat.length}`+(RD.state==="paused"?" · paused":"");
+  const playing=RD.state==="playing"; $("rdToggle").setAttribute("aria-label",playing?"Pause":"Play");
+  $("rdIcon").innerHTML=playing?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>';
+}
+$("rdPrev").onclick=rdPrev; $("rdNext").onclick=rdNext; $("rdToggle").onclick=rdToggle; $("rdStop").onclick=rdStop;
+$("rdRate").onchange=e=>{ const r=+e.target.value; LS.set("rate",r); setSpeechRate(r); if(SP.mode==="device"&&RD.state==="playing") rdPlay(RD.i); };
+$("voiceSel").onchange=e=>{ voicePref=e.target.value; LS.set("voice",voicePref); updateEngineNote(); if(RD.state==="playing") rdPlay(RD.i); };
+// Click a sentence: jump there while reading, or start reading from it.
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".rd-s"); if(!s||String(getSelection&&getSelection())) return;
+  const root=s.closest("[data-rd]"); if(!root) return;
+  if(RD.state!=="idle"&&RD.root===root){ const k=RD.flat.findIndex(f=>f.el===s); if(k>=0) rdPlay(k); }
+  else rdStart(root, root.dataset.rd, s);
+});
+
+/* ================= Microphone (shared) =================
+   One owner at a time: {onPartial(text), onFinal(text, alts, conf), onEnd(reason), onListening(on)}. */
+let mic={owner:null,rec:null,on:false};
+function micStart(owner){
+  stopMic(); rdStop(); stopSpeech();
+  mic.owner=owner;
+  if(cdict){
+    cdict.start({language:"de"}).catch(e=>{ const o=mic.owner; mic.owner=null; o&&o.onEnd&&o.onEnd("error:"+(e&&e.code||"error")); if(e&&e.code==="unavailable"&&SR){cdict=null;updateEngineNote();} });
+    owner.onListening&&owner.onListening(true); mic.on=true; return;
+  }
+  if(SR){
+    const rec=new SR(); mic.rec=rec; rec.lang="de-DE"; rec.interimResults=true; rec.maxAlternatives=3; rec.continuous=false;
+    rec.onresult=e=>{ let interim=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i];
+      if(r.isFinal) owner.onFinal&&owner.onFinal(r[0].transcript,[...r].map(a=>({t:a.transcript,c:a.confidence})),r[0].confidence); else interim+=r[0].transcript; }
+      owner.onPartial&&owner.onPartial(interim); };
+    rec.onerror=e=>{ owner.onError&&owner.onError(e.error); };
+    rec.onend=()=>{ mic.on=false; mic.rec=null; if(mic.owner===owner){ mic.owner=null; owner.onListening&&owner.onListening(false); owner.onEnd&&owner.onEnd("stopped"); } };
+    rec.start(); mic.on=true; owner.onListening&&owner.onListening(true); return;
+  }
+  owner.onEnd&&owner.onEnd("error:unsupported");
+}
+function micStop(){ if(cdict&&mic.on){ cdict.stop().catch(()=>{}); return; } if(mic.rec) mic.rec.stop(); }
+function stopMic(){ if(mic.on) micStop(); }
+function wireDictation(){
+  cdict.onPartial(({text})=>{ mic.owner&&mic.owner.onPartial&&mic.owner.onPartial(text); });
+  cdict.onFinal(({text})=>{ mic.owner&&mic.owner.onFinal&&mic.owner.onFinal(text); });
+  cdict.onState(({state,reason})=>{
+    const o=mic.owner;
+    if(state==="idle"){ mic.on=false; if(o){ mic.owner=null; o.onListening&&o.onListening(false); o.onEnd&&o.onEnd(reason||"stopped"); } }
+    else if(o) o.onListening&&o.onListening(true);
+  });
+}
+
+/* ================= Conversation: setup ================= */
+const MODES={
+  grammar:{label:"Grammar class",topicTitle:"Grammar topic",topics:["Der, die, das (Artikel)","Verb an Position 2","Akkusativ","Dativ","Perfekt","Modalverben","Trennbare Verben","Adjektivendungen","Nebensätze mit weil/dass"]},
+  theme:{label:"Theme practice",topicTitle:"Theme",topics:["Über mich","Familie","Hobbys und Freizeit","Essen und Trinken","Arbeit und Beruf","Wohnen","Reisen","Wetter","Gesundheit"]},
+  situation:{label:"Situation roleplay",topicTitle:"Situation",topics:["Im Café bestellen","Beim Arzt","Wohnungsbesichtigung","Am Bahnhof: Fahrkarte kaufen","Im Supermarkt","Anmeldung beim Bürgeramt","Vorstellungsgespräch","Im Restaurant reklamieren","Nach dem Weg fragen"]},
+};
+const setup={mode:LS.get("mode","grammar"),topic:"",level:LS.get("level","A2")};
+function renderSetup(){
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===setup.mode)));
+  const m=MODES[setup.mode]; $("topicTitle").textContent=m.topicTitle;
+  if(!m.topics.includes(setup.topic)&&!$("customTopic").value.trim()) setup.topic=m.topics[0];
+  $("topicChips").innerHTML=m.topics.map(t=>`<button data-topic="${esc(t)}" aria-pressed="${t===setup.topic&&!$("customTopic").value.trim()}">${esc(t)}</button>`).join("");
+  $("levelSel").value=setup.level;
+  const saved=LS.get("conv",null); $("resumeBtn").hidden=!(saved&&saved.msgs&&saved.msgs.length);
+  if(saved&&saved.msgs&&saved.msgs.length) $("resumeBtn").textContent=`Continue: ${saved.topic}`;
+  aiNotice();
+}
+function aiNotice(){
+  const n=$("aiNotice");
+  if(csample){ n.hidden=true; $("startBtn").disabled=false; return; }
+  n.hidden=!capsChecked; $("startBtn").disabled=capsChecked;
+  n.textContent="The AI teacher runs on Claude: open this app as an artifact on claude.ai (Chrome or the Claude desktop app). The pronunciation drill works everywhere.";
+}
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-mode]"); if(m){ setup.mode=m.dataset.mode; LS.set("mode",setup.mode); $("customTopic").value=""; setup.topic=""; renderSetup(); return; }
+  const t=e.target.closest("[data-topic]"); if(t){ setup.topic=t.dataset.topic; $("customTopic").value=""; renderSetup(); }
+});
+$("customTopic").oninput=()=>{ const v=$("customTopic").value.trim(); if(v) setup.topic=v; renderSetup(); };
+$("levelSel").onchange=e=>{ setup.level=e.target.value; LS.set("level",setup.level); };
+
+/* ================= Conversation: the AI teacher ================= */
+let conv=null, busy=null;
+function rules(c){
+  const fbLang=/A/.test(c.level)?"Englisch":"Deutsch";
+  const mode={
+    grammar:`Gib eine Grammatikstunde zum Thema „${c.topic}“. Erkläre in kleinen Schritten, immer nur einen Punkt pro Nachricht, mit einem klaren Beispielsatz. Gib danach eine kurze Übung (einen Satz zum Ergänzen, Umformen oder Übersetzen) und warte auf die Antwort. Korrigiere, lobe kurz und gehe dann zum nächsten Schritt. Am Ende der Stunde: eine kurze Zusammenfassung und drei Übungssätze.`,
+    theme:`Führe ein Gespräch über das Thema „${c.topic}“. Stelle immer nur eine Frage, reagiere persönlich und natürlich auf die Antworten, erzähle auch kurz etwas von dir und bringe nach und nach nützliche neue Wörter ein. Lass den Lernenden möglichst viel sprechen.`,
+    situation:`Rollenspiel: „${c.topic}“. Du spielst die andere Person in dieser Situation (z. B. Kellner, Ärztin, Vermieter, Beamtin) und bleibst in TEACHER immer in dieser Rolle. Beschreibe in deiner ersten Nachricht in EN kurz die Szene ("Scene: …") und sag in TEACHER deinen ersten Satz in der Rolle. Korrekturen gehören nur in FEEDBACK. Wenn die Szene natürlich endet, sag das und schlage eine Variante vor.`,
+  }[c.mode];
+  return `Du bist Frau Weber, eine freundliche, geduldige Deutschlehrerin in einer Sprech-App. Der Lernende spricht meist per Spracherkennung: ignoriere fehlende Satzzeichen und Groß-/Kleinschreibung und korrigiere nur echte Grammatik- und Wortfehler.
+Niveau des Lernenden: ${c.level} (GER). Passe Wortschatz, Satzlänge und Tempo streng an dieses Niveau an.
+${mode}
+Regeln:
+- Halte TEACHER kurz (höchstens 3–4 kurze Sätze), denn es wird vorgelesen. Beende TEACHER fast immer mit einer Frage oder Aufgabe.
+- Schreibt der Lernende auf Englisch oder fragt etwas, hilf kurz und führe zurück ins Deutsche.
+- Kein Markdown, keine Emojis, keine Aufzählungen.
+Antworte IMMER genau in diesem Format, jede Zeile beginnt mit ihrem Etikett:
+FEEDBACK: <nur wenn die letzte Nachricht des Lernenden Fehler hatte: die korrigierte Fassung, dann eine ganz kurze Erklärung auf ${fbLang}. Sonst diese Zeile weglassen.>
+TEACHER: <was du auf Deutsch sagst>
+EN: <englische Übersetzung von TEACHER>
+TIP: <optional: ein nützliches Wort oder ein Satzanfang für die Antwort, mit Übersetzung>`;
+}
+function parseTeacher(t){
+  const out={fb:"",say:"",en:"",tip:""}, K={FEEDBACK:"fb",TEACHER:"say",EN:"en",TIP:"tip"}; let k="say";
+  for(const line of String(t).split("\n")){
+    const m=line.match(/^\s*\**\s*(FEEDBACK|TEACHER|EN|TIP)\s*\**\s*:\s*\**\s*(.*)$/i);
+    if(m){ k=K[m[1].toUpperCase()]; if(m[2].trim()) out[k]+=(out[k]?" ":"")+m[2].trim(); }
+    else if(line.trim()) out[k]+=(out[k]?" ":"")+line.trim();
+  }
+  for(const x in out) out[x]=out[x].replace(/\*\*/g,"").trim();
+  return out;
+}
+function saveConv(){ if(conv) LS.set("conv",{...conv,turns:conv.turns.slice(-40)}); }
+function startConv(c){
+  conv={mode:c.mode,topic:c.topic,level:c.level,turns:[],msgs:[]};
+  showChat(); renderChat(); askTeacher("Bitte beginne jetzt mit der Stunde.",{hidden:true});
+}
+function showChat(){
+  talkScreen="chat"; $("setupView").hidden=true; $("chatView").hidden=false;
+  $("convMode").textContent=`${MODES[conv.mode].label} · ${conv.level}`; $("convTitle").textContent=conv.topic;
+}
+function showSetup(){ rdStop(); stopMic(); if(busy) busy.abort(); talkScreen="setup"; $("chatView").hidden=true; $("setupView").hidden=false; renderSetup(); }
+function msgEl(m, idx){
+  const d=document.createElement("div");
+  if(m.who==="u"){ d.className="msg u"; d.innerHTML=`<div class="who">You</div>`; const p=document.createElement("div"); p.lang="de"; p.textContent=m.text; d.append(p); return d; }
+  if(m.who==="r"){
+    d.className="msg t reading"; d.dataset.rd="Reading: "+m.data.title;
+    d.innerHTML=`<div class="who">Reading text · click a sentence to start there</div><h3></h3>`; d.querySelector("h3").textContent=m.data.title;
+    m.data.paragraphs.forEach(p=>{ const de=document.createElement("p"); de.className="rd-p"; de.lang="de"; rdFill(de,p.de); d.append(de);
+      if(p.en){ const en=document.createElement("p"); en.className="en"; en.textContent=p.en; en.hidden=!$("optEn").checked; d.append(en); } });
+    const acts=document.createElement("div"); acts.className="acts";
+    acts.innerHTML=`<button data-act="read">▶ Read along</button><button data-act="quiz">Ask me about it</button>`; d.append(acts);
+    return d;
+  }
+  // teacher
+  const p=m.raw!=null?parseTeacher(m.raw):{fb:"",say:"",en:"",tip:""};
+  d.className="msg t"; d.dataset.rd="Frau Weber"; d.dataset.idx=idx;
+  d.innerHTML=`<div class="who">Frau Weber</div>`;
+  if(p.fb){ const f=document.createElement("div"); f.className="fb"; f.textContent="✏️ "+p.fb; d.append(f); }
+  const say=document.createElement("div"); say.className="say rd-p"; say.lang="de";
+  if(m.pending&&!p.say) { say.className="say thinking"; say.textContent=m.raw?"…":"Frau Weber is thinking…"; }
+  else if(m.pending) say.textContent=p.say; else rdFill(say,p.say);
+  d.append(say);
+  if(p.en){ const en=document.createElement("div"); en.className="en"; en.lang="en"; en.textContent=p.en; en.hidden=!$("optEn").checked; d.append(en); }
+  if(p.tip){ const t=document.createElement("div"); t.className="tip"; t.textContent="💡 "+p.tip; d.append(t); }
+  if(m.error){ const er=document.createElement("div"); er.className="muted"; er.textContent=m.error; d.append(er); }
+  if(!m.pending&&p.say){ const acts=document.createElement("div"); acts.className="acts"; acts.innerHTML=`<button data-act="read">▶ Listen</button>`; d.append(acts); }
+  return d;
+}
+function renderChat(){
+  const c=$("chat"); c.innerHTML=""; conv.msgs.forEach((m,i)=>c.append(msgEl(m,i)));
+  $("sendBtn").disabled=!!busy; $("readingBtn").disabled=!!busy;
+}
+function updateMsg(i){ const c=$("chat"), old=c.children[i]; const n=msgEl(conv.msgs[i],i); if(old) c.replaceChild(n,old); else c.append(n); return n; }
+function errCopy(e){
+  const c=e&&e.code;
+  if(c==="not_granted"||c==="sampling_disabled"||c==="capability_disabled"||c==="not_declared") return "The AI teacher isn't allowed here. You can allow it in the artifact's Permissions menu.";
+  if(c==="rate_limited") return e.reason==="usage_limit"?"You've reached your Claude usage limit for now. Try again later.":"Too many requests just now. Wait a moment and try again.";
+  if(c==="session_expired") return "Please sign in to claude.ai again.";
+  if(c==="refused") return "The teacher couldn't answer that. Try saying it another way.";
+  return "The reply was interrupted. Send your message again.";
+}
+async function askTeacher(userText, {hidden=false}={}){
+  if(!csample||busy) return;
+  conv.turns.push({role:"user",content:userText});
+  if(!hidden) conv.msgs.push({who:"u",text:userText});
+  conv.msgs.push({who:"t",raw:"",pending:true}); const i=conv.msgs.length-1;
+  renderChat(); scrollChat();
+  const ctl=new AbortController(); busy=ctl; $("sendBtn").disabled=true; $("readingBtn").disabled=true;
+  const input=[{role:"user",content:rules(conv)},...conv.turns.slice(-30)];
+  if(input[1]&&input[1].role!=="user") input.splice(1,1);
+  try{
+    const {text}=await csample(input,{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>{ conv.msgs[i].raw=text; updateMsg(i); scrollChat(); }});
+    conv.msgs[i]={who:"t",raw:text}; conv.turns.push({role:"assistant",content:text});
+    busy=null; renderChat(); saveConv(); scrollChat();
+    if($("optSpeak").checked&&parseTeacher(text).say) rdStart($("chat").children[i],"Frau Weber");
+  }catch(e){
+    busy=null;
+    if(e&&e.code==="cancelled"){ conv.msgs.splice(i,1); renderChat(); return; }
+    conv.msgs[i]={who:"t",raw:e&&e.text||"",error:errCopy(e)}; if(e&&e.text) conv.turns.push({role:"assistant",content:e.text});
+    renderChat(); saveConv();
+  }
+}
+function scrollChat(){ const c=$("chat"); const last=c.lastElementChild; if(last&&RD.state==="idle") last.scrollIntoView({block:"end",behavior:"smooth"}); }
+async function readingText(){
+  if(!csample||busy) return;
+  const lastSay=conv.msgs.filter(m=>m.who==="t"&&m.raw).slice(-3).map(m=>parseTeacher(m.raw).say).join(" ");
+  conv.msgs.push({who:"t",raw:"",pending:true}); const i=conv.msgs.length-1; renderChat(); scrollChat();
+  const ctl=new AbortController(); busy=ctl; $("readingBtn").disabled=true; $("sendBtn").disabled=true;
+  const words=/A1/.test(conv.level)?"80–110":/A2/.test(conv.level)?"110–160":"170–230";
+  try{
+    const data=await csample.json(`Schreibe einen kurzen Lesetext auf Deutsch für Deutschlernende, Niveau ${conv.level} (GER), zum Thema „${conv.topic}“ (${MODES[conv.mode].label}). ${words} Wörter, 3–4 kurze Absätze, natürliche, lebendige Sprache, mit Wörtern und Strukturen, die zum Thema passen.${conv.mode==="grammar"?" Der Text soll die Grammatik des Themas oft und deutlich zeigen.":""}${lastSay?" Bisher in der Stunde: "+lastSay.slice(0,600):""}
+Antworte nur mit JSON in dieser Form: {"title": "…", "paragraphs": [{"de": "deutscher Absatz", "en": "englische Übersetzung des Absatzes"}]}`,{modelTier:"quick",cache:false,signal:ctl.signal});
+    busy=null;
+    const paras=(data&&Array.isArray(data.paragraphs)?data.paragraphs:[]).map(p=>({de:String(p&&p.de||"").trim(),en:String(p&&p.en||"").trim()})).filter(p=>p.de);
+    if(!paras.length) throw {code:"invalid_json"};
+    const r={title:String(data.title||"Lesetext"),paragraphs:paras};
+    conv.msgs[i]={who:"r",data:r};
+    conv.turns.push({role:"user",content:`(Ich habe diesen Lesetext gelesen: „${r.title}“\n${paras.map(p=>p.de).join("\n")})`});
+    renderChat(); saveConv();
+    const el=$("chat").children[i]; el.scrollIntoView({block:"start",behavior:"smooth"}); rdStart(el,el.dataset.rd);
+  }catch(e){
+    busy=null;
+    if(e&&e.code==="cancelled"){ conv.msgs.splice(i,1); renderChat(); return; }
+    conv.msgs[i]={who:"t",raw:"",error:e&&e.code==="invalid_json"?"The reading text came back garbled. Press 📖 Reading text again.":errCopy(e)}; renderChat();
+  }
+}
+// Chat input: type or speak. Speaking fills the box; "Send when I stop talking" sends it automatically.
+let talkBase="";
+function sendTalk(){ const v=$("talkInput").value.trim(); if(!v||busy) return; $("talkInput").value=""; autosize(); askTeacher(v); }
+function autosize(){ const t=$("talkInput"); t.style.height="auto"; t.style.height=Math.min(t.scrollHeight,140)+"px"; }
+$("talkInput").oninput=autosize;
+$("talkInput").onkeydown=e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); sendTalk(); } };
+$("sendBtn").onclick=sendTalk;
+$("talkMic").onclick=()=>{
+  if(mic.on&&mic.owner&&mic.owner.id==="talk"){ micStop(); return; }
+  talkBase=$("talkInput").value.trim();
+  micStart({id:"talk",
+    onListening:on=>{ $("talkMic").textContent=on?"⏹":"🎤"; $("talkMic").classList.toggle("rec",on); $("talkMic").classList.toggle("primary",!on); },
+    onPartial:t=>{ $("talkInput").value=(talkBase+" "+t).trim(); autosize(); },
+    onFinal:t=>{ talkBase=(talkBase+" "+t).trim(); $("talkInput").value=talkBase; autosize(); },
+    onEnd:r=>{ $("talkMic").textContent="🎤"; $("talkMic").classList.remove("rec"); $("talkMic").classList.add("primary");
+      if(String(r).startsWith("error:")){ $("talkInput").placeholder="Mic not available here. Type instead."; return; }
+      if($("optAutoSend").checked&&$("talkInput").value.trim()) sendTalk(); },
+  });
+};
+$("chat").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return; const m=b.closest(".msg");
+  if(b.dataset.act==="read") rdStart(m,m.dataset.rd);
+  if(b.dataset.act==="quiz") askTeacher("Stell mir bitte ein paar Fragen zu dem Lesetext, eine nach der anderen.");
+});
+$("optEn").onchange=()=>{ LS.set("en",$("optEn").checked); document.querySelectorAll(".msg .en").forEach(e=>e.hidden=!$("optEn").checked); };
+$("optSpeak").onchange=()=>LS.set("speak",$("optSpeak").checked);
+$("optAutoSend").onchange=()=>LS.set("autosend",$("optAutoSend").checked);
+$("optEn").checked=LS.get("en",true); $("optSpeak").checked=LS.get("speak",true); $("optAutoSend").checked=LS.get("autosend",true);
+$("startBtn").onclick=()=>{ const topic=$("customTopic").value.trim()||setup.topic; startConv({mode:setup.mode,topic,level:setup.level}); };
+$("resumeBtn").onclick=()=>{ const s=LS.get("conv",null); if(!s) return; conv=s; showChat(); renderChat(); scrollChat(); };
+$("newBtn").onclick=showSetup;
+$("readingBtn").onclick=readingText;
+
+/* ================= Tabs ================= */
+let talkScreen="setup"; // which conversation screen is open: "setup" or "chat"
+function setView(v){
+  rdStop(); stopMic(); stopSpeech();
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===v)));
+  $("drillView").hidden=v!=="drill";
+  $("setupView").hidden=!(v==="talk"&&talkScreen==="setup");
+  $("chatView").hidden=!(v==="talk"&&talkScreen==="chat");
+  LS.set("view",v);
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+
+
+/* ================= Pronunciation drill (original prototype) ================= */
+const micBtn=$("micBtn"), heard=$("heard");
+let pool=[], cur=null, hintShown=false, transcript="", srConfidence=null, finalAlts=[];
+let stats={tried:0,correct:0,streak:0};
+try{ stats=Object.assign(stats,JSON.parse(localStorage.getItem("sprechen-stats")||"{}")); }catch(e){}
+function saveStats(){ try{localStorage.setItem("sprechen-stats",JSON.stringify(stats));}catch(e){} renderStats(); }
+function renderStats(){ $("stats").textContent=`Drill: ${stats.correct}/${stats.tried} correct · streak ${stats.streak}`; }
+[...new Set(ITEMS.map(i=>i.t))].forEach(t=>{const o=document.createElement("option");o.value=o.textContent=t;$("topicSel").append(o);});
+function renderHeard(text, err, partial){
+  heard.innerHTML="";
+  if(err){heard.textContent=err;return;}
+  if(text){const s=document.createElement("span");s.textContent="“"+text+"”";heard.append(s);}
+  if(partial){const p=document.createElement("span");p.className="partial";p.textContent=" "+partial;heard.append(p);}
+}
+function setMic(on){ micBtn.classList.toggle("rec",on); micBtn.classList.toggle("primary",!on); micBtn.textContent=on?"⏹ Stop":"🎤 Speak"; }
+function buildPool(){ const m=$("modeSel").value, t=$("topicSel").value; pool=ITEMS.filter(i=>(m==="all"||i.m===m)&&(t==="all"||i.t===t)); }
+function next(autoSpeak){
+  buildPool(); if(!pool.length){ $("prompt").textContent="No exercises for this filter."; return; }
+  let n; do{ n=pool[Math.floor(Math.random()*pool.length)]; }while(pool.length>1&&n===cur);
+  cur=n; hintShown=false; transcript=""; $("typed").value="";
+  $("result").style.display="none"; renderHeard("");
+  $("modeLabel").textContent=MODE_LABEL[cur.m]+" · "+cur.t;
+  const showGerman=cur.m!=="translate";
+  $("prompt").textContent=showGerman?cur.de:cur.en; $("prompt").lang=showGerman?"de":"en";
+  $("sub").textContent=cur.m==="repeat"?cur.en:cur.m==="answer"?cur.en:"";
+  $("playBtn").disabled=$("slowBtn").disabled=(cur.m==="translate");
+  $("hintBtn").style.display=(cur.m==="repeat")?"none":"";
+  if(autoSpeak&&cur.m!=="translate") speak(cur.de);
+}
+function evaluate(text, alts){
+  let r=bestMatch(cur,text);
+  if(alts&&alts.length>1){ for(const a of alts.slice(1)){ const ar=bestMatch(cur,a.t); if(ar.score>r.score+0.05){ r=ar; r.alt=a.t; } } }
+  const pct=Math.round(r.score*100), v=$("verdict"); let cls,label;
+  if(r.score>=0.9){cls="ok";label="Richtig! ✓";} else if(r.score>=0.6){cls="near";label="Fast! Almost there";} else {cls="bad";label="Nochmal – try again";}
+  v.className="verdict "+cls; v.textContent=`${label}  (${pct}%)`;
+  const words=$("words"); words.innerHTML="";
+  r.ops.forEach(o=>{ const s=document.createElement("span"); s.className="w "+o.type;
+    s.textContent=o.type==="ok"?o.target:o.type==="near"?`${o.target} → heard “${o.heard}”`:o.type==="miss"?o.target:"+"+o.heard; words.append(s); });
+  const tips=$("tips"); tips.innerHTML="";
+  if(srConfidence!=null&&srConfidence>0){ const li=document.createElement("li"); li.textContent=`Recognizer confidence: ${Math.round(srConfidence*100)}%${srConfidence<0.6?" — speak a bit slower and clearer.":""}`; tips.append(li); }
+  if(r.alt){ const li=document.createElement("li"); li.textContent=`Matched on a second-best hearing (“${r.alt}”) – your pronunciation was ambiguous.`; tips.append(li); }
+  tipsFor(r.ops).forEach(({w,tip})=>{const li=document.createElement("li"); const b=document.createElement("b"); b.textContent=w+": "; li.append(b,tip); tips.append(li);});
+  $("answer").textContent=(cur.m!=="repeat")?`Model answer: ${cur.de}`+(cur.m==="answer"?` (${cur.hint||""})`:""):"";
+  $("result").style.display="block";
+  stats.tried++; if(r.score>=0.9){stats.correct++;stats.streak++;} else stats.streak=0; saveStats();
+  if(r.score>=0.9&&cur.m!=="repeat") speak(cur.m==="answer"?r.target.replace("*","…"):cur.de);
+}
+micBtn.onclick=()=>{
+  if(mic.on&&mic.owner&&mic.owner.id==="drill"){ micStop(); return; }
+  transcript=""; srConfidence=null; finalAlts=[]; renderHeard("");
+  micStart({id:"drill",
+    onListening:setMic,
+    onPartial:t=>renderHeard(transcript.trim(),null,t),
+    onFinal:(t,alts,conf)=>{ transcript=(transcript+" "+t).trim(); if(alts) finalAlts=alts; if(conf!=null) srConfidence=conf; renderHeard(transcript); },
+    onError:err=>renderHeard(transcript,`Mic error: ${err}. You can type instead.`),
+    onEnd:r=>{ setMic(false);
+      if(transcript.trim()) evaluate(transcript.trim(),finalAlts);
+      else if(String(r).startsWith("error:")) renderHeard("",r==="error:unsupported"?"Speech recognition isn't available in this browser. Use Chrome or Edge, or type your answer.":`Mic not available (${r.slice(6)}). You can type instead.`); },
+  });
+};
+$("playBtn").onclick=()=>speak(cur.de);
+$("slowBtn").onclick=()=>speak(cur.de,true);
+$("hintBtn").onclick=()=>{ $("sub").textContent=(cur.m==="translate"?cur.de.split(" ").slice(0,2).join(" ")+" …":(cur.hint||cur.accept[0].replace("*","…"))); if(cur.m==="answer") speak(cur.hint||""); };
+$("checkBtn").onclick=()=>{ const v=$("typed").value.trim(); if(v){ srConfidence=null; renderHeard(v); evaluate(v); } };
+$("typed").onkeydown=e=>{ if(e.key==="Enter") $("checkBtn").click(); };
+$("retryBtn").onclick=()=>{ $("result").style.display="none"; renderHeard(""); $("typed").value=""; if(cur.m!=="translate") speak(cur.de); };
+$("nextBtn").onclick=()=>{ stopSpeech(); next(true); };
+$("modeSel").onchange=$("topicSel").onchange=()=>next(true);
+document.addEventListener("keydown",e=>{ if($("drillView").hidden) return; const a=document.activeElement.tagName; if(e.code==="Space"&&a!=="INPUT"&&a!=="BUTTON"&&a!=="TEXTAREA"&&a!=="SELECT"){e.preventDefault();micBtn.click();} });
+
+/* ================= Start-up ================= */
+function updateEngineNote(){
+  const cv=currentVoice();
+  const tts=cv.startsWith("claude:")?"Claude ("+cv.slice(7)+")":"device voice";
+  const stt=cdict?"Claude dictation":(SR?"browser speech recognition":"none (type instead)");
+  const ai=csample?"Claude":"not available here";
+  $("engineNote").textContent=`Voice: ${tts} · Listening: ${stt} · AI teacher: ${ai}.`+(cv.startsWith("claude:")?" With Claude's voice the word highlight is estimated from timing; sentences are exact.":"");
+}
+renderStats(); renderVoiceSel(); renderSetup(); updateEngineNote(); next(false);
+setView(LS.get("view","talk"));
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged=()=>{};
+function initCaps(){
+  if(!(window.claude&&window.claude.use)){ capsChecked=true; aiNotice(); updateEngineNote(); return; }
+  const w=window.claude;
+  Promise.allSettled([
+    w.use("tts").then(t=>{ if(t){ ctts=t; wireClaudeVoice(); } }),
+    w.use("dictation").then(d=>{ if(d){ cdict=d; wireDictation(); } }),
+    w.use("sample").then(s=>{ if(s) csample=s; }),
+  ]).then(()=>{ capsChecked=true; renderVoiceSel(); aiNotice(); updateEngineNote(); });
+}
+initCaps();
+
+</script>
+</body>
+</html>

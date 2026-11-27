@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprechen Practice</title>
+<style>
+:root{
+  --bg:#f7f5f0;--card:#ffffff;--ink:#1d1b18;--muted:#6b665d;--line:#e4dfd5;
+  --accent:#2f5d50;--accent-ink:#ffffff;--ok:#2e7d4f;--ok-bg:#e3f3e8;
+  --near:#9a6a00;--near-bg:#fbf0d4;--bad:#b23b3b;--bad-bg:#f8e1e1;--soft:#efece5;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#161513;--card:#201f1c;--ink:#ece8e0;--muted:#a39d92;--line:#34312c;
+  --accent:#7fbfa9;--accent-ink:#10201b;--ok:#7fd19e;--ok-bg:#1d3326;
+  --near:#e6c26a;--near-bg:#3a3020;--bad:#f09090;--bad-bg:#3d2222;--soft:#2a2925;}}
+:root[data-theme="dark"]{
+  --bg:#161513;--card:#201f1c;--ink:#ece8e0;--muted:#a39d92;--line:#34312c;
+  --accent:#7fbfa9;--accent-ink:#10201b;--ok:#7fd19e;--ok-bg:#1d3326;
+  --near:#e6c26a;--near-bg:#3a3020;--bad:#f09090;--bad-bg:#3d2222;--soft:#2a2925;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.stats{color:var(--muted);font-size:14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+select,button,input{font:inherit;color:inherit}
+select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mode{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prompt{font-size:26px;line-height:1.3;margin:6px 0 4px;font-weight:600}
+.sub{color:var(--muted);font-size:15px;min-height:1.5em}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.mic{font-size:18px;padding:14px 22px}
+.heard{margin-top:16px;min-height:1.5em;font-size:18px}
+.heard .partial{color:var(--muted);font-style:italic}
+.typed{display:flex;gap:8px;margin-top:12px}
+.typed input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.result{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:none}
+.verdict{font-size:20px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.near{color:var(--near)}.verdict.bad{color:var(--bad)}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.w{padding:3px 9px;border-radius:999px;font-size:15px}
+.w.ok{background:var(--ok-bg);color:var(--ok)}
+.w.near{background:var(--near-bg);color:var(--near)}
+.w.miss{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.w.extra{background:var(--soft);color:var(--muted)}
+.tips{margin:8px 0 0;padding-left:20px}
+.tips li{margin:4px 0}
+.answer{color:var(--muted);font-size:15px;margin-top:8px}
+.note{color:var(--muted);font-size:13px;margin-top:20px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Sprechen Practice</h1>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls">
+    <select id="modeSel" aria-label="Exercise type">
+      <option value="all">All exercises</option>
+      <option value="repeat">Repeat after me</option>
+      <option value="translate">Say it in German</option>
+      <option value="answer">Answer the question</option>
+    </select>
+    <select id="topicSel" aria-label="Topic"><option value="all">All topics</option></select>
+  </div>
+
+  <section class="card">
+    <div class="mode" id="modeLabel"></div>
+    <div class="prompt" id="prompt"></div>
+    <div class="sub" id="sub"></div>
+
+    <div class="row">
+      <button id="playBtn" title="Hear the German">🔊 Listen</button>
+      <button id="slowBtn" title="Hear it slowly">🐢 Slow</button>
+      <button id="hintBtn">Hint</button>
+    </div>
+
+    <div class="row">
+      <button class="primary mic" id="micBtn">🎤 Speak</button>
+    </div>
+    <div class="heard" id="heard"></div>
+    <div class="typed">
+      <input id="typed" placeholder="…or type your answer" autocomplete="off" spellcheck="false" lang="de">
+      <button id="checkBtn">Check</button>
+    </div>
+
+    <div class="result" id="result">
+      <div class="verdict" id="verdict"></div>
+      <div class="words" id="words"></div>
+      <div class="legend"><span>🟢 correct</span><span>🟡 close (check pronunciation)</span><span>🔴 missing</span><span>⚪ extra</span></div>
+      <ul class="tips" id="tips"></ul>
+      <div class="answer" id="answer"></div>
+      <div class="row">
+        <button id="retryBtn">Try again</button>
+        <button class="primary" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="note" id="engineNote"></p>
+</main>
+
+<script>
+/* ---------------- Content (level guess: A1–A2) ---------------- */
+// mode: repeat = hear and repeat; translate = English shown, say German; answer = German question, reply.
+// accept: accepted answers. "*" matches any one word (e.g. a name).
+const ITEMS = [
+  // Greetings & intro
+  {t:"Basics",m:"repeat",de:"Guten Morgen, wie geht es dir?",en:"Good morning, how are you?"},
+  {t:"Basics",m:"repeat",de:"Ich heiße Anna und ich komme aus Spanien.",en:"My name is Anna and I come from Spain."},
+  {t:"Basics",m:"translate",en:"Nice to meet you.",de:"Freut mich.",accept:["Freut mich","Freut mich sehr","Schön dich kennenzulernen","Schön Sie kennenzulernen","Sehr erfreut"]},
+  {t:"Basics",m:"translate",en:"Thank you very much!",de:"Vielen Dank!",accept:["Vielen Dank","Danke schön","Danke sehr","Herzlichen Dank"]},
+  {t:"Basics",m:"answer",de:"Wie heißt du?",en:"What's your name?",accept:["Ich heiße *","Mein Name ist *","Ich bin *"],hint:"Ich heiße …"},
+  {t:"Basics",m:"answer",de:"Woher kommst du?",en:"Where are you from?",accept:["Ich komme aus *","Aus *"],hint:"Ich komme aus …"},
+  {t:"Basics",m:"answer",de:"Wie geht es dir?",en:"How are you?",accept:["Mir geht es gut","Mir geht's gut","Gut danke","Sehr gut danke","Es geht","Nicht so gut","Mir geht es gut danke und dir"],hint:"Mir geht es …"},
+  // Café
+  {t:"Café",m:"repeat",de:"Ich hätte gern einen Kaffee, bitte.",en:"I'd like a coffee, please."},
+  {t:"Café",m:"repeat",de:"Die Rechnung, bitte.",en:"The bill, please."},
+  {t:"Café",m:"translate",en:"A glass of water, please.",de:"Ein Glas Wasser, bitte.",accept:["Ein Glas Wasser bitte","Ich hätte gern ein Glas Wasser","Ich möchte ein Glas Wasser bitte","Ich hätte gern ein Glas Wasser bitte"]},
+  {t:"Café",m:"translate",en:"How much does that cost?",de:"Wie viel kostet das?",accept:["Wie viel kostet das","Was kostet das"]},
+  {t:"Café",m:"answer",de:"Was möchten Sie trinken?",en:"What would you like to drink?",accept:["Ich möchte *","Ich hätte gern *","Einen Kaffee bitte","Einen Tee bitte","Ein Wasser bitte","Ich nehme *"],hint:"Ich möchte einen Tee, bitte."},
+  // Directions
+  {t:"Unterwegs",m:"repeat",de:"Entschuldigung, wo ist der Bahnhof?",en:"Excuse me, where is the train station?"},
+  {t:"Unterwegs",m:"repeat",de:"Gehen Sie geradeaus und dann links.",en:"Go straight ahead and then left."},
+  {t:"Unterwegs",m:"translate",en:"I don't understand.",de:"Ich verstehe das nicht.",accept:["Ich verstehe das nicht","Ich verstehe nicht","Das verstehe ich nicht"]},
+  {t:"Unterwegs",m:"translate",en:"Can you speak more slowly, please?",de:"Können Sie bitte langsamer sprechen?",accept:["Können Sie bitte langsamer sprechen","Können Sie langsamer sprechen bitte","Kannst du bitte langsamer sprechen","Können Sie bitte etwas langsamer sprechen"]},
+  // Pronunciation focus
+  {t:"Aussprache",m:"repeat",de:"Zwölf Zwerge züchten Zucchini.",en:"Twelve dwarfs grow zucchini. (z = ts)"},
+  {t:"Aussprache",m:"repeat",de:"Ich möchte die Brötchen für München.",en:"I'd like the rolls for Munich. (ch, ö, ü)"},
+  {t:"Aussprache",m:"repeat",de:"Wir wohnen in Wien.",en:"We live in Vienna. (w = v)"},
+  {t:"Aussprache",m:"repeat",de:"Das Mädchen spielt Schach im Garten.",en:"The girl plays chess in the garden. (sp, sch)"},
+  {t:"Aussprache",m:"repeat",de:"Die Straße ist schön und breit.",en:"The street is nice and wide. (ß, ei, st)"},
+];
+const MODE_LABEL={repeat:"Repeat after me",translate:"Say it in German",answer:"Answer the question"};
+
+/* ---------------- Text matching ---------------- */
+function norm(s){
+  return s.toLowerCase()
+    .replace(/[’']/g,"").replace(/[.,!?;:¿¡"„“”«»()\-–—]/g," ")
+    .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
+    .split(/\s+/).filter(Boolean);
+}
+function lev(a,b){
+  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];
+    for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur;}
+  return prev[n];
+}
+function sim(a,b){ if(a==="*") return 1; return 1-lev(a,b)/Math.max(a.length,b.length); }
+
+// Token alignment with fuzzy substitutions. Returns ops + score in [0,1].
+function align(targetRaw, heardRaw){
+  const T=norm(targetRaw), H=norm(heardRaw), dT=targetRaw.replace(/[.,!?;:„“"]/g," ").split(/\s+/).filter(Boolean);
+  const m=T.length,n=H.length, D=[...Array(m+1)].map(()=>Array(n+1).fill(0)), B=[...Array(m+1)].map(()=>Array(n+1).fill(""));
+  for(let i=1;i<=m;i++){D[i][0]=i;B[i][0]="del";}
+  for(let j=1;j<=n;j++){D[0][j]=j*0.5;B[0][j]="ins";}
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){
+    const s=sim(T[i-1],H[j-1]); const sub=D[i-1][j-1]+(s>=0.5?1-s:1.2);
+    const del=D[i-1][j]+1, ins=D[i][j-1]+0.5;
+    if(sub<=del&&sub<=ins){D[i][j]=sub;B[i][j]="sub";} else if(del<=ins){D[i][j]=del;B[i][j]="del";} else {D[i][j]=ins;B[i][j]="ins";}
+  }
+  const ops=[]; let i=m,j=n;
+  while(i>0||j>0){
+    const b=B[i][j];
+    if(b==="sub"){const s=sim(T[i-1],H[j-1]);
+      ops.unshift({type:s>=0.999?"ok":s>=0.5?"near":"miss",target:T[i-1]==="*"?H[j-1]:(dT[i-1]||T[i-1]),heard:H[j-1],wild:T[i-1]==="*",s:T[i-1]==="*"?1:s});
+      if(s<0.5) ops.splice(1,0,{type:"extra",heard:H[j-1]});
+      i--;j--;}
+    else if(b==="del"){ops.unshift({type:"miss",target:dT[i-1]||T[i-1]});i--;}
+    else {ops.unshift({type:"extra",heard:H[j-1]});j--;}
+  }
+  let got=0; ops.forEach(o=>{if(o.type==="ok")got+=1; else if(o.type==="near")got+=o.s*0.7;});
+  const extras=ops.filter(o=>o.type==="extra").length;
+  const score=m?Math.max(0,(got-extras*0.25)/m):0;
+  return {ops,score};
+}
+function bestMatch(item, heard){
+  const targets = item.m==="repeat" ? [item.de] : (item.accept||[item.de]);
+  let best=null;
+  for(const t of targets){const r=align(t,heard); r.target=t; if(!best||r.score>best.score) best=r;}
+  return best;
+}
+
+/* ---------------- Pronunciation tips ---------------- */
+const SOUND_TIPS=[
+  [/ü/,"ü: say “ee” while rounding your lips like “oo”."],
+  [/ö/,"ö: say “eh” with rounded lips, as in a French “eu”."],
+  [/ä/,"ä: an open “eh”, like in English “bed”."],
+  [/(^|[^s])ch/,"ch: after i/e/ü/ö/ä/ei it is a soft hiss (ich); after a/o/u/au it is a throaty sound (Bach)."],
+  [/^z|z/,"z is always “ts”, as in “cats”."],
+  [/^w/,"w sounds like English “v”."],
+  [/^v/,"v usually sounds like English “f” (Vater)."],
+  [/ei/,"ei sounds like English “eye”."],
+  [/ie/,"ie is a long “ee”."],
+  [/eu|äu/,"eu/äu sounds like “oy” in “boy”."],
+  [/^st|^sp/,"st/sp at the start of a word: “sht”/“shp”."],
+  [/sch/,"sch is “sh”."],
+  [/r/,"German r is made at the back of the throat; at word end it softens toward “ah”."],
+  [/[bdg]$/,"b/d/g at the end of a word harden to p/t/k."],
+  [/h$|[aeiouäöü]h/,"h after a vowel is silent and makes the vowel long."],
+];
+function tipsFor(ops){
+  const words=ops.filter(o=>(o.type==="near"||o.type==="miss")&&o.target&&!o.wild).map(o=>o.target.toLowerCase());
+  const out=[], seen=new Set();
+  for(const w of words) for(const [re,tip] of SOUND_TIPS){ if(re.test(w)&&!seen.has(tip)){seen.add(tip);out.push({w,tip});break;} }
+  return out.slice(0,3);
+}
+
+/* ---------------- Speech engines ---------------- */
+// Preferred: claude.ai Artifact capabilities (tts + dictation). Fallback: browser Web Speech API.
+let ctts=null, cdict=null;
+const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+const engine={tts:"none",stt:"none"};
+
+function germanVoice(){
+  const vs=speechSynthesis.getVoices();
+  return vs.find(v=>/^de(-|_)DE/i.test(v.lang)&&/google|natural|neural|premium/i.test(v.name))||vs.find(v=>/^de/i.test(v.lang));
+}
+function speak(text, slow){
+  if(ctts){ ctts.speak(text,{language:"de-DE",rate:slow?0.7:0.95}).catch(()=>{}); return; }
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text); u.lang="de-DE"; u.rate=slow?0.65:0.95;
+    const v=germanVoice(); if(v) u.voice=v; speechSynthesis.speak(u);
+  }
+}
+
+let listening=false, transcript="", rec=null, srConfidence=null;
+function setMic(on){
+  listening=on; micBtn.classList.toggle("rec",on); micBtn.classList.toggle("primary",!on);
+  micBtn.textContent=on?"⏹ Stop":"🎤 Speak";
+}
+function startListening(){
+  transcript=""; srConfidence=null; renderHeard("");
+  if(cdict){
+    // must be called synchronously from the click
+    cdict.start({language:"de"}).catch(e=>{
+      setMic(false);
+      if(e&&e.code==="unavailable"&&SR){cdict=null;updateEngineNote();}
+      renderHeard("",`Mic not available (${e&&e.code||"error"}). You can type instead.`);
+    });
+    setMic(true); return;
+  }
+  if(SR){
+    rec=new SR(); rec.lang="de-DE"; rec.interimResults=true; rec.maxAlternatives=3; rec.continuous=false;
+    let finalAlts=[];
+    rec.onresult=e=>{
+      let interim="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const r=e.results[i];
+        if(r.isFinal){finalAlts=[...r].map(a=>({t:a.transcript,c:a.confidence})); transcript+=(transcript?" ":"")+r[0].transcript; srConfidence=r[0].confidence;}
+        else interim+=r[0].transcript;
+      }
+      renderHeard(transcript,null,interim);
+    };
+    rec.onerror=e=>{renderHeard(transcript,`Mic error: ${e.error}. You can type instead.`);};
+    rec.onend=()=>{setMic(false); if(transcript.trim()) evaluate(transcript, finalAlts);};
+    rec.start(); setMic(true); return;
+  }
+  renderHeard("","Speech recognition isn't available in this browser. Use Chrome or Edge, or type your answer.");
+}
+function stopListening(){
+  if(cdict){ cdict.stop(); return; }
+  if(rec) rec.stop();
+}
+
+function renderHeard(text, err, partial){
+  heard.innerHTML="";
+  if(err){heard.textContent=err;return;}
+  if(text){const s=document.createElement("span");s.textContent="“"+text+"”";heard.append(s);}
+  if(partial){const p=document.createElement("span");p.className="partial";p.textContent=" "+partial;heard.append(p);}
+}
+
+/* ---------------- App state ---------------- */
+const $=id=>document.getElementById(id);
+const micBtn=$("micBtn"), heard=$("heard");
+let pool=[], cur=null, hintShown=false;
+let stats={tried:0,correct:0,streak:0};
+try{ stats=Object.assign(stats,JSON.parse(localStorage.getItem("sprechen-stats")||"{}")); }catch(e){}
+function saveStats(){ try{localStorage.setItem("sprechen-stats",JSON.stringify(stats));}catch(e){} renderStats(); }
+function renderStats(){ $("stats").textContent=`${stats.correct}/${stats.tried} correct · streak ${stats.streak}`; }
+
+[...new Set(ITEMS.map(i=>i.t))].forEach(t=>{const o=document.createElement("option");o.value=o.textContent=t;$("topicSel").append(o);});
+
+function buildPool(){
+  const m=$("modeSel").value, t=$("topicSel").value;
+  pool=ITEMS.filter(i=>(m==="all"||i.m===m)&&(t==="all"||i.t===t));
+}
+function next(){
+  buildPool(); if(!pool.length){ $("prompt").textContent="No exercises for this filter."; return; }
+  let n; do{ n=pool[Math.floor(Math.random()*pool.length)]; }while(pool.length>1&&n===cur);
+  cur=n; hintShown=false; transcript=""; $("typed").value="";
+  $("result").style.display="none"; renderHeard("");
+  $("modeLabel").textContent=MODE_LABEL[cur.m]+" · "+cur.t;
+  const showGerman = cur.m!=="translate";
+  $("prompt").textContent = showGerman ? cur.de : cur.en;
+  $("prompt").lang = showGerman ? "de" : "en";
+  $("sub").textContent = cur.m==="repeat" ? cur.en : cur.m==="answer" ? cur.en : "";
+  $("playBtn").disabled=$("slowBtn").disabled=(cur.m==="translate");
+  $("hintBtn").style.display = (cur.m==="repeat") ? "none" : "";
+  if(cur.m!=="translate") speak(cur.de);
+}
+
+function evaluate(text, alts){
+  let r=bestMatch(cur,text);
+  // Web Speech gives alternative transcripts; take the best one but note it.
+  if(alts&&alts.length>1){ for(const a of alts.slice(1)){ const ar=bestMatch(cur,a.t); if(ar.score>r.score+0.05){ r=ar; r.alt=a.t; } } }
+  const pct=Math.round(r.score*100);
+  const v=$("verdict");
+  let cls,label;
+  if(r.score>=0.9){cls="ok";label="Richtig! ✓";} else if(r.score>=0.6){cls="near";label="Fast! Almost there";} else {cls="bad";label="Nochmal – try again";}
+  v.className="verdict "+cls; v.textContent=`${label}  (${pct}%)`;
+
+  const words=$("words"); words.innerHTML="";
+  r.ops.forEach(o=>{
+    const s=document.createElement("span"); s.className="w "+o.type;
+    if(o.type==="ok") s.textContent=o.target;
+    else if(o.type==="near"){ s.textContent=`${o.target} → heard “${o.heard}”`; }
+    else if(o.type==="miss") s.textContent=o.target;
+    else s.textContent="+"+o.heard;
+    words.append(s);
+  });
+
+  const tips=$("tips"); tips.innerHTML="";
+  const tl=tipsFor(r.ops);
+  if(srConfidence!=null && srConfidence>0){ const li=document.createElement("li"); li.textContent=`Recognizer confidence: ${Math.round(srConfidence*100)}%${srConfidence<0.6?" — speak a bit slower and clearer.":""}`; tips.append(li); }
+  if(r.alt){ const li=document.createElement("li"); li.textContent=`Matched on a second-best hearing (“${r.alt}”) – your pronunciation was ambiguous.`; tips.append(li); }
+  tl.forEach(({w,tip})=>{const li=document.createElement("li"); li.innerHTML=`<b></b> `; li.querySelector("b").textContent=w+":"; li.append(tip); tips.append(li);});
+
+  $("answer").textContent = (cur.m!=="repeat") ? `Model answer: ${cur.de}` + (cur.m==="answer"?` (${cur.hint||""})`:"") : "";
+  $("result").style.display="block";
+
+  stats.tried++; if(r.score>=0.9){stats.correct++;stats.streak++;} else stats.streak=0; saveStats();
+  if(r.score>=0.9 && cur.m!=="repeat") speak(cur.m==="answer"?r.target.replace("*","…"):cur.de);
+}
+
+/* ---------------- Wiring ---------------- */
+micBtn.onclick=()=>{ listening?stopListening():startListening(); };
+$("playBtn").onclick=()=>speak(cur.de);
+$("slowBtn").onclick=()=>speak(cur.de,true);
+$("hintBtn").onclick=()=>{ $("sub").textContent=(cur.m==="translate"?cur.de.split(" ").slice(0,2).join(" ")+" …":(cur.hint||cur.accept[0].replace("*","…"))); if(cur.m==="answer") speak(cur.hint||""); };
+$("checkBtn").onclick=()=>{ const v=$("typed").value.trim(); if(v){ srConfidence=null; renderHeard(v); evaluate(v); } };
+$("typed").onkeydown=e=>{ if(e.key==="Enter") $("checkBtn").click(); };
+$("retryBtn").onclick=()=>{ $("result").style.display="none"; renderHeard(""); $("typed").value=""; if(cur.m!=="translate") speak(cur.de); };
+$("nextBtn").onclick=next;
+$("modeSel").onchange=$("topicSel").onchange=next;
+document.addEventListener("keydown",e=>{ if(e.code==="Space"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();micBtn.click();} });
+
+function updateEngineNote(){
+  engine.tts = ctts?"Claude voice":("speechSynthesis" in window?"browser voice":"none");
+  engine.stt = cdict?"Claude dictation":(SR?"browser speech recognition (Chrome/Edge)":"none – type answers");
+  $("engineNote").textContent=`Voice: ${engine.tts} · Listening: ${engine.stt}. Tip: press Space to start/stop the mic. Feedback compares what the recognizer heard with the target; words heard as something similar are flagged as likely pronunciation slips.`;
+}
+
+renderStats(); updateEngineNote();
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged=()=>{};
+next();
+
+// Light up claude.ai capabilities when this runs as a published Artifact.
+if(window.claude&&window.claude.use){
+  window.claude.use("tts").then(t=>{ if(t){ctts=t;updateEngineNote();} }).catch(()=>{});
+  window.claude.use("dictation").then(d=>{
+    if(!d) return; cdict=d;
+    d.onPartial(({text})=>{ if(listening) renderHeard(transcript.trim(),null,text); });
+    d.onFinal(({text})=>{ transcript+=text; renderHeard(transcript.trim()); });
+    d.onState(({state,reason})=>{
+      if(state==="idle"){ setMic(false);
+        if(transcript.trim()) evaluate(transcript.trim());
+        else if(reason&&!["stopped","viewer_stopped","hidden"].includes(reason)) renderHeard("",`Mic: ${reason}. You can type instead.`);
+      } else setMic(true);
+    });
+    updateEngineNote();
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
