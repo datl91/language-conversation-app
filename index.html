@@ -942,7 +942,7 @@ document.addEventListener("keydown",e=>{ if($("drillView").hidden) return; const
    Listen-along lessons from audio-classes.js (plus classes Frau Weber writes on request).
    The script plays line by line with Claude's voices (narrator + one voice per speaker, English or German per line),
    stopping after "repeat" lines for the learner to speak. Falls back to the device voice. */
-const AC_VOICES={n:"buttery",t:"buttery",A:"glassy",B:"rounded",C:"airy"};
+const AC_VOICES={n:"buttery",t:"buttery",A:"buttery",B:"buttery",C:"buttery"}; // one voice for the whole class (Daniel asked for the narrator's voice throughout)
 const AC={c:null,sc:null,i:0,state:"idle",tok:0,mode:null,timer:null,gapLeft:0,gapEnd:0,rate:+LS.get("ac_rate",1)||1,dead:false,note:""};
 const acPos=()=>LS.get("ac_pos",{}), acScores=()=>LS.get("ac_scores",{});
 function acAll(){ const lv=c=>AC_LEVELS.indexOf(c.level); return [...AUDIO_CLASSES.slice().sort((a,b)=>lv(a)-lv(b)||(a.kind==="grammar")-(b.kind==="grammar")||(a.n||99)-(b.n||99)), ...LS.get("ac_custom",[])]; }
@@ -1119,7 +1119,7 @@ function acDevice(tok){
   if(AC.silent||!("speechSynthesis" in window)){ AC.silent=true; acSilentLine(tok); return; }
   const l=AC.sc.lines[AC.i], u=new SpeechSynthesisUtterance(l.text), v=acDeviceVoice(l.lang), at=AC.i;
   u.lang=l.lang==="de"?"de-DE":"en-US"; if(v){ u.voice=v; u.lang=v.lang; }
-  u.rate=(l.rate||1)*AC.rate*0.95; u.pitch={A:1.12,B:0.88,C:1.25}[l.who]||1;
+  u.rate=(l.rate||1)*AC.rate*0.95; u.pitch=1;
   let started=false, done=false;
   const next=()=>{ if(done||tok!==AC.tok||AC.state!=="playing"||AC.i!==at) return; done=true; clearTimeout(AC.timer); acAfterDevice(tok); };
   u.onstart=()=>{ started=true; AC.deviceOk=true;
