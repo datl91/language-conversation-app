@@ -125,6 +125,7 @@ body.reading .compose{position:static}
 .ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0 18px}
 .ac-card{text-align:left;padding:14px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:4px;position:relative}
 .ac-card b{font-size:16px;line-height:1.3}
+.ac-h{grid-column:1/-1;margin:10px 0 0;font-size:17px}.ac-h span{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
 .ac-card .sub{font-size:13.5px;min-height:0}
 .ac-card .meta{font-size:12.5px;color:var(--muted);margin-top:auto;padding-top:6px}
 .ac-card .meta .done{color:var(--ok);font-weight:600}
@@ -326,6 +327,12 @@ body.acplay main{padding-bottom:150px}
 
 <script src="audio-classes.js"></script>
 <script src="grammar-classes.js"></script>
+<script src="grammar-a1.js"></script>
+<script src="grammar-a2.js"></script>
+<script src="grammar-b1.js"></script>
+<script src="grammar-b2.js"></script>
+<script src="grammar-c1.js"></script>
+<script src="grammar-c2.js"></script>
 <script>
 /* ---------------- Content (level guess: A1–A2) ---------------- */
 // mode: repeat = hear and repeat; translate = English shown, say German; answer = German question, reply.
@@ -930,7 +937,7 @@ document.addEventListener("keydown",e=>{ if($("drillView").hidden) return; const
 const AC_VOICES={n:"buttery",t:"buttery",A:"glassy",B:"rounded",C:"airy"};
 const AC={c:null,sc:null,i:0,state:"idle",tok:0,mode:null,timer:null,gapLeft:0,gapEnd:0,rate:+LS.get("ac_rate",1)||1,dead:false,note:""};
 const acPos=()=>LS.get("ac_pos",{}), acScores=()=>LS.get("ac_scores",{});
-function acAll(){ const lv=c=>AC_LEVELS.indexOf(c.level); return [...AUDIO_CLASSES.slice().sort((a,b)=>lv(a)-lv(b)||(a.kind==="grammar")-(b.kind==="grammar")), ...LS.get("ac_custom",[])]; }
+function acAll(){ const lv=c=>AC_LEVELS.indexOf(c.level); return [...AUDIO_CLASSES.slice().sort((a,b)=>lv(a)-lv(b)||(a.kind==="grammar")-(b.kind==="grammar")||(a.n||99)-(b.n||99)), ...LS.get("ac_custom",[])]; }
 function acFind(id){ return acAll().find(c=>c.id===id); }
 const fmtMin=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
 function acTotalMin(c){ return Math.max(1,Math.round(acSeconds(acBuild(c))/60)); }
@@ -942,10 +949,14 @@ function acRenderLib(){
   const pos=acPos(), sc=acScores(), custom=new Set(LS.get("ac_custom",[]).map(c=>c.id));
   $("acKinds").innerHTML=[["all","All classes"],["topic","Topic classes"],["grammar","Grammar classes"]].map(([k,l])=>`<button data-ac-kind="${k}" aria-pressed="${k===acKind}">${l}</button>`).join("");
   const list=acAll().filter(c=>(acLevel==="all"||c.level===acLevel)&&(acKind==="all"||(c.kind==="grammar")===(acKind==="grammar")));
+  const curric=acKind==="grammar"; let lastLv=null;
+  if(curric) list.sort((a,b)=>AC_LEVELS.indexOf(a.level)-AC_LEVELS.indexOf(b.level));
   $("acList").innerHTML=list.map(c=>{
     const p=pos[c.id], s=sc[c.id];
+    let head="";
+    if(curric&&c.level!==lastLv){ lastLv=c.level; const k=list.filter(x=>x.level===c.level); const d=k.filter(x=>sc[x.id]||(pos[x.id]&&pos[x.id].done)).length; head=`<h3 class="ac-h">${esc(c.level)} grammar curriculum <span>${d}/${k.length} done · in teaching order</span></h3>`; }
     const status=s?`<span class="done">✓ Quiz ${s.best}/${s.total}</span>`:p&&p.done?`<span class="done">✓ Listened</span>`:p&&p.i>0?`Continue at ${Math.round(p.i/p.n*100)}%`:"";
-    return `<button class="ac-card" data-ac-open="${esc(c.id)}"><span class="lvl">${esc(c.level)}${c.kind==="grammar"?" · Grammar":""}${custom.has(c.id)?" · ✨ yours":""}</span><b lang="de">${esc(c.title)}</b><span class="sub">${esc(c.en||"")}</span>
+    return head+`<button class="ac-card" data-ac-open="${esc(c.id)}"><span class="lvl">${esc(c.level)}${c.kind==="grammar"?" · Grammar"+(c.n&&!custom.has(c.id)?" "+c.n:""):""}${custom.has(c.id)?" · ✨ yours":""}</span><b lang="de">${esc(c.title)}</b><span class="sub">${esc(c.en||"")}</span>
       <span class="meta">~${acTotalMin(c)} min · ${esc(c.topic||"")}${status?" · "+status:""}</span>${custom.has(c.id)?`<span class="ac-del" data-ac-del="${esc(c.id)}" role="button" aria-label="Delete this class">✕</span>`:""}</button>`;
   }).join("")||`<p class="muted">No classes at this level yet. Ask Frau Weber to write one below.</p>`;
   $("acGenLevel").value=acLevel==="all"?LS.get("level","A2"):acLevel;

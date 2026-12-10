@@ -14,7 +14,7 @@ const GRAMMAR_CLASSES = [
 
 /* =============================== A1 =============================== */
 {
-  id:"g-a1-artikel", level:"A1", kind:"grammar", title:"Der, die, das – ein, eine, kein", en:"Articles and kein", topic:"Grammar · Articles",
+  id:"g-a1-artikel", n:4, level:"A1", kind:"grammar", title:"Der, die, das – ein, eine, kein", en:"Articles and kein", topic:"Grammar · Articles",
   intro:[
     "Hello, I'm Frau Weber, and this is your first grammar class. Today: articles. In English you have one word, the. German has three: der, die and das.",
     "You'll learn how to hear and use der, die, das, the words ein and eine for a, and kein, which means no or not a. Learn every noun together with its article. That's the single most useful habit in German."
@@ -102,7 +102,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-a1-akkusativ", level:"A1", kind:"grammar", title:"Ich brauche einen Tisch: der Akkusativ", en:"The accusative case", topic:"Grammar · Cases",
+  id:"g-a1-akkusativ", n:6, level:"A1", kind:"grammar", title:"Ich brauche einen Tisch: der Akkusativ", en:"The accusative case", topic:"Grammar · Cases",
   intro:[
     "Hello again! Today's grammar is the accusative, the case for the object of a sentence: the thing you have, need, buy or see.",
     "The good news: only der words change. Der becomes den, ein becomes einen, kein becomes keinen. Die and das stay the same. Listen for that n."
@@ -187,7 +187,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-a1-modalverben", level:"A1", kind:"grammar", title:"Ich kann, ich muss, ich will: Modalverben", en:"Modal verbs and the sentence bracket", topic:"Grammar · Verbs",
+  id:"g-a1-modalverben", n:9, level:"A1", kind:"grammar", title:"Ich kann, ich muss, ich will: Modalverben", en:"Modal verbs and the sentence bracket", topic:"Grammar · Verbs",
   intro:[
     "Hello! Today's grammar makes you sound much more fluent straight away: modal verbs. Können, can. Müssen, must or have to. Wollen, want. Dürfen, may. And möchten, would like.",
     "There's one big rule: the modal verb is in position two, and the main verb goes to the very end, in the infinitive. Germans call this the Satzklammer, the sentence bracket."
@@ -272,7 +272,7 @@ const GRAMMAR_CLASSES = [
 
 /* =============================== A2 =============================== */
 {
-  id:"g-a2-perfekt", level:"A2", kind:"grammar", title:"Das Perfekt: über Vergangenes sprechen", en:"The spoken past tense (Perfekt)", topic:"Grammar · Past tense",
+  id:"g-a2-perfekt", n:1, level:"A2", kind:"grammar", title:"Das Perfekt: über Vergangenes sprechen", en:"The spoken past tense (Perfekt)", topic:"Grammar · Past tense",
   intro:[
     "Hello, this is Frau Weber. Today's class is about the most important past tense in spoken German: the Perfekt.",
     "When Germans tell you what they did yesterday, they almost always use it. It has two parts: haben or sein in position two, and a past participle at the end. We'll learn how to build the participle and when to use sein."
@@ -360,7 +360,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-a2-dativ", level:"A2", kind:"grammar", title:"Wo oder wohin? Dativ und Wechselpräpositionen", en:"The dative and two-way prepositions", topic:"Grammar · Cases",
+  id:"g-a2-dativ", n:5, level:"A2", kind:"grammar", title:"Wo oder wohin? Dativ und Wechselpräpositionen", en:"The dative and two-way prepositions", topic:"Grammar · Cases",
   intro:[
     "Hello! Today we tackle the dative case, through the prepositions that use it every day: in, auf, an, neben, unter, über, vor, hinter and zwischen.",
     "These are called two-way prepositions. Ask: wo, where is something? Then use the dative. Wohin, where is it going? Then use the accusative. The articles change, and that's what we'll train our ears for."
@@ -447,7 +447,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-a2-nebensatz", level:"A2", kind:"grammar", title:"Weil, dass, wenn: Sätze verbinden", en:"Connecting sentences with weil, dass and wenn", topic:"Grammar · Connectors",
+  id:"g-a2-nebensatz", n:10, level:"A2", kind:"grammar", title:"Weil, dass, wenn: Sätze verbinden", en:"Connecting sentences with weil, dass and wenn", topic:"Grammar · Connectors",
   intro:[
     "Hello! Today we learn our first connectors, the words that join ideas: weil, because; dass, that; and wenn, if or when. And we'll compare them with denn and und, which work differently.",
     "The key rule: after weil, dass and wenn, the conjugated verb jumps to the end of the clause. Once your ear expects that, longer German sentences become much easier to follow."
@@ -527,7 +527,7 @@ const GRAMMAR_CLASSES = [
 
 /* =============================== B1 =============================== */
 {
-  id:"g-b1-erzaehlen", level:"B1", kind:"grammar", title:"Erzählen: Präteritum, Plusquamperfekt, als und nachdem", en:"Telling a story in the past", topic:"Grammar · Past tense",
+  id:"g-b1-erzaehlen", n:1, level:"B1", kind:"grammar", title:"Erzählen: Präteritum, Plusquamperfekt, als und nachdem", en:"Telling a story in the past", topic:"Grammar · Past tense",
   intro:[
     "Hello, this is Frau Weber. At B1 you want to tell real stories. For that you need three things beyond the Perfekt: the Präteritum, the written past used in stories and with common verbs; the Plusquamperfekt, for what happened even earlier; and the connectors als and nachdem.",
     "Listen to a short story first. Then we'll look at how the tenses work together."
@@ -612,7 +612,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-b1-relativsatz", level:"B1", kind:"grammar", title:"Der Mann, der …: Relativsätze", en:"Relative clauses", topic:"Grammar · Sentence structure",
+  id:"g-b1-relativsatz", n:6, level:"B1", kind:"grammar", title:"Der Mann, der …: Relativsätze", en:"Relative clauses", topic:"Grammar · Sentence structure",
   intro:[
     "Hello! Today's grammar lets you describe people and things precisely: relative clauses. In English: the woman who lives next door, the book that I'm reading.",
     "In German the relative pronoun looks like the article, der, die, das, and its case depends on its role in the relative clause. And of course, the verb goes to the end."
@@ -695,7 +695,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-b1-adjektive", level:"B1", kind:"grammar", title:"Ein netter Mann, die nette Frau: Adjektivendungen", en:"Adjective endings", topic:"Grammar · Adjectives",
+  id:"g-b1-adjektive", n:8, level:"B1", kind:"grammar", title:"Ein netter Mann, die nette Frau: Adjektivendungen", en:"Adjective endings", topic:"Grammar · Adjectives",
   intro:[
     "Hello, Frau Weber here. Today we take on something many learners fear: adjective endings. Ein netter Mann, die nette Frau, mit dem netten Kollegen.",
     "Don't panic. There's a simple logic: the information about gender and case must appear once, either on the article or on the adjective. If the article shows it, the adjective just adds e or e n. If the article doesn't show it, the adjective has to."
@@ -780,7 +780,7 @@ const GRAMMAR_CLASSES = [
 
 /* =============================== B2 =============================== */
 {
-  id:"g-b2-passiv", level:"B2", kind:"grammar", title:"Das Passiv: wird gemacht, wurde gebaut, ist geöffnet", en:"The passive voice", topic:"Grammar · Verbs",
+  id:"g-b2-passiv", n:1, level:"B2", kind:"grammar", title:"Das Passiv: wird gemacht, wurde gebaut, ist geöffnet", en:"The passive voice", topic:"Grammar · Verbs",
   intro:[
     "Willkommen zur Grammatikstunde auf B2-Niveau. Ich bin Frau Weber. Heute geht es um das Passiv, das in Nachrichten, Anleitungen und Berichten überall vorkommt.",
     "Wir üben das Vorgangspassiv in allen wichtigen Zeiten, das Passiv mit Modalverben, das Zustandspassiv und typische Ersatzformen wie man, sich lassen und sein plus zu."
@@ -864,7 +864,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-b2-konnektoren", level:"B2", kind:"grammar", title:"Konnektoren: Gegensatz, Folge, Zweck", en:"Connectors for contrast, consequence and purpose", topic:"Grammar · Connectors",
+  id:"g-b2-konnektoren", n:3, level:"B2", kind:"grammar", title:"Konnektoren: Gegensatz, Folge, Zweck", en:"Connectors for contrast, consequence and purpose", topic:"Grammar · Connectors",
   intro:[
     "Willkommen! Hier ist Frau Weber. Heute geht es um Konnektoren, die Wörter, die Ihre Argumente verbinden. Auf B2-Niveau sollten Sie Gegensätze, Folgen und Ziele präzise ausdrücken können.",
     "Das Schwierige ist nicht die Bedeutung, sondern die Wortstellung. Es gibt drei Gruppen: Konjunktionen ohne Einfluss auf die Wortstellung, wie aber und denn; Subjunktionen mit Verb am Ende, wie obwohl, sodass und damit; und Adverbien mit Verb direkt danach, wie trotzdem, deshalb und folglich. Dazu kommen zweiteilige Konnektoren."
@@ -951,7 +951,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-b2-konjunktiv2", level:"B2", kind:"grammar", title:"Wenn ich das gewusst hätte: Konjunktiv II", en:"The Konjunktiv II: unreal, wishes and politeness", topic:"Grammar · Verbs",
+  id:"g-b2-konjunktiv2", n:6, level:"B2", kind:"grammar", title:"Wenn ich das gewusst hätte: Konjunktiv II", en:"The Konjunktiv II: unreal, wishes and politeness", topic:"Grammar · Verbs",
   intro:[
     "Hallo, hier ist Frau Weber. Heute geht es um den Konjunktiv zwei, die Form für alles, was nicht real ist: Wünsche, Träume, irreale Bedingungen, Ratschläge und höfliche Bitten.",
     "Wir üben die Gegenwart, also ich hätte, ich wäre, ich würde, und die Vergangenheit, also ich hätte gemacht, ich wäre gegangen. Und wir hören, wie man mit als ob einen falschen Eindruck beschreibt."
@@ -1040,7 +1040,7 @@ const GRAMMAR_CLASSES = [
 
 /* =============================== C1 =============================== */
 {
-  id:"g-c1-konjunktiv1", level:"C1", kind:"grammar", title:"Er sagte, er sei … – Indirekte Rede", en:"Reported speech with Konjunktiv I", topic:"Grammar · Verbs",
+  id:"g-c1-konjunktiv1", n:1, level:"C1", kind:"grammar", title:"Er sagte, er sei … – Indirekte Rede", en:"Reported speech with Konjunktiv I", topic:"Grammar · Verbs",
   intro:[
     "Willkommen zur C1-Grammatik. Ich bin Frau Weber. Heute geht es um die indirekte Rede, die in Nachrichten, Berichten, Protokollen und wissenschaftlichen Texten allgegenwärtig ist.",
     "Wir klären, wie der Konjunktiv eins gebildet wird, wann man auf den Konjunktiv zwei ausweicht, wie man Vergangenheit, Zukunft, Fragen und Aufforderungen wiedergibt, und welche Rolle die indirekte Rede für die journalistische Distanz spielt."
@@ -1120,7 +1120,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-c1-nominalstil", level:"C1", kind:"grammar", title:"Nominalstil und Partizipialattribute", en:"Nominal style and extended participle phrases", topic:"Grammar · Style",
+  id:"g-c1-nominalstil", n:4, level:"C1", kind:"grammar", title:"Nominalstil und Partizipialattribute", en:"Nominal style and extended participle phrases", topic:"Grammar · Style",
   intro:[
     "Willkommen. Hier ist Frau Weber. Auf C1-Niveau müssen Sie offizielle, wissenschaftliche und journalistische Sprache verstehen und selbst produzieren. Zwei Werkzeuge sind dafür zentral: der Nominalstil und das erweiterte Partizipialattribut.",
     "Wir üben heute in beide Richtungen: von verbal zu nominal, also vom Gesprochenen ins Formelle, und zurück, denn beim Hören hilft es enorm, einen komprimierten Satz im Kopf schnell aufzulösen."
@@ -1200,7 +1200,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-c1-modalverben-subjektiv", level:"C1", kind:"grammar", title:"Er soll reich sein: Modalverben der Vermutung", en:"Modal verbs for assumptions and claims", topic:"Grammar · Verbs",
+  id:"g-c1-modalverben-subjektiv", n:7, level:"C1", kind:"grammar", title:"Er soll reich sein: Modalverben der Vermutung", en:"Modal verbs for assumptions and claims", topic:"Grammar · Verbs",
   intro:[
     "Willkommen zur C1-Grammatik. Ich bin Frau Weber. Heute geht es um eine Verwendung der Modalverben, die viele Lernende überrascht: den subjektiven Gebrauch.",
     "Er soll reich sein bedeutet nicht: Er muss reich sein, sondern: Man sagt, er ist reich. Er will alles allein geschafft haben bedeutet: Er behauptet es, aber ich bin skeptisch. Mit diesen Formen drückt man aus, wie sicher man sich ist und woher eine Information kommt."
@@ -1284,7 +1284,7 @@ const GRAMMAR_CLASSES = [
 
 /* =============================== C2 =============================== */
 {
-  id:"g-c2-wortstellung", level:"C2", kind:"grammar", title:"Was ins Vorfeld kommt: Wortstellung und Betonung", en:"Word order, emphasis and information flow", topic:"Grammar · Style",
+  id:"g-c2-wortstellung", n:3, level:"C2", kind:"grammar", title:"Was ins Vorfeld kommt: Wortstellung und Betonung", en:"Word order, emphasis and information flow", topic:"Grammar · Style",
   intro:[
     "Willkommen zur C2-Grammatik. Hier ist Frau Weber. Auf diesem Niveau ist Wortstellung keine Frage von richtig oder falsch mehr, sondern von Wirkung.",
     "Das Deutsche erlaubt viele Varianten desselben Satzes. Welche man wählt, hängt davon ab, was bekannt ist, was neu ist, was man betonen oder kontrastieren will. Wir sprechen heute über das Vorfeld, die Reihenfolge im Mittelfeld, die Ausklammerung ins Nachfeld und die Satzmelodie."
@@ -1368,7 +1368,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-c2-funktionsverbgefuege", level:"C2", kind:"grammar", title:"Zur Sprache bringen: Funktionsverbgefüge", en:"Noun-verb collocations (Funktionsverbgefüge)", topic:"Grammar · Style",
+  id:"g-c2-funktionsverbgefuege", n:5, level:"C2", kind:"grammar", title:"Zur Sprache bringen: Funktionsverbgefüge", en:"Noun-verb collocations (Funktionsverbgefüge)", topic:"Grammar · Style",
   intro:[
     "Willkommen. Ich bin Frau Weber. Heute geht es um Funktionsverbgefüge: feste Verbindungen aus einem Nomen und einem Verb, das seine eigentliche Bedeutung weitgehend verloren hat. In Frage stellen, zur Verfügung stehen, Kritik üben, in Kraft treten.",
     "Sie prägen die Sprache von Politik, Verwaltung, Recht und Wissenschaft. Auf C2-Niveau sollten Sie sie nicht nur verstehen, sondern präzise verwenden, und wissen, wann sie mehr ausdrücken als das einfache Verb und wann sie nur aufblähen."
@@ -1450,7 +1450,7 @@ const GRAMMAR_CLASSES = [
 },
 
 {
-  id:"g-c2-konnektoren", level:"C2", kind:"grammar", title:"Zwar, allerdings, vielmehr: Konnektoren im gehobenen Stil", en:"Advanced connectors and argument structure", topic:"Grammar · Connectors",
+  id:"g-c2-konnektoren", n:7, level:"C2", kind:"grammar", title:"Zwar, allerdings, vielmehr: Konnektoren im gehobenen Stil", en:"Advanced connectors and argument structure", topic:"Grammar · Connectors",
   intro:[
     "Willkommen zur letzten Grammatikstunde dieser Reihe. Ich bin Frau Weber. Heute geht es um die Feinmechanik der Argumentation: Konnektoren und Partikeln, die im gehobenen Deutsch Nuancen tragen.",
     "Zwar, aber. Allerdings. Vielmehr. Insofern, als. Zu, als dass. Indes, gleichwohl, mithin. Viele dieser Wörter hört man im Alltag selten, aber in Leitartikeln, Reden und Essays ständig. Wer sie beherrscht, kann feine Unterschiede zwischen Einräumen, Einschränken, Korrigieren und Folgern ausdrücken."

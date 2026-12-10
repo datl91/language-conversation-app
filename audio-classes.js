@@ -1080,7 +1080,7 @@ function acBuild(c){
 }
 // Grammar classes: rule → listen and decide (meaning depends on the form) → say it yourself → repeat → scene again.
 function acBuildGrammar(c,L,en,nl,T,S,lines,sec,add,gapFor,slow){
-  const G=en?{rule:"The rule",decide:"Listen and decide",produce:"Your turn"}:{rule:"Die Regel",decide:"Hören und entscheiden",produce:"Selbst sprechen"};
+  const G=en?{rule:"The rule",decide:"Listen and decide",produce:"Your turn",review:"Review"}:{rule:"Die Regel",decide:"Hören und entscheiden",produce:"Selbst sprechen",review:"Wiederholung"};
   let s=sec(G.rule);
   c.points.forEach(p=>{ p.say.forEach(t=>add(s,"n",t,nl)); p.ex.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0}); if(L<=1) add(s,"n",tr,"en"); }); });
   if(c.decide&&c.decide.length){
@@ -1094,6 +1094,9 @@ function acBuildGrammar(c,L,en,nl,T,S,lines,sec,add,gapFor,slow){
   s=sec(T.rep);
   add(s,"n",en?"Now listen and repeat each sentence out loud in the pause.":"Hören Sie zu und sprechen Sie jeden Satz in der Pause laut nach.",nl);
   c.repeat.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:gapFor(de)}); add(s,"t",de,"de",{en:tr,gap:0.8}); });
+  s=sec(G.review);
+  add(s,"n",en?"Let's review the rule. Say each example after me.":"Wiederholen wir die Regel. Sprechen Sie jedes Beispiel nach.",nl);
+  c.points.forEach(p=>p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr,gap:gapFor(de)})));
   s=sec(T.again);
   add(s,"n",en?"Now listen to the scene once more. Listen for the grammar we practised.":"Hören Sie den Text jetzt noch einmal und achten Sie auf die Grammatik, die wir geübt haben.",nl);
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
