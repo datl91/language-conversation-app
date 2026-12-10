@@ -1022,7 +1022,7 @@ function acUI(){
   const turn=AC.state==="gap"||(AC.state==="paused"&&AC.gapLeft>0);
   $("acBarPos").className=turn?"turn":"";
   $("acBarPos").textContent=turn?((AC.sc.lines[AC.i]||{}).think?"🤔 Think: what does it mean?":"🎙 Your turn: say it out loud")+(AC.state==="paused"?" · paused":"")
-    :`${AC.sc.sections[cur.s]} · ${fmtMin(done)} / ~${fmtMin(total)}`+(AC.state==="paused"?" · paused":AC.state==="idle"?(AC.i>0?" · press play to continue":" · press play to start"):"");
+    :`${AC.sc.sections[cur.s]} · ${fmtMin(done)} / ~${fmtMin(total)}`+(AC.state==="paused"?" · paused":AC.state==="idle"?(AC.i>0?" · press play to continue":" · press play to start"):"")+(AC.note&&AC.state!=="idle"?" · "+AC.note:"");
   const playing=AC.state==="playing"||AC.state==="gap"; $("acToggle").setAttribute("aria-label",playing?"Pause":"Play");
   $("acIcon").innerHTML=playing?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>';
   $("acRate").value=String(AC.rate);
@@ -1044,7 +1044,7 @@ function acHalt(){
   const tok=++AC.tok; clearTimeout(AC.timer); AC.timer=null;
   if(AC.mode==="claude"&&ctts&&ctts.active&&ctts.active()) ctts.stop().catch(()=>{});
   if(AC.mode==="device") try{ speechSynthesis.cancel(); }catch(e){}
-  AC.mode=null; return tok;
+  AC.mode=null; if(AC.note===AC_SILENT_NOTE) AC.note=""; return tok;
 }
 function acStop(){ if(!AC.sc) return; acHalt(); if(AC.state!=="idle") acSavePos(false); AC.state="idle"; AC.gapLeft=0; acUI(); }
 function acPause(){
@@ -1106,15 +1106,31 @@ function acDeviceVoice(lang){
   const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).map(v=>({v,s:vScore(v)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s);
   return v.length?v[0].v:null;
 }
+// Some in-app browsers (e.g. the Android Claude app) have no working speech at all: then the class
+// runs silently at reading pace, so it can still be followed on screen.
+const AC_SILENT_NOTE="no voice in this app, showing the text at reading pace (open the link in Chrome for sound)";
+function acLineSec(l){ return l.text.length/(l.lang==="de"?13.5:15)/((l.rate||1)*AC.rate)+0.6; }
+function acSilentLine(tok){
+  AC.mode="silent"; if(!AC.note) AC.note=AC_SILENT_NOTE; acUI();
+  AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="playing") return; acAfterDevice(tok); },acLineSec(AC.sc.lines[AC.i])*1000);
+}
 function acDevice(tok){
   if(tok!==AC.tok||AC.state!=="playing") return;
-  if(!("speechSynthesis" in window)){ AC.state="idle"; AC.note="this browser can't speak"; acUI(); return; }
-  const l=AC.sc.lines[AC.i], u=new SpeechSynthesisUtterance(l.text), v=acDeviceVoice(l.lang);
+  if(AC.silent||!("speechSynthesis" in window)){ AC.silent=true; acSilentLine(tok); return; }
+  const l=AC.sc.lines[AC.i], u=new SpeechSynthesisUtterance(l.text), v=acDeviceVoice(l.lang), at=AC.i;
   u.lang=l.lang==="de"?"de-DE":"en-US"; if(v){ u.voice=v; u.lang=v.lang; }
   u.rate=(l.rate||1)*AC.rate*0.95; u.pitch={A:1.12,B:0.88,C:1.25}[l.who]||1;
-  u.onend=()=>{ if(tok!==AC.tok||AC.state!=="playing") return; acAfterDevice(tok); };
-  u.onerror=e=>{ if(tok!==AC.tok||e.error==="interrupted"||e.error==="canceled") return; acAfterDevice(tok); };
-  speechSynthesis.speak(u);
+  let started=false, done=false;
+  const next=()=>{ if(done||tok!==AC.tok||AC.state!=="playing"||AC.i!==at) return; done=true; clearTimeout(AC.timer); acAfterDevice(tok); };
+  u.onstart=()=>{ started=true; AC.deviceOk=true;
+    clearTimeout(AC.timer); AC.timer=setTimeout(next,acLineSec(l)*2500+4000); }; // onend sometimes never fires
+  u.onend=next;
+  u.onerror=e=>{ if(tok!==AC.tok||e.error==="interrupted"||e.error==="canceled") return; if(!started&&!AC.deviceOk){ done=true; try{speechSynthesis.cancel();}catch(x){} AC.silent=true; acSilentLine(tok); return; } next(); };
+  try{ speechSynthesis.speak(u); }catch(e){ AC.silent=true; acSilentLine(tok); return; }
+  // Nothing started after a few seconds: this browser can't speak.
+  AC.timer=setTimeout(()=>{ if(started||done||tok!==AC.tok||AC.state!=="playing") return; done=true;
+    try{speechSynthesis.cancel();}catch(x){}
+    if(AC.deviceOk){ acAfterDevice(tok); return; } AC.silent=true; acSilentLine(tok); },3500);
 }
 function acAfterDevice(tok){
   const l=AC.sc.lines[AC.i];
