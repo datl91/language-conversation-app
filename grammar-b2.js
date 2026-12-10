@@ -1,22 +1,29 @@
 /* B2 grammar classes (the rest of the B2 inventory; German narrator; see grammar-classes.js for the format). */
 const GRAMMAR_B2 = [
 {
-  id:"g-b2-passiversatz", n:2, level:"B2", kind:"grammar", title:"Das lässt sich lösen: Alternativen zum Passiv", en:"Alternatives to the passive: sich lassen, -bar, sein + zu", topic:"Grammar · Verbs",
+  id:"g-b2-passiversatz",
+  n:2,
+  level:"B2",
+  kind:"grammar",
+  title:"Das lässt sich lösen: Alternativen zum Passiv",
+  en:"Alternatives to the passive: sich lassen, -bar, sein + zu",
+  topic:"Grammar · Verbs",
   intro:[
     "Willkommen! Hier ist Frau Weber. Sie kennen das Passiv mit werden. Heute lernen Sie die Formen, mit denen Muttersprachler das Passiv oft ersetzen, weil sie kürzer oder eleganter sind.",
-    "Das Problem lässt sich lösen. Das Problem ist lösbar. Das Problem ist zu lösen. Alle drei Sätze bedeuten: Das Problem kann gelöst werden. Hören Sie zu."
+    "Das Problem lässt sich lösen. Das Problem ist lösbar. Das Problem ist zu lösen. Alle drei Sätze bedeuten: Das Problem kann gelöst werden. Hören Sie zu.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["sich lassen + Infinitiv","kann … werden","Das Fenster lässt sich nicht öffnen."],
-    ["-bar","kann … werden","Das Wasser ist trinkbar."],
-    ["sein + zu + Infinitiv","kann oder muss … werden","Der Antrag ist bis Freitag abzugeben."],
-    ["-lich","kann … werden","Das ist kaum verständlich."],
-    ["man","allgemeines Subjekt","Hier spricht man Deutsch."],
-    ["die Mängelliste","Liste von Problemen","Die Mängelliste ist lang."],
-    ["die Hausverwaltung","Firma, die ein Haus verwaltet","Ich rufe die Hausverwaltung an."]
+    ["sich lassen plus Infinitiv","Sich lassen plus Infinitiv bedeutet: kann gemacht werden.","Das Fenster lässt sich nicht öffnen."],
+    ["-bar","Bar am Ende bedeutet: kann gemacht werden.","Das Wasser ist trinkbar."],
+    ["sein plus zu plus Infinitiv","Sein plus zu bedeutet: kann oder muss gemacht werden.","Der Antrag ist bis Freitag abzugeben."],
+    ["-lich","Einige Adjektive auf lich bedeuten auch: kann gemacht werden.","Das ist kaum verständlich."],
+    ["man","Eine allgemeine Person. Die einfachste Alternative zum Passiv.","Hier spricht man Deutsch."],
+    ["die Mängelliste","Eine Liste mit Problemen in einer Wohnung.","Die Mängelliste ist lang."],
+    ["die Hausverwaltung","Die Firma, die ein Haus verwaltet.","Ich rufe die Hausverwaltung an."]
   ],
-  scene:"Hören Sie ein Gespräch zwischen einer Mieterin, Frau Arslan, und dem Hausmeister, Herrn Brandt, bei der Wohnungsübergabe. Achten Sie auf lässt sich, -bar und ist zu.",
-  speakers:{A:"Frau Arslan",B:"Herr Brandt"},
+  scene:"Jetzt hören Sie ein Gespräch zwischen einer Mieterin, Frau Arslan, und dem Hausmeister, Herrn Brandt, bei der Wohnungsübergabe. Achten Sie auf lässt sich, -bar und ist zu.",
+  speakers:{"A":"Frau Arslan","B":"Herr Brandt"},
   dialogue:[
     ["A","Herr Brandt, schauen Sie mal: Das Fenster im Schlafzimmer lässt sich nicht richtig schließen."],
     ["B","Hm, ja. Das ist aber leicht reparierbar. Das lässt sich in zehn Minuten machen."],
@@ -30,69 +37,56 @@ const GRAMMAR_B2 = [
     ["B","Das lässt sich schwer sagen. Aber ich denke, innerhalb von zwei Wochen ist alles erledigt."]
   ],
   points:[
-    {title:"sich lassen + Infinitiv",
-     say:["Etwas lässt sich machen bedeutet: Es kann gemacht werden. Das Fenster lässt sich nicht schließen. Das Fenster kann nicht geschlossen werden. Diese Form ist im Alltag sehr häufig, vor allem mit nicht, leicht, schwer oder gut."],
-     ex:[["Das lässt sich ändern.","That can be changed."],["Die Tür lässt sich nicht öffnen.","The door won't open."],["Das lässt sich schwer sagen.","That's hard to say."]]},
-    {title:"Adjektive auf -bar und -lich",
-     say:["Verbstamm plus bar bedeutet: kann gemacht werden. Reparierbar, trinkbar, machbar, austauschbar. Unbezahlbar heißt: kann nicht bezahlt werden. Ähnlich, aber seltener: verständlich, erhältlich, unvermeidlich."],
-     ex:[["Das Wasser ist nicht trinkbar.","The water isn't drinkable."],["Das Ventil ist austauschbar.","The valve can be replaced."],["Das Buch ist überall erhältlich.","The book is available everywhere."]]},
-    {title:"sein + zu + Infinitiv",
-     say:["Sein plus zu plus Infinitiv bedeutet entweder kann oder muss gemacht werden. Der Kontext entscheidet. Der Fleck ist nicht zu übersehen: Man kann ihn nicht übersehen. Der Antrag ist bis Freitag abzugeben: Er muss abgegeben werden.",
-          "Diese Form klingt amtlich und ist typisch für Regeln, Formulare und Anweisungen."],
-     ex:[["Die Mängel sind schriftlich festzuhalten.","The defects must be recorded in writing."],["Das ist nicht zu glauben.","That's unbelievable."],["Der Ausweis ist immer mitzuführen.","ID must be carried at all times."]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: Bedeutet der Satz kann oder muss? Entscheiden Sie in der Pause.",
-  decide:[
-    ["Das Formular ist bis Montag auszufüllen.","Muss: eine Anweisung."],
-    ["Das Problem lässt sich leicht lösen.","Kann."],
-    ["Der Lärm ist kaum zu ertragen.","Kann: man kann ihn kaum ertragen."],
-    ["Die Gebühr ist vorab zu bezahlen.","Muss."],
-    ["Die Wohnung ist nicht bewohnbar.","Kann: man kann dort nicht wohnen."]
-  ],
-  produceIntro:"Jetzt Sie. Formulieren Sie den Satz mit der Form, die ich nenne.",
-  produce:[
-    ["Sich lassen: Das Fenster kann nicht geöffnet werden.","Das Fenster lässt sich nicht öffnen."],
-    ["Bar: Das Wasser kann getrunken werden.","Das Wasser ist trinkbar."],
-    ["Sein zu: Der Antrag muss bis Freitag abgegeben werden.","Der Antrag ist bis Freitag abzugeben."],
-    ["Sich lassen: Das kann schwer gesagt werden.","Das lässt sich schwer sagen."],
-    ["Sein zu: Man kann den Fleck nicht übersehen.","Der Fleck ist nicht zu übersehen."]
-  ],
-  repeat:[
-    ["Das Fenster lässt sich nicht schließen.","The window won't close."],
-    ["Das ist leicht reparierbar.","That's easy to repair."],
-    ["Das ist leider nicht auszuschließen.","Unfortunately that can't be ruled out."],
-    ["Die Mängel sind schriftlich festzuhalten.","The defects must be recorded in writing."],
-    ["Wann ist mit den Reparaturen zu rechnen?","When can the repairs be expected?"]
+    {"title":"Warum Ersatzformen?","say":["Das Passiv mit werden ist oft lang. Das Problem kann gelöst werden. Drei Wörter für eine einfache Idee.","Darum benutzt man oft kürzere Formen mit der gleichen Bedeutung. Das Problem lässt sich lösen. Das Problem ist lösbar. Das Problem ist zu lösen.","Alle drei Sätze haben eine passive Bedeutung und meistens eine modale Bedeutung: kann oder muss. Diese Formen klingen natürlicher und eleganter."],"ex":[["Das Problem kann gelöst werden.","The problem can be solved."],["Das Problem lässt sich lösen.","The problem can be solved."],["Das Problem ist lösbar.","The problem is solvable."]]},
+    {"title":"Sich lassen plus Infinitiv","say":["Die Form sich lassen plus Infinitiv bedeutet: kann gemacht werden. Das Fenster lässt sich nicht schließen. Das heißt: Es kann nicht geschlossen werden.","Das lässt sich ändern. Das lässt sich schwer sagen. Die Heizung lässt sich nicht regulieren.","Das Subjekt ist die Sache, und das Reflexivpronomen sich gehört immer dazu."],"ex":[["Das lässt sich ändern.","That can be changed."],["Die Tür lässt sich nicht öffnen.","The door won't open."],["Das lässt sich schwer sagen.","That's hard to say."]]},
+    {"title":"Adjektive auf bar","say":["Viele Verben bekommen die Endung bar. Das bedeutet wieder: kann gemacht werden. Trinkbar: kann getrunken werden. Reparierbar: kann repariert werden. Austauschbar, machbar, lesbar.","Mit un wird es negativ: unlesbar, unbezahlbar, unvorstellbar.","Das ist eine sehr produktive Endung. Man kann sie an viele Verben hängen, und jeder versteht sofort die Bedeutung."],"ex":[["Das Wasser ist nicht trinkbar.","The water is not drinkable."],["Das Ventil ist austauschbar.","The valve can be replaced."],["Die Mieten sind unbezahlbar.","The rents are unaffordable."]]},
+    {"title":"Adjektive auf lich","say":["Auch einige Adjektive auf lich haben diese Bedeutung, aber weniger als bar. Erhältlich: kann man bekommen. Verständlich: kann man verstehen. Unvermeidlich: kann man nicht vermeiden.","Diese Adjektive muss man einzeln lernen, denn nicht jedes lich hat eine passive Bedeutung. Freundlich zum Beispiel nicht."],"ex":[["Das Buch ist überall erhältlich.","The book is available everywhere."],["Das ist verständlich.","That's understandable."]]},
+    {"title":"Sein plus zu plus Infinitiv","say":["Die dritte Form: sein plus zu plus Infinitiv. Sie kann zwei Bedeutungen haben: kann oder muss. Der Kontext zeigt, welche.","Kann: Das ist nicht zu glauben. Das kann man nicht glauben. Der Fleck ist nicht zu übersehen.","Muss: Der Ausweis ist immer mitzuführen. Er muss mitgeführt werden. Die Mängel sind schriftlich festzuhalten.","Die Bedeutung muss hört man besonders in Regeln, Formularen und offiziellen Texten."],"ex":[["Das ist nicht zu glauben.","That's unbelievable."],["Der Ausweis ist immer mitzuführen.","ID must be carried at all times."],["Die Mängel sind schriftlich festzuhalten.","The defects must be recorded in writing."]]},
+    {"title":"Man als einfache Alternative","say":["Die einfachste Alternative zum Passiv ist man. Man repariert das Fenster. Man muss die Liste schicken.","Man klingt neutral und alltäglich. Die Formen mit lassen, bar und zu klingen kürzer, eleganter und etwas formeller."],"ex":[["Man muss die Liste an die Hausverwaltung schicken.","The list must be sent to the management."]]}
   ],
   outro:[
-    "Sehr gut. Drei Alternativen zum Passiv: sich lassen plus Infinitiv, Adjektive auf bar, und sein plus zu plus Infinitiv, für kann oder muss.",
-    "Beschreiben Sie laut die Probleme in einer Wohnung, die Sie kennen, mit allen drei Formen. Danach geht es zum Quiz."
+    "Sehr gut! Drei Ersatzformen für das Passiv: sich lassen plus Infinitiv für kann, Adjektive auf bar für kann, und sein plus zu für kann oder muss. Dazu die einfache Form mit man.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"'Das lässt sich ändern' bedeutet…",o:["Das muss geändert werden.","Das kann geändert werden.","Das wurde geändert."],a:1,why:"sich lassen = kann … werden."},
-    {q:"'Der Antrag ist bis Freitag abzugeben' bedeutet…",o:["Er kann abgegeben werden.","Er muss abgegeben werden.","Er wurde abgegeben."],a:1,why:"Anweisung: muss."},
-    {q:"Was ist das Problem im Bad?",o:["Ein Fleck an der Decke, vielleicht Schimmel","Ein kaputtes Fenster","Die Heizung"],a:0,why:"Der Fleck an der Decke … Ist das Schimmel?"},
-    {q:"Wann sollen die Reparaturen erledigt sein?",o:["Morgen","Innerhalb von zwei Wochen","In zwei Monaten"],a:1,why:"Innerhalb von zwei Wochen ist alles erledigt."},
-    {q:"Was bedeutet 'unbezahlbar'?",o:["kostenlos","kann nicht bezahlt werden","schon bezahlt"],a:1,why:"un + bezahl + bar."},
-    {say:"Sagen Sie mit sich lassen: Das Fenster kann nicht geöffnet werden.",de:"Das Fenster lässt sich nicht öffnen."}
+    {"q":"'Das lässt sich ändern' bedeutet…","o":["Das muss geändert werden.","Das kann geändert werden.","Das wurde geändert."],"a":1,"why":"sich lassen = kann … werden."},
+    {"q":"'Der Antrag ist bis Freitag abzugeben' bedeutet…","o":["Er kann abgegeben werden.","Er muss abgegeben werden.","Er wurde abgegeben."],"a":1,"why":"Anweisung: muss."},
+    {"q":"Was ist das Problem im Bad?","o":["Ein Fleck an der Decke, vielleicht Schimmel","Ein kaputtes Fenster","Die Heizung"],"a":0,"why":"Der Fleck an der Decke … Ist das Schimmel?"},
+    {"q":"Wann sollen die Reparaturen erledigt sein?","o":["Morgen","Innerhalb von zwei Wochen","In zwei Monaten"],"a":1,"why":"Innerhalb von zwei Wochen ist alles erledigt."},
+    {"q":"Was bedeutet 'unbezahlbar'?","o":["kostenlos","kann nicht bezahlt werden","schon bezahlt"],"a":1,"why":"un + bezahl + bar."},
+    {"say":"Sagen Sie mit sich lassen: Das Fenster kann nicht geöffnet werden.","de":"Das Fenster lässt sich nicht öffnen."}
+  ],
+  notes:[
+    ["Das Fenster im Schlafzimmer lässt sich nicht richtig schließen.","Es kann nicht richtig geschlossen werden."],
+    ["Das ist aber leicht reparierbar.","Reparierbar: Es kann repariert werden."],
+    ["Der Fleck an der Decke ist nicht zu übersehen.","Sein plus zu, mit der Bedeutung kann: Man kann ihn nicht übersehen."],
+    ["Aber die Mängel sind schriftlich festzuhalten.","Sein plus zu, mit der Bedeutung muss."],
+    ["Wann ist mit den Reparaturen zu rechnen?","Wann kann man mit den Reparaturen rechnen?"]
   ]
 },
 {
-  id:"g-b2-indem", n:4, level:"B2", kind:"grammar", title:"Indem, dadurch dass, ohne dass, statt dass", en:"Means and manner: indem, dadurch dass, ohne dass, (an)statt dass", topic:"Grammar · Connectors",
+  id:"g-b2-indem",
+  n:4,
+  level:"B2",
+  kind:"grammar",
+  title:"Indem, dadurch dass, ohne dass, statt dass",
+  en:"Means and manner: indem, dadurch dass, ohne dass, (an)statt dass",
+  topic:"Grammar · Connectors",
   intro:[
     "Willkommen! Heute geht es um die Frage: Wie? Auf welche Weise? Wie kann man Energie sparen? Indem man die Heizung herunterdreht.",
-    "Sie lernen indem und dadurch dass für das Mittel, und ohne dass und statt dass, die großen Geschwister von ohne zu und statt zu."
+    "Sie lernen indem und dadurch dass für das Mittel, und ohne dass und statt dass, die großen Geschwister von ohne zu und statt zu.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["indem","Mittel, Methode: wie?","Man spart Energie, indem man weniger heizt."],
-    ["dadurch, dass","Mittel, mit Betonung","Dadurch, dass er viel übt, wird er besser."],
-    ["ohne dass","etwas passiert nicht (verschiedene Subjekte)","Er ging, ohne dass jemand es merkte."],
-    ["(an)statt dass","Alternative (verschiedene Subjekte)","Statt dass er hilft, schaut er fern."],
-    ["der Verbrauch","wie viel man benutzt","Der Verbrauch ist gesunken."],
-    ["reduzieren","verringern","Wir wollen die Kosten reduzieren."]
+    ["indem","Das Mittel oder die Methode. Die Frage dazu ist: wie?","Man spart Energie, indem man weniger heizt."],
+    ["dadurch, dass","Auch das Mittel, aber mit stärkerer Betonung.","Dadurch, dass er viel übt, wird er besser."],
+    ["ohne dass","Etwas passiert nicht, bei verschiedenen Personen.","Er ging, ohne dass jemand es merkte."],
+    ["(an)statt dass","Eine Alternative, bei verschiedenen Personen.","Statt dass er hilft, schaut er fern."],
+    ["der Verbrauch","Wie viel man von etwas benutzt.","Der Verbrauch ist gesunken."],
+    ["reduzieren","Weniger machen, verringern.","Wir wollen die Kosten reduzieren."]
   ],
-  scene:"Hören Sie ein Radiointerview mit der Energieberaterin Dr. Stein. Achten Sie auf indem, dadurch dass, ohne dass und statt dass.",
-  speakers:{A:"Moderator",B:"Dr. Stein"},
+  scene:"Jetzt hören Sie ein Radiointerview mit der Energieberaterin Dr. Stein. Achten Sie auf indem, dadurch dass, ohne dass und statt dass.",
+  speakers:{"A":"Moderator","B":"Dr. Stein"},
   dialogue:[
     ["A","Frau Dr. Stein, wie können Haushalte im Winter Energie sparen?"],
     ["B","Am einfachsten, indem man die Raumtemperatur um ein Grad senkt. Das spart etwa sechs Prozent Heizkosten."],
@@ -106,69 +100,56 @@ const GRAMMAR_B2 = [
     ["B","Den eigenen Verbrauch kennen. Indem man regelmäßig den Zähler abliest, merkt man schnell, was wirkt."]
   ],
   points:[
-    {title:"indem: das Mittel",
-     say:["Indem beantwortet die Frage wie oder wodurch. Das Verb steht am Ende. Man spart Energie, indem man weniger heizt. Das Subjekt ist meistens in beiden Sätzen gleich."],
-     ex:[["Man lernt eine Sprache, indem man sie spricht.","You learn a language by speaking it."],["Er hat abgenommen, indem er mehr läuft.","He lost weight by running more."]]},
-    {title:"dadurch, dass: mit Betonung",
-     say:["Dadurch, dass bedeutet fast dasselbe, betont aber das Mittel oder die Ursache stärker. Dadurch steht oft im Hauptsatz und dass leitet den Nebensatz ein: Der Verbrauch sinkt dadurch, dass das Haus gedämmt ist. Wenn die Subjekte verschieden sind, ist dadurch, dass oft besser als indem."],
-     ex:[["Dadurch, dass er viel übt, wird er besser.","Because he practises a lot, he's getting better."],["Der Verbrauch sinkt dadurch, dass das Haus gedämmt ist.","Consumption falls because the house is insulated."]]},
-    {title:"ohne dass und statt dass",
-     say:["Ohne zu und statt zu kennen Sie schon, bei gleichem Subjekt. Bei verschiedenen Subjekten braucht man ohne dass und statt dass, mit Verb am Ende.",
-          "Er ging, ohne Tschüss zu sagen: Er sagte nicht Tschüss. Er ging, ohne dass jemand es merkte: Niemand merkte es."],
-     ex:[["Die Preise stiegen, ohne dass wir etwas tun konnten.","Prices rose without us being able to do anything."],["Statt dass er hilft, schaut er fern.","Instead of helping, he watches TV."],["Sie hat es gemacht, ohne zu fragen.","She did it without asking."]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: ohne zu oder ohne dass? Achten Sie darauf, ob das Subjekt gleich bleibt. Entscheiden Sie in der Pause.",
-  decide:[
-    ["Er ging weg, … sich zu verabschieden.","Gleiches Subjekt: ohne zu."],
-    ["Er ging weg, … wir es bemerkten.","Verschiedene Subjekte: ohne dass."],
-    ["Sie hat gekündigt, … ihr Chef davon wusste.","Verschiedene Subjekte: ohne dass."],
-    ["Sie hat gekündigt, … mit jemandem zu sprechen.","Gleiches Subjekt: ohne zu."],
-    ["Die Kosten stiegen, … die Mieter etwas tun konnten.","Verschiedene Subjekte: ohne dass."]
-  ],
-  produceIntro:"Jetzt Sie. Verbinden Sie die Sätze mit dem Konnektor, den ich nenne.",
-  produce:[
-    ["Indem: Man spart Energie. Man heizt weniger.","Man spart Energie, indem man weniger heizt."],
-    ["Indem: Man lernt eine Sprache. Man spricht sie.","Man lernt eine Sprache, indem man sie spricht."],
-    ["Ohne dass: Er ging. Niemand merkte es.","Er ging, ohne dass jemand es merkte."],
-    ["Statt dass: Er hilft nicht. Er schaut fern. Beginnen Sie mit statt dass.","Statt dass er hilft, schaut er fern."],
-    ["Dadurch, dass: Der Verbrauch sinkt. Das Haus ist gedämmt.","Der Verbrauch sinkt dadurch, dass das Haus gedämmt ist."]
-  ],
-  repeat:[
-    ["Man spart Energie, indem man die Temperatur senkt.","You save energy by lowering the temperature."],
-    ["Lieber kurz lüften, statt das Fenster zu kippen.","Better to air briefly than to leave the window tilted."],
-    ["Die Preise sind gestiegen, ohne dass wir etwas tun konnten.","Prices rose without us being able to do anything."],
-    ["Dadurch, dass das Haus gedämmt ist, sinkt der Verbrauch.","Because the house is insulated, consumption falls."],
-    ["Indem man den Zähler abliest, merkt man, was wirkt.","By reading the meter, you notice what works."]
+    {"title":"Die Frage nach dem Mittel","say":["Wie kann man Energie sparen? Auf welche Weise? Mit welchem Mittel? Auf diese Fragen antwortet man mit indem: Indem man die Heizung herunterdreht.","Indem beschreibt also die Methode oder das Mittel, mit dem man ein Ziel erreicht.","Das ist anders als um zu oder damit. Um zu beschreibt das Ziel. Indem beschreibt den Weg zum Ziel."],"ex":[["Wie spart man Energie? Indem man weniger heizt.","How do you save energy? By heating less."]]},
+    {"title":"Indem: die Form","say":["Indem leitet einen Nebensatz ein. Das Verb steht am Ende. Man lernt eine Sprache, indem man sie spricht.","Das Subjekt im indem-Satz ist meistens das gleiche wie im Hauptsatz. Er hat abgenommen, indem er mehr läuft: Er nimmt ab, er läuft.","Der indem-Satz kann auch am Anfang stehen: Indem man regelmäßig den Zähler abliest, merkt man schnell, was wirkt."],"ex":[["Man lernt eine Sprache, indem man sie spricht.","You learn a language by speaking it."],["Er hat abgenommen, indem er mehr läuft.","He lost weight by running more."]]},
+    {"title":"Dadurch, dass: mit Betonung","say":["Dadurch, dass bedeutet fast das Gleiche wie indem. Aber es betont das Mittel oder den Grund stärker.","Dadurch steht im Hauptsatz, dass leitet den Nebensatz ein. Der Verbrauch sinkt dadurch, dass das Haus gedämmt ist. Oder am Anfang: Dadurch, dass er viel übt, wird er besser.","Dadurch, dass kann auch einen Grund nennen, nicht nur ein Mittel. Dann ist es fast wie weil, aber genauer: Dadurch, dass die Preise schwanken, sieht man die Erfolge nicht."],"ex":[["Dadurch, dass er viel übt, wird er besser.","Because he practises a lot, he's getting better."],["Der Verbrauch sinkt dadurch, dass das Haus gedämmt ist.","Consumption drops because the house is insulated."]]},
+    {"title":"Ohne dass: bei verschiedenen Personen","say":["Sie kennen ohne zu: Sie hat es gemacht, ohne zu fragen. Das funktioniert nur, wenn das Subjekt gleich ist.","Wenn die Subjekte verschieden sind, braucht man ohne dass, mit eigenem Subjekt und dem Verb am Ende. Die Preise stiegen, ohne dass wir etwas tun konnten. Die Preise stiegen, aber wir konnten nichts tun.","Ohne dass kann man auch bei gleichem Subjekt benutzen, aber ohne zu ist dann kürzer."],"ex":[["Die Preise stiegen, ohne dass wir etwas tun konnten.","Prices rose without us being able to do anything."],["Sie hat es gemacht, ohne zu fragen.","She did it without asking."]]},
+    {"title":"Statt dass: bei verschiedenen Personen","say":["Genauso funktioniert statt dass, oder anstatt dass. Statt zu bei gleichem Subjekt: Statt zu arbeiten, schläft er. Statt dass bei verschiedenen Subjekten: Statt dass er hilft, schaut sie fern.","Statt dass die Mieter allein sparen, sollten die Vermieter investieren. Zwei verschiedene Gruppen, also statt dass."],"ex":[["Statt dass er hilft, schaut er fern.","Instead of helping, he watches TV."],["Statt dass die Mieter sparen, sollten die Vermieter investieren.","Instead of tenants saving, landlords should invest."]]},
+    {"title":"Typische Fehler","say":["Ein häufiger Fehler: Man spart Energie, durch man weniger heizt. Durch ist eine Präposition, kein Satzanfang. Richtig: indem man weniger heizt. Oder: durch weniger Heizen.","Und verwechseln Sie nicht indem und in dem. In dem, getrennt, ist eine Präposition mit Artikel: in dem Haus. Indem, zusammen, ist die Konjunktion."],"ex":[["Man spart Energie, indem man weniger heizt.","You save energy by heating less."]]}
   ],
   outro:[
-    "Ausgezeichnet. Indem und dadurch, dass für das Mittel. Ohne dass und statt dass bei verschiedenen Subjekten, ohne zu und statt zu bei gleichem Subjekt.",
-    "Erklären Sie laut, wie man Energie oder Geld sparen kann, mit mindestens vier Sätzen mit indem. Danach geht es zum Quiz."
+    "Sehr gut! Indem und dadurch, dass beschreiben das Mittel: wie erreicht man etwas? Ohne dass und statt dass benutzt man bei verschiedenen Subjekten, ohne zu und statt zu bei gleichem Subjekt.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"Ergänzen Sie: Man lernt Deutsch, ___ man viel spricht.",o:["indem","ohne dass","damit"],a:0,why:"Mittel: indem."},
-    {q:"Ergänzen Sie: Er ging, ___ jemand es merkte.",o:["ohne zu","ohne dass","indem"],a:1,why:"Verschiedene Subjekte: ohne dass."},
-    {q:"Wie viel spart man, wenn man die Temperatur um ein Grad senkt?",o:["Etwa sechs Prozent","Ein Drittel","Zehn Prozent"],a:0,why:"Das spart etwa sechs Prozent Heizkosten."},
-    {q:"Was sollten Vermieter laut Dr. Stein tun?",o:["Die Miete senken","In Dämmung investieren","Neue Fenster verbieten"],a:1,why:"Vermieter sollten in Dämmung investieren."},
-    {q:"Welcher Satz ist richtig?",o:["Sie ging, ohne dass zu fragen.","Sie ging, ohne zu fragen.","Sie ging, ohne fragen."],a:1,why:"Gleiches Subjekt: ohne zu."},
-    {say:"Verbinden Sie mit indem: Man spart Energie. Man heizt weniger.",de:"Man spart Energie, indem man weniger heizt."}
+    {"q":"Ergänzen Sie: Man lernt Deutsch, ___ man viel spricht.","o":["indem","ohne dass","damit"],"a":0,"why":"Mittel: indem."},
+    {"q":"Ergänzen Sie: Er ging, ___ jemand es merkte.","o":["ohne zu","ohne dass","indem"],"a":1,"why":"Verschiedene Subjekte: ohne dass."},
+    {"q":"Wie viel spart man, wenn man die Temperatur um ein Grad senkt?","o":["Etwa sechs Prozent","Ein Drittel","Zehn Prozent"],"a":0,"why":"Das spart etwa sechs Prozent Heizkosten."},
+    {"q":"Was sollten Vermieter laut Dr. Stein tun?","o":["Die Miete senken","In Dämmung investieren","Neue Fenster verbieten"],"a":1,"why":"Vermieter sollten in Dämmung investieren."},
+    {"q":"Welcher Satz ist richtig?","o":["Sie ging, ohne dass zu fragen.","Sie ging, ohne zu fragen.","Sie ging, ohne fragen."],"a":1,"why":"Gleiches Subjekt: ohne zu."},
+    {"say":"Verbinden Sie mit indem: Man spart Energie. Man heizt weniger.","de":"Man spart Energie, indem man weniger heizt."}
+  ],
+  notes:[
+    ["Am einfachsten, indem man die Raumtemperatur um ein Grad senkt.","Indem: das Mittel. Wie spart man? So."],
+    ["statt das Fenster stundenlang zu kippen.","Statt zu bei gleichem Subjekt."],
+    ["ohne dass die Mieter etwas dagegen tun können.","Ohne dass: Die Preise steigen, die Mieter können nichts tun. Verschiedene Subjekte."],
+    ["Dadurch, dass die Preise so stark schwanken, sehen viele ihre Erfolge gar nicht.","Dadurch, dass: hier ein Grund, mit Betonung."],
+    ["Statt dass die Mieter allein sparen müssen, sollten Vermieter in Dämmung investieren.","Statt dass bei verschiedenen Subjekten."]
   ]
 },
 {
-  id:"g-b2-konditional", n:5, level:"B2", kind:"grammar", title:"Falls, sofern, es sei denn: Bedingungen", en:"Conditions: falls, sofern, vorausgesetzt, es sei denn, and conditions without wenn", topic:"Grammar · Connectors",
+  id:"g-b2-konditional",
+  n:5,
+  level:"B2",
+  kind:"grammar",
+  title:"Falls, sofern, es sei denn: Bedingungen",
+  en:"Conditions: falls, sofern, vorausgesetzt, es sei denn, and conditions without wenn",
+  topic:"Grammar · Connectors",
   intro:[
     "Willkommen! Bedingungen kennen Sie mit wenn. Heute lernen Sie die Alternativen, die Ihre Sprache präziser machen: falls, sofern, vorausgesetzt, dass, und es sei denn.",
-    "Außerdem hören Sie eine Konstruktion, die in Verträgen, Anleitungen und auch in Gesprächen vorkommt: die Bedingung ohne wenn, mit dem Verb am Anfang. Sollten Sie Fragen haben, melden Sie sich."
+    "Außerdem hören Sie eine Konstruktion, die in Verträgen, Anleitungen und auch in Gesprächen vorkommt: die Bedingung ohne wenn, mit dem Verb am Anfang. Sollten Sie Fragen haben, melden Sie sich.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["falls","für den Fall, dass","Falls es regnet, bleiben wir drin."],
-    ["sofern","unter der Bedingung, dass","Sofern Sie einverstanden sind, beginnen wir."],
-    ["vorausgesetzt, dass","nur unter der Bedingung","Ich komme mit, vorausgesetzt, dass du fährst."],
-    ["es sei denn","außer wenn","Wir gehen spazieren, es sei denn, es regnet."],
-    ["im Falle + Genitiv","bei","Im Falle eines Brandes nicht den Aufzug benutzen."],
-    ["Sollten Sie …","Falls Sie …","Sollten Sie Fragen haben, rufen Sie an."]
+    ["falls","Für den Fall, dass. Vielleicht passiert es.","Falls es regnet, bleiben wir drin."],
+    ["sofern","Unter der Bedingung, dass.","Sofern Sie einverstanden sind, beginnen wir."],
+    ["vorausgesetzt, dass","Nur unter dieser Bedingung.","Ich komme mit, vorausgesetzt, dass du fährst."],
+    ["es sei denn","Außer wenn. Danach kommt ein normaler Hauptsatz.","Wir gehen spazieren, es sei denn, es regnet."],
+    ["im Falle plus Genitiv","Eine Präposition mit Genitiv: für den Fall von.","Im Falle eines Brandes nicht den Aufzug benutzen."],
+    ["Sollten Sie …","Eine höfliche Bedingung ohne wenn: falls Sie.","Sollten Sie Fragen haben, rufen Sie an."]
   ],
-  scene:"Hören Sie ein Telefonat zwischen einem Kunden, Herrn Weiß, und einer Mitarbeiterin einer Autovermietung, Frau Kühn. Achten Sie auf die Bedingungen.",
-  speakers:{A:"Herr Weiß",B:"Frau Kühn"},
+  scene:"Jetzt hören Sie ein Telefonat zwischen einem Kunden, Herrn Weiß, und einer Mitarbeiterin einer Autovermietung, Frau Kühn. Achten Sie auf die Bedingungen.",
+  speakers:{"A":"Herr Weiß","B":"Frau Kühn"},
   dialogue:[
     ["A","Guten Tag, ich möchte für nächste Woche ein Auto mieten. Kann ich es auch in einer anderen Stadt zurückgeben?"],
     ["B","Ja, sofern es dort eine Filiale von uns gibt. Dafür fällt allerdings eine Gebühr von fünfzig Euro an."],
@@ -182,69 +163,56 @@ const GRAMMAR_B2 = [
     ["B","Sollten Sie verhindert sein, können Sie bis vierundzwanzig Stunden vorher kostenlos stornieren. Hätten Sie sonst noch Fragen?"]
   ],
   points:[
-    {title:"falls, sofern, vorausgesetzt dass",
-     say:["Falls betont, dass etwas vielleicht passiert, aber nicht sicher ist: Falls es regnet, nehmen wir den Bus. Sofern ist formeller und bedeutet: nur unter dieser Bedingung. Vorausgesetzt, dass macht die Bedingung noch strenger. Alle drei schicken das Verb ans Ende."],
-     ex:[["Falls du Zeit hast, ruf mich an.","In case you have time, call me."],["Sofern es eine Filiale gibt, ist das möglich.","Provided there's a branch, that's possible."],["Ich komme, vorausgesetzt, dass du fährst.","I'll come, provided that you drive."]]},
-    {title:"es sei denn: außer wenn",
-     say:["Es sei denn führt eine Ausnahme ein und bedeutet: außer wenn. Danach folgt ein Hauptsatz mit normaler Wortstellung, oder ein Nebensatz mit dass.",
-          "Wir gehen spazieren, es sei denn, es regnet. Wir gehen nur dann nicht, wenn es regnet."],
-     ex:[["Ich komme, es sei denn, ich muss arbeiten.","I'll come, unless I have to work."],["Wir berechnen einen Tag, es sei denn, Sie melden sich.","We'll charge a day, unless you get in touch."]]},
-    {title:"Bedingung ohne wenn",
-     say:["Man kann wenn weglassen. Dann steht das Verb auf Position eins: Hast du Zeit, komm vorbei. Besonders häufig in formellen Texten mit sollte: Sollten Sie Fragen haben, rufen Sie uns an. Das klingt höflich und professionell.",
-          "Im Falle plus Genitiv ist die nominale Variante: Im Falle eines Unfalls, also wenn es einen Unfall gibt."],
-     ex:[["Sollten Sie Fragen haben, melden Sie sich.","Should you have any questions, get in touch."],["Regnet es morgen, bleiben wir zu Hause.","If it rains tomorrow, we'll stay home."],["Im Falle eines Brandes Ruhe bewahren.","In case of fire, stay calm."]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: Ist es eine Bedingung, oder eine Ausnahme? Entscheiden Sie in der Pause.",
-  decide:[
-    ["Wir fahren morgen, es sei denn, es schneit.","Eine Ausnahme: außer wenn es schneit."],
-    ["Falls es schneit, fahren wir nicht.","Eine Bedingung."],
-    ["Ich helfe dir, sofern ich Zeit habe.","Eine Bedingung."],
-    ["Er kommt immer pünktlich, es sei denn, der Zug hat Verspätung.","Eine Ausnahme."],
-    ["Sollte es Probleme geben, rufen Sie an.","Eine Bedingung, ohne wenn."]
-  ],
-  produceIntro:"Jetzt Sie. Formulieren Sie den Satz mit dem Wort, das ich nenne.",
-  produce:[
-    ["Falls: Es regnet. Wir bleiben drin.","Falls es regnet, bleiben wir drin."],
-    ["Es sei denn: Ich komme. Außer wenn ich arbeiten muss.","Ich komme, es sei denn, ich muss arbeiten."],
-    ["Sollten: Wenn Sie Fragen haben, rufen Sie an.","Sollten Sie Fragen haben, rufen Sie an."],
-    ["Sofern: Wir beginnen, wenn Sie einverstanden sind.","Sofern Sie einverstanden sind, beginnen wir."],
-    ["Vorausgesetzt, dass: Ich komme mit, wenn du fährst.","Ich komme mit, vorausgesetzt, dass du fährst."]
-  ],
-  repeat:[
-    ["Ja, sofern es dort eine Filiale gibt.","Yes, provided there's a branch there."],
-    ["Es sei denn, Sie melden sich vorher.","Unless you get in touch beforehand."],
-    ["Im Falle eines Unfalls zahlen Sie maximal fünfhundert Euro.","In case of an accident you pay a maximum of five hundred euros."],
-    ["Vorausgesetzt, dass sie den Führerschein seit einem Jahr hat.","Provided that she's had her licence for a year."],
-    ["Sollten Sie verhindert sein, können Sie kostenlos stornieren.","Should you be unable to come, you can cancel free of charge."]
+    {"title":"Mehr als wenn","say":["Die normale Bedingung kennen Sie mit wenn: Wenn du Zeit hast, ruf mich an.","Auf B2-Niveau gibt es genauere Alternativen. Falls betont, dass etwas vielleicht passiert. Sofern und vorausgesetzt, dass nennen eine Bedingung, die erfüllt sein muss. Und es sei denn nennt eine Ausnahme.","Diese Wörter hören Sie besonders oft in Verträgen, Regeln, im Kundenservice und in Diskussionen."],"ex":[["Wenn du Zeit hast, ruf mich an.","If you have time, call me."]]},
+    {"title":"Falls: vielleicht passiert es","say":["Falls bedeutet: für den Fall, dass. Es betont, dass etwas nicht sicher ist. Falls du Zeit hast, ruf mich an. Vielleicht hast du Zeit, vielleicht nicht.","Falls leitet einen Nebensatz ein, das Verb steht am Ende.","Falls kann man oft statt wenn benutzen, aber nicht für Zeit. Wenn ich nach Hause komme, koche ich. Hier geht falls nicht, denn ich komme sicher nach Hause."],"ex":[["Falls du Zeit hast, ruf mich an.","In case you have time, call me."],["Und falls ich das Auto einen Tag später zurückgebe?","And if I return the car a day later?"]]},
+    {"title":"Sofern und vorausgesetzt, dass","say":["Sofern bedeutet: unter der Bedingung, dass. Es ist etwas formeller. Sofern es eine Filiale gibt, ist das möglich.","Vorausgesetzt, dass ist noch stärker: nur unter dieser Bedingung. Ich komme, vorausgesetzt, dass du fährst. Wenn du nicht fährst, komme ich nicht.","Beide leiten einen Nebensatz mit dem Verb am Ende ein."],"ex":[["Sofern es eine Filiale gibt, ist das möglich.","Provided there's a branch, that's possible."],["Ich komme, vorausgesetzt, dass du fährst.","I'll come, provided that you drive."]]},
+    {"title":"Es sei denn: die Ausnahme","say":["Es sei denn bedeutet: außer wenn. Es nennt eine Ausnahme von einer Regel. Ich komme, es sei denn, ich muss arbeiten. Das heißt: Ich komme. Nur wenn ich arbeiten muss, komme ich nicht.","Achtung bei der Wortstellung: Nach es sei denn folgt ein normaler Hauptsatz, mit dem Verb auf Position zwei. Es sei denn, ich muss arbeiten. Nicht: es sei denn, ich arbeiten muss.","Es sei denn steht immer nach dem Hauptsatz, nie am Anfang."],"ex":[["Ich komme, es sei denn, ich muss arbeiten.","I'll come, unless I have to work."],["Wir berechnen einen Tag, es sei denn, Sie melden sich.","We'll charge a day, unless you get in touch."]]},
+    {"title":"Bedingung ohne wenn","say":["Man kann eine Bedingung auch ganz ohne Konjunktion ausdrücken. Dann steht das Verb am Anfang, wie bei einer Ja-Nein-Frage. Regnet es morgen, bleiben wir zu Hause. Das bedeutet: Wenn es morgen regnet.","Besonders häufig ist diese Form mit sollte, in Briefen und im Service: Sollten Sie Fragen haben, melden Sie sich. Das bedeutet: Falls Sie Fragen haben. Das klingt sehr höflich und professionell."],"ex":[["Sollten Sie Fragen haben, melden Sie sich.","Should you have any questions, get in touch."],["Regnet es morgen, bleiben wir zu Hause.","If it rains tomorrow, we'll stay at home."]]},
+    {"title":"Im Falle und bei","say":["Mit Nomen statt Sätzen gibt es Präpositionen. Im Falle plus Genitiv: Im Falle eines Unfalls zahlen Sie maximal fünfhundert Euro. Im Falle eines Brandes Ruhe bewahren.","Und kürzer, mit bei plus Dativ: Bei Regen fällt das Fest aus. Bei Fragen rufen Sie an.","Diese Formen sind typisch für Schilder, Anleitungen und Verträge."],"ex":[["Im Falle eines Unfalls zahlen Sie maximal fünfhundert Euro.","In the event of an accident, you pay at most five hundred euros."],["Bei Regen fällt das Fest aus.","If it rains, the party is cancelled."]]}
   ],
   outro:[
-    "Sehr gut. Falls, sofern und vorausgesetzt, dass für Bedingungen. Es sei denn für Ausnahmen. Und die elegante Bedingung ohne wenn: Sollten Sie Fragen haben …",
-    "Formulieren Sie laut die Regeln für Ihre Wohnung oder Ihr Büro, mit allen vier Formen. Danach geht es zum Quiz."
+    "Sehr gut! Falls, sofern und vorausgesetzt, dass für Bedingungen, mit dem Verb am Ende. Es sei denn für Ausnahmen, mit normaler Wortstellung. Die Bedingung ohne wenn: Sollten Sie Fragen haben. Und mit Nomen: im Falle oder bei.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"'es sei denn' bedeutet…",o:["weil","außer wenn","obwohl"],a:1,why:"es sei denn = außer wenn."},
-    {q:"Welche Form ist richtig?",o:["Sollten Sie Fragen haben, rufen Sie an.","Sollten Sie Fragen, haben Sie an.","Wenn sollten Sie Fragen haben, rufen Sie an."],a:0,why:"Bedingung ohne wenn: Verb auf Position 1."},
-    {q:"Was kostet die Rückgabe in einer anderen Stadt?",o:["Nichts","Fünfzig Euro","Fünfhundert Euro"],a:1,why:"Eine Gebühr von fünfzig Euro."},
-    {q:"Unter welcher Bedingung darf die Frau fahren?",o:["Sie muss über 25 sein","Sie muss den Führerschein seit einem Jahr haben","Sie muss extra zahlen"],a:1,why:"Vorausgesetzt, dass sie ihren Führerschein seit mindestens einem Jahr hat."},
-    {q:"Bis wann kann man kostenlos stornieren?",o:["Bis 24 Stunden vorher","Bis eine Woche vorher","Gar nicht"],a:0,why:"Bis vierundzwanzig Stunden vorher kostenlos stornieren."},
-    {say:"Sagen Sie ohne wenn: Wenn Sie Fragen haben, rufen Sie an. Beginnen Sie mit sollten.",de:"Sollten Sie Fragen haben, rufen Sie an."}
+    {"q":"'es sei denn' bedeutet…","o":["weil","außer wenn","obwohl"],"a":1,"why":"es sei denn = außer wenn."},
+    {"q":"Welche Form ist richtig?","o":["Sollten Sie Fragen haben, rufen Sie an.","Sollten Sie Fragen, haben Sie an.","Wenn sollten Sie Fragen haben, rufen Sie an."],"a":0,"why":"Bedingung ohne wenn: Verb auf Position 1."},
+    {"q":"Was kostet die Rückgabe in einer anderen Stadt?","o":["Nichts","Fünfzig Euro","Fünfhundert Euro"],"a":1,"why":"Eine Gebühr von fünfzig Euro."},
+    {"q":"Unter welcher Bedingung darf die Frau fahren?","o":["Sie muss über 25 sein","Sie muss den Führerschein seit einem Jahr haben","Sie muss extra zahlen"],"a":1,"why":"Vorausgesetzt, dass sie ihren Führerschein seit mindestens einem Jahr hat."},
+    {"q":"Bis wann kann man kostenlos stornieren?","o":["Bis 24 Stunden vorher","Bis eine Woche vorher","Gar nicht"],"a":0,"why":"Bis vierundzwanzig Stunden vorher kostenlos stornieren."},
+    {"say":"Sagen Sie ohne wenn: Wenn Sie Fragen haben, rufen Sie an. Beginnen Sie mit sollten.","de":"Sollten Sie Fragen haben, rufen Sie an."}
+  ],
+  notes:[
+    ["Ja, sofern es dort eine Filiale von uns gibt.","Sofern: Das ist die Bedingung."],
+    ["Und falls ich das Auto einen Tag später zurückgebe?","Falls: Vielleicht passiert es."],
+    ["es sei denn, Sie melden sich vorher bei uns.","Es sei denn: die Ausnahme. Danach normale Wortstellung."],
+    ["Im Falle eines Unfalls zahlen Sie also maximal fünfhundert Euro.","Im Falle plus Genitiv."],
+    ["vorausgesetzt, dass sie ihren Führerschein seit mindestens einem Jahr hat.","Nur unter dieser Bedingung."],
+    ["Sollten Sie verhindert sein, können Sie bis vierundzwanzig Stunden vorher kostenlos stornieren.","Eine Bedingung ohne wenn, mit sollten am Anfang."]
   ]
 },
 {
-  id:"g-b2-futur2", n:7, level:"B2", kind:"grammar", title:"Er wird es vergessen haben: Futur II und Vermutungen", en:"Futur II: completed future and guesses about the past", topic:"Grammar · Verbs",
+  id:"g-b2-futur2",
+  n:7,
+  level:"B2",
+  kind:"grammar",
+  title:"Er wird es vergessen haben: Futur II und Vermutungen",
+  en:"Futur II: completed future and guesses about the past",
+  topic:"Grammar · Verbs",
   intro:[
     "Willkommen! Heute geht es um das Futur zwei: werden, Partizip zwei und haben oder sein. Bis Freitag werde ich den Bericht geschrieben haben.",
-    "Ehrlich gesagt benutzen Muttersprachler es selten für die Zukunft. Viel häufiger dient es als Vermutung über die Vergangenheit: Er wird den Termin vergessen haben. Er hat den Termin wahrscheinlich vergessen."
+    "Ehrlich gesagt benutzen Muttersprachler es selten für die Zukunft. Viel häufiger dient es als Vermutung über die Vergangenheit: Er wird den Termin vergessen haben. Er hat den Termin wahrscheinlich vergessen.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["werden … gemacht haben","Futur II mit haben","Bis morgen werde ich es geschafft haben."],
-    ["werden … gegangen sein","Futur II mit sein","Sie wird schon nach Hause gegangen sein."],
-    ["wohl, wahrscheinlich, sicher","Signalwörter für Vermutungen","Er wird wohl verschlafen haben."],
-    ["bis dahin","bis zu diesem Zeitpunkt","Bis dahin werden wir umgezogen sein."],
-    ["die Vermutung","Annahme, nicht sicher","Das ist nur eine Vermutung."]
+    ["werden … gemacht haben","Futur zwei mit haben.","Bis morgen werde ich es geschafft haben."],
+    ["werden … gegangen sein","Futur zwei mit sein.","Sie wird schon nach Hause gegangen sein."],
+    ["wohl, wahrscheinlich, sicher","Wörter, die eine Vermutung zeigen.","Er wird wohl verschlafen haben."],
+    ["bis dahin","Bis zu diesem Zeitpunkt.","Bis dahin werden wir umgezogen sein."],
+    ["die Vermutung","Eine Annahme. Man ist nicht ganz sicher.","Das ist nur eine Vermutung."]
   ],
-  scene:"Hören Sie ein Gespräch in einem Büro. Die Kollegen Herr Roth und Frau Lindner warten auf einen Kollegen, der nicht kommt. Achten Sie auf werden plus Partizip plus haben oder sein.",
-  speakers:{A:"Frau Lindner",B:"Herr Roth"},
+  scene:"Jetzt hören Sie ein Gespräch in einem Büro. Die Kollegen Herr Roth und Frau Lindner warten auf einen Kollegen, der nicht kommt. Achten Sie auf werden plus Partizip plus haben oder sein.",
+  speakers:{"A":"Frau Lindner","B":"Herr Roth"},
   dialogue:[
     ["A","Wo bleibt denn Herr Graf? Das Meeting hat vor zwanzig Minuten angefangen."],
     ["B","Er wird den Termin vergessen haben. Das passiert ihm öfter."],
@@ -258,68 +226,55 @@ const GRAMMAR_B2 = [
     ["B","Sein Zug ist ausgefallen. Wir lagen also alle falsch!"]
   ],
   points:[
-    {title:"Bildung",
-     say:["Futur zwei besteht aus werden, dem Partizip zwei und dem Infinitiv von haben oder sein. Werden steht auf Position zwei, Partizip und haben oder sein am Ende: Ich werde den Bericht geschrieben haben. Sie wird nach Hause gegangen sein."],
-     ex:[["Ich werde es geschafft haben.","I will have managed it."],["Er wird angekommen sein.","He will have arrived."]]},
-    {title:"Abgeschlossene Zukunft",
-     say:["Für einen Zeitpunkt in der Zukunft, an dem etwas schon fertig ist: Bis Freitag werde ich die Präsentation fertig gemacht haben. Im Alltag sagt man oft einfach: Bis Freitag habe ich die Präsentation fertig gemacht. Das Perfekt mit Zeitangabe genügt."],
-     ex:[["Bis Freitag werde ich alles erledigt haben.","By Friday I will have done everything."],["Bis Freitag habe ich alles erledigt.","By Friday I'll have done everything. (everyday)"]]},
-    {title:"Vermutung über die Vergangenheit",
-     say:["Die häufigste Funktion: eine Vermutung über etwas, das schon passiert ist. Er wird den Termin vergessen haben bedeutet: Ich vermute, er hat ihn vergessen. Oft mit wohl oder wahrscheinlich.",
-          "Vergleichen Sie mit Futur eins: Er wird im Stau stehen, eine Vermutung über jetzt. Er wird im Stau gestanden haben, eine Vermutung über vorhin."],
-     ex:[["Er wird wohl verschlafen haben.","He probably overslept."],["Sie wird schon gegangen sein.","She's probably already left."],["Er wird im Stau stehen.","He's probably stuck in traffic (now)."]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: Ist es eine Vermutung über jetzt, über die Vergangenheit, oder eine Aussage über die Zukunft? Entscheiden Sie in der Pause.",
-  decide:[
-    ["Er wird wohl krank sein.","Vermutung über jetzt."],
-    ["Er wird wohl krank gewesen sein.","Vermutung über die Vergangenheit."],
-    ["Bis Juni werden wir umgezogen sein.","Zukunft: dann ist es fertig."],
-    ["Sie wird den Zug verpasst haben.","Vermutung über die Vergangenheit."],
-    ["Er wird gerade im Meeting sitzen.","Vermutung über jetzt."]
-  ],
-  produceIntro:"Jetzt Sie. Formulieren Sie die Vermutung mit Futur zwei.",
-  produce:[
-    ["Er hat den Termin wahrscheinlich vergessen.","Er wird den Termin vergessen haben."],
-    ["Sie ist wahrscheinlich schon nach Hause gegangen.","Sie wird schon nach Hause gegangen sein."],
-    ["Er hat wahrscheinlich verschlafen.","Er wird verschlafen haben."],
-    ["Mit schreiben: Bis Freitag ist der Bericht fertig.","Bis Freitag werde ich den Bericht geschrieben haben."]
-  ],
-  repeat:[
-    ["Er wird den Termin vergessen haben.","He'll have forgotten the appointment."],
-    ["Er wird im Stau gestanden haben.","He'll have been stuck in traffic."],
-    ["Er wird die Nachricht noch nicht gelesen haben.","He probably hasn't read the message yet."],
-    ["Bis Freitag werde ich die Präsentation fertig gemacht haben.","By Friday I'll have finished the presentation."],
-    ["Das wird er sein.","That'll be him."]
+    {"title":"Was ist das Futur zwei?","say":["Das Futur zwei besteht aus drei Teilen: werden, dem Partizip zwei und haben oder sein. Ich werde es geschafft haben. Er wird angekommen sein.","Werden steht auf Position zwei. Am Ende stehen das Partizip und haben oder sein.","Die Wahl zwischen haben und sein ist wie im Perfekt: Bewegung und Veränderung mit sein, alles andere mit haben."],"ex":[["Ich werde es geschafft haben.","I will have managed it."],["Er wird angekommen sein.","He will have arrived."]]},
+    {"title":"Erste Bedeutung: abgeschlossene Zukunft","say":["Das Futur zwei kann sagen, dass etwas zu einem Zeitpunkt in der Zukunft schon fertig ist. Bis Freitag werde ich alles erledigt haben. Am Freitag ist die Arbeit fertig.","Ehrlich gesagt benutzen Muttersprachler diese Bedeutung selten. Viel häufiger sagt man einfach: Bis Freitag habe ich alles erledigt. Das Perfekt mit einer Zeitangabe reicht.","Sie hören das Futur zwei für die Zukunft vor allem in formellen Texten oder wenn man es sehr betonen will."],"ex":[["Bis Freitag werde ich alles erledigt haben.","By Friday I will have done everything."],["Bis Freitag habe ich alles erledigt.","By Friday I'll have done everything."]]},
+    {"title":"Zweite Bedeutung: Vermutung über die Vergangenheit","say":["Viel häufiger ist die zweite Bedeutung: eine Vermutung über etwas, das schon passiert ist.","Wo ist Herr Graf? Er wird den Termin vergessen haben. Das bedeutet: Ich vermute, dass er den Termin vergessen hat. Sicher bin ich nicht.","Oft stehen Wörter wie wohl, wahrscheinlich, sicher oder schon dabei: Er wird wohl verschlafen haben. Sie wird schon gegangen sein."],"ex":[["Er wird wohl verschlafen haben.","He'll probably have overslept."],["Sie wird schon gegangen sein.","She'll have left already."]]},
+    {"title":"Vergleich: Futur eins für jetzt","say":["Zur Erinnerung: Das Futur eins, werden plus Infinitiv, drückt eine Vermutung über die Gegenwart aus. Er wird im Stau stehen. Jetzt, in diesem Moment.","Das Futur zwei drückt eine Vermutung über die Vergangenheit aus. Er wird im Stau gestanden haben. Vorhin, und deshalb ist er jetzt nicht hier.","Hören Sie auf das Ende: Infinitiv bedeutet jetzt, Partizip plus haben oder sein bedeutet vorher."],"ex":[["Er wird im Stau stehen.","He'll be stuck in traffic."],["Er wird im Stau gestanden haben.","He'll have been stuck in traffic."]]},
+    {"title":"Andere Wege, eine Vermutung auszudrücken","say":["Das Futur zwei ist nur eine Möglichkeit. Ganz normal sind auch Adverbien mit dem Perfekt: Er hat den Termin wahrscheinlich vergessen. Vielleicht hat er verschlafen.","Oder Modalverben, die Sie später genauer lernen: Er muss den Termin vergessen haben. Er könnte verschlafen haben.","Das Futur zwei klingt dabei ruhig und ziemlich sicher."],"ex":[["Er hat den Termin wahrscheinlich vergessen.","He probably forgot the appointment."],["Er muss den Termin vergessen haben.","He must have forgotten the appointment."]]}
   ],
   outro:[
-    "Sehr gut. Futur zwei: werden plus Partizip plus haben oder sein. Selten für die Zukunft, oft für Vermutungen über die Vergangenheit.",
-    "Ein Freund ist nicht zu Ihrer Party gekommen. Formulieren Sie laut fünf Vermutungen mit Futur zwei. Danach geht es zum Quiz."
+    "Sehr gut! Futur zwei: werden plus Partizip plus haben oder sein. Selten für eine abgeschlossene Zukunft, häufig für Vermutungen über die Vergangenheit. Und das Futur eins für Vermutungen über jetzt.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"'Er wird verschlafen haben' bedeutet…",o:["Er wird morgen verschlafen.","Er hat wahrscheinlich verschlafen.","Er schläft jetzt."],a:1,why:"Futur II = Vermutung über die Vergangenheit."},
-    {q:"Ergänzen Sie: Sie wird schon nach Hause gegangen ___.",o:["haben","sein","werden"],a:1,why:"gehen → sein."},
-    {q:"Warum kam Herr Graf wirklich zu spät?",o:["Er hat verschlafen","Er stand im Stau","Sein Zug ist ausgefallen"],a:2,why:"Sein Zug ist ausgefallen."},
-    {q:"Was wird Frau Lindner bis Freitag gemacht haben?",o:["Die Zahlen geprüft","Die Präsentation fertig gemacht","Das Projekt abgeschlossen"],a:1,why:"Bis Freitag werde ich die Präsentation fertig gemacht haben."},
-    {q:"Vermutung über JETZT:",o:["Er wird krank sein.","Er wird krank gewesen sein."],a:0,why:"Futur I = Vermutung über jetzt."},
-    {say:"Formulieren Sie mit Futur II: Er hat den Termin wahrscheinlich vergessen.",de:"Er wird den Termin vergessen haben.",accept:["Er wird den Termin wohl vergessen haben."]}
+    {"q":"'Er wird verschlafen haben' bedeutet…","o":["Er wird morgen verschlafen.","Er hat wahrscheinlich verschlafen.","Er schläft jetzt."],"a":1,"why":"Futur II = Vermutung über die Vergangenheit."},
+    {"q":"Ergänzen Sie: Sie wird schon nach Hause gegangen ___.","o":["haben","sein","werden"],"a":1,"why":"gehen → sein."},
+    {"q":"Warum kam Herr Graf wirklich zu spät?","o":["Er hat verschlafen","Er stand im Stau","Sein Zug ist ausgefallen"],"a":2,"why":"Sein Zug ist ausgefallen."},
+    {"q":"Was wird Frau Lindner bis Freitag gemacht haben?","o":["Die Zahlen geprüft","Die Präsentation fertig gemacht","Das Projekt abgeschlossen"],"a":1,"why":"Bis Freitag werde ich die Präsentation fertig gemacht haben."},
+    {"q":"Vermutung über JETZT:","o":["Er wird krank sein.","Er wird krank gewesen sein."],"a":0,"why":"Futur I = Vermutung über jetzt."},
+    {"say":"Formulieren Sie mit Futur II: Er hat den Termin wahrscheinlich vergessen.","de":"Er wird den Termin vergessen haben.","accept":["Er wird den Termin wohl vergessen haben."]}
+  ],
+  notes:[
+    ["Er wird den Termin vergessen haben.","Eine Vermutung über die Vergangenheit."],
+    ["Oder er wird im Stau gestanden haben.","Futur zwei: vorher, darum ist er jetzt nicht hier."],
+    ["Er wird sie aber noch nicht gelesen haben.","Eine Vermutung: Wahrscheinlich hat er die Nachricht noch nicht gelesen."],
+    ["Bis Freitag werde ich die Präsentation fertig gemacht haben.","Abgeschlossene Zukunft: Am Freitag ist es fertig."],
+    ["Das wird er sein.","Futur eins: eine Vermutung über jetzt."]
   ]
 },
 {
-  id:"g-b2-infinitiv-perfekt", n:8, level:"B2", kind:"grammar", title:"Froh, es geschafft zu haben: Infinitiv Perfekt und Passiv", en:"Perfect and passive infinitives", topic:"Grammar · Verbs",
+  id:"g-b2-infinitiv-perfekt",
+  n:8,
+  level:"B2",
+  kind:"grammar",
+  title:"Froh, es geschafft zu haben: Infinitiv Perfekt und Passiv",
+  en:"Perfect and passive infinitives",
+  topic:"Grammar · Verbs",
   intro:[
     "Willkommen! Heute geht es um besondere Infinitive. Sie kennen den normalen Infinitiv: machen. Es gibt aber auch den Infinitiv Perfekt: gemacht haben, gegangen sein. Und den Infinitiv Passiv: gemacht werden.",
-    "Man braucht sie nach Modalverben und in Infinitivsätzen mit zu: Ich bin froh, die Prüfung bestanden zu haben. Das Projekt muss bis Montag abgeschlossen werden."
+    "Man braucht sie nach Modalverben und in Infinitivsätzen mit zu: Ich bin froh, die Prüfung bestanden zu haben. Das Projekt muss bis Montag abgeschlossen werden.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["gemacht haben, gegangen sein","Infinitiv Perfekt","Ich freue mich, dich kennengelernt zu haben."],
-    ["gemacht werden","Infinitiv Passiv","Das muss sofort erledigt werden."],
-    ["froh sein","glücklich, erleichtert","Ich bin froh, das geschafft zu haben."],
-    ["bedauern","etwas schade finden","Er bedauert, nicht gekommen zu sein."],
-    ["behaupten","sagen, dass etwas so ist","Sie behauptet, ihn nie gesehen zu haben."],
-    ["sich erinnern","im Gedächtnis haben","Ich erinnere mich, das gelesen zu haben."]
+    ["gemacht haben, gegangen sein","Der Infinitiv Perfekt: eine Handlung vorher.","Ich freue mich, dich kennengelernt zu haben."],
+    ["gemacht werden","Der Infinitiv Passiv.","Das muss sofort erledigt werden."],
+    ["froh sein","Glücklich und erleichtert.","Ich bin froh, das geschafft zu haben."],
+    ["bedauern","Etwas schade finden.","Er bedauert, nicht gekommen zu sein."],
+    ["behaupten","Sagen, dass etwas so ist, ohne Beweis.","Sie behauptet, ihn nie gesehen zu haben."],
+    ["sich erinnern","Etwas im Gedächtnis haben.","Ich erinnere mich, das gelesen zu haben."]
   ],
-  scene:"Hören Sie ein Gespräch nach einer Prüfung. Zwei Studierende, Hannah und Yusuf, unterhalten sich. Achten Sie auf zu haben, zu sein und werden.",
-  speakers:{A:"Hannah",B:"Yusuf"},
+  scene:"Jetzt hören Sie ein Gespräch nach einer Prüfung. Zwei Studierende, Hannah und Yusuf, unterhalten sich. Achten Sie auf zu haben, zu sein und werden.",
+  speakers:{"A":"Hannah","B":"Yusuf"},
   dialogue:[
     ["A","Yusuf! Und, wie lief es?"],
     ["B","Ich bin einfach froh, die Prüfung hinter mir zu haben. Ich glaube, ich habe bestanden."],
@@ -333,69 +288,56 @@ const GRAMMAR_B2 = [
     ["B","Sie wird nur angeben wollen. Komm, lass uns feiern, die Prüfung überlebt zu haben!"]
   ],
   points:[
-    {title:"Infinitiv Perfekt mit zu",
-     say:["Wenn die Handlung im Infinitivsatz vor der Handlung im Hauptsatz liegt, braucht man den Infinitiv Perfekt: Partizip zwei plus zu haben oder zu sein.",
-          "Ich bin froh, die Prüfung bestanden zu haben. Zuerst bestanden, jetzt froh. Er bedauert, nicht gekommen zu sein."],
-     ex:[["Ich bin froh, dich getroffen zu haben.","I'm glad to have met you."],["Er bedauert, nicht gekommen zu sein.","He regrets not having come."],["Sie behauptet, ihn nie gesehen zu haben.","She claims never to have seen him."]]},
-    {title:"Infinitiv Passiv nach Modalverben",
-     say:["Nach Modalverben steht der Infinitiv Passiv, also Partizip zwei plus werden, am Ende: Die Hausarbeit muss geschrieben werden. Die Fragen dürfen nicht veröffentlicht werden."],
-     ex:[["Das muss sofort erledigt werden.","That must be done immediately."],["Die Arbeit kann online abgegeben werden.","The paper can be submitted online."],["Hier darf nicht geraucht werden.","Smoking is not allowed here."]]},
-    {title:"Infinitiv Passiv mit zu",
-     say:["Auch mit zu gibt es das Passiv: Ich hoffe, eingeladen zu werden. Er hasst es, kritisiert zu werden. Und sogar die Kombination: Er ist froh, eingeladen worden zu sein. Diese Form ist selten, aber in Texten möglich."],
-     ex:[["Ich hoffe, eingeladen zu werden.","I hope to be invited."],["Niemand mag es, unterbrochen zu werden.","Nobody likes being interrupted."]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: Passiert die Handlung im Infinitiv vorher, oder gleichzeitig beziehungsweise danach? Entscheiden Sie in der Pause.",
-  decide:[
-    ["Ich bin froh, die Prüfung bestanden zu haben.","Vorher: zu haben."],
-    ["Ich hoffe, die Prüfung zu bestehen.","Danach: normaler Infinitiv."],
-    ["Er bedauert, so spät gekommen zu sein.","Vorher: zu sein."],
-    ["Sie behauptet, die Fragen gesehen zu haben.","Vorher."],
-    ["Ich versuche, pünktlich zu sein.","Gleichzeitig oder danach."]
-  ],
-  produceIntro:"Jetzt Sie. Formulieren Sie den Satz um.",
-  produce:[
-    ["Ich bin froh, dass ich die Prüfung bestanden habe. Mit zu.","Ich bin froh, die Prüfung bestanden zu haben."],
-    ["Er bedauert, dass er nicht gekommen ist. Mit zu.","Er bedauert, nicht gekommen zu sein."],
-    ["Man muss die Arbeit bis März abgeben. Im Passiv.","Die Arbeit muss bis März abgegeben werden."],
-    ["Man darf hier nicht rauchen. Im Passiv.","Hier darf nicht geraucht werden."],
-    ["Ich hoffe, dass man mich einlädt. Mit zu.","Ich hoffe, eingeladen zu werden."]
-  ],
-  repeat:[
-    ["Ich bin froh, die Prüfung hinter mir zu haben.","I'm glad to have the exam behind me."],
-    ["Ich bedaure, nicht früher angefangen zu haben.","I regret not having started earlier."],
-    ["Die Hausarbeit muss noch geschrieben werden.","The term paper still has to be written."],
-    ["Sie behauptet, die Fragen gesehen zu haben.","She claims to have seen the questions."],
-    ["Lass uns feiern, die Prüfung überlebt zu haben!","Let's celebrate surviving the exam!"]
+    {"title":"Vier Infinitive","say":["Sie kennen den normalen Infinitiv: machen. Es gibt aber noch drei andere Formen.","Den Infinitiv Perfekt: gemacht haben, gegangen sein. Den Infinitiv Passiv: gemacht werden. Und, selten, den Infinitiv Perfekt Passiv: gemacht worden sein.","Diese Formen braucht man nach Modalverben und in Infinitivsätzen mit zu."],"ex":[["machen, gemacht haben, gemacht werden","do, have done, be done"]]},
+    {"title":"Infinitiv Perfekt mit zu","say":["Den Infinitiv Perfekt benutzt man, wenn die Handlung im Infinitivsatz vorher passiert ist.","Ich bin froh, die Prüfung bestanden zu haben. Zuerst habe ich bestanden, jetzt bin ich froh. Er bedauert, nicht gekommen zu sein. Zuerst ist er nicht gekommen, jetzt bedauert er es.","Die Form: Partizip zwei plus zu haben oder zu sein, ganz am Ende."],"ex":[["Ich bin froh, dich getroffen zu haben.","I'm glad to have met you."],["Er bedauert, nicht gekommen zu sein.","He regrets not having come."]]},
+    {"title":"Typische Verben und Ausdrücke","say":["Der Infinitiv Perfekt kommt oft nach Verben des Fühlens und Sagens: froh sein, stolz sein, bedauern, sich erinnern, behaupten, zugeben.","Ich erinnere mich nicht, so wenig geschlafen zu haben. Sie behauptet, ihn nie gesehen zu haben. Er gibt zu, einen Fehler gemacht zu haben.","Behaupten mit Infinitiv Perfekt hört man oft in Nachrichten: Der Mann behauptet, nichts gewusst zu haben."],"ex":[["Sie behauptet, ihn nie gesehen zu haben.","She claims never to have seen him."],["Er gibt zu, einen Fehler gemacht zu haben.","He admits to having made a mistake."]]},
+    {"title":"Infinitiv Passiv nach Modalverben","say":["Nach Modalverben steht der Infinitiv Passiv: Partizip zwei plus werden. Das muss sofort erledigt werden. Die Arbeit kann online abgegeben werden. Hier darf nicht geraucht werden.","Das haben Sie schon beim Passiv mit Modalverben gelernt. Hier sehen Sie: Partizip plus werden ist einfach ein besonderer Infinitiv."],"ex":[["Das muss sofort erledigt werden.","That has to be done immediately."],["Hier darf nicht geraucht werden.","Smoking is not allowed here."]]},
+    {"title":"Infinitiv Passiv mit zu","say":["Auch mit zu gibt es den Infinitiv Passiv: Partizip plus zu werden. Ich hoffe, eingeladen zu werden. Das heißt: Ich hoffe, dass mich jemand einlädt.","Niemand mag es, unterbrochen zu werden. Er hat Angst, entlassen zu werden.","Diese Form ist sehr praktisch, weil man keinen dass-Satz mit man braucht."],"ex":[["Ich hoffe, eingeladen zu werden.","I hope to be invited."],["Niemand mag es, unterbrochen zu werden.","Nobody likes being interrupted."]]},
+    {"title":"Typische Fehler","say":["Ein häufiger Fehler: Ich bin froh, die Prüfung zu bestehen, wenn man die Vergangenheit meint. Für eine abgeschlossene Handlung braucht man: bestanden zu haben.","Ein zweiter Fehler: zu haben oder zu sein verwechseln. Wie im Perfekt: gekommen zu sein, aber gemacht zu haben."],"ex":[["Ich bin froh, die Prüfung bestanden zu haben.","I'm glad to have passed the exam."]]}
   ],
   outro:[
-    "Ausgezeichnet. Infinitiv Perfekt: Partizip plus zu haben oder zu sein, für Handlungen vorher. Infinitiv Passiv: Partizip plus werden, nach Modalverben oder mit zu.",
-    "Erzählen Sie laut von einer Prüfung oder einem Projekt: worüber Sie froh sind, was Sie bedauern und was noch gemacht werden muss. Danach geht es zum Quiz."
+    "Sehr gut! Infinitiv Perfekt: Partizip plus zu haben oder zu sein, für eine Handlung vorher. Infinitiv Passiv: Partizip plus werden, nach Modalverben, oder plus zu werden in Infinitivsätzen.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"Ergänzen Sie: Ich bin froh, die Prüfung bestanden ___.",o:["zu haben","zu sein","haben"],a:0,why:"Vorher: Infinitiv Perfekt."},
-    {q:"Ergänzen Sie: Er bedauert, nicht gekommen ___.",o:["zu haben","zu sein","zu werden"],a:1,why:"kommen → sein."},
-    {q:"Ergänzen Sie: Die Arbeit muss bis März abgegeben ___.",o:["sein","werden","haben"],a:1,why:"Modalverb + Infinitiv Passiv."},
-    {q:"Was behauptet Lena?",o:["Die Fragen vorher gesehen zu haben","Die Prüfung nicht bestanden zu haben","Die ganze Nacht gelernt zu haben"],a:0,why:"Lena behauptet, die Prüfungsfragen vorher gesehen zu haben."},
-    {q:"Was bedauert Hannah?",o:["Nicht früher angefangen zu haben","Zu viel geschlafen zu haben","Nicht zur Party gegangen zu sein"],a:0,why:"Ich bedaure, nicht früher angefangen zu haben."},
-    {say:"Sagen Sie mit zu: Ich bin froh, dass ich die Prüfung bestanden habe.",de:"Ich bin froh, die Prüfung bestanden zu haben."}
+    {"q":"Ergänzen Sie: Ich bin froh, die Prüfung bestanden ___.","o":["zu haben","zu sein","haben"],"a":0,"why":"Vorher: Infinitiv Perfekt."},
+    {"q":"Ergänzen Sie: Er bedauert, nicht gekommen ___.","o":["zu haben","zu sein","zu werden"],"a":1,"why":"kommen → sein."},
+    {"q":"Ergänzen Sie: Die Arbeit muss bis März abgegeben ___.","o":["sein","werden","haben"],"a":1,"why":"Modalverb + Infinitiv Passiv."},
+    {"q":"Was behauptet Lena?","o":["Die Fragen vorher gesehen zu haben","Die Prüfung nicht bestanden zu haben","Die ganze Nacht gelernt zu haben"],"a":0,"why":"Lena behauptet, die Prüfungsfragen vorher gesehen zu haben."},
+    {"q":"Was bedauert Hannah?","o":["Nicht früher angefangen zu haben","Zu viel geschlafen zu haben","Nicht zur Party gegangen zu sein"],"a":0,"why":"Ich bedaure, nicht früher angefangen zu haben."},
+    {"say":"Sagen Sie mit zu: Ich bin froh, dass ich die Prüfung bestanden habe.","de":"Ich bin froh, die Prüfung bestanden zu haben."}
+  ],
+  notes:[
+    ["Ich bin einfach froh, die Prüfung hinter mir zu haben.","Froh sein mit Infinitiv."],
+    ["Ich bedaure, nicht früher angefangen zu haben.","Infinitiv Perfekt: Zuerst nicht angefangen, jetzt bedauert sie es."],
+    ["Aber jetzt muss die Hausarbeit noch geschrieben werden.","Infinitiv Passiv nach müssen."],
+    ["Lena behauptet, die Prüfungsfragen vorher gesehen zu haben.","Behaupten mit Infinitiv Perfekt."],
+    ["lass uns feiern, die Prüfung überlebt zu haben!","Infinitiv Perfekt: Die Prüfung ist vorbei."]
   ]
 },
 {
-  id:"g-b2-relativ-wer-was", n:9, level:"B2", kind:"grammar", title:"Wer rastet, der rostet: Relativsätze mit wer, was und wo", en:"Relative clauses with wer, was, wo and wo(r)-", topic:"Grammar · Sentence structure",
+  id:"g-b2-relativ-wer-was",
+  n:9,
+  level:"B2",
+  kind:"grammar",
+  title:"Wer rastet, der rostet: Relativsätze mit wer, was und wo",
+  en:"Relative clauses with wer, was, wo and wo(r)-",
+  topic:"Grammar · Sentence structure",
   intro:[
     "Willkommen! Relativsätze mit der, die, das kennen Sie. Heute lernen Sie die Relativsätze mit wer, was, wo und wo plus Präposition, also worüber, womit, woran.",
-    "Diese Formen braucht man, wenn es kein konkretes Nomen gibt, auf das man sich beziehen kann: Wer rastet, der rostet. Alles, was du sagst. Das Beste, was mir passiert ist."
+    "Diese Formen braucht man, wenn es kein konkretes Nomen gibt, auf das man sich beziehen kann: Wer rastet, der rostet. Alles, was du sagst. Das Beste, was mir passiert ist.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["Wer …, (der) …","jede Person, die","Wer mitmachen will, muss sich anmelden."],
-    ["alles, was","alle Dinge, die","Alles, was er sagt, stimmt."],
-    ["das Beste, was","Superlativ + was","Das ist das Beste, was ich je gegessen habe."],
-    ["…, was …","bezieht sich auf den ganzen Satz","Er kam pünktlich, was mich überraschte."],
-    ["wo, wohin, woher","Relativsatz für Orte","Die Stadt, wo ich geboren bin."],
-    ["worüber, woran, womit","was + Präposition","Das ist etwas, worüber ich mich freue."]
+    ["Wer …, (der) …","Wer bedeutet: jede Person, die.","Wer mitmachen will, muss sich anmelden."],
+    ["alles, was","Alle Dinge, die.","Alles, was er sagt, stimmt."],
+    ["das Beste, was","Nach einem Superlativ benutzt man was.","Das ist das Beste, was ich je gegessen habe."],
+    ["…, was …","Was kann sich auf einen ganzen Satz beziehen.","Er kam pünktlich, was mich überraschte."],
+    ["wo, wohin, woher","Relativwörter für Orte.","Die Stadt, wo ich geboren bin."],
+    ["worüber, woran, womit","Wo plus Präposition, nach was oder einem Satz.","Das ist etwas, worüber ich mich freue."]
   ],
-  scene:"Hören Sie eine Rede auf einer Abschiedsfeier. Die Kollegin Frau Petersen geht in Rente, ihr Chef Herr Albers hält eine kurze Rede. Achten Sie auf wer, was und wo.",
-  speakers:{A:"Herr Albers",B:"Frau Petersen"},
+  scene:"Jetzt hören Sie eine Rede auf einer Abschiedsfeier. Die Kollegin Frau Petersen geht in Rente, ihr Chef Herr Albers hält eine kurze Rede. Achten Sie auf wer, was und wo.",
+  speakers:{"A":"Herr Albers","B":"Frau Petersen"},
   dialogue:[
     ["A","Liebe Kolleginnen und Kollegen, wer Frau Petersen kennt, weiß: Ohne sie läuft hier nichts."],
     ["A","Sie hat vor dreißig Jahren in einer Abteilung angefangen, wo damals noch mit Schreibmaschinen gearbeitet wurde."],
@@ -408,71 +350,58 @@ const GRAMMAR_B2 = [
     ["A","Darauf trinken wir! Auf Frau Petersen!"]
   ],
   points:[
-    {title:"wer und was ohne Bezugswort",
-     say:["Wer bedeutet: jede Person, die. Der Hauptsatz beginnt oft mit der, wenn man es betonen will: Wer mit Ihnen gearbeitet hat, der wird Sie vermissen. Was bedeutet: jede Sache, die."],
-     ex:[["Wer zu spät kommt, muss draußen warten.","Whoever comes late has to wait outside."],["Was du heute kannst besorgen, das verschiebe nicht auf morgen.","Don't put off till tomorrow what you can do today."]]},
-    {title:"was nach alles, nichts, etwas, das Beste",
-     say:["Nach alles, nichts, etwas, vieles, manches und nach Superlativen wie das Beste, das Schönste steht was, nicht das: Alles, was ich weiß. Das Schönste, was Sie uns hinterlassen.",
-          "Was kann sich auch auf einen ganzen Satz beziehen: Er kam pünktlich, was mich überraschte."],
-     ex:[["Alles, was ich weiß, habe ich von ihr.","Everything I know I learned from her."],["Es gibt nichts, was sie nicht kann.","There's nothing she can't do."],["Er hat sich entschuldigt, was ich gut fand.","He apologised, which I liked."]]},
-    {title:"wo und wo plus Präposition",
-     say:["Für Orte kann man wo, wohin und woher benutzen: die Abteilung, wo …; Portugal, wohin ich wollte.",
-          "Wenn das Verb eine Präposition braucht und sich auf was, etwas oder einen ganzen Satz bezieht, nimmt man wo plus Präposition: etwas, womit ich nicht gerechnet habe; vieles, woran ich mich erinnere."],
-     ex:[["die Stadt, wo ich wohne","the city where I live"],["Das ist etwas, worüber ich mich freue.","That's something I'm happy about."],["Es gibt vieles, woran ich mich erinnere.","There's a lot I remember."]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: das, oder was? Entscheiden Sie in der Pause.",
-  decide:[
-    ["Das ist das Buch, … ich gelesen habe.","Konkretes Nomen: das."],
-    ["Das ist alles, … ich weiß.","Nach alles: was."],
-    ["Das ist das Beste, … mir passiert ist.","Nach Superlativ: was."],
-    ["Er kam pünktlich, … mich überraschte.","Bezieht sich auf den ganzen Satz: was."],
-    ["Das Haus, … dort steht, ist alt.","Konkretes Nomen: das."]
-  ],
-  produceIntro:"Jetzt Sie. Sagen Sie es auf Deutsch.",
-  produce:[
-    ["Everything he says is true.","Alles, was er sagt, stimmt."],
-    ["That's the best thing I've ever eaten.","Das ist das Beste, was ich je gegessen habe."],
-    ["Whoever wants to join must register.","Wer mitmachen will, muss sich anmelden."],
-    ["That's something I'm happy about.","Das ist etwas, worüber ich mich freue."],
-    ["He came on time, which surprised me.","Er kam pünktlich, was mich überraschte."]
-  ],
-  repeat:[
-    ["Wer Frau Petersen kennt, weiß das.","Whoever knows Ms Petersen knows that."],
-    ["Alles, was ich weiß, habe ich von ihr gelernt.","Everything I know I learned from her."],
-    ["Das Schönste, was Sie hinterlassen, ist Ihr Humor.","The nicest thing you leave behind is your humour."],
-    ["Das ist etwas, womit ich nicht gerechnet habe.","That's something I didn't expect."],
-    ["Portugal, wohin ich schon immer wollte.","Portugal, where I always wanted to go."]
+    {"title":"Relativsätze ohne Nomen","say":["Normale Relativsätze beziehen sich auf ein Nomen: der Mann, der dort steht. Aber manchmal gibt es kein konkretes Nomen. Dann braucht man wer oder was.","Wer bedeutet: jede Person, die. Was bedeutet: die Sache, die. Diese Relativsätze sind sehr typisch für Sprichwörter, Regeln und allgemeine Aussagen."],"ex":[["Wer rastet, der rostet.","Use it or lose it."]]},
+    {"title":"Wer: jede Person, die","say":["Wer zu spät kommt, muss draußen warten. Das bedeutet: Jede Person, die zu spät kommt, muss warten.","Der Hauptsatz kann mit einem der beginnen, das ist aber oft nicht nötig. Wer mit Ihnen gearbeitet hat, der wird Sie vermissen. Oder kürzer: Wer mit Ihnen gearbeitet hat, wird Sie vermissen.","Wenn der Fall im Hauptsatz anders ist, braucht man das Pronomen: Wer Hilfe braucht, dem helfen wir. Dem im Dativ, weil helfen den Dativ braucht."],"ex":[["Wer zu spät kommt, muss draußen warten.","Whoever comes late has to wait outside."],["Wer Hilfe braucht, dem helfen wir.","We help whoever needs help."]]},
+    {"title":"Was nach alles, nichts, etwas und Superlativen","say":["Nach unbestimmten Wörtern wie alles, nichts, etwas, vieles, manches benutzt man was, nicht das. Alles, was ich weiß, habe ich von ihr. Es gibt nichts, was sie nicht kann.","Auch nach einem Superlativ als Nomen: Das Schönste, was Sie uns hinterlassen, ist Ihr Humor. Das Beste, was mir passiert ist.","Achtung: Nach einem konkreten Nomen bleibt das: Das Buch, das ich lese. Aber: Das Beste, was ich gelesen habe."],"ex":[["Alles, was ich weiß, habe ich von ihr.","Everything I know I learned from her."],["Das Beste, was mir passiert ist.","The best thing that happened to me."]]},
+    {"title":"Was für einen ganzen Satz","say":["Was kann sich auch auf einen ganzen Satz beziehen, nicht nur auf ein Wort. Er hat sich entschuldigt, was ich gut fand. Was bezieht sich auf: dass er sich entschuldigt hat.","Sie hat nie Urlaub genommen, ohne alles zu organisieren, was uns fast peinlich war.","So kann man elegant einen Kommentar zu einer ganzen Situation geben."],"ex":[["Er hat sich entschuldigt, was ich gut fand.","He apologised, which I appreciated."]]},
+    {"title":"Wo und wo plus Präposition","say":["Für Orte kann man wo, wohin und woher benutzen: die Stadt, wo ich wohne. Nach Portugal, wohin ich schon immer wollte.","Wenn das Verb eine Präposition hat und der Bezug was ist, bildet man wo plus Präposition: Das ist etwas, worüber ich mich freue. Es gibt vieles, woran ich mich erinnere. Das ist etwas, womit ich nicht gerechnet habe.","Vor einem Vokal steht wieder ein r: worüber, woran. Vor einem Konsonanten nicht: womit, wovon."],"ex":[["die Stadt, wo ich wohne","the city where I live"],["Das ist etwas, worüber ich mich freue.","That's something I'm happy about."],["Es gibt vieles, woran ich mich erinnere.","There's a lot I remember."]]},
+    {"title":"Typische Fehler","say":["Ein häufiger Fehler: Alles, das ich weiß. Nach alles kommt was.","Ein zweiter Fehler: Das ist etwas, über was ich mich freue. Das hört man im Gespräch, aber korrekt ist: worüber."],"ex":[["Das ist alles, was ich weiß.","That's all I know."]]}
   ],
   outro:[
-    "Sehr gut. Wer und was ohne Bezugswort; was nach alles, nichts, etwas und Superlativen; was für ganze Sätze; wo für Orte; und wo plus Präposition.",
-    "Halten Sie laut eine kurze Rede für eine Person, die Sie schätzen, mit wer, alles was und das Beste, was. Danach geht es zum Quiz."
+    "Sehr gut! Wer bedeutet jede Person, die. Was steht nach alles, nichts, etwas und Superlativen, und für ganze Sätze. Wo steht für Orte. Und wo plus Präposition: worüber, woran, womit.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"Ergänzen Sie: Das ist alles, ___ ich weiß.",o:["das","was","wer"],a:1,why:"Nach alles: was."},
-    {q:"Ergänzen Sie: ___ zu spät kommt, muss warten.",o:["Der","Wer","Was"],a:1,why:"Jede Person, die: wer."},
-    {q:"Wohin fährt Frau Petersen?",o:["Nach Spanien","Nach Portugal","Nach Italien"],a:1,why:"Ich fahre nämlich nach Portugal."},
-    {q:"Wo sind laut Frau Petersen die besten Ideen entstanden?",o:["In Meetings","In den Kaffeepausen","Zu Hause"],a:1,why:"Die Kaffeepausen, wo die besten Ideen entstanden sind."},
-    {q:"Ergänzen Sie: Das ist etwas, ___ ich mich freue.",o:["über das","worüber","was"],a:1,why:"etwas + Präposition: wo(r) + Präposition."},
-    {say:"Sagen Sie auf Deutsch: Everything he says is true.",de:"Alles, was er sagt, stimmt.",accept:["Alles, was er sagt, ist wahr."]}
+    {"q":"Ergänzen Sie: Das ist alles, ___ ich weiß.","o":["das","was","wer"],"a":1,"why":"Nach alles: was."},
+    {"q":"Ergänzen Sie: ___ zu spät kommt, muss warten.","o":["Der","Wer","Was"],"a":1,"why":"Jede Person, die: wer."},
+    {"q":"Wohin fährt Frau Petersen?","o":["Nach Spanien","Nach Portugal","Nach Italien"],"a":1,"why":"Ich fahre nämlich nach Portugal."},
+    {"q":"Wo sind laut Frau Petersen die besten Ideen entstanden?","o":["In Meetings","In den Kaffeepausen","Zu Hause"],"a":1,"why":"Die Kaffeepausen, wo die besten Ideen entstanden sind."},
+    {"q":"Ergänzen Sie: Das ist etwas, ___ ich mich freue.","o":["über das","worüber","was"],"a":1,"why":"etwas + Präposition: wo(r) + Präposition."},
+    {"say":"Sagen Sie auf Deutsch: Everything he says is true.","de":"Alles, was er sagt, stimmt.","accept":["Alles, was er sagt, ist wahr."]}
+  ],
+  notes:[
+    ["wer Frau Petersen kennt, weiß: Ohne sie läuft hier nichts.","Wer: jede Person, die sie kennt."],
+    ["in einer Abteilung angefangen, wo damals noch mit Schreibmaschinen gearbeitet wurde.","Wo für einen Ort."],
+    ["Alles, was ich über diese Firma weiß, habe ich von ihr gelernt.","Nach alles: was."],
+    ["das Schönste, was Sie uns hinterlassen, ist Ihr Humor.","Nach einem Superlativ: was."],
+    ["Das ist etwas, womit ich nicht gerechnet habe.","Rechnen mit: womit."],
+    ["Ich fahre nämlich nach Portugal, wohin ich schon immer wollte.","Wohin: die Richtung."]
   ]
 },
 {
-  id:"g-b2-praep-genitiv", n:10, level:"B2", kind:"grammar", title:"Aufgrund, innerhalb, laut: Präpositionen mit Genitiv", en:"Prepositions with the genitive", topic:"Grammar · Prepositions",
+  id:"g-b2-praep-genitiv",
+  n:10,
+  level:"B2",
+  kind:"grammar",
+  title:"Aufgrund, innerhalb, laut: Präpositionen mit Genitiv",
+  en:"Prepositions with the genitive",
+  topic:"Grammar · Prepositions",
   intro:[
     "Willkommen! Wegen, trotz und während kennen Sie. Auf B2-Niveau kommen viele weitere Präpositionen mit Genitiv dazu. Sie hören sie ständig in Nachrichten, Briefen und Ansagen.",
-    "Aufgrund, infolge, innerhalb, außerhalb, oberhalb, unterhalb, statt, anstelle, laut, mithilfe und bezüglich. Hören Sie die Nachrichten."
+    "Aufgrund, infolge, innerhalb, außerhalb, oberhalb, unterhalb, statt, anstelle, laut, mithilfe und bezüglich. Hören Sie die Nachrichten.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["aufgrund, infolge","wegen, als Folge von","Aufgrund des Sturms fallen Züge aus."],
-    ["innerhalb, außerhalb","zeitlich oder räumlich drinnen oder draußen","Innerhalb einer Woche."],
-    ["oberhalb, unterhalb","über, unter","Oberhalb des Dorfes liegt eine Burg."],
-    ["statt, anstelle","als Ersatz für","Statt eines Briefes schrieb er eine Mail."],
-    ["laut","nach Angaben von","Laut Polizei gab es keine Verletzten."],
-    ["mithilfe","mit der Hilfe von","Mithilfe einer App fand er den Weg."],
-    ["bezüglich","was … betrifft","Bezüglich Ihrer Anfrage …"]
+    ["aufgrund, infolge","Grund und Folge, mit Genitiv.","Aufgrund des Sturms fallen Züge aus."],
+    ["innerhalb, außerhalb","Räumlich oder zeitlich: drinnen oder draußen.","Innerhalb einer Woche."],
+    ["oberhalb, unterhalb","Räumlich: über oder unter.","Oberhalb des Dorfes liegt eine Burg."],
+    ["statt, anstelle","Als Ersatz für.","Statt eines Briefes schrieb er eine Mail."],
+    ["laut","Nach Angaben von. Nennt die Quelle.","Laut Polizei gab es keine Verletzten."],
+    ["mithilfe","Mit der Hilfe von.","Mithilfe einer App fand er den Weg."],
+    ["bezüglich","Was dieses Thema betrifft.","Bezüglich Ihrer Anfrage …"]
   ],
-  scene:"Hören Sie eine Nachrichtensendung im Radio. Achten Sie auf die Präpositionen mit Genitiv.",
-  speakers:{A:"Sprecherin",B:"Reporter"},
+  scene:"Jetzt hören Sie eine Nachrichtensendung im Radio. Achten Sie auf die Präpositionen mit Genitiv.",
+  speakers:{"A":"Sprecherin","B":"Reporter"},
   dialogue:[
     ["A","Guten Abend. Aufgrund des schweren Sturms über Norddeutschland fallen heute zahlreiche Züge aus."],
     ["A","Laut Deutscher Bahn ist der Fernverkehr zwischen Hamburg und Berlin bis morgen früh eingestellt. Wir schalten zu unserem Reporter."],
@@ -485,71 +414,59 @@ const GRAMMAR_B2 = [
     ["A","Danke. Und nun zum Wetter: Innerhalb der nächsten Stunden soll der Sturm nachlassen."]
   ],
   points:[
-    {title:"Grund und Folge",
-     say:["Aufgrund und infolge sind formeller als wegen. Aufgrund nennt den Grund, infolge betont die Folge eines Ereignisses. Laut bedeutet: nach Angaben von, und steht oft ohne Artikel: laut Polizei, laut Deutscher Bahn."],
-     ex:[["Aufgrund des Sturms fallen Züge aus.","Due to the storm, trains are cancelled."],["Infolge des Unwetters stürzten Bäume um.","As a result of the storm, trees fell."],["Laut Polizei gab es keine Verletzten.","According to the police, there were no injuries."]]},
-    {title:"Ort und Zeit",
-     say:["Innerhalb und außerhalb funktionieren räumlich und zeitlich: innerhalb der Stadt, innerhalb einer Woche. Oberhalb und unterhalb sind räumlich: oberhalb des Dorfes.",
-          "Wenn kein Artikel da ist, benutzt man oft von: innerhalb von zwei Wochen."],
-     ex:[["Innerhalb einer Woche erhalten Sie eine Antwort.","You'll receive an answer within a week."],["Außerhalb der Öffnungszeiten ist geschlossen.","Closed outside opening hours."],["innerhalb von zwei Tagen","within two days"]]},
-    {title:"Ersatz, Mittel, Thema",
-     say:["Statt und anstelle: als Ersatz. Mithilfe: mit der Hilfe von. Bezüglich: was … betrifft, sehr typisch für formelle Briefe: Bezüglich Ihrer Anfrage vom fünften März …"],
-     ex:[["Statt eines Autos kaufte er ein Lastenrad.","Instead of a car, he bought a cargo bike."],["Mithilfe einer App fand er den Weg.","With the help of an app, he found the way."],["Bezüglich Ihrer Anfrage teilen wir mit …","Regarding your enquiry, we inform you …"]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: Nennt die Präposition einen Grund, einen Ort oder eine Zeit, oder eine Quelle? Entscheiden Sie in der Pause.",
-  decide:[
-    ["Aufgrund des Streiks fällt der Unterricht aus.","Ein Grund."],
-    ["Laut Wetterbericht wird es morgen sonnig.","Eine Quelle."],
-    ["Innerhalb einer Stunde war alles vorbei.","Eine Zeit."],
-    ["Außerhalb der Stadt ist es ruhiger.","Ein Ort."],
-    ["Infolge der Krise stiegen die Preise.","Ein Grund oder eine Folge."]
-  ],
-  produceIntro:"Jetzt Sie. Formulieren Sie den Satz mit der Präposition, die ich nenne.",
-  produce:[
-    ["Aufgrund: Wegen des Sturms fallen Züge aus.","Aufgrund des Sturms fallen Züge aus."],
-    ["Laut: Die Polizei sagt, es gab keine Verletzten.","Laut Polizei gab es keine Verletzten."],
-    ["Innerhalb: in einer Woche, eine Antwort erhalten.","Innerhalb einer Woche erhalten Sie eine Antwort."],
-    ["Statt: Er kaufte kein Auto, sondern ein Fahrrad.","Statt eines Autos kaufte er ein Fahrrad."],
-    ["Mithilfe: Er fand den Weg mit einer App.","Mithilfe einer App fand er den Weg."]
-  ],
-  repeat:[
-    ["Aufgrund des Sturms fallen zahlreiche Züge aus.","Due to the storm, many trains are cancelled."],
-    ["Laut Deutscher Bahn ist der Verkehr eingestellt.","According to Deutsche Bahn, services are suspended."],
-    ["Infolge des Unwetters stürzten Bäume auf die Gleise.","As a result of the storm, trees fell on the tracks."],
-    ["Außerhalb des Zentrums ist der Verkehr zusammengebrochen.","Outside the centre, traffic has collapsed."],
-    ["Innerhalb der nächsten Stunden soll der Sturm nachlassen.","Within the next few hours the storm should ease."]
+    {"title":"Die Sprache der Nachrichten","say":["Wegen, trotz und während kennen Sie. Auf B2-Niveau kommen viele weitere Präpositionen mit Genitiv dazu.","Sie gehören vor allem zur geschriebenen und offiziellen Sprache: Nachrichten, Briefe, Ansagen, Berichte. Im Gespräch hört man sie seltener, aber man muss sie verstehen.","Mit diesen Präpositionen kann man viel Information in kurze Sätze packen. Statt: weil ein schwerer Sturm war. Sagt man: aufgrund des schweren Sturms."],"ex":[["aufgrund des schweren Sturms","due to the heavy storm"]]},
+    {"title":"Grund und Folge: aufgrund, infolge","say":["Aufgrund bedeutet wegen. Aufgrund des Sturms fallen Züge aus. Es klingt formeller als wegen.","Infolge bedeutet: als Folge von. Infolge des Unwetters stürzten Bäume um. Der Sturm kam zuerst, die umgestürzten Bäume sind die Folge."],"ex":[["Aufgrund des Sturms fallen Züge aus.","Due to the storm, trains are cancelled."],["Infolge des Unwetters stürzten Bäume um.","As a result of the storm, trees fell."]]},
+    {"title":"Ort und Zeit: innerhalb, außerhalb, oberhalb, unterhalb","say":["Innerhalb und außerhalb können räumlich oder zeitlich sein. Innerhalb der Stadt. Außerhalb des Zentrums. Innerhalb einer Woche erhalten Sie eine Antwort. Außerhalb der Öffnungszeiten.","Oberhalb und unterhalb sind nur räumlich: über und unter, aber etwas genauer. Unterhalb des Deiches.","Ohne Artikel sagt man oft von: innerhalb von zwei Tagen."],"ex":[["Innerhalb einer Woche erhalten Sie eine Antwort.","You'll receive an answer within a week."],["Außerhalb der Öffnungszeiten ist geschlossen.","It's closed outside opening hours."],["innerhalb von zwei Tagen","within two days"]]},
+    {"title":"Die Quelle: laut","say":["Laut bedeutet: nach Angaben von. Es zeigt, woher eine Information kommt. Laut Polizei gab es keine Verletzten. Laut Wetterbericht wird es morgen sonnig.","Laut steht oft ohne Artikel, und dann sieht man den Fall nicht. Mit Artikel kann laut Genitiv oder Dativ haben: laut des Berichts, oder laut dem Bericht. Beides hört man."],"ex":[["Laut Polizei gab es keine Verletzten.","According to the police there were no injuries."],["Laut Deutscher Bahn ist der Verkehr eingestellt.","According to Deutsche Bahn, service is suspended."]]},
+    {"title":"Ersatz, Mittel und Thema","say":["Statt und anstelle: als Ersatz für. Statt eines Autos kaufte er ein Lastenrad.","Mithilfe: mit der Hilfe von. Mithilfe einer App fand er den Weg. Mithilfe eines Hubschraubers.","Bezüglich: was dieses Thema betrifft. Bezüglich Ihrer Anfrage teilen wir Ihnen mit. Das hört man sehr oft in Geschäftsbriefen und E-Mails."],"ex":[["Statt eines Autos kaufte er ein Lastenrad.","Instead of a car he bought a cargo bike."],["Mithilfe einer App fand er den Weg.","With the help of an app he found the way."],["Bezüglich Ihrer Anfrage …","Regarding your enquiry …"]]},
+    {"title":"Genitiv oder Dativ im Alltag?","say":["Im Alltag hört man bei einigen Präpositionen auch den Dativ: wegen dem Wetter, statt dem Auto. Das ist umgangssprachlich und in der Prüfung nicht korrekt.","In Nachrichten und offiziellen Texten hören Sie immer den Genitiv. Und wenn Sie formell sprechen oder schreiben, sollten Sie ihn auch benutzen."],"ex":[["wegen des Wetters","because of the weather"]]}
   ],
   outro:[
-    "Sehr gut. Aufgrund und infolge für Gründe, innerhalb und außerhalb für Ort und Zeit, statt und anstelle für Ersatz, laut für Quellen, mithilfe und bezüglich.",
-    "Sprechen Sie laut eine kurze Nachrichtenmeldung über ein Ereignis in Ihrer Stadt, mit mindestens fünf dieser Präpositionen. Danach geht es zum Quiz."
+    "Sehr gut! Aufgrund und infolge für Grund und Folge. Innerhalb und außerhalb für Ort und Zeit. Statt und anstelle für einen Ersatz. Laut für die Quelle. Mithilfe für das Mittel. Und bezüglich für das Thema. Alle mit Genitiv.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"Ergänzen Sie: ___ des Sturms fallen Züge aus.",o:["Aufgrund","Laut","Innerhalb"],a:0,why:"Grund: aufgrund."},
-    {q:"Ergänzen Sie: Sie erhalten ___ einer Woche eine Antwort.",o:["außerhalb","innerhalb","oberhalb"],a:1,why:"Zeit: innerhalb."},
-    {q:"Zwischen welchen Städten ist der Fernverkehr eingestellt?",o:["Hamburg und Berlin","München und Berlin","Hamburg und Bremen"],a:0,why:"Zwischen Hamburg und Berlin."},
-    {q:"Wie wurden die Wanderer gerettet?",o:["Mit einem Boot","Mithilfe eines Hubschraubers","Mit einem Bus"],a:1,why:"Mithilfe eines Hubschraubers."},
-    {q:"'laut Polizei' bedeutet…",o:["die Polizei ist laut","nach Angaben der Polizei","wegen der Polizei"],a:1,why:"laut = nach Angaben von."},
-    {say:"Sagen Sie mit aufgrund: Wegen des Sturms fallen Züge aus.",de:"Aufgrund des Sturms fallen Züge aus."}
+    {"q":"Ergänzen Sie: ___ des Sturms fallen Züge aus.","o":["Aufgrund","Laut","Innerhalb"],"a":0,"why":"Grund: aufgrund."},
+    {"q":"Ergänzen Sie: Sie erhalten ___ einer Woche eine Antwort.","o":["außerhalb","innerhalb","oberhalb"],"a":1,"why":"Zeit: innerhalb."},
+    {"q":"Zwischen welchen Städten ist der Fernverkehr eingestellt?","o":["Hamburg und Berlin","München und Berlin","Hamburg und Bremen"],"a":0,"why":"Zwischen Hamburg und Berlin."},
+    {"q":"Wie wurden die Wanderer gerettet?","o":["Mit einem Boot","Mithilfe eines Hubschraubers","Mit einem Bus"],"a":1,"why":"Mithilfe eines Hubschraubers."},
+    {"q":"'laut Polizei' bedeutet…","o":["die Polizei ist laut","nach Angaben der Polizei","wegen der Polizei"],"a":1,"why":"laut = nach Angaben von."},
+    {"say":"Sagen Sie mit aufgrund: Wegen des Sturms fallen Züge aus.","de":"Aufgrund des Sturms fallen Züge aus."}
+  ],
+  notes:[
+    ["Aufgrund des schweren Sturms über Norddeutschland fallen heute zahlreiche Züge aus.","Aufgrund: der Grund, mit Genitiv."],
+    ["Laut Deutscher Bahn ist der Fernverkehr zwischen Hamburg und Berlin bis morgen früh eingestellt.","Laut: die Quelle der Information."],
+    ["Infolge des Unwetters sind mehrere Bäume auf die Gleise gestürzt.","Infolge: die Folge des Unwetters."],
+    ["Außerhalb des Zentrums ist der Verkehr fast komplett zusammengebrochen.","Außerhalb: räumlich."],
+    ["mithilfe eines Hubschraubers","Mithilfe: das Mittel."],
+    ["Bezüglich der Schulen entscheidet die Stadt morgen früh.","Bezüglich: das Thema."]
   ]
 },
 {
-  id:"g-b2-nvv", n:11, level:"B2", kind:"grammar", title:"Eine Entscheidung treffen: Nomen-Verb-Verbindungen", en:"Noun-verb collocations", topic:"Grammar · Vocabulary",
+  id:"g-b2-nvv",
+  n:11,
+  level:"B2",
+  kind:"grammar",
+  title:"Eine Entscheidung treffen: Nomen-Verb-Verbindungen",
+  en:"Noun-verb collocations",
+  topic:"Grammar · Vocabulary",
   intro:[
     "Willkommen! Im Deutschen sagt man nicht eine Entscheidung machen, sondern eine Entscheidung treffen. Nicht eine Frage fragen, sondern eine Frage stellen.",
-    "Solche festen Verbindungen aus Nomen und Verb nennt man Nomen-Verb-Verbindungen. Auf B2-Niveau sollten Sie die wichtigsten sicher beherrschen. Lernen Sie sie immer als Paar."
+    "Solche festen Verbindungen aus Nomen und Verb nennt man Nomen-Verb-Verbindungen. Auf B2-Niveau sollten Sie die wichtigsten sicher beherrschen. Lernen Sie sie immer als Paar.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["eine Entscheidung treffen","entscheiden","Wir müssen bald eine Entscheidung treffen."],
-    ["eine Frage stellen","fragen","Darf ich Ihnen eine Frage stellen?"],
-    ["Rücksicht nehmen auf","rücksichtsvoll sein","Bitte nehmen Sie Rücksicht auf die Nachbarn."],
-    ["in Anspruch nehmen","nutzen","Ich möchte die Beratung in Anspruch nehmen."],
-    ["zur Verfügung stehen","verfügbar sein","Ich stehe Ihnen gern zur Verfügung."],
-    ["Kritik üben an","kritisieren","Sie übte Kritik an dem Plan."],
-    ["einen Vorschlag machen","vorschlagen","Darf ich einen Vorschlag machen?"],
-    ["in Frage kommen","möglich sein","Das kommt nicht in Frage!"]
+    ["eine Entscheidung treffen","Entscheiden.","Wir müssen bald eine Entscheidung treffen."],
+    ["eine Frage stellen","Fragen.","Darf ich Ihnen eine Frage stellen?"],
+    ["Rücksicht nehmen auf","Rücksichtsvoll sein gegenüber anderen.","Bitte nehmen Sie Rücksicht auf die Nachbarn."],
+    ["in Anspruch nehmen","Nutzen, benutzen.","Ich möchte die Beratung in Anspruch nehmen."],
+    ["zur Verfügung stehen","Verfügbar sein.","Ich stehe Ihnen gern zur Verfügung."],
+    ["Kritik üben an","Kritisieren.","Sie übte Kritik an dem Plan."],
+    ["einen Vorschlag machen","Vorschlagen.","Darf ich einen Vorschlag machen?"],
+    ["in Frage kommen","Möglich sein.","Das kommt nicht in Frage!"]
   ],
-  scene:"Hören Sie eine Teambesprechung. Die Teamleiterin Frau Yıldız und ihre Kollegen Max und Sandra diskutieren über einen Umzug des Büros. Achten Sie auf die Nomen-Verb-Verbindungen.",
-  speakers:{A:"Frau Yıldız",B:"Max",C:"Sandra"},
+  scene:"Jetzt hören Sie eine Teambesprechung. Die Teamleiterin Frau Yıldız und ihre Kollegen Max und Sandra diskutieren über einen Umzug des Büros. Achten Sie auf die Nomen-Verb-Verbindungen.",
+  speakers:{"A":"Frau Yıldız","B":"Max","C":"Sandra"},
   dialogue:[
     ["A","Wir müssen heute eine Entscheidung treffen: Ziehen wir im Sommer um oder nicht?"],
     ["B","Darf ich zuerst eine Frage stellen? Wer trägt die Verantwortung für die Planung?"],
@@ -563,70 +480,58 @@ const GRAMMAR_B2 = [
     ["A","Bis Ende des Monats. Danach stehe ich für Fragen gern zur Verfügung."]
   ],
   points:[
-    {title:"Was sind Nomen-Verb-Verbindungen?",
-     say:["Ein Nomen trägt die Bedeutung, das Verb ist fast leer: eine Entscheidung treffen bedeutet einfach entscheiden. Oft gibt es ein einfaches Verb mit derselben Bedeutung, aber die Verbindung klingt formeller und ist in Beruf und Medien sehr häufig."],
-     ex:[["eine Entscheidung treffen = entscheiden","to make a decision"],["eine Frage stellen = fragen","to ask a question"],["einen Vorschlag machen = vorschlagen","to make a suggestion"]]},
-    {title:"Die häufigsten Verben",
-     say:["Die typischen Verben sind treffen, stellen, nehmen, machen, üben, stehen, kommen, bringen und geben. Achten Sie auf die Präposition: Rücksicht nehmen auf, Kritik üben an, Kontakt aufnehmen mit."],
-     ex:[["Rücksicht nehmen auf","to show consideration for"],["Kontakt aufnehmen mit","to get in touch with"],["Bescheid geben","to let someone know"]]},
-    {title:"Feste Ausdrücke mit Präposition",
-     say:["Manche Verbindungen enthalten eine Präposition und haben eine eigene Bedeutung: zur Verfügung stehen, verfügbar sein; in Frage kommen, möglich sein; in Anspruch nehmen, nutzen. Das kommt nicht in Frage ist ein sehr starkes Nein."],
-     ex:[["Ich stehe Ihnen zur Verfügung.","I'm at your disposal."],["Das kommt nicht in Frage!","That's out of the question!"],["Sie können die Beratung in Anspruch nehmen.","You can make use of the advice service."]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: Ist die Verbindung richtig oder falsch? Entscheiden Sie in der Pause.",
-  decide:[
-    ["eine Entscheidung machen","Falsch: eine Entscheidung treffen."],
-    ["eine Frage stellen","Richtig."],
-    ["Rücksicht geben auf","Falsch: Rücksicht nehmen auf."],
-    ["einen Vorschlag machen","Richtig."],
-    ["Kritik üben an","Richtig."],
-    ["eine Frage fragen","Falsch: eine Frage stellen."]
-  ],
-  produceIntro:"Jetzt Sie. Ersetzen Sie das Verb durch eine Nomen-Verb-Verbindung.",
-  produce:[
-    ["Wir müssen bald entscheiden.","Wir müssen bald eine Entscheidung treffen."],
-    ["Darf ich Sie etwas fragen?","Darf ich Ihnen eine Frage stellen?"],
-    ["Sie kritisierte den Plan.","Sie übte Kritik an dem Plan."],
-    ["Darf ich etwas vorschlagen?","Darf ich einen Vorschlag machen?"],
-    ["Ich bin für Fragen verfügbar.","Ich stehe für Fragen zur Verfügung."]
-  ],
-  repeat:[
-    ["Wir müssen heute eine Entscheidung treffen.","We have to make a decision today."],
-    ["Darf ich eine Frage stellen?","May I ask a question?"],
-    ["Wir sollten Rücksicht auf die Kollegen nehmen.","We should show consideration for our colleagues."],
-    ["Das kommt für mich nicht in Frage.","That's out of the question for me."],
-    ["Ich stehe gern zur Verfügung.","I'm happy to help."]
+    {"title":"Was sind Nomen-Verb-Verbindungen?","say":["Im Deutschen sagt man nicht eine Entscheidung machen, sondern eine Entscheidung treffen. Nicht eine Frage fragen, sondern eine Frage stellen.","Solche festen Verbindungen aus einem Nomen und einem Verb nennt man Nomen-Verb-Verbindungen. Das Nomen trägt die Bedeutung. Das Verb hat nur eine grammatische Funktion, es ist fast leer.","Oft gibt es ein einfaches Verb mit der gleichen Bedeutung: eine Entscheidung treffen bedeutet entscheiden. Eine Frage stellen bedeutet fragen."],"ex":[["eine Entscheidung treffen, entscheiden","make a decision, decide"],["eine Frage stellen, fragen","ask a question, ask"],["einen Vorschlag machen, vorschlagen","make a suggestion, suggest"]]},
+    {"title":"Warum benutzt man sie?","say":["Wenn es ein einfaches Verb gibt, warum dann die lange Form? Es gibt drei Gründe.","Erstens klingen sie formeller und sachlicher. Darum hört man sie oft im Beruf, in Besprechungen, in Briefen und in den Medien.","Zweitens kann das Nomen ein Adjektiv bekommen: eine schwierige Entscheidung treffen. Das geht mit dem Verb nicht so leicht.","Drittens gibt es manchmal gar kein einfaches Verb mit genau der gleichen Bedeutung, zum Beispiel bei zur Verfügung stehen."],"ex":[["eine schwierige Entscheidung treffen","make a difficult decision"]]},
+    {"title":"Die häufigsten Verben","say":["Bestimmte Verben kommen immer wieder vor. Nehmen: Rücksicht nehmen, Kontakt aufnehmen, in Anspruch nehmen, Stellung nehmen. Stellen: eine Frage stellen, zur Verfügung stellen, in Frage stellen.","Treffen: eine Entscheidung treffen, eine Vereinbarung treffen. Geben: Bescheid geben, eine Antwort geben. Üben: Kritik üben.","Lernen Sie die Verbindungen immer als Ganzes, wie ein Wort."],"ex":[["Rücksicht nehmen auf","show consideration for"],["Kontakt aufnehmen mit","get in touch with"],["Bescheid geben","let someone know"]]},
+    {"title":"Feste Ausdrücke mit Präposition","say":["Viele Nomen-Verb-Verbindungen haben eine Präposition. Zur Verfügung stehen: verfügbar sein. Ich stehe Ihnen gern zur Verfügung.","In Frage kommen: möglich sein. Das kommt nicht in Frage! bedeutet: Das ist absolut unmöglich.","In Anspruch nehmen: nutzen. Sie können die Beratung in Anspruch nehmen. Und zur Sprache bringen: ein Thema ansprechen."],"ex":[["Ich stehe Ihnen zur Verfügung.","I'm at your disposal."],["Das kommt nicht in Frage!","That's out of the question!"],["Sie können die Beratung in Anspruch nehmen.","You can make use of the advice service."]]},
+    {"title":"Die Präposition des Nomens","say":["Manche Nomen haben eine eigene Präposition für ihr Objekt. Rücksicht nehmen auf die Kollegen. Kritik üben an dem Standort. Kontakt aufnehmen mit der Personalabteilung.","Diese Präposition muss man mitlernen. Sie ist oft die gleiche wie beim verwandten Verb oder Adjektiv: Kritik an, kritisieren. Rücksicht auf, rücksichtsvoll gegenüber."],"ex":[["Kritik üben an","criticise"],["Wir sollten Rücksicht auf die Kollegen nehmen.","We should take the colleagues into account."]]},
+    {"title":"Typische Fehler","say":["Der häufigste Fehler ist das falsche Verb, oft aus einer anderen Sprache: eine Entscheidung machen, eine Frage machen, Kritik machen. Richtig: treffen, stellen, üben.","Ein Tipp: Wenn Sie unsicher sind, benutzen Sie das einfache Verb. Entscheiden, fragen, kritisieren. Das ist immer richtig."],"ex":[["eine Entscheidung treffen","make a decision"]]}
   ],
   outro:[
-    "Ausgezeichnet. Nomen-Verb-Verbindungen immer als Paar lernen: eine Entscheidung treffen, eine Frage stellen, Rücksicht nehmen auf, zur Verfügung stehen, in Frage kommen.",
-    "Sie sind in einer Besprechung: Machen Sie laut einen Vorschlag, üben Sie Kritik und treffen Sie eine Entscheidung. Danach geht es zum Quiz."
+    "Sehr gut! Nomen-Verb-Verbindungen sind feste Paare. Das Nomen trägt die Bedeutung, das Verb ist fast leer. Sie klingen formell und sachlich. Lernen Sie sie immer als Ganzes: eine Entscheidung treffen, eine Frage stellen, Rücksicht nehmen auf, zur Verfügung stehen.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"Ergänzen Sie: eine Entscheidung ___",o:["machen","treffen","geben"],a:1,why:"eine Entscheidung treffen."},
-    {q:"Ergänzen Sie: eine Frage ___",o:["fragen","stellen","machen"],a:1,why:"eine Frage stellen."},
-    {q:"Was kritisiert Sandra?",o:["Das Budget","Den Standort des neuen Büros","Die Teamleiterin"],a:1,why:"Ich möchte Kritik am Standort üben."},
-    {q:"Welchen Vorschlag macht Frau Yıldız?",o:["Mehr Homeoffice-Tage","Ein größeres Büro","Einen späteren Umzug"],a:0,why:"Wir könnten mehr Homeoffice-Tage anbieten."},
-    {q:"'Das kommt nicht in Frage' bedeutet…",o:["Das ist eine gute Frage.","Das ist absolut unmöglich.","Das ist unklar."],a:1,why:"in Frage kommen = möglich sein; nicht = auf keinen Fall."},
-    {say:"Sagen Sie mit Nomen-Verb-Verbindung: Wir müssen bald entscheiden.",de:"Wir müssen bald eine Entscheidung treffen."}
+    {"q":"Ergänzen Sie: eine Entscheidung ___","o":["machen","treffen","geben"],"a":1,"why":"eine Entscheidung treffen."},
+    {"q":"Ergänzen Sie: eine Frage ___","o":["fragen","stellen","machen"],"a":1,"why":"eine Frage stellen."},
+    {"q":"Was kritisiert Sandra?","o":["Das Budget","Den Standort des neuen Büros","Die Teamleiterin"],"a":1,"why":"Ich möchte Kritik am Standort üben."},
+    {"q":"Welchen Vorschlag macht Frau Yıldız?","o":["Mehr Homeoffice-Tage","Ein größeres Büro","Einen späteren Umzug"],"a":0,"why":"Wir könnten mehr Homeoffice-Tage anbieten."},
+    {"q":"'Das kommt nicht in Frage' bedeutet…","o":["Das ist eine gute Frage.","Das ist absolut unmöglich.","Das ist unklar."],"a":1,"why":"in Frage kommen = möglich sein; nicht = auf keinen Fall."},
+    {"say":"Sagen Sie mit Nomen-Verb-Verbindung: Wir müssen bald entscheiden.","de":"Wir müssen bald eine Entscheidung treffen."}
+  ],
+  notes:[
+    ["Wir müssen heute eine Entscheidung treffen","Treffen, nicht machen."],
+    ["Darf ich zuerst eine Frage stellen?","Stellen, nicht fragen."],
+    ["Die Geschäftsführung hat mir das Budget zur Verfügung gestellt.","Zur Verfügung stellen: geben, damit man es benutzen kann."],
+    ["Ich möchte Kritik am Standort üben.","Kritik üben an: kritisieren."],
+    ["Ein Umzug ohne Homeoffice kommt für mich nicht in Frage.","Kommt nicht in Frage: ist völlig unmöglich."],
+    ["Dann nehme ich Kontakt mit der Personalabteilung auf","Kontakt aufnehmen mit."]
   ]
 },
 {
-  id:"g-b2-es", n:12, level:"B2", kind:"grammar", title:"Es regnet, es gibt, es lohnt sich: die Funktionen von es", en:"The many functions of es", topic:"Grammar · Pronouns",
+  id:"g-b2-es",
+  n:12,
+  level:"B2",
+  kind:"grammar",
+  title:"Es regnet, es gibt, es lohnt sich: die Funktionen von es",
+  en:"The many functions of es",
+  topic:"Grammar · Pronouns",
   intro:[
     "Willkommen! Heute geht es um ein kleines, aber sehr vielseitiges Wort: es. Es ist nicht nur ein Pronomen für das Kind oder das Buch.",
-    "Es steht als festes Subjekt bei Wetter und Zeit, in festen Ausdrücken wie es gibt, als Platzhalter am Satzanfang, und als Verweis auf einen Nebensatz. Hören Sie, wie oft es in einem ganz normalen Gespräch vorkommt."
+    "Es steht als festes Subjekt bei Wetter und Zeit, in festen Ausdrücken wie es gibt, als Platzhalter am Satzanfang, und als Verweis auf einen Nebensatz. Hören Sie, wie oft es in einem ganz normalen Gespräch vorkommt.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["es regnet, es ist kalt","Wetter","Es regnet seit Stunden."],
-    ["es gibt + Akkusativ","existiert","Es gibt hier ein gutes Café."],
-    ["es geht um","das Thema ist","Worum geht es?"],
-    ["es lohnt sich","es ist sinnvoll","Es lohnt sich, früh zu buchen."],
-    ["es kommt darauf an","es hängt davon ab","Es kommt darauf an, wie viel Zeit wir haben."],
-    ["Es + Verb + Subjekt","Platzhalter am Satzanfang","Es kamen viele Gäste."],
-    ["Ich finde es gut, dass …","Verweis auf einen Nebensatz","Ich finde es gut, dass du kommst."]
+    ["es regnet, es ist kalt","Es als festes Subjekt beim Wetter.","Es regnet seit Stunden."],
+    ["es gibt plus Akkusativ","Es gibt plus Akkusativ: etwas existiert.","Es gibt hier ein gutes Café."],
+    ["es geht um","Das Thema ist.","Worum geht es?"],
+    ["es lohnt sich","Es ist sinnvoll, der Aufwand ist gut.","Es lohnt sich, früh zu buchen."],
+    ["es kommt darauf an","Es hängt davon ab.","Es kommt darauf an, wie viel Zeit wir haben."],
+    ["Es plus Verb plus Subjekt","Es als Platzhalter am Satzanfang.","Es kamen viele Gäste."],
+    ["Ich finde es gut, dass …","Es als Verweis auf einen Nebensatz.","Ich finde es gut, dass du kommst."]
   ],
-  scene:"Hören Sie ein Gespräch zwischen zwei Freunden, Felix und Carla, die einen Ausflug planen. Achten Sie auf jedes es.",
-  speakers:{A:"Carla",B:"Felix"},
+  scene:"Jetzt hören Sie ein Gespräch zwischen zwei Freunden, Felix und Carla, die einen Ausflug planen. Achten Sie auf jedes es.",
+  speakers:{"A":"Carla","B":"Felix"},
   dialogue:[
     ["A","Felix, es geht um Samstag. Wollen wir noch in die Berge fahren?"],
     ["B","Es kommt darauf an, wie das Wetter wird. Laut App soll es regnen."],
@@ -640,70 +545,57 @@ const GRAMMAR_B2 = [
     ["B","Klar. Je mehr, desto lustiger. Es wird bestimmt ein toller Tag."]
   ],
   points:[
-    {title:"Es als festes Subjekt",
-     say:["Bei Wetter, Zeit und vielen festen Ausdrücken ist es ein Subjekt ohne eigene Bedeutung: es regnet, es ist spät, es gibt, es geht um, es geht mir gut, es kommt darauf an, es lohnt sich, es fällt mir schwer. Dieses es kann nie wegfallen."],
-     ex:[["Es gibt hier ein gutes Café.","There's a good café here."],["Worum geht es?","What's it about?"],["Es fällt mir schwer.","I find it difficult."]]},
-    {title:"Es als Platzhalter",
-     say:["Am Satzanfang kann es die Position eins füllen, damit das eigentliche Subjekt nach hinten kommt. Das klingt erzählend oder betont Neues: Es kamen viele Gäste. Das Verb richtet sich nach dem echten Subjekt: Es haben zwei Kollegen gefragt.",
-          "Sobald etwas anderes auf Position eins steht, verschwindet dieses es: Gestern kamen viele Gäste."],
-     ex:[["Es kamen viele Gäste.","Many guests came."],["Gestern kamen viele Gäste.","Many guests came yesterday."],["Es haben zwei Kollegen gefragt.","Two colleagues have asked."]]},
-    {title:"Es als Verweis auf einen Nebensatz",
-     say:["Es kann auf einen dass-Satz oder einen Infinitivsatz vorausweisen: Ich finde es schön, dass wir etwas zusammen machen. Es ist wichtig, pünktlich zu sein. Wenn der Nebensatz am Anfang steht, fällt es weg: Dass du kommst, finde ich schön."],
-     ex:[["Ich finde es gut, dass du kommst.","I think it's good that you're coming."],["Es ist wichtig, genug zu schlafen.","It's important to sleep enough."],["Dass du kommst, finde ich gut.","That you're coming, I think is good."]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: Ist dieses es ein Pronomen für ein konkretes Ding, oder ein grammatisches es ohne eigene Bedeutung? Entscheiden Sie in der Pause.",
-  decide:[
-    ["Wo ist das Buch? Es liegt auf dem Tisch.","Pronomen für das Buch."],
-    ["Es regnet.","Grammatisches es."],
-    ["Es gibt keine Milch mehr.","Grammatisches es."],
-    ["Das Kind schläft. Es ist müde.","Pronomen für das Kind."],
-    ["Es lohnt sich nicht.","Grammatisches es."]
-  ],
-  produceIntro:"Jetzt Sie. Sagen Sie es auf Deutsch.",
-  produce:[
-    ["There's a good café here.","Es gibt hier ein gutes Café."],
-    ["It depends on the weather.","Es kommt auf das Wetter an."],
-    ["It's worth booking early.","Es lohnt sich, früh zu buchen."],
-    ["What's it about?","Worum geht es?"],
-    ["I think it's good that you're coming. (du)","Ich finde es gut, dass du kommst."]
-  ],
-  repeat:[
-    ["Es kommt darauf an, wie das Wetter wird.","It depends on what the weather is like."],
-    ["Es gibt dort eine tolle Hütte.","There's a great hut there."],
-    ["Lohnt es sich, so weit zu fahren?","Is it worth travelling so far?"],
-    ["Es fällt ihr schwer, freizunehmen.","She finds it hard to take time off."],
-    ["Es haben noch zwei Kollegen gefragt.","Two more colleagues have asked."]
+    {"title":"Ein kleines Wort mit vielen Aufgaben","say":["Das Wort es ist nicht nur ein Pronomen für das Kind oder das Buch. Es hat im Deutschen mehrere grammatische Aufgaben, und oft bedeutet es gar nichts Konkretes.","Wir unterscheiden drei Funktionen: es als festes Subjekt, es als Platzhalter am Satzanfang, und es als Verweis auf einen Nebensatz.","Wenn Sie diese drei Funktionen kennen, verstehen Sie, wann es wegfallen kann und wann nicht."],"ex":[["Wo ist das Buch? Es liegt auf dem Tisch.","Where's the book? It's on the table."]]},
+    {"title":"Es als festes Subjekt","say":["Ein deutscher Satz braucht ein Subjekt. Bei manchen Verben gibt es aber keine handelnde Person. Dann steht es als festes Subjekt.","Beim Wetter: Es regnet. Es schneit. Es ist kalt. Bei Zeitangaben: Es ist acht Uhr. Es ist spät.","Und in vielen festen Ausdrücken: Es gibt, plus Akkusativ: Es gibt hier ein gutes Café. Es geht um: Worum geht es? Es geht mir gut. Es kommt darauf an. Es lohnt sich. Es fällt mir schwer.","Dieses es kann nie wegfallen, auch nicht in der Mitte des Satzes: Heute regnet es."],"ex":[["Es gibt hier ein gutes Café.","There's a good café here."],["Worum geht es?","What's it about?"],["Es fällt mir schwer.","I find it hard."]]},
+    {"title":"Es als Platzhalter","say":["Manchmal will man das echte Subjekt nicht am Anfang haben, weil es neue Information ist. Dann setzt man es auf Position eins, als Platzhalter.","Es kamen viele Gäste. Das echte Subjekt ist viele Gäste. Darum steht das Verb im Plural: kamen. Es haben zwei Kollegen gefragt.","Dieses es fällt weg, sobald ein anderes Wort auf Position eins steht: Gestern kamen viele Gäste. Ohne es.","Diesen Stil hört man oft in Märchen, in Nachrichten und bei Ankündigungen: Es war einmal ein König."],"ex":[["Es kamen viele Gäste.","Many guests came."],["Gestern kamen viele Gäste.","Many guests came yesterday."],["Es haben zwei Kollegen gefragt.","Two colleagues have asked."]]},
+    {"title":"Es als Verweis auf einen Nebensatz","say":["Es kann auch auf einen Nebensatz oder Infinitivsatz verweisen, der später kommt. Ich finde es gut, dass du kommst. Was finde ich gut? Dass du kommst.","Es ist wichtig, genug zu schlafen. Was ist wichtig? Genug zu schlafen.","Wenn der Nebensatz am Anfang steht, fällt es oft weg: Dass du kommst, finde ich gut. Genug zu schlafen ist wichtig."],"ex":[["Ich finde es gut, dass du kommst.","I think it's good that you're coming."],["Es ist wichtig, genug zu schlafen.","It's important to get enough sleep."],["Dass du kommst, finde ich gut.","That you're coming, I think is good."]]},
+    {"title":"Unpersönliche Ausdrücke mit Dativ","say":["Besonders häufig sind Ausdrücke mit es und einer Person im Dativ. Es geht mir gut. Es tut mir leid. Es fällt mir schwer. Es gefällt mir hier.","In diesen Ausdrücken ist die Person nicht das Subjekt, sondern steht im Dativ. Wie geht es deiner Schwester? Es geht ihr besser.","Bei manchen Ausdrücken kann es wegfallen, wenn die Person vorne steht: Mir ist kalt. Mir ist schlecht. Aber: Es ist mir kalt klingt ungewöhnlich."],"ex":[["Es geht ihr besser.","She's better."],["Mir ist kalt.","I'm cold."],["Es tut mir leid.","I'm sorry."]]}
   ],
   outro:[
-    "Sehr gut. Es als festes Subjekt, als Platzhalter am Satzanfang und als Verweis auf einen Nebensatz. Und: es gibt, es geht um, es kommt darauf an, es lohnt sich.",
-    "Planen Sie laut einen Ausflug und benutzen Sie mindestens sechs Ausdrücke mit es. Danach geht es zum Quiz."
+    "Sehr gut! Es als festes Subjekt: es regnet, es gibt, es geht um, es lohnt sich. Es als Platzhalter am Satzanfang, das wegfällt, wenn etwas anderes vorne steht. Und es als Verweis auf einen Nebensatz: Ich finde es gut, dass du kommst.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"Ergänzen Sie: ___ gibt hier ein gutes Café.",o:["Das","Es","Er"],a:1,why:"es gibt."},
-    {q:"Welcher Satz ist richtig?",o:["Gestern es kamen viele Gäste.","Es kamen gestern viele Gäste.","Es kam gestern viele Gäste."],a:1,why:"Platzhalter-es; Verb nach dem echten Subjekt (Plural)."},
-    {q:"Wie lange dauert die Zugfahrt in die Berge?",o:["Eine Stunde","Fast drei Stunden","Fünf Stunden"],a:1,why:"Es sind fast drei Stunden mit dem Zug."},
-    {q:"Warum kommt Carlas Schwester nicht mit?",o:["Sie ist krank","Sie muss arbeiten","Sie mag die Berge nicht"],a:1,why:"Sie muss arbeiten."},
-    {q:"'Es kommt darauf an' bedeutet…",o:["Es kommt an.","Es hängt davon ab.","Es ist angekommen."],a:1,why:"es kommt darauf an = it depends."},
-    {say:"Sagen Sie auf Deutsch: It's worth booking early.",de:"Es lohnt sich, früh zu buchen."}
+    {"q":"Ergänzen Sie: ___ gibt hier ein gutes Café.","o":["Das","Es","Er"],"a":1,"why":"es gibt."},
+    {"q":"Welcher Satz ist richtig?","o":["Gestern es kamen viele Gäste.","Es kamen gestern viele Gäste.","Es kam gestern viele Gäste."],"a":1,"why":"Platzhalter-es; Verb nach dem echten Subjekt (Plural)."},
+    {"q":"Wie lange dauert die Zugfahrt in die Berge?","o":["Eine Stunde","Fast drei Stunden","Fünf Stunden"],"a":1,"why":"Es sind fast drei Stunden mit dem Zug."},
+    {"q":"Warum kommt Carlas Schwester nicht mit?","o":["Sie ist krank","Sie muss arbeiten","Sie mag die Berge nicht"],"a":1,"why":"Sie muss arbeiten."},
+    {"q":"'Es kommt darauf an' bedeutet…","o":["Es kommt an.","Es hängt davon ab.","Es ist angekommen."],"a":1,"why":"es kommt darauf an = it depends."},
+    {"say":"Sagen Sie auf Deutsch: It's worth booking early.","de":"Es lohnt sich, früh zu buchen."}
+  ],
+  notes:[
+    ["es geht um Samstag.","Es geht um: Das Thema ist."],
+    ["Es kommt darauf an, wie das Wetter wird.","Ein fester Ausdruck mit es."],
+    ["Und es gibt dort eine tolle Hütte","Es gibt plus Akkusativ."],
+    ["Lohnt es sich denn überhaupt, so weit zu fahren?","Es lohnt sich, und es verweist auf den Infinitivsatz."],
+    ["Es fällt ihr schwer, am Wochenende freizunehmen.","Ein Ausdruck mit Dativ: ihr."],
+    ["Es haben übrigens noch zwei Kollegen gefragt","Es als Platzhalter. Das Verb steht im Plural: haben."]
   ]
 },
 {
-  id:"g-b2-modalpartikeln", n:13, level:"B2", kind:"grammar", title:"Ja, doch, mal, eben: Modalpartikeln", en:"Modal particles in spoken German", topic:"Grammar · Spoken German",
+  id:"g-b2-modalpartikeln",
+  n:13,
+  level:"B2",
+  kind:"grammar",
+  title:"Ja, doch, mal, eben: Modalpartikeln",
+  en:"Modal particles in spoken German",
+  topic:"Grammar · Spoken German",
   intro:[
     "Willkommen! Heute geht es um die kleinen Wörter, die gesprochenes Deutsch lebendig machen: ja, doch, mal, denn, eben, halt, eigentlich, wohl, schon.",
-    "Sie verändern nicht den Inhalt, sondern die Stimmung eines Satzes. Komm mal her klingt freundlicher als komm her. Das ist doch klar klingt ungeduldiger als das ist klar. Wer sie richtig benutzt, klingt sofort natürlicher."
+    "Sie verändern nicht den Inhalt, sondern die Stimmung eines Satzes. Komm mal her klingt freundlicher als komm her. Das ist doch klar klingt ungeduldiger als das ist klar. Wer sie richtig benutzt, klingt sofort natürlicher.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
-    ["mal","macht Bitten freundlicher","Kannst du mal kurz helfen?"],
-    ["denn","macht Fragen interessiert oder freundlich","Was machst du denn hier?"],
-    ["ja","bekannte Information, oder Überraschung","Das weißt du ja. Das ist ja toll!"],
-    ["doch","Widerspruch, Erinnerung, Ungeduld","Das habe ich dir doch gesagt!"],
-    ["eben, halt","so ist es, man kann nichts ändern","Das ist halt so."],
-    ["eigentlich","übrigens, im Grunde","Wie heißt du eigentlich?"],
-    ["schon","Beruhigung, Einschränkung","Das wird schon klappen."]
+    ["mal","Macht Bitten freundlicher.","Kannst du mal kurz helfen?"],
+    ["denn","Macht Fragen interessiert und freundlich.","Was machst du denn hier?"],
+    ["ja","Bekannte Information, oder Überraschung.","Das weißt du ja. Das ist ja toll!"],
+    ["doch","Widerspruch, Erinnerung oder ein freundlicher Vorschlag.","Das habe ich dir doch gesagt!"],
+    ["eben, halt","So ist es, man kann nichts ändern.","Das ist halt so."],
+    ["eigentlich","In einer Frage: übrigens.","Wie heißt du eigentlich?"],
+    ["schon","Beruhigt: Keine Sorge.","Das wird schon klappen."]
   ],
-  scene:"Hören Sie ein Gespräch zwischen zwei Mitbewohnern, Tim und Jule, am Morgen. Achten Sie auf die Modalpartikeln.",
-  speakers:{A:"Jule",B:"Tim"},
+  scene:"Jetzt hören Sie ein Gespräch zwischen zwei Mitbewohnern, Tim und Jule, am Morgen. Achten Sie auf die Modalpartikeln.",
+  speakers:{"A":"Jule","B":"Tim"},
   dialogue:[
     ["A","Tim, was machst du denn so früh in der Küche?"],
     ["B","Ich koche Kaffee. Heute ist doch mein Vorstellungsgespräch!"],
@@ -718,52 +610,32 @@ const GRAMMAR_B2 = [
     ["A","Viel Glück! Das wird schon klappen."]
   ],
   points:[
-    {title:"mal und denn: freundlicher",
-     say:["Mal macht Aufforderungen und Bitten weicher und freundlicher: Kannst du mal helfen? Zeig mal. Denn in Fragen zeigt Interesse oder Überraschung: Was machst du denn hier? Wie geht es dir denn?",
-          "Ohne diese Partikeln klingen solche Sätze im Gespräch oft zu direkt."],
-     ex:[["Kannst du mal kurz kommen?","Could you come here for a sec?"],["Was ist denn los?","What's the matter?"],["Wo warst du denn?","Where were you, then?"]]},
-    {title:"ja und doch: geteiltes Wissen",
-     say:["Ja zeigt, dass beide die Information schon kennen: Das hast du ja erzählt. Betont drückt ja Überraschung aus: Das ist ja toll!",
-          "Doch erinnert an etwas, das der andere wissen sollte, oft mit leichtem Vorwurf: Heute ist doch mein Gespräch! In Aufforderungen macht doch ungeduldig oder ermutigend: Komm doch mit!"],
-     ex:[["Das weißt du ja.","You know that, of course."],["Das ist ja unglaublich!","That's unbelievable!"],["Ich habe es dir doch gesagt!","I told you!"],["Komm doch mit!","Why don't you come along!"]]},
-    {title:"eben, halt, schon, eigentlich",
-     say:["Eben und halt bedeuten: So ist es, man kann nichts ändern. Halt ist eher süddeutsch und umgangssprachlich. Schon beruhigt: Das wird schon klappen. Eigentlich in Fragen bedeutet übrigens: Wie heißt du eigentlich?"],
-     ex:[["Das ist halt so.","That's just the way it is."],["Dann rufst du eben an.","Then just call."],["Das wird schon gut gehen.","It'll be fine."],["Wann musst du eigentlich los?","When do you actually have to leave?"]]}
-  ],
-  decideIntro:"Hören Sie und entscheiden Sie: Klingt der Satz freundlich, beruhigend oder ungeduldig? Entscheiden Sie in der Pause.",
-  decide:[
-    ["Kannst du mal helfen?","Freundlich: mal."],
-    ["Das habe ich dir doch schon dreimal gesagt!","Ungeduldig: doch."],
-    ["Keine Sorge, das wird schon.","Beruhigend: schon."],
-    ["Was machst du denn hier?","Freundlich interessiert, oder überrascht: denn."],
-    ["Mach doch endlich die Tür zu!","Ungeduldig: doch endlich."]
-  ],
-  produceIntro:"Jetzt Sie. Machen Sie den Satz natürlicher mit der Partikel, die ich nenne.",
-  produce:[
-    ["Mal: Kannst du mir helfen?","Kannst du mir mal helfen?"],
-    ["Denn: Was ist los?","Was ist denn los?"],
-    ["Doch: Komm mit!","Komm doch mit!"],
-    ["Schon: Das wird klappen.","Das wird schon klappen."],
-    ["Halt: Das ist so.","Das ist halt so."]
-  ],
-  repeat:[
-    ["Was machst du denn so früh hier?","What are you doing here so early?"],
-    ["Heute ist doch mein Vorstellungsgespräch!","Today's my interview, remember!"],
-    ["Kannst du mal schauen?","Could you have a look?"],
-    ["Dann ist das halt so.","Then that's just how it is."],
-    ["Das wird schon klappen.","It'll work out."]
+    {"title":"Was sind Modalpartikeln?","say":["Modalpartikeln sind kleine Wörter wie ja, doch, mal, denn, eben, halt, eigentlich und schon. Sie verändern nicht den Inhalt eines Satzes, sondern seine Stimmung.","Komm her! klingt wie ein Befehl. Komm mal her! klingt freundlich. Das ist klar. Das ist doch klar! klingt ungeduldig.","Im gesprochenen Deutsch sind sie überall. Ohne sie klingt man oft hart oder wie ein Buch. Mit ihnen klingt man natürlich und freundlich."],"ex":[["Komm her!","Come here!"],["Komm mal her!","Come here a sec!"]]},
+    {"title":"Mal und denn: freundlicher","say":["Mal macht eine Bitte oder einen Imperativ weicher und freundlicher. Kannst du mal kurz kommen? Zeig mal! Wünsch mir mal Glück!","Denn macht eine Frage interessierter und freundlicher. Was ist denn los? Wo warst du denn? Ohne denn klingt die Frage direkter, fast wie ein Verhör.","Achtung: Denn als Modalpartikel gibt es nur in Fragen. Im Aussagesatz ist denn die Konjunktion für einen Grund."],"ex":[["Kannst du mal kurz kommen?","Could you come here a moment?"],["Was ist denn los?","What's the matter?"],["Wo warst du denn?","Where were you, then?"]]},
+    {"title":"Ja: geteiltes Wissen und Überraschung","say":["Ja zeigt, dass beide die Information schon kennen. Das weißt du ja. Das heißt: Das ist bekannt, ich erinnere dich nur daran.","In einem Ausruf zeigt ja Überraschung: Das ist ja unglaublich! Du siehst ja richtig professionell aus!","Das ja ist unbetont. Es ist nicht das Ja als Antwort."],"ex":[["Das weißt du ja.","You know that, of course."],["Das ist ja unglaublich!","That's really incredible!"]]},
+    {"title":"Doch: Widerspruch und Erinnerung","say":["Doch zeigt einen leichten Widerspruch oder eine Erinnerung: Das weißt du doch! Das bedeutet: Du solltest es wissen. Ich habe es dir doch gesagt! Da klingt etwas Ungeduld.","Im Imperativ macht doch einen Vorschlag freundlich und motivierend: Komm doch mit! Setz dich doch!","Doch als Antwort auf eine negative Frage kennen Sie: Kommst du nicht? Doch! Das ist etwas anderes."],"ex":[["Ich habe es dir doch gesagt!","I told you!"],["Komm doch mit!","Why don't you come along!"],["Heute ist doch mein Vorstellungsgespräch!","My interview is today, remember!"]]},
+    {"title":"Eben, halt, schon, eigentlich","say":["Eben und halt bedeuten: So ist es, man kann nichts ändern. Das ist halt so. Dann rufst du eben an. Halt ist typisch für Süddeutschland, eben für Norddeutschland.","Schon beruhigt: Das wird schon gut gehen. Du kommst schon nicht zu spät. Es bedeutet: Keine Sorge.","Eigentlich in einer Frage bedeutet: übrigens, ich wollte noch fragen. Wann musst du eigentlich los? Es wechselt ein bisschen das Thema."],"ex":[["Das ist halt so.","That's just the way it is."],["Das wird schon gut gehen.","It'll be fine."],["Wann musst du eigentlich los?","When do you have to leave, actually?"]]},
+    {"title":"Wie lernt man Modalpartikeln?","say":["Modalpartikeln kann man schwer übersetzen. Darum lernt man sie am besten durch Zuhören. Achten Sie in Gesprächen, Filmen und Podcasts darauf, in welcher Situation Muttersprachler sie benutzen.","Beginnen Sie mit mal in Bitten und denn in Fragen. Diese zwei sind einfach und machen Ihr Deutsch sofort freundlicher."],"ex":[["Kannst du mir mal helfen?","Could you give me a hand?"]]}
   ],
   outro:[
-    "Sehr gut. Mal und denn machen freundlicher, ja und doch beziehen sich auf geteiltes Wissen, eben und halt akzeptieren, schon beruhigt, und eigentlich bedeutet übrigens.",
-    "Hören Sie bei Ihrem nächsten deutschen Podcast genau auf diese Wörter. Und jetzt: Bitten Sie laut drei Personen um Hilfe, mit mal, doch und denn. Danach geht es zum Quiz."
+    "Sehr gut! Modalpartikeln verändern die Stimmung. Mal und denn machen freundlicher. Ja zeigt geteiltes Wissen, doch Widerspruch oder Erinnerung. Eben und halt akzeptieren. Schon beruhigt. Und eigentlich bedeutet übrigens.",
+    "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {q:"Freundlichere Bitte:",o:["Hilf mir!","Kannst du mir mal helfen?","Du hilfst mir."],a:1,why:"mal macht die Bitte weicher."},
-    {q:"'Das ist halt so' bedeutet…",o:["Das ist sehr wichtig.","Daran kann man nichts ändern.","Das stimmt nicht."],a:1,why:"halt = so ist es eben."},
-    {q:"Was hat Tim heute?",o:["Eine Prüfung","Ein Vorstellungsgespräch","Einen Arzttermin"],a:1,why:"Heute ist doch mein Vorstellungsgespräch!"},
-    {q:"Welche Bahn soll Tim nehmen?",o:["Um neun","Um zehn","Um halb zehn"],a:0,why:"Nimm lieber die Bahn um neun."},
-    {q:"'Heute ist doch mein Gespräch!' — doch zeigt hier…",o:["eine Frage","eine Erinnerung an Bekanntes","eine Verneinung"],a:1,why:"doch erinnert an etwas, das man wissen sollte."},
-    {say:"Machen Sie den Satz natürlicher mit denn: Was ist los?",de:"Was ist denn los?"}
+    {"q":"Freundlichere Bitte:","o":["Hilf mir!","Kannst du mir mal helfen?","Du hilfst mir."],"a":1,"why":"mal macht die Bitte weicher."},
+    {"q":"'Das ist halt so' bedeutet…","o":["Das ist sehr wichtig.","Daran kann man nichts ändern.","Das stimmt nicht."],"a":1,"why":"halt = so ist es eben."},
+    {"q":"Was hat Tim heute?","o":["Eine Prüfung","Ein Vorstellungsgespräch","Einen Arzttermin"],"a":1,"why":"Heute ist doch mein Vorstellungsgespräch!"},
+    {"q":"Welche Bahn soll Tim nehmen?","o":["Um neun","Um zehn","Um halb zehn"],"a":0,"why":"Nimm lieber die Bahn um neun."},
+    {"q":"'Heute ist doch mein Gespräch!' — doch zeigt hier…","o":["eine Frage","eine Erinnerung an Bekanntes","eine Verneinung"],"a":1,"why":"doch erinnert an etwas, das man wissen sollte."},
+    {"say":"Machen Sie den Satz natürlicher mit denn: Was ist los?","de":"Was ist denn los?"}
+  ],
+  notes:[
+    ["was machst du denn so früh in der Küche?","Denn macht die Frage interessiert."],
+    ["Heute ist doch mein Vorstellungsgespräch!","Doch: eine Erinnerung. Das solltest du wissen."],
+    ["Kannst du mal schauen, ob meine Krawatte richtig sitzt?","Mal macht die Bitte freundlich."],
+    ["Wann muss ich eigentlich los?","Eigentlich: übrigens, ich wollte noch fragen."],
+    ["Und wenn doch, dann ist das halt so. Dann rufst du eben kurz an.","Halt und eben: So ist es, kein Problem."],
+    ["Das wird schon klappen.","Schon beruhigt."]
   ]
 }
 ];

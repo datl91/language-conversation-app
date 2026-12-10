@@ -223,7 +223,7 @@ body.acplay main{padding-bottom:150px}
   <!-- ===== Audio classes ===== -->
   <section id="classesView" hidden>
     <div id="acLib">
-      <p class="ac-intro">10–15 minute classes you can simply listen to. <b>Topic classes</b> teach the words and phrases for a real-life situation. <b>Grammar classes</b> take one grammar point per class, following the CEFR progression: you hear it in a scene, get a short rule, decide what sentences mean, then say them yourself. A short quiz at the end checks what stuck.</p>
+      <p class="ac-intro">10–15 minute classes you can simply listen to. <b>Topic classes</b> teach the words and phrases for a real-life situation. <b>Grammar classes</b> take one grammar point per class, following the CEFR progression. They are entirely in simple German and fully passive: first the rule, explained step by step with how and why, then the key words, a scene that uses the form, and a walk through sentences from the scene. You only take part at the end, in a short quiz.</p>
       <div class="chips" id="acKinds" role="group" aria-label="Class type"></div>
       <div class="chips" id="acLevels" role="group" aria-label="Level"></div>
       <div class="ac-grid" id="acList"></div>
@@ -247,7 +247,7 @@ body.acplay main{padding-bottom:150px}
       <div class="ac-prog"><i id="acProgBar"></i></div>
       <div class="muted" id="acTime"></div>
       <div class="ac-chaps" id="acChaps"></div>
-      <div class="opts"><label><input type="checkbox" id="acShowEn" checked> Show English</label><label><input type="checkbox" id="acPauses" checked> Pauses to repeat</label><span id="acEngine"></span></div>
+      <div class="opts"><label><input type="checkbox" id="acShowEn" checked> Show English</label><label id="acPausesL"><input type="checkbox" id="acPauses" checked> Pauses to repeat</label><span id="acEngine"></span></div>
       <div class="ac-tr" id="acTr"></div>
       <div class="ac-quiz card" id="acQuiz"></div>
     </div>
@@ -977,6 +977,7 @@ function acOpen(id){
   const L=AC_LEVELS.indexOf(c.level);
   $("acMeta").textContent=`${c.level} · ${c.topic||""} · ~${acTotalMin(c)} min`; $("acTitle").textContent=c.title; $("acTitle").lang="de"; $("acEn").textContent=c.en||"";
   $("acShowEn").checked=LS.get("ac_en",L<=3);
+  $("acPausesL").hidden=c.kind==="grammar";
   const names=Object.assign({n:"Frau Weber",t:"Frau Weber"},c.speakers||{});
   const tr=$("acTr"); tr.innerHTML=""; tr.classList.toggle("no-en",!$("acShowEn").checked);
   let sec=-1;
@@ -1210,12 +1211,13 @@ let acGenCtl=null;
 function acPrompt(topic,level,kind){
   const L=AC_LEVELS.indexOf(level), en=L<=2, gr=kind==="grammar";
   const short=AUDIO_CLASSES.find(c=>c.level===level&&(c.kind==="grammar")===gr)||AUDIO_CLASSES[0];
-  const sample=JSON.stringify({...short,vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),points:short.points.slice(0,1),repeat:short.repeat.slice(0,2),quiz:short.quiz.slice(0,2),...(gr?{decide:short.decide.slice(0,2),produce:short.produce.slice(0,2)}:{})});
+  const sample=JSON.stringify({...short,vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),points:short.points.slice(0,1),quiz:short.quiz.slice(0,2),...(gr?{notes:(short.notes||[]).slice(0,2)}:{repeat:(short.repeat||[]).slice(0,2)})});
   if(gr) return `You write listen-along German grammar audio classes for a language app. The teacher is Frau Weber.
 Write one new grammar class on "${topic}" for CEFR level ${level}. If that grammar point is unusual for ${level}, still teach it, but keep vocabulary and sentences at ${level}. One grammar point only. It is listened to, not read: natural spoken German.
-Method: the scene uses the target form many times (input flood); points give a short explicit rule with contrast pairs; "decide" items are sentences whose meaning can only be understood by noticing the form (processing instruction), each with the answer the narrator gives after a pause; "produce" items give a cue and the German answer (retrieval practice).
-Narrator lines (intro, meanings in vocab, points.say, decideIntro, decide answers, produceIntro, produce cues, outro, quiz) are in ${en?"English":"German"}. Spell out numbers in spoken lines.
-Sizes: intro 2 lines; vocab 8 key forms [form, meaning, German example]; scene 1 line; speakers 2 or 3 named people; dialogue ${L<=2?"12 short lines as [speaker key, German, English]":"8 to 11 turns of 2 to 3 sentences as [speaker key, German]"}; points 3 with title, 1 to 3 explanation lines, 2 to 4 [German, English]; decideIntro 1 line; decide 6 to 8 [German sentence, answer]; produceIntro 1 line; produce 5 or 6 [cue, German answer]; repeat 5 or 6 [German, English]; outro 2 lines with a speaking task; quiz 5 multiple-choice {q, o: three options, a: index of the right one, why} then 1 spoken item {say, de, accept: []}.
+The class is fully passive: the learner only listens, and only answers in the quiz at the end. Everything the narrator says is in German${L<=2?", in simple, clear German (short sentences, no English words)":""}. Spell out numbers in spoken lines.
+Order: intro, then the rule taught as a full lesson, then key words, then a scene that uses the form many times, then "notes" that explain sentences from the scene, then a short summary.
+The rule ("points") is a real class on the topic: what the form is and why German uses it, how it is built, special cases, and typical mistakes, each part with examples.
+Sizes: intro 2 lines; points 5 to 7 parts, each {title, say: 2 to 4 explanation lines, ex: 2 to 4 [German, English]}; vocab 6 to 8 key forms [form, short German explanation, German example]; scene 1 line; speakers 2 or 3 named people; dialogue ${L<=2?"12 short lines as [speaker key, German, English]":"8 to 11 turns of 2 to 3 sentences as [speaker key, German]"}; notes 5 or 6 [an exact sentence from the dialogue, a German explanation of what it shows]; outro 2 lines, the second one "Jetzt kommt das Quiz. Viel Erfolg!"; quiz 5 multiple-choice {q, o: three options, a: index of the right one, why} then 1 spoken item {say, de, accept: []}.
 Answer with JSON only, in exactly this shape (a shortened example of another grammar class):
 ${sample}`;
   return `You write listen-along German audio classes for a language app. The teacher is Frau Weber.
@@ -1225,15 +1227,14 @@ Sizes: intro 3 lines; vocab 14 items [word or phrase with article, meaning${en?"
 Answer with JSON only, in exactly this shape (this is a shortened example of another class):
 ${sample}`;
 }
-function acClean(raw,level,topic){
+function acClean(raw,level,topic,kind){
   const S=v=>String(v==null?"":v).trim(), A=v=>Array.isArray(v)?v:[];
   const c={id:"ai-"+Date.now().toString(36),level,topic:S(raw.topic||topic).slice(0,40),title:S(raw.title)||topic,en:S(raw.en),
     intro:A(raw.intro).map(S).filter(Boolean),outro:A(raw.outro).map(S).filter(Boolean),scene:S(raw.scene),
     speakers:{}, vocab:A(raw.vocab).filter(v=>Array.isArray(v)&&v[0]).map(v=>[S(v[0]),S(v[1]),S(v[2])]),
     points:A(raw.points).map(p=>({title:S(p&&p.title),say:A(p&&p.say).map(S).filter(Boolean),ex:A(p&&p.ex).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])])})).filter(p=>p.say.length),
     repeat:A(raw.repeat).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]),quiz:[]};
-  if(raw.decide||raw.produce){ c.kind="grammar"; c.decideIntro=S(raw.decideIntro); c.produceIntro=S(raw.produceIntro);
-    c.decide=A(raw.decide).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]); c.produce=A(raw.produce).filter(x=>Array.isArray(x)&&x[1]).map(x=>[S(x[0]),S(x[1])]); }
+  if(kind==="grammar"){ c.kind="grammar"; c.notes=A(raw.notes).filter(x=>Array.isArray(x)&&x[0]&&x[1]).map(x=>[S(x[0]),S(x[1])]); }
   const sp=raw.speakers&&typeof raw.speakers==="object"?raw.speakers:{};
   ["A","B","C"].forEach(k=>{ if(sp[k]) c.speakers[k]=S(sp[k]).slice(0,30); });
   c.dialogue=A(raw.dialogue).filter(d=>Array.isArray(d)&&d[1]).map(d=>[c.speakers[d[0]]?d[0]:"A",S(d[1]),S(d[2])]);
@@ -1253,7 +1254,7 @@ async function acGenerate(){
   try{
     const {text}=await csample(acPrompt(topic,level,$("acGenKind").value),{signal:ctl.signal,cache:false,onText:({text})=>{ $("acGenStatus").textContent=`Writing… ${text.split(/\s+/).length} words`; }});
     const j=text.slice(text.indexOf("{"),text.lastIndexOf("}")+1); let raw; try{ raw=JSON.parse(j); }catch(e){ throw {code:"invalid_json"}; }
-    const c=acClean(raw,level,topic);
+    const c=acClean(raw,level,topic,$("acGenKind").value);
     const list=LS.get("ac_custom",[]); list.unshift(c); LS.set("ac_custom",list.slice(0,30));
     acGenCtl=null; $("acTopic").value=""; $("acGenStatus").textContent=""; acLevel=level; LS.set("ac_level",level); acRenderLib(); acOpen(c.id);
   }catch(e){

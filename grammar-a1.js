@@ -1,21 +1,27 @@
 /* A1 grammar classes (the rest of the A1 inventory; see grammar-classes.js for the format). n = position in the level's curriculum. */
 const GRAMMAR_A1 = [
 {
-  id:"g-a1-praesens", n:1, level:"A1", kind:"grammar", title:"Ich bin, du bist: das Präsens", en:"The present tense, sein and haben", topic:"Grammar · Verbs",
+  id:"g-a1-praesens",
+  n:1,
+  level:"A1",
+  kind:"grammar",
+  title:"Ich bin, du bist: das Präsens",
+  en:"The present tense, sein and haben",
+  topic:"Grammar · Verbs",
   intro:[
-    "Hello, I'm Frau Weber. This is your very first German grammar class: the present tense.",
-    "German verbs change their ending for each person: ich wohne, du wohnst, er wohnt. Today you'll learn the endings, the personal pronouns, and the two most important verbs, sein and haben."
+    "Hallo und herzlich willkommen! Ich bin Frau Weber. Heute lernen wir das Präsens. Das Präsens ist die Gegenwart: Was passiert jetzt? Was mache ich jeden Tag?",
+    "Zuerst erkläre ich Ihnen die Regel. Dann hören Sie die wichtigen Wörter und ein Gespräch. Sie müssen nichts sagen. Hören Sie einfach zu."
   ],
   vocab:[
-    ["ich, du, er, sie, es","I, you, he, she, it","Ich bin Anna. Du bist Tom."],
-    ["wir, ihr, sie, Sie","we, you all, they, you (polite)","Wir wohnen in Köln."],
-    ["wohnen","to live","Ich wohne in Berlin."],
-    ["arbeiten","to work","Er arbeitet bei Siemens."],
-    ["sein","to be","Wir sind Freunde."],
-    ["haben","to have","Sie hat zwei Kinder."]
+    ["ich, du, er, sie, es","Das sind die Personen im Singular, also eine Person.","Ich bin Anna. Du bist Tom."],
+    ["wir, ihr, sie, Sie","Das sind die Personen im Plural, also mehrere Personen. Und Sie mit großem S ist höflich.","Wir wohnen in Köln."],
+    ["wohnen","Wo ist mein Zuhause?","Ich wohne in Berlin."],
+    ["arbeiten","Was ist mein Job?","Er arbeitet bei Siemens."],
+    ["sein","Ein sehr wichtiges Verb. Es ist unregelmäßig.","Wir sind Freunde."],
+    ["haben","Auch ein sehr wichtiges Verb. Es ist auch unregelmäßig.","Sie hat zwei Kinder."]
   ],
-  scene:"Listen. At a neighbourhood party, Petra meets her new neighbours, Karl and Lisa. Listen to the verb endings.",
-  speakers:{A:"Petra",B:"Karl",C:"Lisa"},
+  scene:"Jetzt hören Sie ein Gespräch auf einem Nachbarschaftsfest. Petra trifft ihre neuen Nachbarn, Karl und Lisa. Achten Sie auf die Endungen der Verben.",
+  speakers:{"A":"Petra","B":"Karl","C":"Lisa"},
   dialogue:[
     ["A","Hallo! Ich bin Petra. Ich wohne im ersten Stock.","Hi! I'm Petra. I live on the first floor."],
     ["B","Hallo Petra! Wir sind Karl und Lisa. Wir wohnen im dritten Stock.","Hi Petra! We're Karl and Lisa. We live on the third floor."],
@@ -30,73 +36,59 @@ const GRAMMAR_A1 = [
     ["B","Super, dann spielen die Kinder bestimmt bald zusammen.","Great, then the kids will surely play together soon."]
   ],
   points:[
-    {title:"Regular endings",
-     say:["Take the stem of the verb, for example wohn from wohnen, and add the ending. Ich wohne, du wohnst, er, sie, es wohnt. Wir wohnen, ihr wohnt, sie wohnen. And the polite Sie: Sie wohnen.",
-          "If the stem ends in t or d, add an e to make it easier to say: du arbeitest, er arbeitet."],
-     ex:[["ich komme, du kommst, er kommt","I come, you come, he comes"],["wir spielen, ihr spielt, sie spielen","we play, you play, they play"],["du arbeitest, sie arbeitet","you work, she works"]]},
-    {title:"Sein and haben",
-     say:["Sein, to be, is irregular: ich bin, du bist, er ist, wir sind, ihr seid, sie sind.",
-          "Haben, to have, is almost regular: ich habe, du hast, er hat, wir haben, ihr habt, sie haben. Listen: du hast and er hat lose the b."],
-     ex:[["Ich bin Lehrer. Du bist Ärztin.","I'm a teacher. You're a doctor."],["Ihr seid neu hier.","You're new here."],["Er hat einen Sohn. Hast du Kinder?","He has a son. Do you have children?"]]},
-    {title:"Du, ihr or Sie?",
-     say:["Du is for one friend, family member or child. Ihr is for several of them. Sie with a capital S is polite, for one or more adults you don't know well. It uses the same verb form as sie, they: Sie wohnen, Sie sind."],
-     ex:[["Woher kommst du?","Where are you from? (one friend)"],["Woher kommt ihr?","Where are you from? (several friends)"],["Woher kommen Sie?","Where are you from? (polite)"]]}
-  ],
-  decideIntro:"Listen and decide: who is the sentence about? I, you, he or she, we, or you all? The verb ending tells you. Decide in the pause.",
-  decide:[
-    ["Wohnst in Berlin?","Du: wohnst. In real German you'd say: Wohnst du in Berlin?"],
-    ["Wir sind müde.","We: wir sind."],
-    ["Ihr seid spät!","You all: ihr seid."],
-    ["Sie hat eine Katze.","She: hat."],
-    ["Bist du Studentin?","You, one person: bist du."],
-    ["Ich habe Zeit.","I: ich habe."]
-  ],
-  produceIntro:"Your turn. Say it in German in the pause.",
-  produce:[
-    ["I live in Hamburg.","Ich wohne in Hamburg."],
-    ["Where do you live? (du)","Wo wohnst du?"],
-    ["We are teachers.","Wir sind Lehrer."],
-    ["She has a daughter.","Sie hat eine Tochter."],
-    ["Are you new here? (ihr)","Seid ihr neu hier?"]
-  ],
-  repeat:[
-    ["Ich bin Petra.","I'm Petra."],
-    ["Wir wohnen im dritten Stock.","We live on the third floor."],
-    ["Woher kommt ihr?","Where are you from?"],
-    ["Er arbeitet im Krankenhaus.","He works at the hospital."],
-    ["Habt ihr Kinder?","Do you have children?"]
+    {"title":"Wofür brauchen wir das Präsens?","say":["Das Präsens ist die wichtigste Zeitform im Deutschen. Wir benutzen es für drei Dinge.","Erstens für Dinge, die jetzt passieren. Ich trinke gerade einen Kaffee.","Zweitens für Dinge, die man oft oder immer macht. Ich arbeite jeden Tag. Ich wohne in Berlin.","Und drittens auch für die Zukunft, wenn ein Zeitwort dabei ist, zum Beispiel morgen. Morgen fahre ich nach Hamburg. Das Deutsche braucht dafür kein extra Futur.","Darum können Sie mit dem Präsens schon fast alles sagen."],"ex":[["Ich trinke gerade einen Kaffee.","I'm drinking a coffee right now."],["Ich arbeite jeden Tag.","I work every day."],["Morgen fahre ich nach Hamburg.","Tomorrow I'm going to Hamburg."]]},
+    {"title":"Stamm und Endung","say":["Jedes Verb hat im Wörterbuch eine Grundform. Man sagt dazu Infinitiv. Fast alle Infinitive enden auf e n: wohnen, kommen, spielen, arbeiten.","Nehmen Sie die Endung e n weg. Was bleibt, ist der Stamm. Wohnen, Stamm wohn. Kommen, Stamm komm. Spielen, Stamm spiel.","An den Stamm hängen wir eine neue Endung. Diese Endung zeigt, wer etwas macht. Das ist das Geheimnis des Präsens: Stamm plus Endung."],"ex":[["wohnen: wohn plus en","to live: stem plus ending"],["kommen: komm plus en","to come: stem plus ending"],["spielen: spiel plus en","to play: stem plus ending"]]},
+    {"title":"Die Endungen","say":["Jetzt die Endungen. Hören Sie sie ein paar Mal. Ich: e. Du: s t. Er, sie, es: t. Wir: e n. Ihr: t. Sie und sie: e n.","Mit dem Verb kommen klingt das so: ich komme, du kommst, er kommt, wir kommen, ihr kommt, sie kommen.","Sehen Sie etwas Interessantes? Wir und sie haben die gleiche Form: wir kommen, sie kommen. Das ist auch die Form des Infinitivs. Und er und ihr haben auch die gleiche Endung, t: er kommt, ihr kommt.","Die Endung ist sehr wichtig. Sie sagt uns die Person. Darum hören Sie im Gespräch immer genau auf das Ende des Verbs."],"ex":[["ich komme, du kommst, er kommt","I come, you come, he comes"],["wir spielen, ihr spielt, sie spielen","we play, you play, they play"],["ich wohne, du wohnst, sie wohnt","I live, you live, she lives"]]},
+    {"title":"Ein kleines e für die Aussprache","say":["Manchmal endet der Stamm auf t oder d. Zum Beispiel arbeiten, Stamm arbeit. Oder finden, Stamm find.","Versuchen Sie einmal, arbeit und s t zusammen zu sagen. Das ist sehr schwer. Darum sagen wir ein kleines e dazwischen: du arbeitest, er arbeitet, ihr arbeitet.","Das e hat keine Bedeutung. Es hilft nur beim Sprechen. Das Gleiche passiert bei Stämmen wie rechn oder öffn: du rechnest, sie öffnet."],"ex":[["du arbeitest, sie arbeitet","you work, she works"],["du findest, er findet","you find, he finds"],["Ihr arbeitet viel.","You work a lot."]]},
+    {"title":"Sein und haben","say":["Zwei Verben sind ganz besonders: sein und haben. Wir brauchen sie jeden Tag, darum haben sie ihre eigenen Formen. Sie sind unregelmäßig. Man muss sie einfach auswendig lernen.","Sein: ich bin, du bist, er ist, wir sind, ihr seid, sie sind.","Haben: ich habe, du hast, er hat, wir haben, ihr habt, sie haben.","Mit sein sagen wir, wer oder wie jemand ist: Ich bin Lehrer. Ich bin müde. Mit haben sagen wir, was jemand hat: Ich habe einen Sohn. Ich habe Zeit.","Später brauchen Sie sein und haben auch für die Vergangenheit. Darum sind sie so wichtig."],"ex":[["Ich bin Lehrer. Du bist Ärztin.","I'm a teacher. You're a doctor."],["Ihr seid neu hier.","You're new here."],["Er hat einen Sohn. Hast du Kinder?","He has a son. Do you have children?"]]},
+    {"title":"Du, ihr oder Sie?","say":["Viele Sprachen haben nur ein Wort für die Person, mit der man spricht. Im Deutschen gibt es drei.","Du sagt man zu einer Person, die man gut kennt: zu Freunden, zur Familie, zu Kindern. Auch junge Leute sagen oft du zueinander.","Ihr ist der Plural von du. Man spricht mit zwei oder mehr Personen, die man duzt.","Sie mit großem S ist die höfliche Form. Man sagt es zu Erwachsenen, die man nicht gut kennt: im Geschäft, beim Arzt, bei der Arbeit. Sie ist für eine Person und auch für mehrere Personen gleich.","Ein wichtiger Punkt: Sie hat immer die Endung e n, genau wie wir. Hören Sie den Unterschied."],"ex":[["Woher kommst du?","Where are you from? (one friend)"],["Woher kommt ihr?","Where are you from? (friends)"],["Woher kommen Sie?","Where are you from? (polite)"]]},
+    {"title":"Typische Fehler","say":["Ein häufiger Fehler ist: ich kommen oder du komme. Das Verb passt dann nicht zur Person. Denken Sie immer zuerst: Wer macht es? Dann wählen Sie die Endung.","Ein zweiter Fehler: Viele Lernende sagen du zu einer fremden Person, zum Beispiel im Geschäft. Das ist nicht schlimm, aber es klingt unhöflich. Wenn Sie nicht sicher sind, sagen Sie Sie.","Und ein dritter Fehler: ich bin gehe. In manchen Sprachen hat die Gegenwart zwei Verben. Im Deutschen nicht. Man sagt nur: ich gehe."],"ex":[["Ich gehe nach Hause.","I'm going home."],["Wohnen Sie hier?","Do you live here? (polite)"]]}
   ],
   outro:[
-    "Great start! Ich -e, du -st, er -t, wir -en, ihr -t, sie -en. And sein and haben: ich bin, ich habe.",
-    "Introduce yourself out loud: your name, where you live, what you do, and what you have. Then take the quiz."
+    "Sehr gut! Heute haben Sie das Präsens gelernt. Das Verb hat einen Stamm und eine Endung. Die Endung zeigt die Person: e, s t, t, e n, t, e n. Sein und haben sind unregelmäßig. Und: du für Freunde, ihr für mehrere Freunde, Sie für höfliche Situationen.",
+    "Jetzt kommt das Quiz. Viel Spaß!"
   ],
   quiz:[
-    {q:"Complete: Du ___ in Berlin. (wohnen)",o:["wohne","wohnst","wohnt"],a:1,why:"du → -st."},
-    {q:"Complete: Wir ___ Freunde. (sein)",o:["sind","seid","sein"],a:0,why:"wir sind."},
-    {q:"Complete: Er ___ zwei Kinder. (haben)",o:["habt","hat","haben"],a:1,why:"er hat."},
-    {q:"Where are Karl and Lisa from?",o:["Hamburg","Graz in Austria","Berlin"],a:1,why:"Wir kommen aus Österreich, aus Graz."},
-    {q:"You ask two friends where they're from:",o:["Woher kommst du?","Woher kommt ihr?","Woher kommen Sie?"],a:1,why:"Several friends: ihr kommt."},
-    {say:"Say in German: We live in Cologne.",de:"Wir wohnen in Köln."}
+    {"q":"Complete: Du ___ in Berlin. (wohnen)","o":["wohne","wohnst","wohnt"],"a":1,"why":"du → -st."},
+    {"q":"Complete: Wir ___ Freunde. (sein)","o":["sind","seid","sein"],"a":0,"why":"wir sind."},
+    {"q":"Complete: Er ___ zwei Kinder. (haben)","o":["habt","hat","haben"],"a":1,"why":"er hat."},
+    {"q":"Where are Karl and Lisa from?","o":["Hamburg","Graz in Austria","Berlin"],"a":1,"why":"Wir kommen aus Österreich, aus Graz."},
+    {"q":"You ask two friends where they're from:","o":["Woher kommst du?","Woher kommt ihr?","Woher kommen Sie?"],"a":1,"why":"Several friends: ihr kommt."},
+    {"say":"Say in German: We live in Cologne.","de":"Wir wohnen in Köln."}
+  ],
+  notes:[
+    ["Ich wohne im ersten Stock.","Ich wohne: Die Person ist ich, also hat das Verb die Endung e."],
+    ["Wir sind Karl und Lisa.","Wir sind: Das ist das Verb sein. Es ist unregelmäßig."],
+    ["Ah, ihr seid neu hier! Woher kommt ihr?","Petra spricht mit zwei Personen. Sie sind Freunde, also sagt sie ihr. Ihr seid, ihr kommt: Die Endung bei ihr ist t."],
+    ["Ich arbeite an einer Schule hier in der Nähe.","Ich arbeite: Der Stamm ist arbeit. Er endet auf t. Bei ich ist das kein Problem, die Endung ist einfach e."],
+    ["Habt ihr Kinder?","Das ist das Verb haben mit ihr. Ihr habt."],
+    ["Er spielt gern Fußball.","Er spielt: Bei er, sie und es ist die Endung immer t."]
   ]
 },
 {
-  id:"g-a1-vokalwechsel", n:2, level:"A1", kind:"grammar", title:"Du sprichst, er fährt: Verben mit Vokalwechsel", en:"Verbs with a vowel change", topic:"Grammar · Verbs",
+  id:"g-a1-vokalwechsel",
+  n:2,
+  level:"A1",
+  kind:"grammar",
+  title:"Du sprichst, er fährt: Verben mit Vokalwechsel",
+  en:"Verbs with a vowel change",
+  topic:"Grammar · Verbs",
   intro:[
-    "Hello again! Some very common German verbs change their vowel with du and er, sie, es. Ich spreche, but du sprichst. Ich fahre, but du fährst.",
-    "Today you'll train your ear for these changes. There are three main patterns: e to i, e to ie, and a to ä."
+    "Hallo! Ich bin Frau Weber. Heute lernen wir eine wichtige Besonderheit im Präsens: Verben mit Vokalwechsel. Das heißt, der Vokal im Verb ändert sich.",
+    "Zum Beispiel: ich spreche, aber du sprichst. Ich fahre, aber du fährst. Hören Sie einfach zu. Am Ende gibt es ein kleines Quiz."
   ],
   vocab:[
-    ["sprechen: du sprichst, er spricht","to speak","Sprichst du Deutsch?"],
-    ["essen: du isst, er isst","to eat","Er isst kein Fleisch."],
-    ["nehmen: du nimmst, er nimmt","to take","Was nimmst du?"],
-    ["lesen: du liest, sie liest","to read","Sie liest jeden Abend."],
-    ["sehen: du siehst, er sieht","to see","Siehst du den Bus?"],
-    ["fahren: du fährst, er fährt","to drive, to go by vehicle","Er fährt mit dem Rad."],
-    ["schlafen: du schläfst, sie schläft","to sleep","Das Baby schläft."],
-    ["laufen: du läufst, er läuft","to run, to walk","Sie läuft jeden Morgen."]
+    ["sprechen: du sprichst, er spricht","Ein Verb mit e und i. Man redet.","Sprichst du Deutsch?"],
+    ["essen: du isst, er isst","Man isst Essen, zum Beispiel Brot. Aus e wird i.","Er isst kein Fleisch."],
+    ["nehmen: du nimmst, er nimmt","Man nimmt etwas in die Hand, oder man bestellt etwas. Aus e wird i.","Was nimmst du?"],
+    ["lesen: du liest, sie liest","Man liest ein Buch oder eine Zeitung. Aus e wird i e.","Sie liest jeden Abend."],
+    ["sehen: du siehst, er sieht","Man sieht mit den Augen. Aus e wird i e.","Siehst du den Bus?"],
+    ["fahren: du fährst, er fährt","Man fährt mit dem Auto, mit dem Bus oder mit dem Fahrrad. Aus a wird ä.","Er fährt mit dem Rad."],
+    ["schlafen: du schläfst, sie schläft","Man schläft im Bett, in der Nacht. Aus a wird ä.","Das Baby schläft."],
+    ["laufen: du läufst, er läuft","Man läuft, das heißt, man geht zu Fuß oder schnell. Aus au wird äu.","Sie läuft jeden Morgen."]
   ],
-  scene:"Listen. Two flatmates, Julia and Can, talk at breakfast about their day. Listen to the vowels in the verbs.",
-  speakers:{A:"Julia",B:"Can"},
+  scene:"Jetzt hören Sie ein Gespräch am Morgen in einer Wohngemeinschaft. Julia und Can frühstücken in der Küche. Achten Sie auf die Verben mit du und er.",
+  speakers:{"A":"Julia","B":"Can"},
   dialogue:[
     ["A","Morgen, Can! Was isst du da?","Morning, Can! What are you eating there?"],
     ["B","Müsli. Ich esse jeden Morgen Müsli. Und du? Isst du nichts?","Muesli. I eat muesli every morning. And you? Aren't you eating anything?"],
@@ -110,73 +102,58 @@ const GRAMMAR_A1 = [
     ["B","Ja, Max schläft immer bis zehn. Er sieht nie den Morgen!","Yes, Max always sleeps till ten. He never sees the morning!"]
   ],
   points:[
-    {title:"Only du and er, sie, es",
-     say:["The vowel change only happens with du and with er, sie, es. With ich, wir, ihr and sie plural, the verb is regular: ich spreche, wir sprechen, ihr sprecht.",
-          "So listen especially when someone talks to you, or about one person."],
-     ex:[["ich spreche, du sprichst, er spricht, wir sprechen","I speak, you speak, he speaks, we speak"],["ich fahre, du fährst, sie fährt, ihr fahrt","I go, you go, she goes, you all go"]]},
-    {title:"Three patterns",
-     say:["E becomes i: sprechen, du sprichst; essen, du isst; nehmen, du nimmst; helfen, du hilfst; geben, du gibst.",
-          "E becomes i e: lesen, du liest; sehen, du siehst.",
-          "A becomes ä: fahren, du fährst; schlafen, du schläfst; tragen, du trägst. And au becomes äu: laufen, du läufst."],
-     ex:[["Er hilft mir.","He helps me."],["Sie sieht fern.","She's watching TV."],["Du trägst eine schöne Jacke.","You're wearing a nice jacket."]]},
-    {title:"Wissen and werden",
-     say:["Two more irregular verbs you'll hear a lot: wissen, to know: ich weiß, du weißt, er weiß. And werden, to become: du wirst, er wird."],
-     ex:[["Weißt du das?","Do you know that?"],["Ich weiß es nicht.","I don't know."],["Es wird kalt.","It's getting cold."]]}
-  ],
-  decideIntro:"Listen and decide: who is it about: I, or he or she? The vowel tells you. Decide in the pause.",
-  decide:[
-    ["Fahre nach Berlin.","I: fahre, with a. Ich fahre nach Berlin."],
-    ["Fährt nach Berlin.","He or she: fährt, with ä."],
-    ["Spricht gut Englisch.","He or she: spricht."],
-    ["Spreche gut Englisch.","I: spreche."],
-    ["Liest viel.","He or she: liest."],
-    ["Nimmt den Bus.","He or she: nimmt."]
-  ],
-  produceIntro:"Your turn. Say it in German.",
-  produce:[
-    ["Do you speak German? (du)","Sprichst du Deutsch?"],
-    ["He's eating an apple.","Er isst einen Apfel."],
-    ["She's driving to Munich.","Sie fährt nach München."],
-    ["What are you having? (du)","Was nimmst du?"],
-    ["The baby is sleeping.","Das Baby schläft."]
-  ],
-  repeat:[
-    ["Was isst du?","What are you eating?"],
-    ["Fährst du mit dem Bus?","Are you taking the bus?"],
-    ["Er spricht sehr schnell.","He speaks very fast."],
-    ["Liest du auf Deutsch?","Are you reading in German?"],
-    ["Max schläft noch.","Max is still sleeping."]
+    {"title":"Worum geht es?","say":["Im letzten Kurs haben Sie gelernt: Verb gleich Stamm plus Endung. Das stimmt für die meisten Verben.","Aber bei einigen wichtigen Verben ändert sich im Präsens auch der Vokal im Stamm. Ein Vokal ist a, e, i, o oder u. Man sagt dazu Vokalwechsel.","Diese Verben sind sehr häufig: essen, sprechen, lesen, sehen, fahren, schlafen. Sie hören sie jeden Tag. Darum lohnt es sich, die Regel gut zu verstehen."],"ex":[["ich spreche, du sprichst","I speak, you speak"],["ich fahre, du fährst","I drive, you drive"]]},
+    {"title":"Nur bei du und er, sie, es","say":["Die gute Nachricht: Der Vokal ändert sich nur bei zwei Personen. Bei du und bei er, sie, es.","Bei ich, wir, ihr und sie bleibt alles normal. Hören Sie: ich spreche, du sprichst, er spricht. Und dann wieder normal: wir sprechen, ihr sprecht, sie sprechen.","Die Endungen bleiben übrigens gleich: e, s t, t, e n, t, e n. Nur der Vokal ist anders.","Warum gibt es das? Das ist eine sehr alte Regel der deutschen Sprache, viele hundert Jahre alt. Auch im Englischen gibt es ähnliche alte Formen."],"ex":[["ich spreche, du sprichst, er spricht, wir sprechen","I speak, you speak, he speaks, we speak"],["ich fahre, du fährst, sie fährt, ihr fahrt","I drive, you drive, she drives, you drive"]]},
+    {"title":"Muster eins: aus e wird i","say":["Das erste Muster: Ein kurzes e wird zu einem kurzen i.","Sprechen: du sprichst, er spricht. Helfen: du hilfst, er hilft. Geben: du gibst, er gibt. Nehmen: du nimmst, er nimmt. Essen: du isst, er isst.","Bei nehmen ändert sich noch mehr: Aus h wird m m. Du nimmst. Das müssen Sie einfach lernen."],"ex":[["Er hilft mir.","He helps me."],["Was nimmst du?","What are you having?"],["Sie isst gern Obst.","She likes eating fruit."]]},
+    {"title":"Muster zwei: aus e wird ie","say":["Das zweite Muster: Ein langes e wird zu einem langen i. Man schreibt i e.","Lesen: du liest, er liest. Sehen: du siehst, er sieht. Auch fernsehen: Sie sieht fern."],"ex":[["Liest du gern?","Do you like reading?"],["Sie sieht fern.","She's watching TV."],["Er sieht den Bus nicht.","He doesn't see the bus."]]},
+    {"title":"Muster drei: aus a wird ä","say":["Das dritte Muster: Aus a wird ä, und aus a u wird ä u.","Fahren: du fährst, er fährt. Schlafen: du schläfst, er schläft. Tragen: du trägst, sie trägt. Laufen: du läufst, er läuft.","Hören Sie genau hin. Der Unterschied zwischen a und ä ist klein, aber wichtig. Er fahrt ist falsch. Richtig ist: Er fährt."],"ex":[["Du trägst eine schöne Jacke.","You're wearing a nice jacket."],["Er schläft noch.","He's still asleep."],["Fährst du mit dem Bus?","Are you going by bus?"]]},
+    {"title":"Wie erkenne ich diese Verben?","say":["Sie können es leider nicht am Infinitiv sehen. Sprechen hat einen Vokalwechsel, aber gehen nicht. Fahren hat einen, aber machen nicht.","Ein guter Tipp: In vielen Wörterbüchern steht die er-Form dabei: sprechen, er spricht. Lernen Sie diese Verben immer mit der er-Form zusammen.","Noch ein Tipp: Die Form mit du und die Form mit er haben immer den gleichen Vokal. Wenn Sie er spricht kennen, kennen Sie auch du sprichst."],"ex":[["sprechen, er spricht","speak, he speaks"],["schlafen, er schläft","sleep, he sleeps"]]},
+    {"title":"Zwei Spezialfälle: wissen und werden","say":["Zwei Verben sind noch spezieller. Wissen: ich weiß, du weißt, er weiß, wir wissen, ihr wisst, sie wissen. Bei ich und er gibt es keine Endung, wie bei den Modalverben.","Werden: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden. Werden bedeutet: Etwas ändert sich. Es wird kalt. Er wird Arzt.","Beide Verben sind sehr häufig. Hören Sie sie noch einmal."],"ex":[["Weißt du das?","Do you know that?"],["Ich weiß es nicht.","I don't know."],["Es wird kalt.","It's getting cold."]]}
   ],
   outro:[
-    "Very good! Vowel changes happen only with du and er, sie, es: e to i, e to ie, a to ä.",
-    "Say out loud what your friend or partner does every day: Er fährt, sie liest, er isst … Then take the quiz."
+    "Prima! Viele Verben ändern den Vokal, aber nur bei du und bei er, sie, es. Aus e wird i, aus e wird i e, aus a wird ä. Und wissen und werden sind besonders.",
+    "Jetzt testen Sie Ihr Wissen im Quiz."
   ],
   quiz:[
-    {q:"Complete: Du ___ Deutsch. (sprechen)",o:["sprechst","sprichst","sprecht"],a:1,why:"e → i: du sprichst."},
-    {q:"Complete: Er ___ nach Hause. (fahren)",o:["fahrt","fährt","fähre"],a:1,why:"a → ä: er fährt."},
-    {q:"Complete: Wir ___ ein Buch. (lesen)",o:["liest","lesen","liesen"],a:1,why:"No change with wir: wir lesen."},
-    {q:"How does Julia get to uni?",o:["By bus","She walks","By bike"],a:1,why:"Ich laufe. Es ist nicht weit."},
-    {q:"Who is still sleeping?",o:["Can","Julia","Max"],a:2,why:"Max schläft immer bis zehn."},
-    {say:"Say in German: Do you speak German? (du)",de:"Sprichst du Deutsch?"}
+    {"q":"Complete: Du ___ Deutsch. (sprechen)","o":["sprechst","sprichst","sprecht"],"a":1,"why":"e → i: du sprichst."},
+    {"q":"Complete: Er ___ nach Hause. (fahren)","o":["fahrt","fährt","fähre"],"a":1,"why":"a → ä: er fährt."},
+    {"q":"Complete: Wir ___ ein Buch. (lesen)","o":["liest","lesen","liesen"],"a":1,"why":"No change with wir: wir lesen."},
+    {"q":"How does Julia get to uni?","o":["By bus","She walks","By bike"],"a":1,"why":"Ich laufe. Es ist nicht weit."},
+    {"q":"Who is still sleeping?","o":["Can","Julia","Max"],"a":2,"why":"Max schläft immer bis zehn."},
+    {"say":"Say in German: Do you speak German? (du)","de":"Sprichst du Deutsch?"}
+  ],
+  notes:[
+    ["Was isst du da?","Essen mit du: du isst. Aus e wird i."],
+    ["Ich esse jeden Morgen Müsli.","Mit ich gibt es keinen Wechsel: ich esse."],
+    ["Fährst du mit dem Bus?","Fahren mit du: du fährst. Aus a wird ä."],
+    ["Liest du auf Deutsch?","Lesen mit du: du liest. Aus e wird i e."],
+    ["Mein Lehrer spricht nur Deutsch im Kurs.","Sprechen mit er: er spricht. Aus e wird i."],
+    ["Schläft er noch?","Schlafen mit er: er schläft. Aus a wird ä."]
   ]
 },
 {
-  id:"g-a1-satzbau", n:3, level:"A1", kind:"grammar", title:"Wer? Wo? Kommst du? Satzbau und Fragen", en:"Word order and questions", topic:"Grammar · Sentence structure",
+  id:"g-a1-satzbau",
+  n:3,
+  level:"A1",
+  kind:"grammar",
+  title:"Wer? Wo? Kommst du? Satzbau und Fragen",
+  en:"Word order and questions",
+  topic:"Grammar · Sentence structure",
   intro:[
-    "Hello! Today we learn how German sentences are built, and how to ask questions. Two rules cover most of it.",
-    "In a statement, the verb is always in position two. In a yes or no question, the verb comes first. And we'll learn the useful little word doch."
+    "Hallo! Ich bin Frau Weber. Heute geht es um den Satzbau. Wo steht das Verb im deutschen Satz? Und wie macht man Fragen?",
+    "Das ist eine der wichtigsten Regeln im Deutschen. Hören Sie gut zu."
   ],
   vocab:[
-    ["wer?","who?","Wer ist das?"],
-    ["was?","what?","Was machst du?"],
-    ["wo? woher? wohin?","where? where from? where to?","Wohin fährst du?"],
-    ["wann?","when?","Wann kommt der Zug?"],
-    ["wie?","how?","Wie geht es dir?"],
-    ["warum?","why?","Warum lernst du Deutsch?"],
-    ["ja, nein, doch","yes, no, yes (to a negative question)","Kommst du nicht? Doch!"]
+    ["wer?","Fragewort für Personen.","Wer ist das?"],
+    ["was?","Fragewort für Dinge.","Was machst du?"],
+    ["wo? woher? wohin?","Fragewörter für Orte: Wo bin ich? Woher komme ich? Wohin gehe ich?","Wohin fährst du?"],
+    ["wann?","Fragewort für die Zeit.","Wann kommt der Zug?"],
+    ["wie?","Fragewort für die Art und Weise.","Wie geht es dir?"],
+    ["warum?","Fragewort für den Grund.","Warum lernst du Deutsch?"],
+    ["ja, nein, doch","Antworten. Doch ist die positive Antwort auf eine negative Frage.","Kommst du nicht? Doch!"]
   ],
-  scene:"Listen. Oliver meets his old school friend Sara at a train station. Listen to the questions and where the verb is.",
-  speakers:{A:"Oliver",B:"Sara"},
+  scene:"Jetzt hören Sie ein Gespräch am Bahnhof. Sara und Oliver treffen sich zufällig. Achten Sie auf die Position des Verbs und auf die Fragen.",
+  speakers:{"A":"Oliver","B":"Sara"},
   dialogue:[
     ["A","Sara? Bist du das?","Sara? Is that you?"],
     ["B","Oliver! Was machst du denn hier?","Oliver! What are you doing here?"],
@@ -191,72 +168,57 @@ const GRAMMAR_A1 = [
     ["A","Ja, gern!","Yes, gladly!"]
   ],
   points:[
-    {title:"The verb in position two",
-     say:["In a statement, the conjugated verb is always the second element. It doesn't matter what comes first. Ich fahre heute nach Leipzig. Heute fahre ich nach Leipzig. Nach Leipzig fahre ich heute.",
-          "When something other than the subject comes first, the subject moves behind the verb: Heute fahre ich."],
-     ex:[["Ich fahre heute nach Leipzig.","I'm going to Leipzig today."],["Heute fahre ich nach Leipzig.","Today I'm going to Leipzig."],["Um zehn Uhr fährt der Zug.","The train leaves at ten."]]},
-    {title:"W-questions and yes/no questions",
-     say:["A question with a question word: the W-word first, then the verb. Wohin fährst du? Wann kommt der Zug?",
-          "A yes or no question: the verb comes first. Fährst du nach Leipzig? Wohnt deine Schwester dort? Your voice goes up at the end."],
-     ex:[["Wo wohnst du?","Where do you live?"],["Wohnst du in Leipzig?","Do you live in Leipzig?"],["Warum lernst du Deutsch?","Why are you learning German?"]]},
-    {title:"Ja, nein and doch",
-     say:["To answer yes to a negative question, Germans say doch, not ja. Kennst du Leipzig nicht? Doch! means: yes, I do know it. Answering ja here would sound confusing."],
-     ex:[["Kommst du nicht mit? Doch, ich komme mit.","Aren't you coming? Yes, I am."],["Hast du keine Zeit? Doch, ich habe Zeit.","Don't you have time? Yes, I do."],["Kommst du mit? Ja!","Are you coming? Yes!"]]}
-  ],
-  decideIntro:"Listen and decide: is it a statement, a W-question, or a yes or no question? Decide in the pause.",
-  decide:[
-    ["Fährst du heute nach Berlin?","Yes or no question: the verb is first."],
-    ["Heute fährst du nach Berlin.","Statement: the verb is second."],
-    ["Wann fährst du nach Berlin?","W-question: wann."],
-    ["Wohnt sie in Leipzig?","Yes or no question."],
-    ["In Leipzig wohnt sie.","Statement."],
-    ["Wer wohnt in Leipzig?","W-question: wer."]
-  ],
-  produceIntro:"Your turn. Say it in German.",
-  produce:[
-    ["Where are you going? (du)","Wohin fährst du?"],
-    ["Does your sister live in Leipzig?","Wohnt deine Schwester in Leipzig?"],
-    ["Today I'm going to Leipzig. Start with heute.","Heute fahre ich nach Leipzig."],
-    ["Don't you know Leipzig? — Yes, I do!","Kennst du Leipzig nicht? Doch!"],
-    ["Why are you learning German? (du)","Warum lernst du Deutsch?"]
-  ],
-  repeat:[
-    ["Was machst du denn hier?","What are you doing here?"],
-    ["Wohin fährst du?","Where are you going?"],
-    ["Wann fährt dein Zug?","When does your train leave?"],
-    ["Heute fahre ich zu meiner Schwester.","Today I'm going to my sister's."],
-    ["Doch, ich kenne Leipzig gut!","Yes I do, I know Leipzig well!"]
+    {"title":"Warum ist die Wortstellung so wichtig?","say":["Im Deutschen ist die Position des Verbs sehr wichtig. Sie ist sogar wichtiger als im Englischen.","Es gibt drei Grundmuster: den normalen Satz, die W-Frage und die Ja-Nein-Frage. In jedem Muster hat das Verb eine feste Position.","Wenn Sie diese drei Muster kennen, verstehen Sie viel besser, was Sie hören. Und Ihre Sätze klingen sofort deutscher."],"ex":[["Ich wohne in Berlin.","I live in Berlin."],["Wo wohnst du?","Where do you live?"],["Wohnst du in Berlin?","Do you live in Berlin?"]]},
+    {"title":"Der normale Satz: das Verb auf Position zwei","say":["In einem normalen Satz steht das Verb immer auf Position zwei. Position heißt nicht Wort Nummer zwei, sondern Satzteil Nummer zwei.","Ich fahre heute nach Leipzig. Ich ist Position eins, fahre ist Position zwei.","Ein Satzteil kann auch mehrere Wörter haben. Meine Schwester wohnt in Leipzig. Meine Schwester ist ein Satzteil, Position eins. Das Verb wohnt ist Position zwei."],"ex":[["Ich fahre heute nach Leipzig.","I'm going to Leipzig today."],["Meine Schwester wohnt in Leipzig.","My sister lives in Leipzig."]]},
+    {"title":"Was steht auf Position eins?","say":["Auf Position eins steht oft das Subjekt, also die Person. Aber nicht immer. Man kann auch mit einer Zeit oder einem Ort beginnen.","Heute fahre ich nach Leipzig. Um zehn Uhr fährt der Zug. In Leipzig wohnt meine Schwester.","Was passiert dann? Das Verb bleibt auf Position zwei. Das Subjekt geht nach hinten, direkt hinter das Verb.","Warum macht man das? Man beginnt mit der Information, die man betonen möchte, oder mit der Information, die schon bekannt ist. Das Verb ist wie ein fester Punkt in der Mitte. Alles andere kann sich bewegen."],"ex":[["Heute fahre ich nach Leipzig.","Today I'm going to Leipzig."],["Um zehn Uhr fährt der Zug.","The train leaves at ten."],["Am Wochenende arbeite ich nicht.","I don't work at the weekend."]]},
+    {"title":"Die W-Frage","say":["Die W-Frage beginnt mit einem Fragewort. Fast alle Fragewörter beginnen mit w: wer, was, wo, woher, wohin, wann, wie, warum. Darum heißen sie W-Fragen.","Nach dem Fragewort kommt sofort das Verb. Das Fragewort ist Position eins, das Verb ist Position zwei, genau wie im normalen Satz.","Wo wohnst du? Wann fährt der Zug? Warum lernst du Deutsch?","Bei einer W-Frage geht die Stimme am Ende normalerweise nach unten."],"ex":[["Wo wohnst du?","Where do you live?"],["Wann fährt der Zug?","When does the train leave?"],["Warum lernst du Deutsch?","Why are you learning German?"]]},
+    {"title":"Die Ja-Nein-Frage","say":["Die zweite Frage hat kein Fragewort. Die Antwort ist ja oder nein. Darum heißt sie Ja-Nein-Frage.","Hier steht das Verb ganz am Anfang, auf Position eins. Dann kommt das Subjekt. Wohnst du in Leipzig? Kommst du mit? Hast du Zeit?","Bei dieser Frage geht die Stimme am Ende nach oben. In manchen Sprachen braucht man für eine Frage ein extra Hilfswort. Im Deutschen nicht. Man stellt einfach das Verb nach vorne."],"ex":[["Wohnst du in Leipzig?","Do you live in Leipzig?"],["Kommst du mit?","Are you coming along?"],["Hast du Zeit?","Do you have time?"]]},
+    {"title":"Ja, nein und doch","say":["Auf eine Ja-Nein-Frage antwortet man mit ja oder mit nein. Aber das Deutsche hat noch ein drittes Wort: doch.","Doch benutzt man nur nach einer negativen Frage, also einer Frage mit nicht oder kein. Und nur, wenn die Antwort positiv ist.","Kommst du nicht mit? Doch, ich komme mit! Hast du keine Zeit? Doch, ich habe Zeit.","Ja passt hier nicht. Ja würde die negative Frage bestätigen, und das ist verwirrend. Doch ist klar: Das Gegenteil ist richtig."],"ex":[["Kommst du nicht mit? Doch, ich komme mit.","Aren't you coming? Yes, I am."],["Hast du keine Zeit? Doch, ich habe Zeit.","Don't you have time? Yes, I do."],["Kommst du mit? Ja!","Are you coming? Yes!"]]},
+    {"title":"Typische Fehler","say":["Der häufigste Fehler ist: Heute ich fahre nach Leipzig. So sagt man es im Englischen. Im Deutschen muss das Verb direkt nach heute kommen: Heute fahre ich nach Leipzig.","Ein zweiter Fehler: Wo du wohnst? Auch hier muss das Verb direkt nach dem Fragewort kommen: Wo wohnst du?","Denken Sie immer daran: Das Verb ist der Chef im Satz. Es hat seinen festen Platz."],"ex":[["Heute fahre ich nach Leipzig.","Today I'm going to Leipzig."],["Wo wohnst du?","Where do you live?"]]}
   ],
   outro:[
-    "Super! Statement: verb second. W-question: W-word, then verb. Yes or no question: verb first. And doch to say yes to a negative question.",
-    "Ask me five questions out loud, with wer, was, wo, wann and warum. Then take the quiz."
+    "Sehr gut! Das Verb steht im Satz auf Position zwei. In W-Fragen kommt zuerst das Fragewort, dann das Verb. In Ja-Nein-Fragen steht das Verb am Anfang. Und doch ist die positive Antwort auf eine negative Frage.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"Which word order is correct?",o:["Heute ich fahre nach Berlin.","Heute fahre ich nach Berlin.","Heute fahre nach Berlin ich."],a:1,why:"Verb in position two, then the subject."},
-    {q:"Which is a yes/no question?",o:["Wo wohnst du?","Wohnst du hier?","Du wohnst hier."],a:1,why:"Verb first."},
-    {q:"'Hast du keine Zeit?' You do have time. You answer:",o:["Ja.","Nein.","Doch."],a:2,why:"Doch = yes to a negative question."},
-    {q:"Where does Sara work?",o:["In Berlin","In Leipzig","At the station"],a:1,why:"Ich kenne Leipzig gut! Ich arbeite dort."},
-    {q:"Complete: ___ fährt der Zug? — Um zehn Uhr.",o:["Wo","Wann","Wer"],a:1,why:"Time: wann."},
-    {say:"Say in German: Where are you going? (du)",de:"Wohin fährst du?"}
+    {"q":"Which word order is correct?","o":["Heute ich fahre nach Berlin.","Heute fahre ich nach Berlin.","Heute fahre nach Berlin ich."],"a":1,"why":"Verb in position two, then the subject."},
+    {"q":"Which is a yes/no question?","o":["Wo wohnst du?","Wohnst du hier?","Du wohnst hier."],"a":1,"why":"Verb first."},
+    {"q":"'Hast du keine Zeit?' You do have time. You answer:","o":["Ja.","Nein.","Doch."],"a":2,"why":"Doch = yes to a negative question."},
+    {"q":"Where does Sara work?","o":["In Berlin","In Leipzig","At the station"],"a":1,"why":"Ich kenne Leipzig gut! Ich arbeite dort."},
+    {"q":"Complete: ___ fährt der Zug? — Um zehn Uhr.","o":["Wo","Wann","Wer"],"a":1,"why":"Time: wann."},
+    {"say":"Say in German: Where are you going? (du)","de":"Wohin fährst du?"}
+  ],
+  notes:[
+    ["Wohin fährst du?","Eine W-Frage: zuerst das Fragewort wohin, dann das Verb fährst auf Position zwei."],
+    ["Heute fahre ich zu meiner Schwester.","Der Satz beginnt mit heute. Das Verb fahre bleibt auf Position zwei, und ich kommt danach."],
+    ["Wohnt deine Schwester in Leipzig?","Eine Ja-Nein-Frage. Das Verb wohnt steht ganz am Anfang."],
+    ["Kennst du Leipzig nicht?","Eine negative Frage mit nicht."],
+    ["Doch, ich kenne Leipzig gut!","Die Antwort ist positiv. Deshalb sagt Sara doch, nicht ja."]
   ]
 },
 {
-  id:"g-a1-plural", n:5, level:"A1", kind:"grammar", title:"Ein Apfel, zwei Äpfel: der Plural", en:"Plural nouns", topic:"Grammar · Nouns",
+  id:"g-a1-plural",
+  n:5,
+  level:"A1",
+  kind:"grammar",
+  title:"Ein Apfel, zwei Äpfel: der Plural",
+  en:"Plural nouns",
+  topic:"Grammar · Nouns",
   intro:[
-    "Hello! Today: plurals. In English you mostly add s. German has several plural endings, and the article in the plural is always die.",
-    "There are patterns that help you guess, and we'll practise them by listening. As always: learn each new noun with its article and its plural."
+    "Hallo! Ich bin Frau Weber. Heute lernen wir den Plural. Ein Apfel, zwei Äpfel. Ein Kind, drei Kinder.",
+    "Der deutsche Plural hat verschiedene Formen. Ich zeige Ihnen die Muster und wie man sie leicht hört."
   ],
   vocab:[
-    ["der Apfel, die Äpfel","apple, apples (umlaut)","Ich kaufe drei Äpfel."],
-    ["die Tomate, die Tomaten","tomato, tomatoes (-n)","Die Tomaten sind rot."],
-    ["das Ei, die Eier","egg, eggs (-er)","Wir brauchen sechs Eier."],
-    ["der Tisch, die Tische","table, tables (-e)","Die Tische sind neu."],
-    ["das Auto, die Autos","car, cars (-s)","Hier stehen viele Autos."],
-    ["der Lehrer, die Lehrer","teacher, teachers (no ending)","Die Lehrer sind nett."],
-    ["die Frau, die Frauen","woman, women (-en)","Zwei Frauen warten."]
+    ["der Apfel, die Äpfel","Ein Obst. Im Plural mit Umlaut und ohne Endung.","Ich kaufe drei Äpfel."],
+    ["die Tomate, die Tomaten","Ein rotes Gemüse. Im Plural mit n.","Die Tomaten sind rot."],
+    ["das Ei, die Eier","Hühner legen Eier. Im Plural mit e r.","Wir brauchen sechs Eier."],
+    ["der Tisch, die Tische","Ein Möbelstück. Im Plural mit e.","Die Tische sind neu."],
+    ["das Auto, die Autos","Man fährt damit. Im Plural mit s.","Hier stehen viele Autos."],
+    ["der Lehrer, die Lehrer","Eine Person, die unterrichtet. Im Plural ohne Endung.","Die Lehrer sind nett."],
+    ["die Frau, die Frauen","Eine erwachsene Person. Im Plural mit e n.","Zwei Frauen warten."]
   ],
-  scene:"Listen. Max and his dad are at the market with a shopping list. Listen for the plural forms.",
-  speakers:{A:"Papa",B:"Max"},
+  scene:"Jetzt hören Sie ein Gespräch im Supermarkt. Ein Vater und sein Sohn Max kaufen ein. Sie haben eine Einkaufsliste. Achten Sie auf die Pluralformen.",
+  speakers:{"A":"Papa","B":"Max"},
   dialogue:[
     ["A","So, Max. Was steht auf der Liste?","So, Max. What's on the list?"],
     ["B","Sechs Eier, ein Kilo Tomaten, vier Äpfel und zwei Brote.","Six eggs, a kilo of tomatoes, four apples and two loaves of bread."],
@@ -272,71 +234,56 @@ const GRAMMAR_A1 = [
     ["B","Lieber zwei Brezeln!","I'd rather have two pretzels!"]
   ],
   points:[
-    {title:"The plural article is always die",
-     say:["Whatever the gender in the singular, in the plural the article is die: der Apfel, die Äpfel. das Ei, die Eier. die Frau, die Frauen. And there's no plural of ein: Ich kaufe Äpfel."],
-     ex:[["der Tisch, die Tische","the table, the tables"],["das Kind, die Kinder","the child, the children"],["eine Banane, Bananen","a banana, bananas"]]},
-    {title:"Five patterns",
-     say:["Most feminine nouns add n or e n: die Tomate, die Tomaten; die Frau, die Frauen. Many masculine nouns add e, often with an umlaut: der Tisch, die Tische; der Stuhl, die Stühle.",
-          "Many short neuter nouns add e r, with an umlaut if possible: das Kind, die Kinder; das Haus, die Häuser. Nouns ending in e r, e l or e n often add nothing: der Lehrer, die Lehrer; der Apfel, die Äpfel, only an umlaut. And foreign words add s: das Auto, die Autos; das Handy, die Handys."],
-     ex:[["die Blume, die Blumen","flower, flowers"],["der Stuhl, die Stühle","chair, chairs"],["das Haus, die Häuser","house, houses"],["das Foto, die Fotos","photo, photos"]]},
-    {title:"Hearing the plural",
-     say:["When you listen, three things tell you it's a plural: the article die with a noun you know is masculine or neuter, a plural verb like sind instead of ist, and the ending or umlaut. Der Apfel ist klein. Die Äpfel sind klein."],
-     ex:[["Der Apfel ist rot. Die Äpfel sind rot.","The apple is red. The apples are red."],["Das Kind spielt. Die Kinder spielen.","The child plays. The children play."]]}
-  ],
-  decideIntro:"Listen and decide: one thing, or more than one? Decide in the pause.",
-  decide:[
-    ["Die Äpfel sind grün.","More than one: Äpfel, sind."],
-    ["Der Apfel ist grün.","One: der Apfel, ist."],
-    ["Die Kinder spielen im Garten.","More than one: Kinder."],
-    ["Das Kind spielt im Garten.","One: das Kind."],
-    ["Der Lehrer ist nett.","One: der Lehrer, ist."],
-    ["Die Lehrer sind nett.","More than one: the noun is the same, but die and sind tell you."]
-  ],
-  produceIntro:"Your turn. Say the plural.",
-  produce:[
-    ["One apple. Four … ","Vier Äpfel."],
-    ["One egg. Six …","Sechs Eier."],
-    ["One tomato. Three …","Drei Tomaten."],
-    ["One child. Two …","Zwei Kinder."],
-    ["One car. Many …","Viele Autos."]
-  ],
-  repeat:[
-    ["Sechs Eier und vier Äpfel.","Six eggs and four apples."],
-    ["Die Tomaten sind neben den Kartoffeln.","The tomatoes are next to the potatoes."],
-    ["Mama möchte Blumen.","Mum wants flowers."],
-    ["Die Kinder spielen.","The children are playing."],
-    ["Zwei Brezeln, bitte!","Two pretzels, please!"]
+    {"title":"Wofür braucht man den Plural?","say":["Der Plural zeigt: Es gibt mehr als eins. Ein Apfel, zwei Äpfel. Ein Kind, drei Kinder.","In manchen Sprachen ist der Plural ganz einfach, zum Beispiel immer mit s am Ende. Im Deutschen gibt es mehrere Formen. Das klingt zuerst schwer. Aber es gibt klare Muster, und es gibt Signale, die Ihnen beim Hören helfen."],"ex":[["ein Apfel, zwei Äpfel","one apple, two apples"],["ein Kind, drei Kinder","one child, three children"]]},
+    {"title":"Der Artikel: immer die","say":["Die erste und wichtigste Regel: Im Plural ist der bestimmte Artikel immer die. Der Tisch, die Tische. Das Kind, die Kinder. Die Banane, die Bananen.","Und mit ein? Ein hat keinen Plural. Man sagt einfach das Nomen: eine Banane, Bananen. Ein Apfel, Äpfel. Das Negativ ist keine: keine Äpfel."],"ex":[["der Tisch, die Tische","the table, the tables"],["das Kind, die Kinder","the child, the children"],["eine Banane, Bananen","a banana, bananas"]]},
+    {"title":"Muster für feminine Nomen: n oder en","say":["Die meisten femininen Nomen bekommen im Plural n oder e n. Die Blume, die Blumen. Die Tomate, die Tomaten. Die Frau, die Frauen. Die Wohnung, die Wohnungen.","Das ist eine sehr zuverlässige Regel. Wenn Sie ein feminines Nomen hören, ist der Plural fast immer mit n."],"ex":[["die Blume, die Blumen","the flower, the flowers"],["die Frau, die Frauen","the woman, the women"],["die Zeitung, die Zeitungen","the newspaper, the newspapers"]]},
+    {"title":"Muster für maskuline und neutrale Nomen","say":["Maskuline Nomen bekommen oft ein e, manchmal mit Umlaut. Der Tisch, die Tische. Der Stuhl, die Stühle. Der Zug, die Züge.","Kurze neutrale Nomen bekommen oft e r, oft mit Umlaut. Das Kind, die Kinder. Das Haus, die Häuser. Das Buch, die Bücher.","Nomen auf e r, e l und e n bekommen meistens keine Endung. Manchmal kommt ein Umlaut. Der Lehrer, die Lehrer. Der Apfel, die Äpfel. Der Garten, die Gärten.","Hier hören Sie den Plural nur am Artikel oder am Umlaut."],"ex":[["der Stuhl, die Stühle","the chair, the chairs"],["das Haus, die Häuser","the house, the houses"],["der Lehrer, die Lehrer","the teacher, the teachers"]]},
+    {"title":"Das Muster mit s","say":["Das fünfte Muster ist s. Es kommt bei Wörtern aus anderen Sprachen und bei Wörtern, die auf a, i, o oder u enden.","Das Auto, die Autos. Das Foto, die Fotos. Das Handy, die Handys. Das Kino, die Kinos.","Warum gibt es so viele Muster? Die deutschen Wörter kommen aus verschiedenen Zeiten und Sprachen. Die alten Wörter haben alte Muster, und neue Wörter haben oft s."],"ex":[["das Auto, die Autos","the car, the cars"],["das Foto, die Fotos","the photo, the photos"]]},
+    {"title":"Wie hört man den Plural?","say":["Beim Hören helfen Ihnen drei Signale. Erstens der Artikel die. Zweitens die Endung oder der Umlaut. Und drittens das Verb.","Hören Sie: Der Apfel ist rot. Die Äpfel sind rot. Ist wird zu sind. Das Kind spielt. Die Kinder spielen. Spielt wird zu spielen.","Auch wenn ein Nomen keine Endung hat, wie der Lehrer und die Lehrer, zeigt das Verb sofort: Das ist Plural. Der Lehrer kommt. Die Lehrer kommen."],"ex":[["Der Apfel ist rot. Die Äpfel sind rot.","The apple is red. The apples are red."],["Das Kind spielt. Die Kinder spielen.","The child plays. The children play."]]},
+    {"title":"Typische Fehler und ein Lerntipp","say":["Viele Lernende hängen einfach ein s an: die Tischs. Das ist falsch. Das s ist nur für bestimmte Wörter.","Der beste Weg: Lernen Sie jedes Nomen mit drei Informationen. Artikel, Singular und Plural. Der Tisch, die Tische. Das Kind, die Kinder. So haben Sie alles zusammen."],"ex":[["der Tisch, die Tische","the table, the tables"]]}
   ],
   outro:[
-    "Well done! The plural article is always die, and the most common endings are e, e n, e r, s or nothing, often with an umlaut.",
-    "Make a shopping list out loud with at least six plural words. Then take the quiz."
+    "Super! Im Plural ist der Artikel immer die. Es gibt fünf Muster: e n, e, e r, keine Endung und s. Lernen Sie den Plural immer mit dem Wort. Und hören Sie auf das Verb: ist oder sind.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"What is the plural article?",o:["der","die","das"],a:1,why:"Always die."},
-    {q:"Plural of 'das Kind'?",o:["die Kinds","die Kinder","die Kinde"],a:1,why:"Short neuter nouns often take -er."},
-    {q:"Plural of 'die Blume'?",o:["die Blumen","die Blümer","die Blumes"],a:0,why:"Feminine nouns ending in -e add -n."},
-    {q:"What does Max's mum want?",o:["Bananas","Flowers","Potatoes"],a:1,why:"Mama möchte Blumen!"},
-    {q:"'Die Lehrer sind nett.' How many teachers?",o:["One","More than one"],a:1,why:"die + sind = plural."},
-    {say:"Say in German: Six eggs and four apples.",de:"Sechs Eier und vier Äpfel."}
+    {"q":"What is the plural article?","o":["der","die","das"],"a":1,"why":"Always die."},
+    {"q":"Plural of 'das Kind'?","o":["die Kinds","die Kinder","die Kinde"],"a":1,"why":"Short neuter nouns often take -er."},
+    {"q":"Plural of 'die Blume'?","o":["die Blumen","die Blümer","die Blumes"],"a":0,"why":"Feminine nouns ending in -e add -n."},
+    {"q":"What does Max's mum want?","o":["Bananas","Flowers","Potatoes"],"a":1,"why":"Mama möchte Blumen!"},
+    {"q":"'Die Lehrer sind nett.' How many teachers?","o":["One","More than one"],"a":1,"why":"die + sind = plural."},
+    {"say":"Say in German: Six eggs and four apples.","de":"Sechs Eier und vier Äpfel."}
+  ],
+  notes:[
+    ["Sechs Eier, ein Kilo Tomaten, vier Äpfel und zwei Brote.","Vier Pluralformen in einem Satz: Eier mit e r, Tomaten mit n, Äpfel mit Umlaut, und Brote mit e."],
+    ["Die Äpfel hier sind klein.","Die Äpfel sind: Artikel die, Verb sind. Das zeigt den Plural."],
+    ["Die Tomaten sind beim Gemüse, neben den Kartoffeln.","Tomaten und Kartoffeln: beide mit e n oder n."],
+    ["Drei Rosen und zwei Sonnenblumen.","Die Rose, die Rosen. Die Sonnenblume, die Sonnenblumen. Feminine Nomen haben oft n im Plural."]
   ]
 },
 {
-  id:"g-a1-possessiv", n:7, level:"A1", kind:"grammar", title:"Mein, dein, sein, ihr: Possessivartikel", en:"Possessive articles", topic:"Grammar · Articles",
+  id:"g-a1-possessiv",
+  n:7,
+  level:"A1",
+  kind:"grammar",
+  title:"Mein, dein, sein, ihr: Possessivartikel",
+  en:"Possessive articles",
+  topic:"Grammar · Articles",
   intro:[
-    "Hello! Today: possessive articles, the words for my, your, his, her, our and their.",
-    "They work just like ein and kein: mein Bruder, meine Schwester, mein Kind, and in the accusative meinen Bruder. Let's talk about family."
+    "Hallo! Ich bin Frau Weber. Heute lernen wir die Possessivartikel: mein, dein, sein, ihr, unser, euer und Ihr.",
+    "Damit sagen wir, wem etwas gehört. Mein Bruder, deine Mutter, unser Haus. Hören Sie gut zu."
   ],
   vocab:[
-    ["mein, dein","my, your","Das ist mein Bruder. Ist das dein Hund?"],
-    ["sein","his, its","Sein Name ist Paul."],
-    ["ihr","her, their","Ihr Mann ist Koch."],
-    ["unser, euer","our, your (plural)","Unser Haus ist alt."],
-    ["Ihr","your (polite)","Wie ist Ihr Name?"],
-    ["meine Schwester","my sister (feminine: -e)","Meine Schwester wohnt in Wien."],
-    ["meinen Vater","my father (accusative)","Ich besuche meinen Vater."]
+    ["mein, dein","Mein gehört zu ich, dein gehört zu du.","Das ist mein Bruder. Ist das dein Hund?"],
+    ["sein","Sein gehört zu er und es.","Sein Name ist Paul."],
+    ["ihr","Ihr gehört zu sie, eine Frau, und zu sie im Plural.","Ihr Mann ist Koch."],
+    ["unser, euer","Unser gehört zu wir, euer gehört zu ihr.","Unser Haus ist alt."],
+    ["Ihr","Mit großem I: höflich, für Sie.","Wie ist Ihr Name?"],
+    ["meine Schwester","Schwester ist feminin, deshalb meine.","Meine Schwester wohnt in Wien."],
+    ["meinen Vater","Im Akkusativ: meinen, weil Vater maskulin ist.","Ich besuche meinen Vater."]
   ],
-  scene:"Listen. Elif shows her colleague Jan photos from a family wedding. Listen for mein, dein, sein and ihr.",
-  speakers:{A:"Jan",B:"Elif"},
+  scene:"Jetzt hören Sie ein Gespräch über Familienfotos. Elif zeigt ihrem Kollegen Jan Fotos von einer Hochzeit. Achten Sie auf mein, sein, ihr und unser.",
+  speakers:{"A":"Jan","B":"Elif"},
   dialogue:[
     ["A","Schöne Fotos! Wer ist das?","Nice photos! Who's that?"],
     ["B","Das ist meine Schwester Derya. Es war ihre Hochzeit.","That's my sister Derya. It was her wedding."],
@@ -351,71 +298,55 @@ const GRAMMAR_A1 = [
     ["A","Meine Eltern wohnen in Kiel. Ich besuche meinen Vater und meine Mutter jeden Sommer.","My parents live in Kiel. I visit my father and my mother every summer."]
   ],
   points:[
-    {title:"Who owns it?",
-     say:["Mein, my; dein, your; sein, his; ihr, her; unser, our; euer, your for several people; ihr, their; and polite Ihr with a capital I.",
-          "Careful with ihr: it can mean her or their. The context tells you. Ihre Hochzeit, her wedding. Ihre Namen, their names."],
-     ex:[["Das ist sein Auto.","That's his car."],["Das ist ihr Auto.","That's her car, or their car."],["Ist das Ihr Koffer?","Is that your suitcase? (polite)"]]},
-    {title:"The ending depends on the noun",
-     say:["The ending works like ein: der and das words have no ending: mein Bruder, mein Kind. Die words and plurals add e: meine Schwester, meine Eltern.",
-          "In the accusative, der words add e n: Ich besuche meinen Vater. Ich liebe meinen Hund."],
-     ex:[["mein Bruder, meine Schwester, mein Kind, meine Eltern","my brother, sister, child, parents"],["Ich besuche meinen Bruder.","I visit my brother."],["Kennst du unseren Lehrer?","Do you know our teacher?"]]},
-    {title:"Euer loses an e",
-     say:["One small detail: euer becomes eure with an ending. Euer Haus, but eure Wohnung, euren Garten."],
-     ex:[["Wo ist eure Wohnung?","Where's your flat? (you all)"],["Ist das euer Hund?","Is that your dog? (you all)"]]}
-  ],
-  decideIntro:"Listen and decide: does it belong to a man or to a woman? Decide in the pause.",
-  decide:[
-    ["Sie liebt ihren Hund.","A woman: ihr, her dog."],
-    ["Er liebt seinen Hund.","A man: sein, his dog."],
-    ["Paul und seine Frau kommen.","A man: Paul and his wife."],
-    ["Anna und ihr Mann kommen.","A woman: Anna and her husband."],
-    ["Er besucht seine Mutter.","A man: his mother."],
-    ["Sie ruft ihren Bruder an.","A woman: her brother."]
-  ],
-  produceIntro:"Your turn. Say it in German.",
-  produce:[
-    ["This is my sister.","Das ist meine Schwester."],
-    ["Is that your dog? (du)","Ist das dein Hund?"],
-    ["His family is from Bavaria.","Seine Familie kommt aus Bayern."],
-    ["I'm visiting my father.","Ich besuche meinen Vater."],
-    ["What's your name? (polite)","Wie ist Ihr Name?"]
-  ],
-  repeat:[
-    ["Das ist meine Schwester.","This is my sister."],
-    ["Das ist ihr Mann.","That's her husband."],
-    ["Seine Familie kommt aus Bayern.","His family is from Bavaria."],
-    ["Wo wohnt deine Familie?","Where does your family live?"],
-    ["Ich besuche meinen Vater.","I visit my father."]
+    {"title":"Wofür braucht man Possessivartikel?","say":["Possessivartikel zeigen, wem etwas gehört, oder zu wem jemand gehört. Mein Bruder, dein Auto, unser Haus.","Sie stehen vor dem Nomen, genau wie ein Artikel. Darum heißen sie Possessivartikel. Sie ersetzen den Artikel. Man sagt nicht der mein Bruder, sondern nur: mein Bruder."],"ex":[["Das ist mein Bruder.","That's my brother."],["Ist das dein Auto?","Is that your car?"]]},
+    {"title":"Für jede Person ein Wort","say":["Jede Person hat ihren Possessivartikel. Ich, mein. Du, dein. Er, sein. Sie, ihr. Es, sein. Wir, unser. Ihr, euer. Sie im Plural, ihr. Und höflich Sie, Ihr mit großem I.","Lernen Sie die Paare zusammen: ich, mein. Du, dein. Wir, unser.","Das höfliche Ihr mit großem I benutzt man mit fremden Personen: Ist das Ihr Koffer? Wie ist Ihr Name?"],"ex":[["ich: mein, du: dein","I: my, you: your"],["wir: unser, ihr: euer","we: our, you: your"],["Ist das Ihr Koffer?","Is that your suitcase? (polite)"]]},
+    {"title":"Sein oder ihr?","say":["Bei der dritten Person müssen Sie gut aufpassen. Der Possessivartikel zeigt den Besitzer. Ist der Besitzer ein Mann, sagt man sein. Ist der Besitzer eine Frau, sagt man ihr.","Das Auto von Thomas: sein Auto. Das Auto von Anna: ihr Auto. Das Wort Auto ändert sich nicht. Nur der Besitzer entscheidet.","Und ihr gilt auch für mehrere Besitzer: Die Kinder spielen mit ihrem Hund. Das ist der Hund von den Kindern."],"ex":[["Das ist sein Auto.","That's his car."],["Das ist ihr Auto.","That's her car."],["Das ist ihr Haus.","That's their house."]]},
+    {"title":"Die Endung kommt vom Nomen","say":["Jetzt der zweite Teil: die Endung. Die Endung kommt nicht vom Besitzer, sondern vom Nomen, das folgt. Der Possessivartikel hat die gleichen Endungen wie ein und kein.","Mein Bruder, wie ein Bruder. Meine Schwester, wie eine Schwester. Mein Kind, wie ein Kind. Im Plural: meine Eltern, wie keine Eltern.","Ein Beispiel mit zwei Informationen: seine Schwester. Sein zeigt: Der Besitzer ist ein Mann. Die Endung e zeigt: Schwester ist feminin. Ein Wort, zwei Informationen. Sehr effizient!"],"ex":[["mein Bruder, meine Schwester, mein Kind, meine Eltern","my brother, my sister, my child, my parents"],["seine Schwester","his sister"],["ihr Bruder","her brother"]]},
+    {"title":"Im Akkusativ","say":["Wie bei ein ändert sich im Akkusativ nur das Maskulinum. Mein wird zu meinen, dein zu deinen, unser zu unseren.","Ich besuche meinen Bruder. Kennst du unseren Lehrer? Aber: Ich besuche meine Schwester. Ich besuche meine Eltern."],"ex":[["Ich besuche meinen Bruder.","I'm visiting my brother."],["Kennst du unseren Lehrer?","Do you know our teacher?"]]},
+    {"title":"Euer und typische Fehler","say":["Ein kleines Detail: Euer verliert ein e, wenn eine Endung kommt. Man sagt nicht euere, sondern eure. Ist das euer Hund? Aber: Wo ist eure Wohnung?","Ein häufiger Fehler: Lernende sagen seine Frau, wenn eine Frau über ihre Mutter spricht. Richtig ist: Anna besucht ihre Mutter. Fragen Sie immer zuerst: Wer ist der Besitzer?"],"ex":[["Ist das euer Hund?","Is that your dog?"],["Wo ist eure Wohnung?","Where's your flat?"],["Anna besucht ihre Mutter.","Anna is visiting her mother."]]}
   ],
   outro:[
-    "Wonderful! Possessive articles work like ein: mein Bruder, meine Schwester, meinen Bruder. Sein for his, ihr for her and their.",
-    "Describe your family out loud: Mein Vater heißt … Meine Mutter … Then take the quiz."
+    "Prima! Der Possessivartikel zeigt den Besitzer: mein, dein, sein, ihr, unser, euer, Ihr. Die Endung kommt vom Nomen danach, wie bei ein und eine. Und im Akkusativ: meinen.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"Complete: Das ist ___ Schwester. (my)",o:["mein","meine","meinen"],a:1,why:"Schwester is feminine: meine."},
-    {q:"Complete: Ich besuche ___ Bruder. (my)",o:["mein","meine","meinen"],a:2,why:"Accusative masculine: meinen."},
-    {q:"'Anna und ___ Mann' (her)",o:["sein","ihr","dein"],a:1,why:"Her: ihr."},
-    {q:"Who is Thomas?",o:["Elif's brother","Derya's husband","Jan's father"],a:1,why:"Das ist ihr Mann Thomas."},
-    {q:"Where do Jan's parents live?",o:["Bavaria","Kiel","Vienna"],a:1,why:"Meine Eltern wohnen in Kiel."},
-    {say:"Say in German: I'm visiting my father.",de:"Ich besuche meinen Vater."}
+    {"q":"Complete: Das ist ___ Schwester. (my)","o":["mein","meine","meinen"],"a":1,"why":"Schwester is feminine: meine."},
+    {"q":"Complete: Ich besuche ___ Bruder. (my)","o":["mein","meine","meinen"],"a":2,"why":"Accusative masculine: meinen."},
+    {"q":"'Anna und ___ Mann' (her)","o":["sein","ihr","dein"],"a":1,"why":"Her: ihr."},
+    {"q":"Who is Thomas?","o":["Elif's brother","Derya's husband","Jan's father"],"a":1,"why":"Das ist ihr Mann Thomas."},
+    {"q":"Where do Jan's parents live?","o":["Bavaria","Kiel","Vienna"],"a":1,"why":"Meine Eltern wohnen in Kiel."},
+    {"say":"Say in German: I'm visiting my father.","de":"Ich besuche meinen Vater."}
+  ],
+  notes:[
+    ["Das ist meine Schwester Derya. Es war ihre Hochzeit.","Meine Schwester: Die Schwester gehört zu mir. Ihre Hochzeit: Die Hochzeit gehört zu Derya, einer Frau, also ihr."],
+    ["Ist das ihr Mann?","Der Mann von Derya: ihr Mann."],
+    ["Seine Familie kommt aus Bayern.","Die Familie von Thomas, einem Mann: seine. Familie ist feminin, deshalb die Endung e."],
+    ["Das sind unsere Neffen.","Unsere: von wir, mit der Endung e für den Plural."],
+    ["Ich besuche meinen Vater und meine Mutter jeden Sommer.","Akkusativ: meinen Vater, maskulin. Meine Mutter bleibt gleich."]
   ]
 },
 {
-  id:"g-a1-gern", n:8, level:"A1", kind:"grammar", title:"Gern, lieber, am liebsten: mögen und möchten", en:"Likes and wishes: gern, mögen, möchten", topic:"Grammar · Verbs",
+  id:"g-a1-gern",
+  n:8,
+  level:"A1",
+  kind:"grammar",
+  title:"Gern, lieber, am liebsten: mögen und möchten",
+  en:"Likes and wishes: gern, mögen, möchten",
+  topic:"Grammar · Verbs",
   intro:[
-    "Hello! Today you'll learn to say what you like and what you want. Three tools: gern after a verb, the verb mögen, and möchten, would like.",
-    "Listen to the difference: Ich trinke gern Kaffee means I like drinking coffee. Ich möchte einen Kaffee means I'd like a coffee now."
+    "Hallo! Ich bin Frau Weber. Heute sprechen wir über Vorlieben: was wir gern machen, was wir mögen und was wir möchten.",
+    "Dafür gibt es im Deutschen drei Möglichkeiten: gern, mögen und möchten. Ich erkläre Ihnen den Unterschied."
   ],
   vocab:[
-    ["gern","with pleasure: I like doing it","Ich koche gern."],
-    ["nicht gern","I don't like doing it","Ich putze nicht gern."],
-    ["lieber","rather, prefer","Ich trinke lieber Tee."],
-    ["am liebsten","most of all","Am liebsten esse ich Pizza."],
-    ["mögen: ich mag, du magst","to like (a thing or person)","Ich mag Katzen."],
-    ["möchten: ich möchte","would like (now)","Ich möchte ein Wasser."]
+    ["gern","Es macht mir Spaß.","Ich koche gern."],
+    ["nicht gern","Es macht mir keinen Spaß.","Ich putze nicht gern."],
+    ["lieber","Ich finde etwas besser als etwas anderes.","Ich trinke lieber Tee."],
+    ["am liebsten","Das ist die Nummer eins für mich.","Am liebsten esse ich Pizza."],
+    ["mögen: ich mag, du magst","Mögen ist ein Verb für Dinge und Personen, die man gut findet.","Ich mag Katzen."],
+    ["möchten: ich möchte","Möchten ist ein höflicher Wunsch, jetzt.","Ich möchte ein Wasser."]
   ],
-  scene:"Listen. Two new colleagues, Lena and Ahmed, have lunch together and get to know each other.",
-  speakers:{A:"Lena",B:"Ahmed"},
+  scene:"Jetzt hören Sie ein Gespräch in einem Café. Zwei neue Kollegen, Lena und Ahmed, essen zusammen zu Mittag und sprechen über Essen und Freizeit. Achten Sie auf gern, mögen und möchten.",
+  speakers:{"A":"Lena","B":"Ahmed"},
   dialogue:[
     ["A","Was möchtest du essen, Ahmed?","What would you like to eat, Ahmed?"],
     ["B","Ich möchte die Suppe. Ich esse gern Suppe. Und du?","I'd like the soup. I like eating soup. And you?"],
@@ -431,72 +362,57 @@ const GRAMMAR_A1 = [
     ["B","Nein danke, ich trinke lieber einen Tee.","No thanks, I'd rather have a tea."]
   ],
   points:[
-    {title:"Gern with a verb",
-     say:["To say you like doing something, use the verb plus gern: Ich lese gern. Ich koche gern. To say you don't like it: nicht gern. To compare: lieber, rather. The best: am liebsten.",
-          "Am liebsten usually starts the sentence, so the verb follows: Am liebsten reise ich."],
-     ex:[["Ich schwimme gern.","I like swimming."],["Ich trinke lieber Tee.","I prefer tea."],["Am liebsten esse ich Pizza.","Most of all I like eating pizza."]]},
-    {title:"Mögen with a noun",
-     say:["Mögen is for liking things, food or people: Ich mag Katzen. Magst du Italien? It's irregular: ich mag, du magst, er mag, wir mögen."],
-     ex:[["Ich mag Pasta.","I like pasta."],["Magst du Jazz?","Do you like jazz?"],["Sie mag ihren Chef nicht.","She doesn't like her boss."]]},
-    {title:"Möchten: a wish now",
-     say:["Möchten is a polite wish, for now or soon: Ich möchte einen Kaffee. Möchtest du noch einen Kaffee? With another verb, that verb goes to the end: Ich möchte nach Portugal reisen."],
-     ex:[["Ich möchte die Suppe.","I'd like the soup."],["Was möchtest du essen?","What would you like to eat?"],["Wir möchten nach Portugal fahren.","We'd like to go to Portugal."]]}
-  ],
-  decideIntro:"Listen and decide: is it something the person generally likes, or something they want right now? Decide in the pause.",
-  decide:[
-    ["Ich trinke gern Kaffee.","Generally likes: gern."],
-    ["Ich möchte einen Kaffee.","Wants now: möchte."],
-    ["Sie mag Hunde.","Generally likes: mag."],
-    ["Möchtest du ein Wasser?","A wish now: möchtest."],
-    ["Er schwimmt gern.","Generally likes."],
-    ["Wir möchten bezahlen.","Wants now."]
-  ],
-  produceIntro:"Your turn. Say it in German.",
-  produce:[
-    ["I like cooking.","Ich koche gern."],
-    ["I prefer tea.","Ich trinke lieber Tee."],
-    ["Do you like cats? (du)","Magst du Katzen?"],
-    ["I'd like a water, please.","Ich möchte ein Wasser, bitte."],
-    ["Most of all I like travelling.","Am liebsten reise ich."]
-  ],
-  repeat:[
-    ["Ich lese gern.","I like reading."],
-    ["Ich esse lieber Salat.","I prefer salad."],
-    ["Am liebsten reise ich.","Most of all I like travelling."],
-    ["Magst du Italien?","Do you like Italy?"],
-    ["Möchtest du noch einen Kaffee?","Would you like another coffee?"]
+    {"title":"Drei Wege für Vorlieben","say":["Wenn wir sagen, was wir gut finden, haben wir im Deutschen drei Möglichkeiten: gern, mögen und möchten. Sie sehen ähnlich aus, aber sie funktionieren ganz unterschiedlich.","Gern ist ein Adverb. Mögen und möchten sind Verben. Heute lernen Sie, wann man was benutzt."],"ex":[["Ich schwimme gern.","I like swimming."],["Ich mag Pasta.","I like pasta."],["Ich möchte einen Tee.","I'd like a tea."]]},
+    {"title":"Gern mit einem Verb","say":["Gern ist kein Verb. Es ist ein kleines Wort, das man nach dem Verb sagt. Es bedeutet: Das macht mir Spaß.","Ich schwimme gern. Ich koche gern. Ich lese gern Krimis.","Das Negativ ist nicht gern. Ich putze nicht gern. Ich stehe nicht gern früh auf.","Merken Sie sich: Gern beschreibt eine Aktivität. Darum steht immer ein Verb dabei. Schwimmen ist das Verb, und gern kommt einfach dazu."],"ex":[["Ich koche gern.","I like cooking."],["Ich putze nicht gern.","I don't like cleaning."],["Liest du gern?","Do you like reading?"]]},
+    {"title":"Gern, lieber, am liebsten","say":["Gern hat auch eine Steigerung, wie gut, besser, am besten. Gern, lieber, am liebsten.","Lieber benutzt man für einen Vergleich: Ich trinke gern Kaffee, aber ich trinke lieber Tee. Tee ist besser für mich.","Am liebsten ist die Nummer eins: Am liebsten trinke ich Wasser.","Oft steht am liebsten am Satzanfang. Dann kommt direkt das Verb, auf Position zwei: Am liebsten reise ich."],"ex":[["Ich trinke lieber Tee.","I prefer tea."],["Am liebsten esse ich Pizza.","I like pizza best."]]},
+    {"title":"Mögen mit einem Nomen","say":["Mögen ist ein Verb. Man benutzt es vor allem mit einem Nomen: mit Essen, Musik, Orten oder Personen. Ich mag Pasta. Magst du Jazz? Sie mag ihren Chef nicht.","Die Formen sind unregelmäßig: ich mag, du magst, er mag, wir mögen, ihr mögt, sie mögen. Ich und er sind gleich, ohne Endung.","Kurz gesagt: Aktivität, gern. Ding oder Person, mögen."],"ex":[["Ich mag Pasta.","I like pasta."],["Magst du Jazz?","Do you like jazz?"],["Sie mag ihren Chef nicht.","She doesn't like her boss."]]},
+    {"title":"Möchten: ein Wunsch jetzt","say":["Möchten drückt einen Wunsch aus, für jetzt oder für die Zukunft. Es ist höflich, und Sie hören es überall: im Café, im Restaurant, im Geschäft.","Ich möchte die Suppe. Was möchtest du essen? Wir möchten nach Portugal fahren.","Die Formen: ich möchte, du möchtest, er möchte, wir möchten, ihr möchtet, sie möchten.","Möchten funktioniert wie ein Modalverb. Wenn ein zweites Verb kommt, steht es am Ende: Wir möchten nach Portugal fahren."],"ex":[["Ich möchte die Suppe.","I'd like the soup."],["Was möchtest du essen?","What would you like to eat?"],["Wir möchten nach Portugal fahren.","We'd like to go to Portugal."]]},
+    {"title":"Mögen oder möchten? Ein wichtiger Unterschied","say":["Mögen ist allgemein. Es ist immer so. Ich mag Kaffee heißt: Ich finde Kaffee generell gut.","Möchten ist konkret. Es ist ein Wunsch jetzt. Ich möchte einen Kaffee heißt: Bitte geben Sie mir jetzt einen Kaffee.","Im Café sagt man also nie: Ich mag einen Kaffee. Das klingt sehr seltsam. Man sagt: Ich möchte einen Kaffee, bitte."],"ex":[["Ich mag Kaffee.","I like coffee (in general)."],["Ich möchte einen Kaffee, bitte.","I'd like a coffee, please."]]}
   ],
   outro:[
-    "Toll! Gern, lieber, am liebsten with a verb; mögen with a noun; möchten for a wish now.",
-    "Tell me out loud three things you like doing, one you don't like doing, and what you'd like to eat right now. Then take the quiz."
+    "Sehr gut! Gern, lieber und am liebsten gehen mit einem Verb. Mögen geht mit Dingen und Personen. Und möchten ist ein höflicher Wunsch, jetzt.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"'I like reading' is…",o:["Ich mag lesen gern.","Ich lese gern.","Ich möchte lesen."],a:1,why:"Verb + gern."},
-    {q:"Complete: ___ du Katzen? (mögen)",o:["Magst","Möchtest","Mögst"],a:0,why:"du magst."},
-    {q:"What does Lena like most of all?",o:["Swimming","Travelling","Cooking"],a:1,why:"Am liebsten reise ich."},
-    {q:"What doesn't Ahmed like doing?",o:["Cooking","Cleaning and getting up early","Reading"],a:1,why:"Ich putze nicht gern. Und ich stehe nicht gern früh auf!"},
-    {q:"You're in a café. You say:",o:["Ich mag einen Kaffee.","Ich möchte einen Kaffee.","Ich trinke gern einen Kaffee."],a:1,why:"A wish now: möchte."},
-    {say:"Say in German: I prefer tea.",de:"Ich trinke lieber Tee."}
+    {"q":"'I like reading' is…","o":["Ich mag lesen gern.","Ich lese gern.","Ich möchte lesen."],"a":1,"why":"Verb + gern."},
+    {"q":"Complete: ___ du Katzen? (mögen)","o":["Magst","Möchtest","Mögst"],"a":0,"why":"du magst."},
+    {"q":"What does Lena like most of all?","o":["Swimming","Travelling","Cooking"],"a":1,"why":"Am liebsten reise ich."},
+    {"q":"What doesn't Ahmed like doing?","o":["Cooking","Cleaning and getting up early","Reading"],"a":1,"why":"Ich putze nicht gern. Und ich stehe nicht gern früh auf!"},
+    {"q":"You're in a café. You say:","o":["Ich mag einen Kaffee.","Ich möchte einen Kaffee.","Ich trinke gern einen Kaffee."],"a":1,"why":"A wish now: möchte."},
+    {"say":"Say in German: I prefer tea.","de":"Ich trinke lieber Tee."}
+  ],
+  notes:[
+    ["Ich möchte die Suppe.","Ein Wunsch, jetzt, im Café. Deshalb möchte."],
+    ["Ich mag Suppe nicht so. Ich esse lieber Salat.","Mag mit einem Nomen: Suppe. Und lieber mit dem Verb essen."],
+    ["Aber am liebsten reise ich.","Am liebsten: die Nummer eins. Reisen ist die Lieblingsaktivität."],
+    ["Ich putze nicht gern.","Nicht gern: Putzen macht keinen Spaß."],
+    ["Möchtest du noch einen Kaffee?","Eine höfliche Frage nach einem Wunsch, jetzt."]
   ]
 },
 {
-  id:"g-a1-trennbar", n:10, level:"A1", kind:"grammar", title:"Ich stehe um sieben auf: trennbare Verben", en:"Separable verbs", topic:"Grammar · Verbs",
+  id:"g-a1-trennbar",
+  n:10,
+  level:"A1",
+  kind:"grammar",
+  title:"Ich stehe um sieben auf: trennbare Verben",
+  en:"Separable verbs",
+  topic:"Grammar · Verbs",
   intro:[
-    "Hello! Today we meet a German speciality: separable verbs. Aufstehen, to get up. Einkaufen, to go shopping. Anrufen, to call.",
-    "In a sentence, the prefix splits off and goes to the end: Ich stehe um sieben auf. You have to listen to the end of the sentence to understand the verb!"
+    "Hallo! Ich bin Frau Weber. Heute lernen wir die trennbaren Verben. Das sind Verben wie aufstehen, einkaufen und anrufen.",
+    "Im Satz teilen sie sich in zwei Teile. Das klingt kompliziert, aber es ist sehr logisch. Hören Sie zu."
   ],
   vocab:[
-    ["aufstehen","to get up","Ich stehe um sieben Uhr auf."],
-    ["einkaufen","to go shopping","Wir kaufen am Samstag ein."],
-    ["anrufen","to call (on the phone)","Ich rufe dich morgen an."],
-    ["fernsehen","to watch TV","Am Abend sehe ich fern."],
-    ["anfangen","to begin","Der Kurs fängt um neun an."],
-    ["mitkommen","to come along","Kommst du mit?"],
-    ["aufräumen","to tidy up","Ich räume mein Zimmer auf."],
-    ["einschlafen","to fall asleep","Ich schlafe schnell ein."]
+    ["aufstehen","Am Morgen aus dem Bett kommen.","Ich stehe um sieben Uhr auf."],
+    ["einkaufen","Im Supermarkt Essen und andere Dinge kaufen.","Wir kaufen am Samstag ein."],
+    ["anrufen","Mit dem Telefon mit einer Person sprechen.","Ich rufe dich morgen an."],
+    ["fernsehen","Den Fernseher anmachen und Filme oder Nachrichten sehen.","Am Abend sehe ich fern."],
+    ["anfangen","Beginnen, starten.","Der Kurs fängt um neun an."],
+    ["mitkommen","Zusammen mit einer anderen Person gehen.","Kommst du mit?"],
+    ["aufräumen","Ordnung machen.","Ich räume mein Zimmer auf."],
+    ["einschlafen","Im Bett beginnen zu schlafen.","Ich schlafe schnell ein."]
   ],
-  scene:"Listen. Nina describes her typical Monday to her friend Paul. Listen for the little words at the end of the sentences.",
-  speakers:{A:"Paul",B:"Nina"},
+  scene:"Jetzt hören Sie ein Gespräch zwischen Nina und Paul. Nina erzählt von ihrem Montag. Achten Sie auf das Präfix am Ende des Satzes.",
+  speakers:{"A":"Paul","B":"Nina"},
   dialogue:[
     ["A","Nina, wie sieht dein Montag aus?","Nina, what does your Monday look like?"],
     ["B","Oh, Montag ist stressig. Ich stehe um sechs Uhr auf.","Oh, Monday is stressful. I get up at six."],
@@ -510,72 +426,56 @@ const GRAMMAR_A1 = [
     ["B","Am Montag? Nein, sorry. Aber am Freitag komme ich gern mit!","On Monday? No, sorry. But on Friday I'd love to come along!"]
   ],
   points:[
-    {title:"The prefix goes to the end",
-     say:["Separable verbs have a stressed prefix like auf, ein, an, mit, fern, zu or aus. In a normal sentence, the verb part is in position two and the prefix goes to the very end.",
-          "Aufstehen: Ich stehe auf. Ich stehe um sechs Uhr auf. Ich stehe jeden Montag um sechs Uhr auf."],
-     ex:[["Der Kurs fängt um acht an.","The course starts at eight."],["Ich rufe meine Mutter an.","I call my mother."],["Kommst du mit?","Are you coming along?"]]},
-    {title:"Listen for the stress",
-     say:["The prefix carries the stress: AUFstehen, EINkaufen, ANrufen. That helps you hear it at the end of the sentence.",
-          "Some prefixes never separate and are not stressed, like be, ver and er: bezahlen, verstehen. Ich bezahle. Ich verstehe."],
-     ex:[["Ich kaufe ein.","I go shopping."],["Ich bezahle.","I pay."],["Ich verstehe das nicht.","I don't understand that."]]},
-    {title:"With a modal verb, it stays together",
-     say:["With a modal verb, the separable verb goes to the end as one word: Ich muss früh aufstehen. Kannst du mich anrufen?"],
-     ex:[["Ich muss um sechs aufstehen.","I have to get up at six."],["Kannst du mich morgen anrufen?","Can you call me tomorrow?"],["Ich möchte mitkommen.","I'd like to come along."]]}
-  ],
-  decideIntro:"Listen to the end of each sentence and decide: what is the person doing? Decide in the pause.",
-  decide:[
-    ["Ich stehe um sieben auf.","Getting up: aufstehen."],
-    ["Ich rufe dich an.","Calling you: anrufen."],
-    ["Wir kaufen heute ein.","Going shopping: einkaufen."],
-    ["Er sieht jeden Abend fern.","Watching TV: fernsehen."],
-    ["Der Film fängt gleich an.","The film is starting: anfangen."],
-    ["Sie räumt ihr Zimmer auf.","Tidying her room: aufräumen."]
-  ],
-  produceIntro:"Your turn. Say it in German. Put the prefix at the end!",
-  produce:[
-    ["I get up at seven.","Ich stehe um sieben auf."],
-    ["I'll call you tomorrow.","Ich rufe dich morgen an."],
-    ["Are you coming along? (du)","Kommst du mit?"],
-    ["The course starts at nine.","Der Kurs fängt um neun an."],
-    ["I have to get up early.","Ich muss früh aufstehen."]
-  ],
-  repeat:[
-    ["Ich stehe um sechs Uhr auf.","I get up at six."],
-    ["Mein Kurs fängt um acht an.","My course starts at eight."],
-    ["Am Nachmittag rufe ich meine Mutter an.","In the afternoon I call my mother."],
-    ["Siehst du fern?","Do you watch TV?"],
-    ["Kommst du mit?","Are you coming along?"]
+    {"title":"Was sind trennbare Verben?","say":["Trennbare Verben sind Verben mit zwei Teilen: einem Präfix vorne und einem normalen Verb. Auf und stehen, aufstehen. Ein und kaufen, einkaufen. An und rufen, anrufen.","Das Präfix verändert die Bedeutung. Stehen bedeutet: nicht sitzen. Aufstehen bedeutet: am Morgen aus dem Bett kommen. Kaufen bedeutet: etwas bezahlen und bekommen. Einkaufen bedeutet: in die Geschäfte gehen und Essen und andere Dinge kaufen.","Im Deutschen gibt es sehr viele trennbare Verben. Sie sind typisch für die Alltagssprache. Darum ist diese Regel so wichtig."],"ex":[["stehen, aufstehen","stand, get up"],["kaufen, einkaufen","buy, go shopping"],["rufen, anrufen","call out, phone"]]},
+    {"title":"Das Präfix geht ans Ende","say":["Im Präsens trennt sich das Verb. Das Verb steht wie immer auf Position zwei. Das Präfix geht ganz ans Ende des Satzes.","Ich stehe um sechs Uhr auf. Der Kurs fängt um acht an. Ich rufe meine Mutter an.","Das ist wieder eine Satzklammer, wie bei den Modalverben. Und auch hier gilt: Das Wichtigste kommt am Ende. Ich rufe meine Mutter jeden Sonntag an. Erst am Ende hören Sie an und wissen: Es ist anrufen, nicht rufen."],"ex":[["Ich stehe um sechs Uhr auf.","I get up at six."],["Der Kurs fängt um acht an.","The course starts at eight."],["Ich rufe meine Mutter jeden Sonntag an.","I phone my mother every Sunday."]]},
+    {"title":"Auch in Fragen und im Imperativ","say":["In Fragen ist es genauso. Das Verb steht vorne oder auf Position zwei, das Präfix am Ende. Kommst du mit? Wann stehst du auf?","Auch im Imperativ trennt sich das Verb: Ruf mich an! Räum dein Zimmer auf!"],"ex":[["Kommst du mit?","Are you coming along?"],["Wann stehst du auf?","When do you get up?"],["Ruf mich an!","Call me!"]]},
+    {"title":"Wie erkenne ich ein trennbares Verb?","say":["Hören Sie auf die Betonung. Bei trennbaren Verben ist das Präfix betont: aufstehen, einkaufen, anrufen, mitkommen. Man betont immer den ersten Teil.","Typische trennbare Präfixe sind: an, auf, aus, ein, mit, vor, zu, weg, zurück und fern.","Es gibt auch Präfixe, die nie trennbar sind: be, ver, er, ent, ge, emp und zer. Sie sind nie betont. Bezahlen, verstehen, erklären. Ich bezahle. Ich verstehe das nicht. Hier bleibt das Verb immer zusammen."],"ex":[["Ich kaufe ein.","I'm going shopping."],["Ich bezahle.","I'm paying."],["Ich verstehe das nicht.","I don't understand that."]]},
+    {"title":"Mit Modalverben bleibt alles zusammen","say":["Mit einem Modalverb ist es anders. Dann steht das trennbare Verb als Infinitiv am Ende, und im Infinitiv ist es ein Wort.","Ich muss um sechs aufstehen. Kannst du mich morgen anrufen? Ich möchte mitkommen.","Logisch, oder? Das Modalverb ist auf Position zwei. Darum kann das trennbare Verb nicht dort stehen. Es bleibt zusammen am Ende."],"ex":[["Ich muss um sechs aufstehen.","I have to get up at six."],["Kannst du mich morgen anrufen?","Can you call me tomorrow?"],["Ich möchte mitkommen.","I'd like to come along."]]},
+    {"title":"Typische Fehler","say":["Ein häufiger Fehler: Ich aufstehe um sechs. Richtig ist: Ich stehe um sechs auf.","Ein zweiter Fehler: Das Präfix wird vergessen. Ich stehe um sechs. Das bedeutet etwas ganz anderes, nämlich: Ich stehe, nicht ich sitze. Das Präfix ist also sehr wichtig für die Bedeutung."],"ex":[["Ich stehe um sechs auf.","I get up at six."]]}
   ],
   outro:[
-    "Super! Separable verbs: verb in position two, prefix at the end. With a modal verb, they stay together at the end.",
-    "Describe your morning out loud with five separable verbs: Ich stehe … auf, ich … Then take the quiz."
+    "Super! Trennbare Verben haben ein betontes Präfix. Im Satz steht das Verb auf Position zwei und das Präfix am Ende. Mit einem Modalverb bleibt alles zusammen am Ende: Ich muss aufstehen.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"Which is correct?",o:["Ich aufstehe um sieben.","Ich stehe um sieben auf.","Ich stehe auf um sieben."],a:1,why:"The prefix goes to the end."},
-    {q:"Which is correct?",o:["Ich muss früh aufstehen.","Ich muss früh stehen auf.","Ich muss aufstehen früh."],a:0,why:"With a modal, the verb stays together at the end."},
-    {q:"When does Nina get up on Mondays?",o:["At six","At seven","At eight"],a:0,why:"Ich stehe um sechs Uhr auf."},
-    {q:"What does Nina do in the evening?",o:["She watches TV","She reads","She goes shopping"],a:1,why:"Ich sehe nicht fern. Ich lese."},
-    {q:"Which verb is NOT separable?",o:["anrufen","bezahlen","einkaufen"],a:1,why:"be- never separates."},
-    {say:"Say in German: I'll call you tomorrow.",de:"Ich rufe dich morgen an."}
+    {"q":"Which is correct?","o":["Ich aufstehe um sieben.","Ich stehe um sieben auf.","Ich stehe auf um sieben."],"a":1,"why":"The prefix goes to the end."},
+    {"q":"Which is correct?","o":["Ich muss früh aufstehen.","Ich muss früh stehen auf.","Ich muss aufstehen früh."],"a":0,"why":"With a modal, the verb stays together at the end."},
+    {"q":"When does Nina get up on Mondays?","o":["At six","At seven","At eight"],"a":0,"why":"Ich stehe um sechs Uhr auf."},
+    {"q":"What does Nina do in the evening?","o":["She watches TV","She reads","She goes shopping"],"a":1,"why":"Ich sehe nicht fern. Ich lese."},
+    {"q":"Which verb is NOT separable?","o":["anrufen","bezahlen","einkaufen"],"a":1,"why":"be- never separates."},
+    {"say":"Say in German: I'll call you tomorrow.","de":"Ich rufe dich morgen an."}
+  ],
+  notes:[
+    ["Ich stehe um sechs Uhr auf.","Aufstehen: stehe auf Position zwei, auf ganz am Ende."],
+    ["Mein Kurs fängt um acht an.","Anfangen: fängt, und an am Ende. Fangen hat auch einen Vokalwechsel: fängt."],
+    ["Vorher kaufe ich noch beim Bäcker ein.","Einkaufen: Der Satz beginnt mit vorher, das Verb bleibt auf Position zwei, und ein steht am Ende."],
+    ["Am Nachmittag rufe ich meine Mutter an.","Anrufen: rufe und an, mit meine Mutter in der Mitte."],
+    ["Kommst du mit?","Eine Frage: kommst am Anfang, mit am Ende."]
   ]
 },
 {
-  id:"g-a1-imperativ", n:11, level:"A1", kind:"grammar", title:"Komm! Kommt! Kommen Sie! Der Imperativ", en:"The imperative", topic:"Grammar · Verbs",
+  id:"g-a1-imperativ",
+  n:11,
+  level:"A1",
+  kind:"grammar",
+  title:"Komm! Kommt! Kommen Sie! Der Imperativ",
+  en:"The imperative",
+  topic:"Grammar · Verbs",
   intro:[
-    "Hello! Today: the imperative, the form for instructions, requests and tips. Komm! Hör zu! Nehmen Sie Platz!",
-    "German has three forms, for du, for ihr, and for Sie. And with bitte or mal, an instruction becomes a friendly request."
+    "Hallo! Ich bin Frau Weber. Heute lernen wir den Imperativ. Mit dem Imperativ sagen wir anderen Personen, was sie machen sollen.",
+    "Komm! Hör zu! Nehmen Sie bitte Platz! Man hört den Imperativ in der Küche, im Kurs, im Sport und auf der Straße."
   ],
   vocab:[
-    ["Komm!","Come! (du)","Komm bitte her!"],
-    ["Kommt!","Come! (ihr)","Kommt, wir gehen!"],
-    ["Kommen Sie!","Come! (Sie)","Kommen Sie bitte herein!"],
-    ["Hör zu!","Listen! (du)","Hör mal zu!"],
-    ["Sei leise!","Be quiet! (du)","Sei bitte leise!"],
-    ["Nimm! / Nehmen Sie!","Take!","Nehmen Sie Platz!"],
-    ["bitte, mal","please, just (softens)","Mach mal bitte das Fenster zu."]
+    ["Komm!","Imperativ für du.","Komm bitte her!"],
+    ["Kommt!","Imperativ für ihr.","Kommt, wir gehen!"],
+    ["Kommen Sie!","Imperativ für Sie. Sie bleibt im Satz.","Kommen Sie bitte herein!"],
+    ["Hör zu!","Zuhören, trennbar: Hör zu!","Hör mal zu!"],
+    ["Sei leise!","Sein ist besonders: Sei!","Sei bitte leise!"],
+    ["Nimm! oder Nehmen Sie!","Nehmen mit du und mit Sie.","Nehmen Sie Platz!"],
+    ["bitte, mal","Kleine Wörter für einen höflichen und freundlichen Ton.","Mach mal bitte das Fenster zu."]
   ],
-  scene:"Listen. In a cooking class, the chef, Herr Roth, gives instructions to the participants, and to his young assistant Tim.",
-  speakers:{A:"Herr Roth",B:"Tim"},
+  scene:"Jetzt hören Sie einen Kochkurs. Der Koch, Herr Roth, gibt den Teilnehmern Anweisungen. Tim ist sein Assistent. Achten Sie auf die Formen für du und für Sie.",
+  speakers:{"A":"Herr Roth","B":"Tim"},
   dialogue:[
     ["A","Guten Abend! Kommen Sie bitte herein und nehmen Sie eine Schürze.","Good evening! Please come in and take an apron."],
     ["A","Tim, gib bitte allen ein Messer.","Tim, please give everyone a knife."],
@@ -589,73 +489,57 @@ const GRAMMAR_A1 = [
     ["A","Und jetzt alle: Probieren Sie die Soße! Und sagen Sie mir: Fehlt Salz?","And now everyone: taste the sauce! And tell me: does it need salt?"]
   ],
   points:[
-    {title:"Du: verb stem, no du",
-     say:["For du, take the du form, remove s t and remove du: du kommst becomes Komm! Du machst becomes Mach! Du nimmst becomes Nimm! Du gibst becomes Gib!",
-          "Verbs with a, like fahren, lose the umlaut: du fährst, but Fahr! And separable verbs send the prefix to the end: Mach den Ofen an! Hör zu!"],
-     ex:[["Komm her!","Come here!"],["Gib mir bitte das Messer!","Please give me the knife!"],["Fahr langsam!","Drive slowly!"]]},
-    {title:"Ihr and Sie",
-     say:["For ihr, simply drop ihr: ihr kommt becomes Kommt! For Sie, the verb comes first and Sie stays: Kommen Sie! Nehmen Sie Platz!"],
-     ex:[["Kommt, wir gehen!","Come on, let's go!"],["Waschen Sie die Tomaten!","Wash the tomatoes!"],["Probieren Sie die Soße!","Taste the sauce!"]]},
-    {title:"Sein, and making it polite",
-     say:["Sein is irregular: Sei leise! Seid leise! Seien Sie vorsichtig!",
-          "Add bitte or mal to sound friendlier: Mach mal bitte das Fenster zu. Without them, an imperative can sound like an order."],
-     ex:[["Sei bitte pünktlich!","Please be on time!"],["Seien Sie vorsichtig!","Be careful!"],["Hilf mir mal bitte!","Give me a hand, please!"]]}
-  ],
-  decideIntro:"Listen and decide: is the speaker talking to one friend, to several friends, or politely to someone? Decide in the pause.",
-  decide:[
-    ["Komm bitte!","One friend: komm."],
-    ["Kommen Sie bitte!","Polite: kommen Sie."],
-    ["Kommt bitte!","Several friends: kommt."],
-    ["Nimm das Messer!","One friend: nimm."],
-    ["Seid leise!","Several: seid."],
-    ["Nehmen Sie Platz!","Polite: nehmen Sie."]
-  ],
-  produceIntro:"Your turn. Give the instruction in German.",
-  produce:[
-    ["Come here! (du)","Komm her!"],
-    ["Please come in! (Sie)","Kommen Sie bitte herein!"],
-    ["Listen! (du)","Hör zu!"],
-    ["Be careful! (Sie)","Seien Sie vorsichtig!"],
-    ["Turn on the oven, please! (du)","Mach bitte den Ofen an!"]
-  ],
-  repeat:[
-    ["Kommen Sie bitte herein!","Please come in!"],
-    ["Gib mir bitte das Messer!","Please give me the knife!"],
-    ["Hör mal zu!","Listen!"],
-    ["Seien Sie vorsichtig!","Be careful!"],
-    ["Vergiss das Brot nicht!","Don't forget the bread!"]
+    {"title":"Wofür braucht man den Imperativ?","say":["Mit dem Imperativ sagen wir einer anderen Person, was sie tun soll. Das kann eine Bitte sein, eine Anweisung, ein Rat oder eine Einladung.","Komm herein! Nimm noch ein Stück Kuchen! Fahr vorsichtig! Hören Sie bitte zu!","Im Deutschen gibt es drei Formen, weil es drei Formen der Anrede gibt: du, ihr und Sie."],"ex":[["Komm herein!","Come in!"],["Nimm noch ein Stück Kuchen!","Have another piece of cake!"],["Hören Sie bitte zu!","Please listen!"]]},
+    {"title":"Der Imperativ mit du","say":["Für du nimmt man die du-Form im Präsens und streicht du und die Endung s t. Du kommst, komm! Du gehst, geh! Du machst, mach!","Bei Verben mit Vokalwechsel von e zu i oder i e bleibt das i: Du gibst, gib! Du nimmst, nimm! Du hilfst, hilf! Du liest, lies!","Aber der Wechsel von a zu ä kommt nicht in den Imperativ: Du fährst, aber: Fahr! Du schläfst, aber: Schlaf gut!","Wenn der Stamm auf t oder d endet, hängt man oft ein e an: Arbeite! Warte!"],"ex":[["Komm her!","Come here!"],["Gib mir bitte das Messer!","Please give me the knife!"],["Fahr langsam!","Drive slowly!"]]},
+    {"title":"Der Imperativ mit ihr","say":["Für ihr ist es ganz einfach. Man nimmt die ihr-Form und streicht nur das Wort ihr. Ihr kommt, kommt! Ihr esst, esst! Ihr seid leise, seid leise!","Man spricht damit mit mehreren Freunden, mit Kindern oder mit der Familie."],"ex":[["Kommt, wir gehen!","Come on, let's go!"],["Esst langsam!","Eat slowly!"]]},
+    {"title":"Der Imperativ mit Sie","say":["Für Sie nimmt man die Sie-Form und stellt das Verb an den Anfang. Das Wort Sie bleibt im Satz, direkt nach dem Verb.","Sie kommen herein. Kommen Sie herein! Sie waschen die Tomaten. Waschen Sie die Tomaten!","Die Sie-Form klingt fast wie eine Frage. Der Unterschied liegt in der Melodie: Bei der Frage geht die Stimme nach oben, beim Imperativ nach unten."],"ex":[["Waschen Sie die Tomaten!","Wash the tomatoes!"],["Probieren Sie die Soße!","Taste the sauce!"],["Nehmen Sie bitte Platz!","Please take a seat!"]]},
+    {"title":"Trennbare Verben und das Verb sein","say":["Trennbare Verben trennt man auch im Imperativ. Das Präfix geht ans Ende: Mach den Ofen an! Hör zu! Ruf mich morgen an!","Sein hat besondere Formen: Sei leise! Seid leise! Seien Sie leise!"],"ex":[["Mach den Ofen an!","Turn the oven on!"],["Sei bitte pünktlich!","Please be on time!"],["Seien Sie vorsichtig!","Be careful!"]]},
+    {"title":"Höflich oder direkt?","say":["Ein Imperativ allein kann sehr direkt klingen, besonders für Menschen aus anderen Kulturen. Darum benutzen die Deutschen kleine Wörter, die den Ton freundlicher machen.","Bitte macht den Imperativ höflich: Gib mir bitte das Salz! Mal macht ihn locker und freundlich: Komm mal her! Hilf mir mal!","Auch doch hört man oft. Es macht eine Einladung freundlich: Komm doch mit!","Ganz wichtig ist auch der Ton der Stimme. Mit einem freundlichen Ton ist der Imperativ im Deutschen ganz normal und nicht unhöflich."],"ex":[["Hilf mir mal bitte!","Give me a hand, please!"],["Komm doch mit!","Why don't you come along!"]]}
   ],
   outro:[
-    "Very good! Du: Komm! Ihr: Kommt! Sie: Kommen Sie! And bitte or mal to make it friendly.",
-    "Give a friend instructions for your favourite recipe, out loud, with five imperatives. Then take the quiz."
+    "Prima! Imperativ mit du: der Stamm, ohne du. Mit ihr: die ihr-Form ohne ihr. Mit Sie: das Verb zuerst, dann Sie. Sein ist besonders. Und mit bitte und mal klingt es freundlich.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"Imperative of 'du nimmst'?",o:["Nimmst!","Nimm!","Nehm!"],a:1,why:"Drop -st and du: Nimm!"},
-    {q:"Polite form of 'come in'?",o:["Komm herein!","Kommen Sie herein!","Kommt herein!"],a:1,why:"Sie: verb first + Sie."},
-    {q:"Imperative of 'du fährst'?",o:["Fähr!","Fahr!","Fahrst!"],a:1,why:"a/ä verbs lose the umlaut: Fahr!"},
-    {q:"What should Tim not forget?",o:["The knives","The bread","The salt"],a:1,why:"Vergiss das Brot nicht!"},
-    {q:"Imperative of sein for several friends:",o:["Seid!","Sei!","Sind!"],a:0,why:"ihr seid → Seid!"},
-    {say:"Say politely: Please come in! (Sie)",de:"Kommen Sie bitte herein!"}
+    {"q":"Imperative of 'du nimmst'?","o":["Nimmst!","Nimm!","Nehm!"],"a":1,"why":"Drop -st and du: Nimm!"},
+    {"q":"Polite form of 'come in'?","o":["Komm herein!","Kommen Sie herein!","Kommt herein!"],"a":1,"why":"Sie: verb first + Sie."},
+    {"q":"Imperative of 'du fährst'?","o":["Fähr!","Fahr!","Fahrst!"],"a":1,"why":"a/ä verbs lose the umlaut: Fahr!"},
+    {"q":"What should Tim not forget?","o":["The knives","The bread","The salt"],"a":1,"why":"Vergiss das Brot nicht!"},
+    {"q":"Imperative of sein for several friends:","o":["Seid!","Sei!","Sind!"],"a":0,"why":"ihr seid → Seid!"},
+    {"say":"Say politely: Please come in! (Sie)","de":"Kommen Sie bitte herein!"}
+  ],
+  notes:[
+    ["Kommen Sie bitte herein und nehmen Sie eine Schürze.","Die Teilnehmer sind fremde Erwachsene, also Sie: kommen Sie, nehmen Sie."],
+    ["Tim, gib bitte allen ein Messer.","Tim ist der Assistent, Herr Roth sagt du: Gib! Aus geben wird gib."],
+    ["Tim, mach bitte den Ofen an.","Anmachen ist trennbar: Mach, und an am Ende."],
+    ["Seien Sie vorsichtig mit den Messern!","Sein mit Sie: Seien Sie!"],
+    ["Tim, hör mal zu: Vergiss das Brot nicht!","Hör zu und vergiss. Aus vergessen wird vergiss, wie bei geben."]
   ]
 },
 {
-  id:"g-a1-zeit", n:12, level:"A1", kind:"grammar", title:"Am Montag um acht: Zeitangaben", en:"Time prepositions: am, um, im, von … bis", topic:"Grammar · Prepositions",
+  id:"g-a1-zeit",
+  n:12,
+  level:"A1",
+  kind:"grammar",
+  title:"Am Montag um acht: Zeitangaben",
+  en:"Time prepositions: am, um, im, von … bis",
+  topic:"Grammar · Prepositions",
   intro:[
-    "Hello! Today: time. How do you say on Monday, at eight o'clock, in May, from nine to five?",
-    "German uses am, um, im, and von bis. Once you hear the pattern, making appointments becomes easy."
+    "Hallo! Ich bin Frau Weber. Heute lernen wir, wie man über die Zeit spricht: um acht Uhr, am Montag, im Mai.",
+    "Diese drei kleinen Wörter, um, am und im, sind sehr wichtig für Termine. Hören Sie zu."
   ],
   vocab:[
-    ["um acht Uhr","at eight o'clock","Der Film beginnt um acht Uhr."],
-    ["am Montag","on Monday","Am Montag habe ich Zeit."],
-    ["am Wochenende","at the weekend","Am Wochenende schlafe ich lange."],
-    ["am Abend","in the evening","Am Abend lese ich."],
-    ["im Mai","in May","Im Mai fahre ich nach Spanien."],
-    ["im Sommer","in summer","Im Sommer ist es warm."],
-    ["von neun bis fünf","from nine to five","Ich arbeite von neun bis fünf."],
-    ["halb drei","half past two","Wir treffen uns um halb drei."]
+    ["um acht Uhr","Eine Uhrzeit.","Der Film beginnt um acht Uhr."],
+    ["am Montag","Ein Tag.","Am Montag habe ich Zeit."],
+    ["am Wochenende","Samstag und Sonntag.","Am Wochenende schlafe ich lange."],
+    ["am Abend","Eine Tageszeit, nach dem Nachmittag.","Am Abend lese ich."],
+    ["im Mai","Ein Monat.","Im Mai fahre ich nach Spanien."],
+    ["im Sommer","Eine Jahreszeit.","Im Sommer ist es warm."],
+    ["von neun bis fünf","Ein Zeitraum, mit Anfang und Ende.","Ich arbeite von neun bis fünf."],
+    ["halb drei","Zwei Uhr dreißig.","Wir treffen uns um halb drei."]
   ],
-  scene:"Listen. Sophie calls the hairdresser's to make an appointment. Listen for am, um and im.",
-  speakers:{A:"Friseur",B:"Sophie"},
+  scene:"Jetzt hören Sie ein Telefongespräch mit einem Friseursalon. Sophie möchte einen Termin. Achten Sie auf um, am, im und von bis.",
+  speakers:{"A":"Friseur","B":"Sophie"},
   dialogue:[
     ["A","Salon Schneider, guten Tag!","Salon Schneider, hello!"],
     ["B","Guten Tag, ich möchte einen Termin machen. Haben Sie am Dienstag Zeit?","Hello, I'd like to make an appointment. Do you have time on Tuesday?"],
@@ -669,70 +553,57 @@ const GRAMMAR_A1 = [
     ["B","Danke für die Info. Bis Donnerstag!","Thanks for the info. See you Thursday!"]
   ],
   points:[
-    {title:"Um for clock times",
-     say:["For clock times, use um: um acht Uhr, um halb drei. Careful: halb drei means half past two, because it's half on the way to three."],
-     ex:[["um sieben Uhr","at seven o'clock"],["um Viertel nach acht","at quarter past eight"],["um halb sechs","at half past five"]]},
-    {title:"Am for days and parts of the day",
-     say:["For days, use am: am Montag, am Wochenende. Also for parts of the day: am Morgen, am Vormittag, am Nachmittag, am Abend. Exception: in der Nacht, at night."],
-     ex:[["am Freitag","on Friday"],["am Abend","in the evening"],["in der Nacht","at night"]]},
-    {title:"Im for months and seasons; von bis",
-     say:["For months and seasons, use im: im Mai, im Winter. For a period: von neun bis fünf, from nine to five. And seit, for something that started in the past: seit Montag."],
-     ex:[["im Juli","in July"],["im Herbst","in autumn"],["Ich arbeite von acht bis vier.","I work from eight to four."]]}
-  ],
-  decideIntro:"Listen and decide: is it a clock time, a day, or a month or season? Decide in the pause.",
-  decide:[
-    ["um halb neun","A clock time: half past eight."],
-    ["am Samstag","A day: Saturday."],
-    ["im Dezember","A month: December."],
-    ["am Abend","A part of the day: the evening."],
-    ["im Frühling","A season: spring."],
-    ["um Viertel vor zwei","A clock time: quarter to two."]
-  ],
-  produceIntro:"Your turn. Say it in German.",
-  produce:[
-    ["on Monday","am Montag"],
-    ["at eight o'clock","um acht Uhr"],
-    ["in May","im Mai"],
-    ["from nine to five","von neun bis fünf"],
-    ["on Thursday at six","am Donnerstag um sechs"]
-  ],
-  repeat:[
-    ["Haben Sie am Dienstag Zeit?","Do you have time on Tuesday?"],
-    ["Ich arbeite von acht bis halb fünf.","I work from eight to half past four."],
-    ["Am Donnerstag um sechs.","Thursday at six."],
-    ["Im August haben wir Urlaub.","In August we're on holiday."],
-    ["Am Abend habe ich Zeit.","I have time in the evening."]
+    {"title":"Zeitangaben im Deutschen","say":["Für Termine und Pläne brauchen wir Zeitangaben: um acht Uhr, am Montag, im Mai. Diese kleinen Präpositionen, um, am und im, sind im Alltag sehr wichtig.","Die Regel ist eigentlich einfach. Es kommt darauf an, wie lang die Zeit ist: eine Uhrzeit, ein Tag, oder ein Monat."],"ex":[["um acht Uhr","at eight o'clock"],["am Montag","on Monday"],["im Mai","in May"]]},
+    {"title":"Um für die Uhrzeit","say":["Für eine Uhrzeit benutzt man um. Um sieben Uhr. Um Viertel nach acht. Um halb sechs.","Die Frage ist: Wann? oder: Um wie viel Uhr? Der Kurs beginnt um neun. Um wie viel Uhr kommst du?"],"ex":[["um sieben Uhr","at seven o'clock"],["um Viertel nach acht","at quarter past eight"],["Um wie viel Uhr kommst du?","What time are you coming?"]]},
+    {"title":"Die Uhrzeit sagen","say":["Im Alltag sagen die Deutschen die Uhrzeit oft so: Viertel nach acht, also acht Uhr fünfzehn. Viertel vor neun, also acht Uhr fünfundvierzig.","Und dann gibt es halb. Achtung, das ist anders als in vielen anderen Sprachen! Halb sechs bedeutet fünf Uhr dreißig, also die Hälfte auf dem Weg zu sechs Uhr. Die Deutschen denken an die nächste volle Stunde.","Offiziell, zum Beispiel am Bahnhof, sagt man die Zeit mit vierundzwanzig Stunden: siebzehn Uhr dreißig."],"ex":[["Viertel vor neun","quarter to nine"],["halb sechs","half past five"],["siebzehn Uhr dreißig","five thirty p.m."]]},
+    {"title":"Am für Tage und Tageszeiten","say":["Für Wochentage und Tageszeiten benutzt man am. Am ist eine kurze Form von an dem. Am Montag, am Freitag, am Wochenende, am Morgen, am Abend.","Warum an dem? Die Wochentage und die Tageszeiten sind maskulin: der Montag, der Abend. Darum dem.","Es gibt eine Ausnahme: in der Nacht. Die Nacht ist feminin, und man sagt in."],"ex":[["am Freitag","on Friday"],["am Abend","in the evening"],["in der Nacht","at night"]]},
+    {"title":"Im für Monate und Jahreszeiten","say":["Für Monate und Jahreszeiten benutzt man im. Im ist eine kurze Form von in dem. Im Juli, im Dezember, im Sommer, im Herbst.","Für Jahre sagt man meistens nur die Zahl, ohne Präposition: Ich bin zweitausend geboren. Oder: im Jahr zweitausend."],"ex":[["im Juli","in July"],["im Herbst","in autumn"]]},
+    {"title":"Von bis und ab","say":["Für einen Zeitraum mit Anfang und Ende sagt man von und bis. Ich arbeite von acht bis vier. Wir haben vom ersten bis zum fünfzehnten August Urlaub.","Ab bedeutet: Es beginnt jetzt oder an einem Punkt und geht weiter. Ab Montag habe ich Urlaub. Ab neun Uhr ist das Geschäft offen."],"ex":[["Ich arbeite von acht bis vier.","I work from eight to four."],["Ab Montag habe ich Urlaub.","From Monday I'm on holiday."]]},
+    {"title":"Eine Merkhilfe","say":["Denken Sie an die Länge der Zeit. Ganz kurz, ein Punkt auf der Uhr: um. Mittel, ein Tag oder ein Teil vom Tag: am. Lang, ein Monat oder eine Jahreszeit: im.","Oft kombiniert man alles: Am Donnerstag um sechs Uhr. Im August am Wochenende. Die Reihenfolge ist meistens: zuerst der Tag, dann die Uhrzeit."],"ex":[["am Donnerstag um sechs Uhr","on Thursday at six o'clock"]]}
   ],
   outro:[
-    "Great! Um for clock times, am for days and parts of the day, im for months and seasons, von bis for a period.",
-    "Describe your week out loud: Am Montag um … Then take the quiz."
+    "Sehr gut! Um für die Uhrzeit, am für Tage und Tageszeiten, im für Monate und Jahreszeiten, und von bis für einen Zeitraum. Und halb sechs ist fünf Uhr dreißig!",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"Complete: ___ Montag habe ich frei.",o:["Um","Am","Im"],a:1,why:"Days: am."},
-    {q:"Complete: Der Zug kommt ___ zehn Uhr.",o:["um","am","im"],a:0,why:"Clock time: um."},
-    {q:"'halb vier' means…",o:["3:30","4:30","3:15"],a:0,why:"Half on the way to four: 3:30."},
-    {q:"When is Sophie's appointment?",o:["Tuesday at 10:30","Wednesday at 4","Thursday at 6"],a:2,why:"Am Donnerstag um sechs."},
-    {q:"Complete: ___ Sommer fahren wir ans Meer.",o:["Am","Im","Um"],a:1,why:"Seasons: im."},
-    {say:"Say in German: I work from nine to five.",de:"Ich arbeite von neun bis fünf."}
+    {"q":"Complete: ___ Montag habe ich frei.","o":["Um","Am","Im"],"a":1,"why":"Days: am."},
+    {"q":"Complete: Der Zug kommt ___ zehn Uhr.","o":["um","am","im"],"a":0,"why":"Clock time: um."},
+    {"q":"'halb vier' means…","o":["3:30","4:30","3:15"],"a":0,"why":"Half on the way to four: 3:30."},
+    {"q":"When is Sophie's appointment?","o":["Tuesday at 10:30","Wednesday at 4","Thursday at 6"],"a":2,"why":"Am Donnerstag um sechs."},
+    {"q":"Complete: ___ Sommer fahren wir ans Meer.","o":["Am","Im","Um"],"a":1,"why":"Seasons: im."},
+    {"say":"Say in German: I work from nine to five.","de":"Ich arbeite von neun bis fünf."}
+  ],
+  notes:[
+    ["Haben Sie am Dienstag Zeit?","Ein Tag: am Dienstag."],
+    ["Am Dienstag, ja, um halb elf.","Halb elf: zehn Uhr dreißig. Und um für die Uhrzeit."],
+    ["Ich arbeite von acht bis halb fünf.","Ein Zeitraum: von acht bis halb fünf. Halb fünf ist vier Uhr dreißig."],
+    ["Perfekt, am Donnerstag um sechs.","Zuerst der Tag mit am, dann die Uhrzeit mit um."],
+    ["Und im August haben wir Urlaub.","Ein Monat: im August."]
   ]
 },
 {
-  id:"g-a1-lokal", n:13, level:"A1", kind:"grammar", title:"Woher, wo, wohin: aus, in, nach, zu", en:"Place prepositions for origin, location and direction", topic:"Grammar · Prepositions",
+  id:"g-a1-lokal",
+  n:13,
+  level:"A1",
+  kind:"grammar",
+  title:"Woher, wo, wohin: aus, in, nach, zu",
+  en:"Place prepositions for origin, location and direction",
+  topic:"Grammar · Prepositions",
   intro:[
-    "Hello! Today: where from, where, and where to. Woher, wo, wohin. Each question has its typical prepositions.",
-    "Aus for where you come from, in for where you are, and nach or zu for where you're going. Let's listen."
+    "Hallo! Ich bin Frau Weber. Heute lernen wir: woher, wo und wohin. Und die passenden Präpositionen: aus, in, nach, zu und bei.",
+    "Damit können Sie sagen, woher Sie kommen, wo Sie wohnen und wohin Sie fahren."
   ],
   vocab:[
-    ["aus","from (origin)","Ich komme aus Spanien."],
-    ["in","in (location)","Ich wohne in Madrid."],
-    ["nach","to (cities and countries)","Ich fahre nach Berlin."],
-    ["zu","to (people and places)","Ich gehe zu Anna. Ich gehe zum Arzt."],
-    ["nach Hause","home (direction)","Ich gehe jetzt nach Hause."],
-    ["zu Hause","at home (location)","Ich bin zu Hause."],
-    ["bei","at someone's place","Ich bin bei Anna."]
+    ["aus","Woher? Der Start: aus.","Ich komme aus Spanien."],
+    ["in","Wo? Der Ort: in.","Ich wohne in Madrid."],
+    ["nach","Wohin? Das Ziel bei Städten und Ländern: nach.","Ich fahre nach Berlin."],
+    ["zu","Wohin? Das Ziel bei Personen und Orten: zu.","Ich gehe zu Anna. Ich gehe zum Arzt."],
+    ["nach Hause","Wohin? Zu meiner Wohnung.","Ich gehe jetzt nach Hause."],
+    ["zu Hause","Wo? In meiner Wohnung.","Ich bin zu Hause."],
+    ["bei","Wo? Bei einer Person.","Ich bin bei Anna."]
   ],
-  scene:"Listen. On a train, two travellers, Rosa and Finn, start chatting. Listen for aus, in, nach and zu.",
-  speakers:{A:"Rosa",B:"Finn"},
+  scene:"Jetzt hören Sie ein Gespräch im Zug. Zwei Reisende, Rosa und Finn, sitzen zusammen. Achten Sie auf aus, in, nach, zu und bei.",
+  speakers:{"A":"Rosa","B":"Finn"},
   dialogue:[
     ["A","Entschuldigung, ist hier noch frei?","Excuse me, is this seat free?"],
     ["B","Ja, bitte. Fahren Sie auch nach München?","Yes, please. Are you going to Munich too?"],
@@ -745,70 +616,55 @@ const GRAMMAR_A1 = [
     ["A","Ich bleibe zwei Tage bei Freunden in München. Dann fahre ich zum Bahnhof und weiter nach Salzburg.","I'm staying with friends in Munich for two days. Then I go to the station and on to Salzburg."]
   ],
   points:[
-    {title:"Woher? aus",
-     say:["For origin, use aus: Ich komme aus Chile, aus Hamburg, aus der Schweiz. A few countries have an article: die Schweiz, die Türkei, die USA. Then it's aus der Schweiz, aus den USA."],
-     ex:[["Ich komme aus Italien.","I'm from Italy."],["Sie kommt aus der Türkei.","She's from Turkey."],["Woher kommst du?","Where are you from?"]]},
-    {title:"Wo? in and bei",
-     say:["For location, use in: in Berlin, in Spanien, in der Schweiz. For someone's home or workplace, use bei: bei Anna, bei meiner Schwester, beim Arzt. And at home is zu Hause."],
-     ex:[["Ich wohne in Hamburg.","I live in Hamburg."],["Ich bin bei Freunden.","I'm at friends'."],["Ich bin zu Hause.","I'm at home."]]},
-    {title:"Wohin? nach and zu",
-     say:["For direction to cities and most countries, use nach: nach München, nach Spanien. For countries with an article, in: in die Schweiz.",
-          "For people and places in town, use zu: zu Anna, zum Bahnhof, zur Arbeit. And going home is nach Hause."],
-     ex:[["Ich fahre nach Wien.","I'm going to Vienna."],["Ich gehe zum Arzt.","I'm going to the doctor."],["Ich gehe nach Hause.","I'm going home."]]}
-  ],
-  decideIntro:"Listen and decide: is it about where someone comes from, where they are, or where they're going? Decide in the pause.",
-  decide:[
-    ["Ich fahre nach Hause.","Where to: nach Hause."],
-    ["Ich bin zu Hause.","Where: zu Hause."],
-    ["Er kommt aus Polen.","Where from: aus."],
-    ["Sie wohnt in Polen.","Where: in."],
-    ["Wir gehen zu Oma.","Where to: zu."],
-    ["Wir sind bei Oma.","Where: bei."]
-  ],
-  produceIntro:"Your turn. Say it in German.",
-  produce:[
-    ["I'm from Spain.","Ich komme aus Spanien."],
-    ["I live in Berlin.","Ich wohne in Berlin."],
-    ["I'm going to Vienna.","Ich fahre nach Wien."],
-    ["I'm going home.","Ich gehe nach Hause."],
-    ["I'm going to the doctor.","Ich gehe zum Arzt."]
-  ],
-  repeat:[
-    ["Woher kommen Sie?","Where are you from?"],
-    ["Ich komme aus Chile.","I'm from Chile."],
-    ["Ich wohne in München.","I live in Munich."],
-    ["Heute Abend bin ich zu Hause.","Tonight I'm at home."],
-    ["Ich fahre zum Bahnhof.","I'm going to the station."]
+    {"title":"Drei Fragen zum Ort","say":["Wenn wir über Orte sprechen, gibt es drei Fragen. Woher? Das ist der Start. Wo? Das ist der Ort, an dem man ist. Wohin? Das ist das Ziel.","Für jede Frage gibt es eigene Präpositionen. Heute lernen Sie die wichtigsten: aus, in, bei, nach und zu.","Wichtig ist immer die Frage: Gibt es eine Bewegung, oder nicht?"],"ex":[["Woher kommst du?","Where are you from?"],["Wo wohnst du?","Where do you live?"],["Wohin fährst du?","Where are you going?"]]},
+    {"title":"Woher? Aus und von","say":["Für die Herkunft, also das Land oder die Stadt, aus der man kommt, sagt man aus. Ich komme aus Italien. Sie kommt aus Wien.","Manche Länder haben einen Artikel, zum Beispiel die Türkei, die Schweiz, die USA. Dann sagt man: aus der Türkei, aus der Schweiz, aus den USA.","Wenn man von einer Person oder von einem Termin kommt, sagt man von: Ich komme vom Arzt. Ich komme von meiner Freundin."],"ex":[["Ich komme aus Italien.","I'm from Italy."],["Sie kommt aus der Türkei.","She's from Turkey."],["Ich komme vom Arzt.","I'm coming from the doctor's."]]},
+    {"title":"Wo? In, bei und zu Hause","say":["Für einen Ort ohne Bewegung sagt man oft in: Ich wohne in Hamburg. Ich bin in der Schule. Ich arbeite in einem Büro.","Bei Personen sagt man bei: Ich bin bei Freunden. Ich wohne bei meinen Eltern. Auch bei Firmen: Ich arbeite bei Siemens.","Und eine feste Form, die Sie auswendig lernen sollten: Ich bin zu Hause. Das bedeutet: Ich bin in meiner Wohnung."],"ex":[["Ich wohne in Hamburg.","I live in Hamburg."],["Ich bin bei Freunden.","I'm at my friends' place."],["Ich bin zu Hause.","I'm at home."]]},
+    {"title":"Wohin? Nach und zu","say":["Für ein Ziel gibt es eine Bewegung. Für Städte und die meisten Länder sagt man nach: Ich fahre nach Wien. Wir fliegen nach Spanien.","Für Personen, Gebäude und Orte wie Arzt, Bahnhof oder Arbeit sagt man zu: Ich gehe zum Arzt. Ich fahre zur Arbeit. Ich gehe zu meiner Schwester.","Zu dem wird zum, und zu der wird zur. Das hören Sie sehr oft."],"ex":[["Ich fahre nach Wien.","I'm going to Vienna."],["Ich gehe zum Arzt.","I'm going to the doctor's."],["Ich fahre zur Arbeit.","I'm going to work."]]},
+    {"title":"Die Falle: zu Hause oder nach Hause?","say":["Jetzt eine typische Falle. Zu Hause und nach Hause klingen ähnlich, aber sie sind verschieden.","Zu Hause beantwortet die Frage wo: Ich bin zu Hause. Ich bleibe heute zu Hause. Keine Bewegung.","Nach Hause beantwortet die Frage wohin: Ich gehe nach Hause. Ich fahre jetzt nach Hause. Es gibt eine Bewegung.","Fragen Sie sich also immer: Bin ich schon dort, oder bin ich auf dem Weg?"],"ex":[["Ich bin zu Hause.","I'm at home."],["Ich gehe nach Hause.","I'm going home."]]},
+    {"title":"Länder mit Artikel","say":["Die meisten Länder haben keinen Artikel: Deutschland, Spanien, Japan. Bei diesen Ländern sagt man nach.","Aber einige Länder haben einen Artikel: die Schweiz, die Türkei, die USA. Dann sagt man für das Ziel nicht nach, sondern in: Ich fahre in die Schweiz. Wir fliegen in die USA.","Das ist eine Ausnahme. Merken Sie sich einfach: Land mit Artikel, dann in."],"ex":[["Ich fahre in die Schweiz.","I'm going to Switzerland."],["Wir fliegen nach Spanien.","We're flying to Spain."]]}
   ],
   outro:[
-    "Very good! Woher: aus. Wo: in, bei, zu Hause. Wohin: nach for cities and countries, zu for people and places, and nach Hause.",
-    "Say out loud where you come from, where you live, and where you're going this week. Then take the quiz."
+    "Sehr gut! Woher: aus. Wo: in, bei und zu Hause. Wohin: nach für Städte und Länder, zu für Personen und Orte, und nach Hause.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"Complete: Ich fahre ___ Berlin.",o:["zu","nach","in"],a:1,why:"Cities: nach."},
-    {q:"Complete: Ich gehe ___ Arzt.",o:["nach","zum","beim"],a:1,why:"Places/people: zu → zum."},
-    {q:"'I'm at home' is…",o:["Ich bin nach Hause.","Ich bin zu Hause.","Ich bin bei Hause."],a:1,why:"Location: zu Hause."},
-    {q:"Where does Rosa live now?",o:["In Santiago","In Hamburg","In Munich"],a:1,why:"Jetzt wohne ich in Hamburg."},
-    {q:"Complete: Sie kommt ___ der Schweiz.",o:["aus","von","in"],a:0,why:"Origin: aus der Schweiz."},
-    {say:"Say in German: I'm going home.",de:"Ich gehe nach Hause.",accept:["Ich fahre nach Hause."]}
+    {"q":"Complete: Ich fahre ___ Berlin.","o":["zu","nach","in"],"a":1,"why":"Cities: nach."},
+    {"q":"Complete: Ich gehe ___ Arzt.","o":["nach","zum","beim"],"a":1,"why":"Places/people: zu → zum."},
+    {"q":"'I'm at home' is…","o":["Ich bin nach Hause.","Ich bin zu Hause.","Ich bin bei Hause."],"a":1,"why":"Location: zu Hause."},
+    {"q":"Where does Rosa live now?","o":["In Santiago","In Hamburg","In Munich"],"a":1,"why":"Jetzt wohne ich in Hamburg."},
+    {"q":"Complete: Sie kommt ___ der Schweiz.","o":["aus","von","in"],"a":0,"why":"Origin: aus der Schweiz."},
+    {"say":"Say in German: I'm going home.","de":"Ich gehe nach Hause.","accept":["Ich fahre nach Hause."]}
+  ],
+  notes:[
+    ["Ich fahre nach München und dann weiter nach Salzburg.","Wohin? Zwei Städte als Ziel, deshalb nach."],
+    ["Ich komme aus Chile.","Woher? Die Herkunft: aus."],
+    ["Nein, jetzt wohne ich in Hamburg.","Wo? Kein Ziel, nur ein Ort: in."],
+    ["Heute Abend bin ich zu Hause. Und morgen gehe ich zu meiner Schwester.","Zu Hause: wo. Zu meiner Schwester: wohin, zu einer Person."],
+    ["Ich bleibe zwei Tage bei Freunden in München.","Bei Freunden: Wo? Bei Personen."]
   ]
 },
 {
-  id:"g-a1-war-hatte", n:14, level:"A1", kind:"grammar", title:"Ich war, ich hatte: Präteritum von sein und haben", en:"Past of sein and haben", topic:"Grammar · Past tense",
+  id:"g-a1-war-hatte",
+  n:14,
+  level:"A1",
+  kind:"grammar",
+  title:"Ich war, ich hatte: Präteritum von sein und haben",
+  en:"Past of sein and haben",
+  topic:"Grammar · Past tense",
   intro:[
-    "Hello! Your first past tense! With sein and haben, Germans use a short past form: ich war, I was, and ich hatte, I had.",
-    "You'll hear them in every conversation about yesterday, last weekend or your holiday."
+    "Hallo! Ich bin Frau Weber. Heute sprechen wir zum ersten Mal über die Vergangenheit. Wir lernen zwei sehr wichtige Formen: ich war und ich hatte.",
+    "Damit können Sie schon viel über gestern, über das Wochenende oder über den Urlaub erzählen."
   ],
   vocab:[
-    ["ich war, du warst, er war","I was, you were, he was","Ich war gestern im Kino."],
-    ["wir waren, ihr wart, sie waren","we were, you were, they were","Wir waren in Rom."],
-    ["ich hatte, du hattest, sie hatte","I had, you had, she had","Ich hatte keine Zeit."],
-    ["wir hatten, ihr hattet, sie hatten","we had, you had, they had","Wir hatten Glück."],
-    ["gestern","yesterday","Gestern war ich müde."],
-    ["letzte Woche","last week","Letzte Woche hatte ich Urlaub."]
+    ["ich war, du warst, er war","Die Vergangenheit von sein, im Singular.","Ich war gestern im Kino."],
+    ["wir waren, ihr wart, sie waren","Die Vergangenheit von sein, im Plural.","Wir waren in Rom."],
+    ["ich hatte, du hattest, sie hatte","Die Vergangenheit von haben, im Singular.","Ich hatte keine Zeit."],
+    ["wir hatten, ihr hattet, sie hatten","Die Vergangenheit von haben, im Plural.","Wir hatten Glück."],
+    ["gestern","Der Tag vor heute.","Gestern war ich müde."],
+    ["letzte Woche","Die Woche vor dieser Woche.","Letzte Woche hatte ich Urlaub."]
   ],
-  scene:"Listen. Monday morning in the office. Ben asks his colleague Mara about her holiday.",
-  speakers:{A:"Ben",B:"Mara"},
+  scene:"Jetzt hören Sie ein Gespräch im Büro. Mara war im Urlaub, und ihr Kollege Ben fragt, wie es war. Achten Sie auf war und hatte.",
+  speakers:{"A":"Ben","B":"Mara"},
   dialogue:[
     ["A","Hallo Mara! Wo warst du letzte Woche?","Hi Mara! Where were you last week?"],
     ["B","Ich war im Urlaub. Ich war in Portugal, in Lissabon.","I was on holiday. I was in Portugal, in Lisbon."],
@@ -822,68 +678,54 @@ const GRAMMAR_A1 = [
     ["B","Dann hattet ihr ja viel Arbeit!","Then you had a lot of work!"]
   ],
   points:[
-    {title:"War",
-     say:["Sein in the past: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie waren. Notice: ich war and er war are the same."],
-     ex:[["Ich war in Portugal.","I was in Portugal."],["Wie war das Wetter?","How was the weather?"],["Wo warst du?","Where were you?"]]},
-    {title:"Hatte",
-     say:["Haben in the past: ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie hatten. Again ich and er are the same."],
-     ex:[["Ich hatte keine Zeit.","I had no time."],["Wir hatten ein kleines Hotel.","We had a small hotel."],["Hattest du Spaß?","Did you have fun?"]]},
-    {title:"Why the short form?",
-     say:["For most verbs, spoken German uses the Perfekt, which you'll learn at A2. But for sein and haben, the short forms war and hatte are much more common, even in speech. Ich war gestern im Kino sounds completely natural."],
-     ex:[["Gestern war ich müde.","Yesterday I was tired."],["Letzte Woche hatte ich Urlaub.","Last week I was on holiday."]]}
-  ],
-  decideIntro:"Listen and decide: now, or in the past? Decide in the pause.",
-  decide:[
-    ["Ich bin müde.","Now: bin."],
-    ["Ich war müde.","Past: war."],
-    ["Wir hatten Glück.","Past: hatten."],
-    ["Wir haben Glück.","Now: haben."],
-    ["Wo warst du?","Past: warst."],
-    ["Hast du Zeit?","Now: hast."]
-  ],
-  produceIntro:"Your turn. Say it in the past.",
-  produce:[
-    ["I was in Lisbon.","Ich war in Lissabon."],
-    ["The weather was great.","Das Wetter war super."],
-    ["I had no time.","Ich hatte keine Zeit."],
-    ["Where were you? (du)","Wo warst du?"],
-    ["We had a small hotel.","Wir hatten ein kleines Hotel."]
-  ],
-  repeat:[
-    ["Wo warst du letzte Woche?","Where were you last week?"],
-    ["Ich war im Urlaub.","I was on holiday."],
-    ["Wie war das Wetter?","How was the weather?"],
-    ["Wir hatten ein kleines Hotel.","We had a small hotel."],
-    ["Der Chef war krank.","The boss was ill."]
+    {"title":"Über die Vergangenheit sprechen","say":["Bis jetzt haben wir über heute gesprochen. Heute lernen Sie die ersten Formen für die Vergangenheit: ich war und ich hatte.","Mit diesen zwei Formen können Sie schon sehr viel erzählen: wo Sie waren, wie es war, und was Sie hatten. Zum Beispiel über das Wochenende, den Urlaub oder gestern."],"ex":[["Gestern war ich müde.","Yesterday I was tired."],["Ich hatte keine Zeit.","I didn't have time."]]},
+    {"title":"War: die Vergangenheit von sein","say":["War ist die Vergangenheit von sein. Heute bin ich zu Hause. Gestern war ich im Büro.","Die Formen: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie waren, Sie waren.","Hören Sie: Ich und er haben die gleiche Form, ohne Endung. Ich war, er war. Das ist typisch für die Vergangenheit.","Mit war sagen wir, wo jemand war, und wie etwas war. Wo warst du? Wie war das Wetter? Es war super."],"ex":[["Ich war in Portugal.","I was in Portugal."],["Wie war das Wetter?","How was the weather?"],["Wo warst du?","Where were you?"]]},
+    {"title":"Hatte: die Vergangenheit von haben","say":["Hatte ist die Vergangenheit von haben. Heute habe ich Zeit. Gestern hatte ich keine Zeit.","Die Formen: ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie hatten.","Auch hier sind ich und er gleich: ich hatte, er hatte.","Mit hatte sagen wir, was jemand hatte: Zeit, Glück, Probleme, Schmerzen, Urlaub."],"ex":[["Ich hatte keine Zeit.","I didn't have time."],["Wir hatten ein kleines Hotel.","We had a small hotel."],["Hattest du Spaß?","Did you have fun?"]]},
+    {"title":"Warum gerade diese zwei Formen?","say":["Für die meisten Verben benutzen die Deutschen beim Sprechen das Perfekt: Ich habe gegessen. Ich bin gefahren. Das lernen Sie im nächsten Niveau.","Aber für sein und haben ist es anders. Hier benutzt man auch beim Sprechen fast immer die kurze Form: ich war, ich hatte. Ich bin gewesen ist zwar richtig, aber viel seltener.","Der Grund: Die kurze Form ist einfacher und klingt natürlicher. Darum lernen Sie sie schon jetzt."],"ex":[["Ich war krank.","I was ill."],["Ich hatte Urlaub.","I was on holiday."]]},
+    {"title":"Zeitwörter für die Vergangenheit","say":["Oft steht ein Zeitwort im Satz, das die Vergangenheit zeigt: gestern, vorgestern, letzte Woche, letztes Jahr, am Wochenende, im Sommer.","Oft steht das Zeitwort am Anfang. Dann kommt direkt das Verb, auf Position zwei: Gestern war ich müde. Letzte Woche hatte ich Urlaub."],"ex":[["Gestern war ich müde.","Yesterday I was tired."],["Letzte Woche hatte ich Urlaub.","Last week I was on holiday."]]},
+    {"title":"Typische Fehler","say":["Ein häufiger Fehler: ich warte statt ich war. Warten ist ein ganz anderes Verb. Man wartet zum Beispiel auf den Bus. Die Vergangenheit von sein ist kurz: war.","Ein zweiter Fehler: ich hattest. Denken Sie daran: Bei ich gibt es keine Endung. Ich hatte, du hattest."],"ex":[["Ich war im Urlaub.","I was on holiday."],["Du hattest Glück.","You were lucky."]]}
   ],
   outro:[
-    "Well done! War and hatte: your first past forms. Ich war, du warst, wir waren. Ich hatte, du hattest, wir hatten.",
-    "Talk about your last holiday out loud with war and hatte. Then take the quiz."
+    "Super! War ist die Vergangenheit von sein, hatte ist die Vergangenheit von haben. Ich und er sind gleich. Beim Sprechen benutzt man für sein und haben fast immer diese kurze Form.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"Complete: Gestern ___ ich im Kino.",o:["war","hatte","bin"],a:0,why:"sein → war."},
-    {q:"Complete: Wir ___ keine Zeit.",o:["waren","hatten","hattet"],a:1,why:"haben → wir hatten."},
-    {q:"Complete: ___ du krank?",o:["Warst","War","Wart"],a:0,why:"du warst."},
-    {q:"Where was Mara on holiday?",o:["Lisbon","Rome","Madrid"],a:0,why:"Ich war in Portugal, in Lissabon."},
-    {q:"What was the problem in the office?",o:["The computer was broken","The boss was ill","There was no coffee"],a:1,why:"Der Chef war krank."},
-    {say:"Say in German: I had no time.",de:"Ich hatte keine Zeit."}
+    {"q":"Complete: Gestern ___ ich im Kino.","o":["war","hatte","bin"],"a":0,"why":"sein → war."},
+    {"q":"Complete: Wir ___ keine Zeit.","o":["waren","hatten","hattet"],"a":1,"why":"haben → wir hatten."},
+    {"q":"Complete: ___ du krank?","o":["Warst","War","Wart"],"a":0,"why":"du warst."},
+    {"q":"Where was Mara on holiday?","o":["Lisbon","Rome","Madrid"],"a":0,"why":"Ich war in Portugal, in Lissabon."},
+    {"q":"What was the problem in the office?","o":["The computer was broken","The boss was ill","There was no coffee"],"a":1,"why":"Der Chef war krank."},
+    {"say":"Say in German: I had no time.","de":"Ich hatte keine Zeit."}
+  ],
+  notes:[
+    ["Wo warst du letzte Woche?","War mit du: warst. Und letzte Woche zeigt die Vergangenheit."],
+    ["Das Wetter war super.","War mit es, also mit dem Wetter: war, ohne Endung."],
+    ["Wir hatten ein kleines Hotel in der Altstadt.","Hatte mit wir: hatten."],
+    ["Am letzten Tag hatte ich Bauchschmerzen.","Hatte mit ich: hatte, ohne Endung. Das Verb steht auf Position zwei."],
+    ["Dann hattet ihr ja viel Arbeit!","Hatte mit ihr: hattet."]
   ]
 },
 {
-  id:"g-a1-und-aber", n:15, level:"A1", kind:"grammar", title:"Und, aber, oder, denn: Sätze verbinden", en:"Joining sentences: und, aber, oder, denn", topic:"Grammar · Connectors",
+  id:"g-a1-und-aber",
+  n:15,
+  level:"A1",
+  kind:"grammar",
+  title:"Und, aber, oder, denn: Sätze verbinden",
+  en:"Joining sentences: und, aber, oder, denn",
+  topic:"Grammar · Connectors",
   intro:[
-    "Hello! Today: your first connectors. Und, and. Aber, but. Oder, or. Denn, because. And sondern, but rather.",
-    "Good news: after these words, the word order doesn't change. You just join two normal sentences."
+    "Hallo! Ich bin Frau Weber. Heute lernen wir, wie man zwei Sätze verbindet: mit und, aber, oder, denn und sondern.",
+    "Das ist leicht, denn diese Wörter ändern die Wortstellung nicht. Hören Sie zu."
   ],
   vocab:[
-    ["und","and","Ich koche und du spülst."],
-    ["aber","but","Das Hotel ist schön, aber teuer."],
-    ["oder","or","Möchtest du Tee oder Kaffee?"],
-    ["denn","because","Ich bleibe zu Hause, denn ich bin krank."],
-    ["sondern","but rather (after a negative)","Ich komme nicht heute, sondern morgen."]
+    ["und","Verbindet zwei Dinge.","Ich koche und du spülst."],
+    ["aber","Zeigt einen Gegensatz.","Das Hotel ist schön, aber teuer."],
+    ["oder","Zeigt eine Wahl.","Möchtest du Tee oder Kaffee?"],
+    ["denn","Gibt einen Grund.","Ich bleibe zu Hause, denn ich bin krank."],
+    ["sondern","Korrigiert nach einem Negativ.","Ich komme nicht heute, sondern morgen."]
   ],
-  scene:"Listen. Two friends, Kim and Lukas, plan a weekend trip. Listen for und, aber, oder and denn.",
-  speakers:{A:"Kim",B:"Lukas"},
+  scene:"Jetzt hören Sie ein Gespräch zwischen Kim und Lukas. Sie planen einen Wochenendausflug. Achten Sie auf und, aber, oder, denn und sondern.",
+  speakers:{"A":"Kim","B":"Lukas"},
   dialogue:[
     ["A","Fahren wir am Wochenende ans Meer oder in die Berge?","Shall we go to the sea or the mountains at the weekend?"],
     ["B","Ich möchte in die Berge, denn ich wandere gern.","I'd like to go to the mountains, because I like hiking."],
@@ -897,51 +739,30 @@ const GRAMMAR_A1 = [
     ["B","Na gut. Ich koche und du spülst.","All right. I'll cook and you'll wash up."]
   ],
   points:[
-    {title:"Position zero",
-     say:["Und, aber, oder, denn and sondern stand between two sentences, at position zero. They don't count. So the second sentence keeps its normal order: subject, verb.",
-          "Ich wandere gern, aber es ist kalt. Ich bleibe zu Hause, denn ich bin krank."],
-     ex:[["Ich koche und du spülst.","I cook and you wash up."],["Das Hotel ist schön, aber es ist teuer.","The hotel is nice, but it's expensive."],["Ich bleibe hier, denn ich bin müde.","I'm staying here, because I'm tired."]]},
-    {title:"Aber or sondern?",
-     say:["Both translate as but. Aber adds a contrast: Es ist schön, aber teuer. Sondern corrects a negative: Nicht das Auto, sondern den Zug. Use sondern after nicht or kein when you replace one thing with another."],
-     ex:[["Er ist nicht dumm, sondern faul.","He isn't stupid, but lazy."],["Er ist klug, aber faul.","He's clever, but lazy."]]},
-    {title:"Denn for reasons",
-     say:["Denn gives a reason, like because, with normal word order. At A2 you'll learn weil, which means the same but sends the verb to the end. For now, denn is the easy way to say why."],
-     ex:[["Ich lerne Deutsch, denn ich wohne in Berlin.","I'm learning German because I live in Berlin."],["Wir nehmen den Zug, denn er ist schneller.","We're taking the train because it's faster."]]}
-  ],
-  decideIntro:"Listen and decide: does the second part add something, give a contrast, give a choice, or give a reason? Decide in the pause.",
-  decide:[
-    ["Ich trinke Tee und esse Kuchen.","Adds something: und."],
-    ["Das Zimmer ist klein, aber gemütlich.","A contrast: aber."],
-    ["Kommst du heute oder morgen?","A choice: oder."],
-    ["Ich gehe ins Bett, denn ich bin müde.","A reason: denn."],
-    ["Nicht heute, sondern morgen.","A correction: sondern."]
-  ],
-  produceIntro:"Your turn. Join the two sentences with the word I give you.",
-  produce:[
-    ["Aber: The hotel is nice. It's expensive.","Das Hotel ist schön, aber es ist teuer."],
-    ["Denn: I'm staying at home. I'm ill.","Ich bleibe zu Hause, denn ich bin krank."],
-    ["Oder: Tea? Coffee?","Möchtest du Tee oder Kaffee?"],
-    ["Sondern: Not the car. The train.","Nicht das Auto, sondern den Zug."],
-    ["Und: I cook. You wash up.","Ich koche und du spülst."]
-  ],
-  repeat:[
-    ["Ans Meer oder in die Berge?","To the sea or the mountains?"],
-    ["Ich wandere gern, aber es ist kalt.","I like hiking, but it's cold."],
-    ["Nicht das Auto, sondern den Zug.","Not the car, but the train."],
-    ["Ich koche und du spülst.","I cook and you wash up."],
-    ["Ich bleibe hier, denn ich bin müde.","I'm staying here because I'm tired."]
+    {"title":"Warum Sätze verbinden?","say":["Kurze Sätze sind gut für den Anfang. Aber mit Verbindungswörtern klingt Ihr Deutsch viel natürlicher. Ich koche. Du spülst. Oder besser: Ich koche, und du spülst.","Heute lernen Sie fünf Verbindungswörter: und, aber, oder, denn und sondern. Man nennt sie Konjunktionen. Diese fünf sind besonders einfach, und ich erkläre Ihnen warum."],"ex":[["Ich koche, und du spülst.","I cook and you wash up."]]},
+    {"title":"Position null","say":["Diese fünf Konjunktionen stehen zwischen zwei Hauptsätzen. Sie stehen auf Position null. Das heißt: Sie zählen nicht für die Wortstellung.","Nach der Konjunktion beginnt ein ganz normaler Satz. Das Subjekt steht auf Position eins, das Verb auf Position zwei. Das Hotel ist schön, aber es ist teuer.","Auch wenn der zweite Satz mit etwas anderem beginnt, bleibt das Verb auf Position zwei: Ich möchte ans Meer, aber im Moment ist es zu kalt.","Das ist der große Vorteil: Sie müssen nichts Neues lernen. Später lernen Sie Konjunktionen wie weil und dass. Bei denen geht das Verb ans Ende. Aber das ist ein anderes Thema."],"ex":[["Das Hotel ist schön, aber es ist teuer.","The hotel is nice, but it's expensive."],["Ich möchte ans Meer, aber im Moment ist es zu kalt.","I'd like to go to the sea, but at the moment it's too cold."]]},
+    {"title":"Und, oder, aber","say":["Und verbindet zwei Dinge, die zusammen passen. Ich kaufe die Tickets, und du suchst ein Hotel.","Oder zeigt eine Wahl. Nehmen wir den Zug oder das Auto?","Aber zeigt einen Gegensatz, etwas Unerwartetes. Ich wandere gern, aber heute bin ich müde.","Bei und und oder lässt man oft gleiche Teile weg: Ich koche und spüle. Das bedeutet: Ich koche, und ich spüle."],"ex":[["Nehmen wir den Zug oder das Auto?","Shall we take the train or the car?"],["Ich wandere gern, aber heute bin ich müde.","I like hiking, but today I'm tired."]]},
+    {"title":"Denn: der Grund","say":["Denn gibt einen Grund. Es beantwortet die Frage warum. Ich bleibe zu Hause, denn ich bin müde. Wir nehmen den Zug, denn er ist schneller.","Denn steht immer zwischen den Sätzen, nie am Anfang einer Antwort. Auf die Frage warum antwortet man nicht mit denn, sondern später mit weil."],"ex":[["Ich lerne Deutsch, denn ich wohne in Berlin.","I'm learning German because I live in Berlin."],["Wir nehmen den Zug, denn er ist schneller.","We're taking the train because it's faster."]]},
+    {"title":"Aber oder sondern?","say":["Aber und sondern zeigen beide einen Gegensatz. Aber sie sind nicht gleich.","Sondern benutzt man nur nach einem Negativ, also nach nicht oder kein. Und sondern korrigiert: Die erste Information ist falsch, die zweite ist richtig. Er ist nicht dumm, sondern faul. Ich trinke keinen Kaffee, sondern Tee.","Aber benutzt man, wenn beide Informationen richtig sind. Er ist klug, aber faul. Er ist klug, und er ist auch faul.","Eine Hilfe: Wenn Sie sagen können, nicht das, sondern das, dann korrigieren Sie etwas. Dann ist es sondern."],"ex":[["Er ist nicht dumm, sondern faul.","He's not stupid, but lazy."],["Er ist klug, aber faul.","He's clever but lazy."],["Ich trinke keinen Kaffee, sondern Tee.","I don't drink coffee, but tea."]]}
   ],
   outro:[
-    "Super! Und, aber, oder, denn and sondern join two normal sentences. Sondern corrects a negative.",
-    "Plan your weekend out loud using all five words. Then take the quiz."
+    "Sehr gut! Und, aber, oder, denn und sondern stehen auf Position null. Danach kommt ein normaler Satz. Sondern korrigiert nach einem Negativ. Und denn gibt einen Grund.",
+    "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {q:"Which is correct?",o:["Ich bleibe hier, denn ich bin müde.","Ich bleibe hier, denn bin ich müde.","Ich bleibe hier, denn ich müde bin."],a:0,why:"After denn: normal order."},
-    {q:"Complete: Er ist nicht alt, ___ jung.",o:["aber","sondern","oder"],a:1,why:"Correction after nicht: sondern."},
-    {q:"Why do they take the train?",o:["It's cheaper and faster","They have no car","Kim doesn't like driving"],a:0,why:"Der Zug ist billiger und schneller."},
-    {q:"Why do they want a holiday flat?",o:["It's cheaper","They can cook themselves","It's near the sea"],a:1,why:"Denn dann können wir selbst kochen."},
-    {q:"Complete: Das Essen ist gut, ___ teuer.",o:["aber","sondern","denn"],a:0,why:"Contrast: aber."},
-    {say:"Say in German: I'm staying at home because I'm ill. Use denn.",de:"Ich bleibe zu Hause, denn ich bin krank."}
+    {"q":"Which is correct?","o":["Ich bleibe hier, denn ich bin müde.","Ich bleibe hier, denn bin ich müde.","Ich bleibe hier, denn ich müde bin."],"a":0,"why":"After denn: normal order."},
+    {"q":"Complete: Er ist nicht alt, ___ jung.","o":["aber","sondern","oder"],"a":1,"why":"Correction after nicht: sondern."},
+    {"q":"Why do they take the train?","o":["It's cheaper and faster","They have no car","Kim doesn't like driving"],"a":0,"why":"Der Zug ist billiger und schneller."},
+    {"q":"Why do they want a holiday flat?","o":["It's cheaper","They can cook themselves","It's near the sea"],"a":1,"why":"Denn dann können wir selbst kochen."},
+    {"q":"Complete: Das Essen ist gut, ___ teuer.","o":["aber","sondern","denn"],"a":0,"why":"Contrast: aber."},
+    {"say":"Say in German: I'm staying at home because I'm ill. Use denn.","de":"Ich bleibe zu Hause, denn ich bin krank."}
+  ],
+  notes:[
+    ["Fahren wir am Wochenende ans Meer oder in die Berge?","Oder: eine Wahl zwischen zwei Zielen."],
+    ["Ich möchte in die Berge, denn ich wandere gern.","Denn gibt den Grund. Danach kommt ein normaler Satz: ich wandere gern."],
+    ["Ich wandere auch gern, aber im Moment ist es sehr kalt in den Bergen.","Aber: Beides ist richtig. Er wandert gern, und es ist kalt."],
+    ["Nicht das Auto, sondern den Zug.","Sondern nach nicht: Es korrigiert. Das Auto ist falsch, der Zug ist richtig."],
+    ["Ich koche und du spülst.","Und verbindet zwei Sätze. Die Wortstellung bleibt normal."]
   ]
 }
 ];

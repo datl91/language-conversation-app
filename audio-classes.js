@@ -1,7 +1,9 @@
 /* Audio classes: listen-along lessons, A1 to C2.
    Each class is compact data; the app turns it into a 10–15 minute spoken lesson (see acBuild in index.html):
-   intro → key words (with a pause to repeat) → listen to the scene → line by line (A1–B1) → spotlight
+   Topic classes: intro → key words (with a pause to repeat) → listen to the scene → line by line (A1–B1) → spotlight
    → listen & repeat → the scene again → summary → optional quiz.
+   Grammar classes (kind:"grammar", see grammar-classes.js) are fully passive and all in German:
+   intro → the rule as a lesson in parts → key words → the scene → "Im Gespräch" notes → summary → quiz.
 
    Fields
    - level, title (German), en (English title), topic
@@ -1054,6 +1056,7 @@ function acBuild(c){
   const sec=t=>{ S.push(t); return S.length-1; };
   const add=(s,who,text,lang,o)=>lines.push(Object.assign({s,who,text,lang},o||{}));
   const gapFor=t=>Math.round((1.2+t.length/12)*10)/10; // time to say it back
+  if(c.kind==="grammar") return acBuildGrammar(c,L,S,lines,sec,add);
   let s=sec(T.intro); c.intro.forEach(t=>add(s,"n",t,nl));
   s=sec(T.vocab);
   add(s,"n",en?"First, the key words. Repeat each word after me in the pause.":"Zuerst der Wortschatz. Sprechen Sie jedes Wort in der Pause nach.",nl);
@@ -1066,7 +1069,6 @@ function acBuild(c){
     s=sec(T.line); add(s,"n","Now let's go through it line by line, with the English.","en");
     c.dialogue.forEach(([k,de,tr])=>{ add(s,k,de,"de",{rate:slow}); if(tr) add(s,"n",tr,"en"); });
   }
-  if(c.kind==="grammar") return acBuildGrammar(c,L,en,nl,T,S,lines,sec,add,gapFor,slow);
   s=sec(T.spot);
   c.points.forEach(p=>{ p.say.forEach(t=>add(s,"n",t,nl)); p.ex.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0}); if(L<=1) add(s,"n",tr,"en"); }); });
   s=sec(T.rep);
@@ -1078,29 +1080,23 @@ function acBuild(c){
   s=sec(T.end); c.outro.forEach(t=>add(s,"n",t,nl));
   return {sections:S, lines:lines.filter(l=>l.text)};
 }
-// Grammar classes: rule → listen and decide (meaning depends on the form) → say it yourself → repeat → scene again.
-function acBuildGrammar(c,L,en,nl,T,S,lines,sec,add,gapFor,slow){
-  const G=en?{rule:"The rule",decide:"Listen and decide",produce:"Your turn",review:"Review"}:{rule:"Die Regel",decide:"Hören und entscheiden",produce:"Selbst sprechen",review:"Wiederholung"};
-  let s=sec(G.rule);
-  c.points.forEach(p=>{ p.say.forEach(t=>add(s,"n",t,nl)); p.ex.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0}); if(L<=1) add(s,"n",tr,"en"); }); });
-  if(c.decide&&c.decide.length){
-    s=sec(G.decide); add(s,"n",c.decideIntro||"",nl);
-    c.decide.forEach(([de,ans])=>{ add(s,"t",de,"de",{gap:2.5,think:true}); add(s,"n",ans,nl); });
+// Grammar classes are passive and entirely in (simple) German:
+// intro → the rule, explained → key words → the scene → the grammar in the scene → summary → quiz (in the app).
+function acBuildGrammar(c,L,S,lines,sec,add){
+  const nr=L<=0?0.88:L<=1?0.92:L<=2?0.96:1, slow=L<=1?0.88:L<=2?0.94:1;
+  let s=sec("Einführung"); c.intro.forEach(t=>add(s,"n",t,"de",{rate:nr}));
+  s=sec("Die Regel");
+  const ord=["Teil eins","Teil zwei","Teil drei","Teil vier","Teil fünf","Teil sechs","Teil sieben","Teil acht"];
+  c.points.forEach((p,i)=>{ if(c.points.length>1&&p.title) add(s,"n",ord[i]+": "+p.title,"de",{rate:nr,head:true}); p.say.forEach(t=>add(s,"n",t,"de",{rate:nr})); p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr,rate:slow})); });
+  s=sec("Wortschatz"); add(s,"n","Jetzt hören Sie die wichtigsten Wörter für diese Stunde.","de",{rate:nr});
+  c.vocab.forEach(([de,mean,ex])=>{ add(s,"t",de,"de",{rate:slow}); add(s,"n",mean,"de",{rate:nr}); add(s,"t",ex,"de",{rate:slow}); });
+  s=sec("Hören"); add(s,"n",c.scene,"de",{rate:nr});
+  c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||"",rate:slow}));
+  if(c.notes&&c.notes.length){
+    s=sec("Im Gespräch"); add(s,"n","Schauen wir uns jetzt ein paar Sätze aus dem Gespräch genauer an.","de",{rate:nr});
+    c.notes.forEach(([q,e])=>{ add(s,"t",q,"de",{rate:slow}); add(s,"n",e,"de",{rate:nr}); });
   }
-  if(c.produce&&c.produce.length){
-    s=sec(G.produce); add(s,"n",c.produceIntro||"",nl);
-    c.produce.forEach(([cue,de])=>{ add(s,"n",cue,/[äöüß„]/.test(cue)||!en?"de":"en",{gap:Math.round((2+de.length/11)*10)/10}); add(s,"t",de,"de",{gap:gapFor(de)*0.7}); });
-  }
-  s=sec(T.rep);
-  add(s,"n",en?"Now listen and repeat each sentence out loud in the pause.":"Hören Sie zu und sprechen Sie jeden Satz in der Pause laut nach.",nl);
-  c.repeat.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:gapFor(de)}); add(s,"t",de,"de",{en:tr,gap:0.8}); });
-  s=sec(G.review);
-  add(s,"n",en?"Let's review the rule. Say each example after me.":"Wiederholen wir die Regel. Sprechen Sie jedes Beispiel nach.",nl);
-  c.points.forEach(p=>p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr,gap:gapFor(de)})));
-  s=sec(T.again);
-  add(s,"n",en?"Now listen to the scene once more. Listen for the grammar we practised.":"Hören Sie den Text jetzt noch einmal und achten Sie auf die Grammatik, die wir geübt haben.",nl);
-  c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
-  s=sec(T.end); c.outro.forEach(t=>add(s,"n",t,nl));
+  s=sec("Zusammenfassung"); c.outro.forEach(t=>add(s,"n",t,"de",{rate:nr}));
   return {sections:S, lines:lines.filter(l=>l.text)};
 }
 // Estimated seconds at 1x: speech ~13.5 characters/s in German, ~15 in English, plus a short breath per line and the gaps.
