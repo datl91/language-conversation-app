@@ -148,6 +148,7 @@ body.reading .compose{position:static}
 .ac-line.sp .tx{border-left:3px solid var(--line);padding-left:8px}
 .ac-line .en{color:var(--muted);font-size:14px}
 .ac-line.now{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.ac-line.turn.think::after{content:"🤔 Think: what does it mean?"}
 .ac-line.turn::after{content:"🎙 Your turn";display:inline-block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--near);background:var(--near-bg);border-radius:6px;padding:1px 8px}
 .ac-tr.no-en .en{display:none}
 .ac-quiz{margin-top:26px}
@@ -221,14 +222,16 @@ body.acplay main{padding-bottom:150px}
   <!-- ===== Audio classes ===== -->
   <section id="classesView" hidden>
     <div id="acLib">
-      <p class="ac-intro">10–15 minute classes you can simply listen to: new words, a real-life scene, a grammar spotlight and time to repeat out loud. A short quiz at the end checks what stuck.</p>
+      <p class="ac-intro">10–15 minute classes you can simply listen to. <b>Topic classes</b> teach the words and phrases for a real-life situation. <b>Grammar classes</b> take one grammar point per class, following the CEFR progression: you hear it in a scene, get a short rule, decide what sentences mean, then say them yourself. A short quiz at the end checks what stuck.</p>
+      <div class="chips" id="acKinds" role="group" aria-label="Class type"></div>
       <div class="chips" id="acLevels" role="group" aria-label="Level"></div>
       <div class="ac-grid" id="acList"></div>
       <div class="card ac-gen" id="acGen">
-        <h2>✨ A new class on any topic</h2>
+        <h2>✨ A new class on any topic or grammar point</h2>
         <div class="muted">Frau Weber writes a fresh class for you. It takes about a minute and is saved here.</div>
-        <div class="field"><input id="acTopic" placeholder="Topic, e.g. Im Fitnessstudio, Bewerbungsschreiben, Fußball…" autocomplete="off"></div>
+        <div class="field"><input id="acTopic" placeholder="e.g. Im Fitnessstudio, Fußball… or a grammar point: Genitiv, Futur, lassen…" autocomplete="off"></div>
         <div class="field">
+          <label class="muted">Type <select id="acGenKind"><option value="topic">Topic class</option><option value="grammar">Grammar class</option></select></label>
           <label class="muted">Level <select id="acGenLevel"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
           <button class="primary" id="acGenBtn">Write class</button>
           <span class="muted" id="acGenStatus"></span>
@@ -322,6 +325,7 @@ body.acplay main{padding-bottom:150px}
 </div>
 
 <script src="audio-classes.js"></script>
+<script src="grammar-classes.js"></script>
 <script>
 /* ---------------- Content (level guess: A1–A2) ---------------- */
 // mode: repeat = hear and repeat; translate = English shown, say German; answer = German question, reply.
@@ -926,24 +930,26 @@ document.addEventListener("keydown",e=>{ if($("drillView").hidden) return; const
 const AC_VOICES={n:"buttery",t:"buttery",A:"glassy",B:"rounded",C:"airy"};
 const AC={c:null,sc:null,i:0,state:"idle",tok:0,mode:null,timer:null,gapLeft:0,gapEnd:0,rate:+LS.get("ac_rate",1)||1,dead:false,note:""};
 const acPos=()=>LS.get("ac_pos",{}), acScores=()=>LS.get("ac_scores",{});
-function acAll(){ return [...AUDIO_CLASSES, ...LS.get("ac_custom",[])]; }
+function acAll(){ const lv=c=>AC_LEVELS.indexOf(c.level); return [...AUDIO_CLASSES.slice().sort((a,b)=>lv(a)-lv(b)||(a.kind==="grammar")-(b.kind==="grammar")), ...LS.get("ac_custom",[])]; }
 function acFind(id){ return acAll().find(c=>c.id===id); }
 const fmtMin=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
 function acTotalMin(c){ return Math.max(1,Math.round(acSeconds(acBuild(c))/60)); }
 
 /* ---- Library ---- */
-let acLevel=LS.get("ac_level","all");
+let acLevel=LS.get("ac_level","all"), acKind=LS.get("ac_kind","all");
 function acRenderLib(){
   $("acLevels").innerHTML=["all",...AC_LEVELS].map(l=>`<button data-ac-level="${l}" aria-pressed="${l===acLevel}">${l==="all"?"All levels":l}</button>`).join("");
   const pos=acPos(), sc=acScores(), custom=new Set(LS.get("ac_custom",[]).map(c=>c.id));
-  const list=acAll().filter(c=>acLevel==="all"||c.level===acLevel);
+  $("acKinds").innerHTML=[["all","All classes"],["topic","Topic classes"],["grammar","Grammar classes"]].map(([k,l])=>`<button data-ac-kind="${k}" aria-pressed="${k===acKind}">${l}</button>`).join("");
+  const list=acAll().filter(c=>(acLevel==="all"||c.level===acLevel)&&(acKind==="all"||(c.kind==="grammar")===(acKind==="grammar")));
   $("acList").innerHTML=list.map(c=>{
     const p=pos[c.id], s=sc[c.id];
     const status=s?`<span class="done">✓ Quiz ${s.best}/${s.total}</span>`:p&&p.done?`<span class="done">✓ Listened</span>`:p&&p.i>0?`Continue at ${Math.round(p.i/p.n*100)}%`:"";
-    return `<button class="ac-card" data-ac-open="${esc(c.id)}"><span class="lvl">${esc(c.level)}${custom.has(c.id)?" · ✨ yours":""}</span><b lang="de">${esc(c.title)}</b><span class="sub">${esc(c.en||"")}</span>
+    return `<button class="ac-card" data-ac-open="${esc(c.id)}"><span class="lvl">${esc(c.level)}${c.kind==="grammar"?" · Grammar":""}${custom.has(c.id)?" · ✨ yours":""}</span><b lang="de">${esc(c.title)}</b><span class="sub">${esc(c.en||"")}</span>
       <span class="meta">~${acTotalMin(c)} min · ${esc(c.topic||"")}${status?" · "+status:""}</span>${custom.has(c.id)?`<span class="ac-del" data-ac-del="${esc(c.id)}" role="button" aria-label="Delete this class">✕</span>`:""}</button>`;
   }).join("")||`<p class="muted">No classes at this level yet. Ask Frau Weber to write one below.</p>`;
   $("acGenLevel").value=acLevel==="all"?LS.get("level","A2"):acLevel;
+  if(acKind!=="all") $("acGenKind").value=acKind;
   acGenUI();
 }
 function acGenUI(){
@@ -980,7 +986,7 @@ function acSavePos(done){
   if(!AC.c) return; const p=acPos(); p[AC.c.id]={i:done?0:AC.i,n:AC.sc.lines.length,done:!!(done||(p[AC.c.id]&&p[AC.c.id].done))}; LS.set("ac_pos",p);
 }
 function acMark(i,scroll=true){
-  document.querySelectorAll(".ac-line.now,.ac-line.turn").forEach(e=>e.classList.remove("now","turn"));
+  document.querySelectorAll(".ac-line.now,.ac-line.turn").forEach(e=>e.classList.remove("now","turn","think"));
   const el=document.querySelector(`[data-ac-line="${i}"]`); if(!el) return;
   el.classList.add("now");
   if(scroll){ const r=el.getBoundingClientRect(); if(r.top<90||r.bottom>innerHeight-150) el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
@@ -995,7 +1001,7 @@ function acUI(){
   $("acBarTitle").textContent=AC.c.title;
   const turn=AC.state==="gap"||(AC.state==="paused"&&AC.gapLeft>0);
   $("acBarPos").className=turn?"turn":"";
-  $("acBarPos").textContent=turn?`🎙 Your turn: say it out loud`+(AC.state==="paused"?" · paused":"")
+  $("acBarPos").textContent=turn?((AC.sc.lines[AC.i]||{}).think?"🤔 Think: what does it mean?":"🎙 Your turn: say it out loud")+(AC.state==="paused"?" · paused":"")
     :`${AC.sc.sections[cur.s]} · ${fmtMin(done)} / ~${fmtMin(total)}`+(AC.state==="paused"?" · paused":AC.state==="idle"?(AC.i>0?" · press play to continue":" · press play to start"):"");
   const playing=AC.state==="playing"||AC.state==="gap"; $("acToggle").setAttribute("aria-label",playing?"Pause":"Play");
   $("acIcon").innerHTML=playing?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>';
@@ -1049,7 +1055,7 @@ function acAfter(end,tok){
   acMark(AC.i); acUI(); acRun(tok);
 }
 function acGap(sec,tok,fresh){
-  if(fresh){ const el=document.querySelector(`[data-ac-line="${AC.i}"]`); el&&el.classList.add("turn"); }
+  if(fresh){ const el=document.querySelector(`[data-ac-line="${AC.i}"]`); el&&el.classList.add("turn"); el&&AC.sc.lines[AC.i].think&&el.classList.add("think"); }
   AC.gapEnd=Date.now()+sec*1000; AC.gapLeft=0; acUI();
   AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="gap") return; AC.state="playing"; AC.i++; if(AC.i>=AC.sc.lines.length){ acFinish(); return; } acMark(AC.i); acUI(); acRun(tok); },sec*1000);
 }
@@ -1115,6 +1121,7 @@ document.addEventListener("click",e=>{
   const del=e.target.closest("[data-ac-del]"); if(del){ e.stopPropagation(); const id=del.dataset.acDel;
     LS.set("ac_custom",LS.get("ac_custom",[]).filter(c=>c.id!==id)); acRenderLib(); return; }
   const o=e.target.closest("[data-ac-open]"); if(o){ acOpen(o.dataset.acOpen); return; }
+  const kd=e.target.closest("[data-ac-kind]"); if(kd){ acKind=kd.dataset.acKind; LS.set("ac_kind",acKind); acRenderLib(); return; }
   const lv=e.target.closest("[data-ac-level]"); if(lv){ acLevel=lv.dataset.acLevel; LS.set("ac_level",acLevel); acRenderLib(); return; }
   const sc=e.target.closest("[data-ac-sec]"); if(sc&&AC.sc){ acPlay(AC.sc.lines.findIndex(l=>l.s===+sc.dataset.acSec)); return; }
   const ln=e.target.closest("[data-ac-line]"); if(ln&&!String(getSelection&&getSelection())){ acPlay(+ln.dataset.acLine); }
@@ -1189,10 +1196,17 @@ $("acQuiz").addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.tagName
 
 /* ---- New class on any topic (Claude writes it) ---- */
 let acGenCtl=null;
-function acPrompt(topic,level){
-  const L=AC_LEVELS.indexOf(level), en=L<=2;
-  const short=AUDIO_CLASSES.find(c=>c.level===level)||AUDIO_CLASSES[0];
-  const sample=JSON.stringify({...short,vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),points:short.points.slice(0,1),repeat:short.repeat.slice(0,2),quiz:short.quiz.slice(0,2)});
+function acPrompt(topic,level,kind){
+  const L=AC_LEVELS.indexOf(level), en=L<=2, gr=kind==="grammar";
+  const short=AUDIO_CLASSES.find(c=>c.level===level&&(c.kind==="grammar")===gr)||AUDIO_CLASSES[0];
+  const sample=JSON.stringify({...short,vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),points:short.points.slice(0,1),repeat:short.repeat.slice(0,2),quiz:short.quiz.slice(0,2),...(gr?{decide:short.decide.slice(0,2),produce:short.produce.slice(0,2)}:{})});
+  if(gr) return `You write listen-along German grammar audio classes for a language app. The teacher is Frau Weber.
+Write one new grammar class on "${topic}" for CEFR level ${level}. If that grammar point is unusual for ${level}, still teach it, but keep vocabulary and sentences at ${level}. One grammar point only. It is listened to, not read: natural spoken German.
+Method: the scene uses the target form many times (input flood); points give a short explicit rule with contrast pairs; "decide" items are sentences whose meaning can only be understood by noticing the form (processing instruction), each with the answer the narrator gives after a pause; "produce" items give a cue and the German answer (retrieval practice).
+Narrator lines (intro, meanings in vocab, points.say, decideIntro, decide answers, produceIntro, produce cues, outro, quiz) are in ${en?"English":"German"}. Spell out numbers in spoken lines.
+Sizes: intro 2 lines; vocab 8 key forms [form, meaning, German example]; scene 1 line; speakers 2 or 3 named people; dialogue ${L<=2?"12 short lines as [speaker key, German, English]":"8 to 11 turns of 2 to 3 sentences as [speaker key, German]"}; points 3 with title, 1 to 3 explanation lines, 2 to 4 [German, English]; decideIntro 1 line; decide 6 to 8 [German sentence, answer]; produceIntro 1 line; produce 5 or 6 [cue, German answer]; repeat 5 or 6 [German, English]; outro 2 lines with a speaking task; quiz 5 multiple-choice {q, o: three options, a: index of the right one, why} then 1 spoken item {say, de, accept: []}.
+Answer with JSON only, in exactly this shape (a shortened example of another grammar class):
+${sample}`;
   return `You write listen-along German audio classes for a language app. The teacher is Frau Weber.
 Write one new class on the topic "${topic}" at CEFR level ${level}. It is listened to, not read: natural spoken German, vocabulary and grammar strictly at ${level}, a realistic scene with ${L<=2?"short, everyday":"longer, natural"} turns.
 Narrator lines (intro, meanings in vocab, points.say, outro, quiz questions) are in ${en?"English":"German"}. Everything else is German. Spell out numbers in spoken lines.
@@ -1207,6 +1221,8 @@ function acClean(raw,level,topic){
     speakers:{}, vocab:A(raw.vocab).filter(v=>Array.isArray(v)&&v[0]).map(v=>[S(v[0]),S(v[1]),S(v[2])]),
     points:A(raw.points).map(p=>({title:S(p&&p.title),say:A(p&&p.say).map(S).filter(Boolean),ex:A(p&&p.ex).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])])})).filter(p=>p.say.length),
     repeat:A(raw.repeat).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]),quiz:[]};
+  if(raw.decide||raw.produce){ c.kind="grammar"; c.decideIntro=S(raw.decideIntro); c.produceIntro=S(raw.produceIntro);
+    c.decide=A(raw.decide).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]); c.produce=A(raw.produce).filter(x=>Array.isArray(x)&&x[1]).map(x=>[S(x[0]),S(x[1])]); }
   const sp=raw.speakers&&typeof raw.speakers==="object"?raw.speakers:{};
   ["A","B","C"].forEach(k=>{ if(sp[k]) c.speakers[k]=S(sp[k]).slice(0,30); });
   c.dialogue=A(raw.dialogue).filter(d=>Array.isArray(d)&&d[1]).map(d=>[c.speakers[d[0]]?d[0]:"A",S(d[1]),S(d[2])]);
@@ -1224,7 +1240,7 @@ async function acGenerate(){
   if(!topic){ $("acTopic").focus(); $("acGenStatus").textContent="Type a topic first."; return; }
   const ctl=new AbortController(); acGenCtl=ctl; acGenUI(); $("acGenStatus").textContent="Frau Weber is writing your class…";
   try{
-    const {text}=await csample(acPrompt(topic,level),{signal:ctl.signal,cache:false,onText:({text})=>{ $("acGenStatus").textContent=`Writing… ${text.split(/\s+/).length} words`; }});
+    const {text}=await csample(acPrompt(topic,level,$("acGenKind").value),{signal:ctl.signal,cache:false,onText:({text})=>{ $("acGenStatus").textContent=`Writing… ${text.split(/\s+/).length} words`; }});
     const j=text.slice(text.indexOf("{"),text.lastIndexOf("}")+1); let raw; try{ raw=JSON.parse(j); }catch(e){ throw {code:"invalid_json"}; }
     const c=acClean(raw,level,topic);
     const list=LS.get("ac_custom",[]); list.unshift(c); LS.set("ac_custom",list.slice(0,30));

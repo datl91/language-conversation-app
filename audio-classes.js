@@ -1066,6 +1066,7 @@ function acBuild(c){
     s=sec(T.line); add(s,"n","Now let's go through it line by line, with the English.","en");
     c.dialogue.forEach(([k,de,tr])=>{ add(s,k,de,"de",{rate:slow}); if(tr) add(s,"n",tr,"en"); });
   }
+  if(c.kind==="grammar") return acBuildGrammar(c,L,en,nl,T,S,lines,sec,add,gapFor,slow);
   s=sec(T.spot);
   c.points.forEach(p=>{ p.say.forEach(t=>add(s,"n",t,nl)); p.ex.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0}); if(L<=1) add(s,"n",tr,"en"); }); });
   s=sec(T.rep);
@@ -1073,6 +1074,28 @@ function acBuild(c){
   c.repeat.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:gapFor(de)}); add(s,"t",de,"de",{en:tr,gap:0.8}); });
   s=sec(T.again);
   add(s,"n",en?"Now listen to the conversation one more time, at normal speed. You'll understand much more now.":"Hören Sie den Text jetzt noch einmal. Sie werden jetzt viel mehr verstehen.",nl);
+  c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
+  s=sec(T.end); c.outro.forEach(t=>add(s,"n",t,nl));
+  return {sections:S, lines:lines.filter(l=>l.text)};
+}
+// Grammar classes: rule → listen and decide (meaning depends on the form) → say it yourself → repeat → scene again.
+function acBuildGrammar(c,L,en,nl,T,S,lines,sec,add,gapFor,slow){
+  const G=en?{rule:"The rule",decide:"Listen and decide",produce:"Your turn"}:{rule:"Die Regel",decide:"Hören und entscheiden",produce:"Selbst sprechen"};
+  let s=sec(G.rule);
+  c.points.forEach(p=>{ p.say.forEach(t=>add(s,"n",t,nl)); p.ex.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0}); if(L<=1) add(s,"n",tr,"en"); }); });
+  if(c.decide&&c.decide.length){
+    s=sec(G.decide); add(s,"n",c.decideIntro||"",nl);
+    c.decide.forEach(([de,ans])=>{ add(s,"t",de,"de",{gap:2.5,think:true}); add(s,"n",ans,nl); });
+  }
+  if(c.produce&&c.produce.length){
+    s=sec(G.produce); add(s,"n",c.produceIntro||"",nl);
+    c.produce.forEach(([cue,de])=>{ add(s,"n",cue,/[äöüß„]/.test(cue)||!en?"de":"en",{gap:Math.round((2+de.length/11)*10)/10}); add(s,"t",de,"de",{gap:gapFor(de)*0.7}); });
+  }
+  s=sec(T.rep);
+  add(s,"n",en?"Now listen and repeat each sentence out loud in the pause.":"Hören Sie zu und sprechen Sie jeden Satz in der Pause laut nach.",nl);
+  c.repeat.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:gapFor(de)}); add(s,"t",de,"de",{en:tr,gap:0.8}); });
+  s=sec(T.again);
+  add(s,"n",en?"Now listen to the scene once more. Listen for the grammar we practised.":"Hören Sie den Text jetzt noch einmal und achten Sie auf die Grammatik, die wir geübt haben.",nl);
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
   s=sec(T.end); c.outro.forEach(t=>add(s,"n",t,nl));
   return {sections:S, lines:lines.filter(l=>l.text)};
