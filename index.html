@@ -163,6 +163,11 @@ body.reading .compose{position:static}
 .ac-q .why{font-size:14px;color:var(--muted);margin-top:8px}
 .ac-score{font-size:18px;font-weight:700;margin-top:12px}
 body.acplay main{padding-bottom:150px}
+.ac-ask{position:absolute;z-index:20;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;border:0;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
+.ac-explain{position:fixed;z-index:16;right:max(16px,calc(50vw - 380px));left:max(16px,calc(50vw - 380px));bottom:96px;max-height:45vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px}
+.ac-explain .q{font-weight:600;border-left:3px solid var(--accent);padding-left:8px;margin:0 28px 8px 0}
+.ac-explain .a{white-space:pre-wrap;line-height:1.55}
+.ac-explain .x{position:absolute;top:8px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
 #acBar .reader-info span.turn{color:var(--near);font-weight:600}
 </style>
 </head>
@@ -248,7 +253,10 @@ body.acplay main{padding-bottom:150px}
       <div class="muted" id="acTime"></div>
       <div class="ac-chaps" id="acChaps"></div>
       <div class="opts"><label><input type="checkbox" id="acShowEn" checked> Show English</label><label id="acPausesL"><input type="checkbox" id="acPauses" checked> Pauses to repeat</label><span id="acEngine"></span></div>
+      <p class="muted" style="font-size:13px;margin:6px 0 0">Tip: select any words in the transcript and tap “Explain in English”.</p>
       <div class="ac-tr" id="acTr"></div>
+      <button class="ac-ask" id="acAsk" hidden>Explain in English</button>
+      <div class="ac-explain" id="acExplain" hidden><button class="x" id="acExplainX" aria-label="Close">×</button><div class="q" id="acExplainQ"></div><div class="a" id="acExplainA"></div></div>
       <div class="ac-quiz card" id="acQuiz"></div>
     </div>
   </section>
@@ -993,7 +1001,7 @@ function acOpen(id){
   });
   acRenderQuiz(); acMark(AC.i,false); acUI(); scrollTo({top:0});
 }
-function acBackToLib(){ acStop(); AC.c=null; AC.sc=null; acUI(); LS.set("ac_open",null); $("acPlayer").hidden=true; $("acLib").hidden=false; acRenderLib(); }
+function acBackToLib(){ $("acExplain").hidden=true; $("acAsk").hidden=true; acStop(); AC.c=null; AC.sc=null; acUI(); LS.set("ac_open",null); $("acPlayer").hidden=true; $("acLib").hidden=false; acRenderLib(); }
 function acSavePos(done){
   if(!AC.c) return; const p=acPos(); p[AC.c.id]={i:done?0:AC.i,n:AC.sc.lines.length,done:!!(done||(p[AC.c.id]&&p[AC.c.id].done))}; LS.set("ac_pos",p);
 }
@@ -1138,6 +1146,48 @@ document.addEventListener("click",e=>{
   const sc=e.target.closest("[data-ac-sec]"); if(sc&&AC.sc){ acPlay(AC.sc.lines.findIndex(l=>l.s===+sc.dataset.acSec)); return; }
   const ln=e.target.closest("[data-ac-line]"); if(ln&&!String(getSelection&&getSelection())){ acPlay(+ln.dataset.acLine); }
 });
+/* ---- Select text in a class, get an English explanation ---- */
+let acAskSel=null, acAskCtl=null;
+function acSelInfo(){
+  const sel=getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+  const text=String(sel).replace(/\s+/g," ").trim(); if(text.length<2) return null;
+  const r=sel.getRangeAt(0), tr=$("acTr"); if(!tr.contains(r.commonAncestorContainer)) return null;
+  const lineEl=n=>(n.nodeType===1?n:n.parentElement).closest("[data-ac-line]");
+  const a=lineEl(r.startContainer), b=lineEl(r.endContainer);
+  const i0=a?+a.dataset.acLine:AC.i, i1=b?+b.dataset.acLine:i0;
+  return {text:text.slice(0,800),i0,i1,rect:r.getBoundingClientRect()};
+}
+function acAskPlace(){
+  const btn=$("acAsk"); acAskSel=$("acPlayer").hidden?null:acSelInfo();
+  if(!acAskSel){ btn.hidden=true; return; }
+  const rc=acAskSel.rect; btn.hidden=false;
+  btn.style.top=(rc.bottom+scrollY+8)+"px";
+  btn.style.left=Math.max(8,Math.min(rc.left+scrollX,document.documentElement.clientWidth-btn.offsetWidth-8))+"px";
+}
+let acAskT=0; document.addEventListener("selectionchange",()=>{ clearTimeout(acAskT); acAskT=setTimeout(acAskPlace,250); });
+$("acAsk").addEventListener("mousedown",e=>e.preventDefault());
+$("acExplainX").onclick=()=>{ acAskCtl&&acAskCtl.abort(); $("acExplain").hidden=true; };
+$("acAsk").onclick=async()=>{
+  const s=acAskSel; if(!s) return; $("acAsk").hidden=true; getSelection().removeAllRanges();
+  if(AC.state==="playing"||AC.state==="gap") acPause();
+  $("acExplain").hidden=false; $("acExplainQ").textContent=s.text;
+  const A=$("acExplainA");
+  if(!csample){ A.textContent="Explanations need the AI teacher: open the app as an artifact on claude.ai."; return; }
+  acAskCtl&&acAskCtl.abort(); const ctl=acAskCtl=new AbortController(); A.textContent="Thinking…";
+  const L=AC.sc.lines, from=Math.max(0,Math.min(s.i0,s.i1)-2), to=Math.min(L.length-1,Math.max(s.i0,s.i1)+2);
+  const ctx=L.slice(from,to+1).map(l=>l.text).join("\n"), c=AC.c;
+  const prompt=`A learner of German (level ${c.level}) is listening to an audio class: "${c.title}"${c.en?` (${c.en})`:""}, section "${AC.sc.sections[L[s.i0].s]||""}".
+Nearby lines of the class:
+${ctx}
+
+The learner selected: "${s.text}"
+
+Explain the selection in clear, simple English for a ${c.level} learner. Give what it means (translate it), then explain the grammar or words that make it work, with the rule behind it, and one or two extra German examples with English. If it is a single word, give its meaning, gender or forms where useful. Keep it under 180 words. Plain text only, no markdown symbols.`;
+  try{
+    const {text}=await csample(prompt,{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>{ if(acAskCtl===ctl) A.textContent=text; }});
+    if(acAskCtl===ctl) A.textContent=text.replace(/\*\*?|^#+\s*/gm,"");
+  }catch(err){ if(acAskCtl===ctl&&!ctl.signal.aborted) A.textContent="Sorry, that didn't work. Try again in a moment."; }
+};
 document.addEventListener("keydown",e=>{
   if($("classesView").hidden||$("acPlayer").hidden||e.code!=="Space") return;
   const a=document.activeElement.tagName; if(a==="INPUT"||a==="BUTTON"||a==="TEXTAREA"||a==="SELECT") return;
