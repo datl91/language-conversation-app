@@ -1012,7 +1012,8 @@ const AUDIO_CLASSES = [
 /* Turns a class into its spoken script: a list of lines grouped in sections.
    Line: {s: section index, who: "n" (narrator) | "t" (narrator speaking German) | "A" | "B" | "C" (speakers),
           text, lang: "en" | "de", en: translation shown in the transcript, word: the part of text shown in bold,
-          rest: silence before it in ms, where the usual one is too short}
+          rest: silence before it in ms, where the usual one is too short,
+          pic: a picture shown under the line (see visuals.js)}
    Every line has the same pace (the learner's setting): changing it from line to line breaks the rhythm. */
 const AC_LEVELS=["A1","A2","B1","B2","C1","C2"];
 // A word, its explanation and its example are one line, so the voice says them in one breath instead of three clipped pieces.
@@ -1025,9 +1026,11 @@ function acExamples(add,s,ex){
 }
 const AC_ORD=["Teil eins","Teil zwei","Teil drei","Teil vier","Teil fünf","Teil sechs","Teil sieben","Teil acht"];
 // The rule in parts: title, explanation, examples, then everyday situations in which to use it.
-function acPoints(add,s,points,say){
+// pics: the pictures of the class, by number of the part (see visuals.js). A picture belongs to the title line of its part.
+const acPics=c=>(typeof CLASS_VISUALS!=="undefined"&&CLASS_VISUALS[c.id])||{};
+function acPoints(add,s,points,say,pics){
   points.forEach((p,i)=>{
-    if(points.length>1&&p.title&&AC_ORD[i]) add(s,"n",AC_ORD[i]+": "+p.title,"de",{head:true,rest:1000});
+    if(points.length>1&&p.title&&AC_ORD[i]) add(s,"n",AC_ORD[i]+": "+p.title,"de",{head:true,rest:1000,pic:p.pic||pics[i]});
     p.say.forEach(say); acExamples(add,s,p.ex);
     if(p.use&&p.use.length){ add(s,"n","Und so benutzen Sie das:","de",{en:"And this is how you use it:"}); p.use.forEach(([de,en])=>add(s,"t",de,"de",{en:en||""})); }
   });
@@ -1045,7 +1048,7 @@ function acBuild(c){
   const own=(s,t,en)=>add(s,"n",t,"de",{en});
   let s=sec("Einführung"); c.intro.forEach(x=>nar(s,x));
   // The grammar comes first, with examples and situations in which to use it; the words come at the end, before the summary.
-  s=sec("Grammatik"); acPoints(add,s,c.points,x=>nar(s,x));
+  s=sec("Grammatik"); acPoints(add,s,c.points,x=>nar(s,x),acPics(c));
   s=sec("Hören"); nar(s,c.scene);
   if(L<=2) own(s,"Sie verstehen nicht alles? Das ist kein Problem. Hören Sie einfach zu.","You don't understand everything? No problem. Just listen.");
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
@@ -1064,7 +1067,7 @@ function acBuild(c){
 function acBuildGrammar(c,L,S,lines,sec,add){
   let s=sec("Einführung"); c.intro.forEach(t=>add(s,"n",t,"de"));
   s=sec("Die Regel");
-  acPoints(add,s,c.points,t=>add(s,"n",t,"de"));
+  acPoints(add,s,c.points,t=>add(s,"n",t,"de"),acPics(c));
   s=sec("Hören"); add(s,"n",c.scene,"de");
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
   if(c.notes&&c.notes.length){

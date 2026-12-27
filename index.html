@@ -14,6 +14,7 @@
 <script defer src="grammar-b2.js"></script>
 <script defer src="grammar-c1.js"></script>
 <script defer src="grammar-c2.js"></script>
+<script defer src="visuals.js"></script>
 <style>
 /* Colours: Berlin underground. Sign blue = actions, train yellow = your turn / where you are. */
 :root{color-scheme:light dark;
@@ -25,6 +26,9 @@
   --ok:light-dark(#17693a,#7fd6a0);--ok-bg:light-dark(#dff3e6,#17352a);
   --near:light-dark(#7a5200,#f0cb68);--near-bg:light-dark(#fff3cc,#3a2f12);
   --bad:light-dark(#b0262e,#ff9d9d);--bad-bg:light-dark(#fbe3e3,#432023);
+  /* grammar pictures: violet = the form to look at; blue, red, green, grey = der, die, das, plural */
+  --form:light-dark(#6a35a8,#cdb0f7);--form-ink:light-dark(#ffffff,#241040);--form-bg:light-dark(#ede3f9,#38294f);
+  --der:light-dark(#0a55a5,#86bff7);--die:light-dark(#b0262e,#ff9d9d);--das:light-dark(#17693a,#7fd6a0);
   --gut:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--safe:env(safe-area-inset-bottom,0px);--nav:64px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -185,6 +189,39 @@ body.reading main{padding-bottom:180px}body.acplay main{padding-bottom:230px}
 .ac-explain .tr{font-weight:600;margin-bottom:8px;white-space:pre-wrap}.ac-explain .tr:empty{display:none}
 .ac-explain.inline .q{display:none}.ac-explain.inline .tr{margin-right:44px;min-height:32px}.ac-explain.inline .tr:empty{display:block}.ac-explain.inline{position:relative;inset:auto;z-index:auto;max-height:none;box-shadow:none;margin-top:12px}
 .ac-explain .round{position:absolute;top:8px;right:8px}
+/* pictures in the grammar parts (visuals.js) */
+.vis{margin:6px 0 14px;padding:14px 14px 2px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:16px;line-height:1.35;scroll-margin-bottom:230px}
+.vis p{margin:0}.vis small{font-size:14px;color:var(--muted)}.vis .vw+.vw{margin-top:14px}
+.vis .vw{overflow-x:auto}
+.vis mark{background:var(--form-bg);color:var(--form);font-weight:700;border-radius:4px;padding:0 2px;margin:0 -1px}
+.vis figcaption{margin-top:6px;display:flex;align-items:center;gap:8px;min-height:48px;color:var(--muted);font-size:15px}.vis figcaption span{flex:1}.vis figcaption button{padding:8px 10px;margin-right:-8px;font-size:15px}
+.vis .vq{font-weight:700;text-align:center;margin-bottom:10px}
+.vb{padding:7px 9px;border-radius:9px;background:var(--soft);font-weight:500}.vb.none{background:none}.vb.hl{background:var(--form);color:var(--form-ink);font-weight:700}
+.v-satz{display:grid;gap:4px;justify-content:start;align-items:stretch}
+.v-satz .vh{font-size:13px;color:var(--muted);padding:0 4px;align-self:end}
+.v-satz .vk{height:9px;margin:0 16px 5px;border:2px solid var(--form);border-top:0;border-radius:0 0 7px 7px}.v-satz .vk.no{height:2px;margin:0;border:0}
+.v-tab{border-collapse:collapse;width:100%}.v-tab td,.v-tab th{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.v-tab tr:first-child th{border-top:0;border-bottom:2px solid var(--line);font-size:14px;vertical-align:bottom;color:var(--muted)}.v-tab td:first-child,.v-tab th:first-child{padding-left:2px}
+.v-tab tr:not(:first-child) th{font-weight:600;font-size:14px;color:var(--muted)}
+.v-tab tr:first-child .g-m,.g-m b{color:var(--der)}.v-tab tr:first-child .g-f,.g-f b{color:var(--die)}.v-tab tr:first-child .g-n,.g-n b{color:var(--das)}
+.v-bau{display:grid;gap:8px}.v-bau.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.v-bau .vr{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.v-bau .op{color:var(--muted);font-weight:700}
+.v-zeit{display:grid;gap:12px}.vax{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.v-zeit .vr b{color:var(--form)}
+.v-zeit .vt{position:relative;height:20px;margin-top:4px;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.v-zeit .vt.now::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:var(--sun);box-shadow:0 0 0 1px var(--sun-ink)}
+.v-zeit .vt i{position:absolute;top:4px;height:12px;border-radius:6px;background:var(--form)}.v-zeit .dot{width:16px;top:2px!important;height:16px!important;border-radius:50%!important;margin-left:-8px}
+.v-zeit .on{border-radius:6px 0 0 6px!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.v-skala{display:grid;gap:12px}.v-skala .vr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end}
+.v-skala .vt{grid-column:1/-1;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.v-skala i{display:block;height:100%;border-radius:6px;background:var(--form)}
+.v-karten{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr))}.v-karten.eng{grid-template-columns:repeat(3,1fr)}
+.vc{display:flex;flex-direction:column;gap:3px;background:var(--soft);border-radius:12px;padding:10px 12px}.vc p{margin-top:auto;padding-top:4px}
+.vc.g-m,.vc.g-f,.vc.g-n,.vc.g-p{border-top:5px solid var(--muted)}.vc.g-m{border-color:var(--der)}.vc.g-f{border-color:var(--die)}.vc.g-n{border-color:var(--das)}
+.vc svg{width:58px;height:48px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.vc .o{fill:var(--form);stroke:none}.vc .a{stroke:var(--form);stroke-width:3}.vc .bg{fill:var(--soft)}.vc .h{stroke-width:4}
+.vc .yes{stroke:var(--ok);stroke-width:5}.vc .no{stroke:var(--bad);stroke-width:4}.vis small.ja{color:var(--ok);font-weight:700}.vis small.nein{color:var(--bad);font-weight:700}
+.eng .vc{align-items:center}
+.vb,.vh{min-width:min-content}
+@media(max-width:480px){.v-karten:not(.eng){grid-template-columns:1fr 1fr}.v-karten:not(.eng) .vc:last-child:nth-child(odd){grid-column:1/-1}.vis{margin-inline:-10px;padding-inline:10px}.v-satz,.v-tab{font-size:15px}.v-satz{gap:3px}.v-satz .vb{padding:7px 6px}.v-satz .vh{padding:0 2px;font-size:12.5px}.v-satz .vk{margin-inline:10px}.v-tab td,.v-tab th{padding-inline:5px}.v-tab tr:not(:first-child) th,.v-tab tr:first-child th{font-size:13px}}
 /* quiz: one question at a time */
 .ac-quiz{margin-top:36px;scroll-margin-top:72px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .steps{display:flex;gap:4px;margin:12px 0 18px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--soft)}.steps .r{background:var(--ok)}.steps .f{background:var(--bad)}.steps .c{background:var(--accent)}
@@ -1263,7 +1300,10 @@ function acOpen(id){
   });
   AC.now=null; AC.sec=-1;
   const tr=$("acTr"); tr.classList.toggle("no-en",!$("acShowEn").checked);
-  tr.replaceChildren(...AC.els.flatMap((d,i)=>i&&lines[i-1].s===lines[i].s?[d]:[el("h3","",AC.sc.sections[lines[i].s]),d]));
+  tr.replaceChildren(...AC.els.flatMap((d,i)=>{
+    const pic=lines[i].pic&&visEl(lines[i].pic); if(pic) pic.dataset.acVis=i;
+    return [...(i&&lines[i-1].s===lines[i].s?[]:[el("h3","",AC.sc.sections[lines[i].s])]),d,...(pic?[pic]:[])];
+  }));
   $("acChaps").innerHTML=AC.sc.sections.map((t,k)=>`<button data-ac-sec="${k}">${esc(t)}</button>`).join("")+`<button data-ac-quiz>Quiz</button>`; $("acChaps").scrollLeft=0;
   acRenderQuiz(); acMark(AC.i,false); shell(); acUI(); scrollTo({top:0});
 }
@@ -1274,7 +1314,10 @@ function acSavePos(done){
 function acUnmark(){ if(AC.now) AC.now.classList.remove("now"); AC.now=null; }
 function acMark(i,scroll=true){
   acUnmark(); const e=AC.els[i]; if(!e) return;
-  AC.now=e; e.classList.add("now"); if(scroll) keepInView(e,$("acBar").offsetHeight+16);
+  AC.now=e; e.classList.add("now"); if(!scroll) return;
+  // A part with a picture: bring its title to the top, so the picture can be seen while it is explained.
+  const pic=e.nextElementSibling, bar=$("acBar").offsetHeight+16;
+  if(pic&&pic.classList.contains("vis")&&pic.getBoundingClientRect().bottom>innerHeight-bar) e.scrollIntoView({block:"start",behavior:REDUCED_MOTION.matches?"auto":"smooth"}); else keepInView(e,bar);
 }
 function acUI(){
   if(!AC.sc) { $("acBar").hidden=true; document.body.classList.remove("acplay"); return; }
@@ -1416,6 +1459,7 @@ document.addEventListener("click",e=>{
   const lv=e.target.closest("[data-ac-level]"); if(lv){ acLevel=lv.dataset.acLevel; LS.set("ac_level",acLevel); acRenderLib(); return; }
   if(e.target.closest("[data-ac-quiz]")){ $("acQuiz").scrollIntoView({block:"start",behavior:REDUCED_MOTION.matches?"auto":"smooth"}); return; }
   const sc=e.target.closest("[data-ac-sec]"); if(sc&&AC.sc){ acPlay(AC.sc.lines.findIndex(l=>l.s===+sc.dataset.acSec)); return; }
+  const ven=e.target.closest("[data-ac-vis-en]"); if(ven){ const i=+ven.closest(".vis").dataset.acVis, l=AC.sc.lines[i]; acExplain(visPlain(l.pic),"",i,i,l.text); return; }
   const ln=e.target.closest("[data-ac-line]"); if(ln&&!String(getSelection&&getSelection())){ acPlay(+ln.dataset.acLine); }
 });
 /* ---- Select text in a class, get an English explanation ---- */
@@ -1424,9 +1468,9 @@ function acSelInfo(){
   const sel=getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
   const text=String(sel).replace(/\s+/g," ").trim(); if(text.length<2) return null;
   const r=sel.getRangeAt(0), tr=$("acTr"); if(!tr.contains(r.commonAncestorContainer)) return null;
-  const lineEl=n=>(n.nodeType===1?n:n.parentElement).closest("[data-ac-line]");
+  const lineEl=n=>(n.nodeType===1?n:n.parentElement).closest("[data-ac-line],[data-ac-vis]"), at=e=>+(e.dataset.acLine||e.dataset.acVis);
   const a=lineEl(r.startContainer), b=lineEl(r.endContainer);
-  const i0=a?+a.dataset.acLine:AC.i, i1=b?+b.dataset.acLine:i0;
+  const i0=a?at(a):AC.i, i1=b?at(b):i0;
   return {text:text.slice(0,800),i0,i1,rect:r.getBoundingClientRect()};
 }
 function acAskPlace(){
@@ -1442,16 +1486,16 @@ $("acAsk").onclick=()=>{
   const q=acAskSel; if(!q) return; $("acAsk").hidden=true; getSelection().removeAllRanges(); acExplain(q.text,"",q.i0,q.i1);
 };
 $("acEnBtn").onclick=()=>{ const l=AC.sc&&AC.sc.lines[AC.i]; if(l) acExplain(l.text,l.en,AC.i,AC.i); };
-// Explains a line or a selected part of the class. The class pauses meanwhile.
-function acExplain(text,tr,i0,i1){
+// Explains a line, a selected part or a picture of the class (title: what to show as its name). The class pauses meanwhile.
+function acExplain(text,tr,i0,i1,title){
   if(AC.state==="playing") acPause();
   const L=AC.sc.lines, from=Math.max(0,Math.min(i0,i1)-2), to=Math.min(L.length-1,Math.max(i0,i1)+2);
   const ctx=L.slice(from,to+1).map(l=>l.text).join("\n"), c=AC.c;
-  explain(text,tr,`A learner of German (level ${c.level}) is listening to an audio class: "${c.title}"${c.en?` (${c.en})`:""}, section "${AC.sc.sections[L[i0].s]||""}".
+  explain(title||text,tr,`A learner of German (level ${c.level}) is listening to an audio class: "${c.title}"${c.en?` (${c.en})`:""}, section "${AC.sc.sections[L[i0].s]||""}".
 Nearby lines of the class:
 ${ctx}
 
-The learner wants help with: "${text}"
+The learner wants help with${title?" a picture in the class, given here as plain lines with | between its columns":""}: "${text}"
 
 Explain it in clear, simple English for a ${c.level} learner. ${tr?`They can already see this translation: "${tr}". Explain`:"Give what it means (translate it), then explain"} the grammar or words that make it work, with the rule behind it, and one or two extra German examples with English. If it is a single word, give its meaning, gender or forms where useful. Keep it under 180 words. Plain text only, no markdown symbols.`);
 }
@@ -1555,13 +1599,15 @@ function acPrompt(topic,level,kind){
   const L=AC_LEVELS.indexOf(level), gr=kind==="grammar", de=x=>Array.isArray(x)?x[0]:x;
   const short=AUDIO_CLASSES.find(c=>c.level===level&&(c.kind==="grammar")===gr)||AUDIO_CLASSES[0];
   const sample=JSON.stringify({...short,intro:short.intro.map(de),scene:de(short.scene),outro:short.outro.map(de),vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),
-    points:short.points.slice(0,1).map(p=>({...p,say:p.say.map(de)})),quiz:[...short.quiz.slice(0,2),...short.quiz.filter(q=>q.say)].map(({en,...q})=>q),...(gr?{notes:(short.notes||[]).slice(0,2)}:{})});
+    points:short.points.slice(0,1).map(p=>({...p,say:p.say.map(de),pic:visClean(Object.values(acPics(short)).find(visClean))})),quiz:[...short.quiz.slice(0,2),...short.quiz.filter(q=>q.say)].map(({en,...q})=>q),...(gr?{notes:(short.notes||[]).slice(0,2)}:{})});
   const simple=`Everything the learner hears or reads is in simple, easy German at every level: intro, word explanations, rule explanations, outro, and the quiz with its questions, options and reasons. Short sentences (mostly under 12 words), common words, one idea per sentence; explain any difficult word or grammar term in easy German. ${L>2?`Only the scene itself is at ${level}. `:""}No English in any German field; English belongs only in the translation slots. The quiz never asks for a translation: spoken items give the building blocks, like "Bilden Sie einen Satz: ich / wohnen / in Berlin". Address the learner as Sie. It must sound like a person talking calmly: complete sentences joined naturally with words like und, aber, dann, also, never a string of clipped fragments. Spell out numbers in spoken lines. The learner only listens: never ask them to repeat or say anything before the quiz.`;
   const uses=`Every point also has "use": specific everyday situations that show when and how to use the form, each one string with the situation and then what one says, like "Sie kommen zu spät. Sie erklären: Ich musste lange auf den Bus warten."`;
+  const pics=`Most points also have "pic", a small picture on the screen that makes the rule clear at a glance (leave it out where it would not help). It uses one of these keys, each a list of strings with | between columns and *…* around the form to look at: "satz" (a sentence in blocks, the first string names the places: "Position 1|Position 2|Mitte|Ende", then "Ich|*habe*|Freunde|*getroffen*."), "tab" (a table, the first string is the header), "bau" (how a form is built: "*ge* + mach + *t* → gemacht"), "karten" (2 to 4 choices side by side: "|title|short text|example", with the question in "frage"). At most 5 short rows and 4 columns. "zu" is one short German sentence on what to see.`;
   if(gr) return `You write listen-along German grammar audio classes for a language app. The teacher is Frau Weber.
 Write one new grammar class on "${topic}" for CEFR level ${level}. If that grammar point is unusual for ${level}, still teach it, but keep vocabulary and sentences at ${level}. One grammar point only. It is listened to, not read: natural spoken German.
 ${simple}
 ${uses}
+${pics}
 The class is fully passive: the learner only listens, and only answers in the quiz at the end.
 Order: intro, then the rule taught as a full lesson, then a scene that uses the form many times, then "notes" that explain sentences from the scene, then key words, then a short summary.
 The rule ("points") is a real class on the topic: what the form is and why German uses it, how it is built, special cases, and typical mistakes, each part with examples.
@@ -1572,6 +1618,7 @@ ${sample}`;
 Write one new class on the topic "${topic}" at CEFR level ${level}. It is listened to, not read: natural spoken German, vocabulary and grammar strictly at ${level}, a realistic scene with ${L<=2?"short, everyday":"longer, natural"} turns.
 ${simple}
 ${uses}
+${pics}
 Order in which it is heard: intro, points (the grammar), scene and dialogue, vocab, outro, quiz. So the points must be clear without knowing the dialogue: never write "in the text you heard" there.
 Sizes: intro 3 lines; vocab 14 items [word or phrase with article, explanation in simple German, German example sentence, English meaning]; scene 1 line; speakers 2 or 3 people with names; dialogue ${L<=2?"18 to 20 short lines":"13 to 17 turns of 2 to 3 sentences"} as [speaker key, German${L<=2?", English translation":""}]; points: 3 grammar or usage points that appear in the dialogue, each with title, 2 to 3 explanation lines, 3 or 4 [German example, English translation], and use: 2 or 3 [German, English]; outro 2 lines; quiz: 5 multiple-choice items {q, o: three options, a: index of the right one, why} on the dialogue and the grammar, then 1 spoken item {say: prompt, de: model answer, accept: [other correct answers]}.
 Answer with JSON only, in exactly this shape (this is a shortened example of another class):
@@ -1582,7 +1629,7 @@ function acClean(raw,level,topic,kind){
   const c={id:"ai-"+Date.now().toString(36),german:true,level,topic:S(raw.topic||topic).slice(0,40),title:S(raw.title)||topic,en:S(raw.en),
     intro:A(raw.intro).map(S).filter(Boolean),outro:A(raw.outro).map(S).filter(Boolean),scene:S(raw.scene),
     speakers:{}, vocab:A(raw.vocab).filter(v=>Array.isArray(v)&&v[0]).map(v=>[S(v[0]),S(v[1]),S(v[2]),S(v[3])]),
-    points:A(raw.points).map(p=>({title:S(p&&p.title),say:A(p&&p.say).map(S).filter(Boolean),ex:A(p&&p.ex).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]),use:A(p&&p.use).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])])})).filter(p=>p.say.length),quiz:[]};
+    points:A(raw.points).map(p=>({title:S(p&&p.title),say:A(p&&p.say).map(S).filter(Boolean),ex:A(p&&p.ex).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]),use:A(p&&p.use).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]),pic:visClean(p&&p.pic)})).filter(p=>p.say.length),quiz:[]};
   if(kind==="grammar"){ c.kind="grammar"; c.notes=A(raw.notes).filter(x=>Array.isArray(x)&&x[0]&&x[1]).map(x=>[S(x[0]),S(x[1])]); }
   const sp=raw.speakers&&typeof raw.speakers==="object"?raw.speakers:{};
   ["A","B","C"].forEach(k=>{ if(sp[k]) c.speakers[k]=S(sp[k]).slice(0,30); });
