@@ -1,19 +1,24 @@
 /* Audio classes: listen-along lessons, A1 to C2.
-   Each class is compact data; the app turns it into a 10–15 minute spoken lesson (see acBuild in index.html):
-   Topic classes: intro → key words (with a pause to repeat) → listen to the scene → line by line (A1–B1) → spotlight
+   Each class is compact data; the app turns it into a 10–17 minute spoken lesson (see acBuild below):
+   Topic classes: intro → key words (with a pause to repeat) → listen to the scene → sentence by sentence (A1–B1) → spotlight
    → listen & repeat → the scene again → summary → optional quiz.
    Grammar classes (kind:"grammar", see grammar-classes.js) are fully passive and all in German:
    intro → the rule as a lesson in parts → key words → the scene → "Im Gespräch" notes → summary → quiz.
 
+   Everything a learner hears or reads is in simple German, at every level: short sentences and common words.
+   Only the scene itself is at the level of the class. English is never spoken; it is kept next to the German
+   and shown only when the learner asks for it.
+
    Fields
    - level, title (German), en (English title), topic
-   - intro, outro: narrator lines. Narrator speaks English for A1–B1 and German from B2.
-   - vocab: [German word or phrase, meaning (English up to B1, German from B2), German example sentence]
-   - scene: narrator line that sets up the listening text; speakers: {A:"Name", B:"Name", C:"Name"}
+   - intro, scene, outro, points.say: narrator lines, each a German string or [German, English]
+   - vocab: [German word or phrase, simple German explanation, German example sentence, English meaning (optional)]
+   - speakers: {A:"Name", B:"Name", C:"Name"}
    - dialogue: [speaker key, German line, English translation (optional from B2)]
    - points: [{title, say:[narrator lines], ex:[[German, English], ...]}]
    - repeat: [[German phrase, English], ...] for listen & repeat
-   - quiz: {q, o:[options], a:index of the right option, why} or a spoken item {say:"prompt", de:"model answer", accept:[more answers]}
+   - quiz: {q, o:[options], a:index of the right option, why} or a spoken item {say:"prompt", de:"model answer", accept:[more answers]};
+     en:{q, o, why} holds the English for "Explain in English" (o and why only where they differ from the German)
 */
 const AUDIO_CLASSES = [
 
@@ -21,27 +26,27 @@ const AUDIO_CLASSES = [
 {
   id:"a1-vorstellen", level:"A1", title:"Hallo, ich bin …", en:"Introducing yourself", topic:"People",
   intro:[
-    "Hello and welcome to your German audio class. I'm Frau Weber, and today we learn how to introduce yourself in German.",
-    "By the end of this class you can say your name, where you come from, where you live and what you do, and you can ask other people the same questions.",
-    "Just listen and repeat out loud whenever there is a pause. Don't worry about mistakes. Let's begin."
+    ["Hallo und willkommen! Ich bin Frau Weber. Heute lernen Sie: Wie stelle ich mich vor?","Hello and welcome to your German audio class. I'm Frau Weber, and today we learn how to introduce yourself in German."],
+    ["Sie sagen Ihren Namen, Ihr Land, Ihre Stadt und Ihren Beruf. Und Sie fragen andere Personen.","By the end of this class you can say your name, where you come from, where you live and what you do, and you can ask other people the same questions."],
+    ["Hören Sie zu. In der Pause sprechen Sie laut nach. Fehler sind kein Problem. Los geht's!","Just listen and repeat out loud whenever there is a pause. Don't worry about mistakes. Let's begin."]
   ],
   vocab:[
-    ["Hallo","Hello","Hallo, ich bin Lena."],
-    ["Guten Tag","Good day, a polite hello","Guten Tag, Frau Müller."],
-    ["Wie heißt du?","What's your name? (informal)","Hallo, wie heißt du?"],
-    ["Ich heiße …","My name is …","Ich heiße Tom."],
-    ["Woher kommst du?","Where are you from?","Woher kommst du, Tom?"],
-    ["Ich komme aus …","I come from …","Ich komme aus Irland."],
-    ["Wo wohnst du?","Where do you live?","Und wo wohnst du jetzt?"],
-    ["Ich wohne in …","I live in …","Ich wohne in Berlin."],
-    ["Was machst du?","What do you do?","Was machst du beruflich?"],
-    ["Ich bin Lehrerin","I am a teacher (a woman)","Ich bin Lehrerin von Beruf."],
-    ["Ich arbeite als …","I work as …","Ich arbeite als Koch."],
-    ["Ich spreche …","I speak …","Ich spreche Englisch und ein bisschen Deutsch."],
-    ["Freut mich!","Nice to meet you!","Freut mich, Tom!"],
-    ["Tschüss!","Bye!","Tschüss, bis morgen!"]
+    ["Hallo","Das sagt man am Anfang. Es ist freundlich und informell.","Hallo, ich bin Lena.","Hello"],
+    ["Guten Tag","Das sagt man am Tag. Es ist höflich.","Guten Tag, Frau Müller.","Good day, a polite hello"],
+    ["Wie heißt du?","Sie fragen nach dem Namen. Sie sagen du.","Hallo, wie heißt du?","What's your name? (informal)"],
+    ["Ich heiße …","So sagen Sie Ihren Namen.","Ich heiße Tom.","My name is …"],
+    ["Woher kommst du?","Sie fragen nach dem Land oder nach der Stadt.","Woher kommst du, Tom?","Where are you from?"],
+    ["Ich komme aus …","So sagen Sie Ihr Land.","Ich komme aus Irland.","I come from …"],
+    ["Wo wohnst du?","Sie fragen: In welcher Stadt ist deine Wohnung?","Und wo wohnst du jetzt?","Where do you live?"],
+    ["Ich wohne in …","So sagen Sie Ihre Stadt.","Ich wohne in Berlin.","I live in …"],
+    ["Was machst du?","Sie fragen nach der Arbeit.","Was machst du beruflich?","What do you do?"],
+    ["Ich bin Lehrerin","Mein Beruf: Ich arbeite in einer Schule. Ich bin eine Frau.","Ich bin Lehrerin von Beruf.","I am a teacher (a woman)"],
+    ["Ich arbeite als …","So sagen Sie Ihren Beruf.","Ich arbeite als Koch.","I work as …"],
+    ["Ich spreche …","So sagen Sie Ihre Sprachen.","Ich spreche Englisch und ein bisschen Deutsch.","I speak …"],
+    ["Freut mich!","Sie treffen eine neue Person. Sie sind froh.","Freut mich, Tom!","Nice to meet you!"],
+    ["Tschüss!","Das sagt man am Ende. Es ist informell.","Tschüss, bis morgen!","Bye!"]
   ],
-  scene:"Now listen to a short conversation. It's the first day of a German course in Berlin. Lena and Tom sit next to each other.",
+  scene:["Jetzt hören Sie ein Gespräch. Heute ist der erste Tag im Deutschkurs in Berlin. Lena und Tom sitzen zusammen.","Now listen to a short conversation. It's the first day of a German course in Berlin. Lena and Tom sit next to each other."],
   speakers:{A:"Lena",B:"Tom"},
   dialogue:[
     ["A","Hallo! Ich bin Lena. Wie heißt du?","Hi! I'm Lena. What's your name?"],
@@ -65,17 +70,17 @@ const AUDIO_CLASSES = [
     ["A","Bis später, Tom!","See you later, Tom!"]
   ],
   points:[
-    {title:"The verb at position two",
-     say:["Let's look at how these sentences are built. In a German statement, the verb is always the second element.",
-          "Ich heiße Tom. Ich comes first, heiße comes second. In a question with a question word, the question word comes first and the verb is again second: Wie heißt du?"],
+    {title:"Das Verb auf Position zwei",
+     say:[["Wie baut man einen Satz? Das ist einfach. Das Verb steht immer auf Position zwei.","Let's look at how these sentences are built. In a German statement, the verb is always the second element."],
+          ["Ich heiße Tom. Ich ist Position eins, heiße ist Position zwei. Bei der Frage ist es auch so: Wie heißt du? Wie ist Position eins, heißt ist Position zwei.","Ich heiße Tom. Ich comes first, heiße comes second. In a question with a question word, the question word comes first and the verb is again second: Wie heißt du?"]],
      ex:[["Ich komme aus Irland.","I come from Ireland."],["Woher kommst du?","Where do you come from?"],["Ich wohne in Berlin.","I live in Berlin."],["Wo wohnst du?","Where do you live?"]]},
-    {title:"Verb endings: ich and du",
-     say:["Now listen to the endings of the verbs. With ich, the verb ends in e. With du, the verb ends in s t.",
-          "Ich komme, du kommst. Ich wohne, du wohnst. Ich heiße, du heißt. Be careful, sein is irregular: ich bin, du bist."],
+    {title:"Verben mit ich und du",
+     say:[["Hören Sie jetzt das Ende von den Verben. Mit ich ist das Ende ein e. Mit du ist das Ende s t.","Now listen to the endings of the verbs. With ich, the verb ends in e. With du, the verb ends in s t."],
+          ["Ich komme, du kommst. Ich wohne, du wohnst. Ich heiße, du heißt. Achtung, sein ist anders: ich bin, du bist.","Ich komme, du kommst. Ich wohne, du wohnst. Ich heiße, du heißt. Be careful, sein is irregular: ich bin, du bist."]],
      ex:[["ich komme, du kommst","I come, you come"],["ich wohne, du wohnst","I live, you live"],["ich spreche, du sprichst","I speak, you speak"],["ich bin, du bist","I am, you are"]]},
-    {title:"Jobs without an article",
-     say:["One more thing. When you say your job, you don't use a word like a or an. You simply say: Ich bin Koch. Ich bin Lehrerin.",
-          "Many jobs have a female form ending in i n. Lehrer is a male teacher, Lehrerin is a female teacher."],
+    {title:"Berufe ohne Artikel",
+     say:[["Noch ein Tipp: Vor dem Beruf steht kein ein und kein eine. Man sagt: Ich bin Koch. Ich bin Lehrerin.","One more thing. When you say your job, you don't use a word like a or an. You simply say: Ich bin Koch. Ich bin Lehrerin."],
+          ["Für Frauen hat der Beruf oft ein i n am Ende. Der Mann ist Lehrer. Die Frau ist Lehrerin.","Many jobs have a female form ending in i n. Lehrer is a male teacher, Lehrerin is a female teacher."]],
      ex:[["Ich bin Lehrer.","I'm a teacher (male)."],["Ich bin Lehrerin.","I'm a teacher (female)."],["Ich bin Ärztin.","I'm a doctor (female)."]]}
   ],
   repeat:[
@@ -91,43 +96,43 @@ const AUDIO_CLASSES = [
     ["Bis später!","See you later!"]
   ],
   outro:[
-    "Wonderful. Today you learned how to say your name, where you come from, where you live and what you do, and how to ask: Wie heißt du? Woher kommst du? Wo wohnst du?",
-    "Try it now: introduce yourself out loud in four sentences. Then take the short quiz to check what you remember. Tschüss!"
+    ["Sehr gut! Sie können jetzt Ihren Namen, Ihr Land, Ihre Stadt und Ihren Beruf sagen. Und Sie können fragen: Wie heißt du? Woher kommst du? Wo wohnst du?","Wonderful. Today you learned how to say your name, where you come from, where you live and what you do, and how to ask: Wie heißt du? Woher kommst du? Wo wohnst du?"],
+    ["Jetzt sind Sie dran: Sagen Sie laut vier Sätze über sich. Dann kommt das Quiz. Tschüss!","Try it now: introduce yourself out loud in four sentences. Then take the short quiz to check what you remember. Tschüss!"]
   ],
   quiz:[
-    {q:"How do you ask someone where they come from?",o:["Wo wohnst du?","Woher kommst du?","Wie heißt du?"],a:1,why:"Woher means from where. Wo wohnst du asks where someone lives."},
-    {q:"Where does Tom live?",o:["In Kreuzberg","In Dublin","In Pankow"],a:2,why:"Tom says: Ich wohne auch in Berlin, aber in Pankow."},
-    {q:"Complete: Du ___ aus Spanien.",o:["komme","kommst","kommt"],a:1,why:"With du the verb ends in -st: du kommst."},
-    {q:"What is Tom's job?",o:["He's a teacher","He's a cook","He's a doctor"],a:1,why:"Ich bin Koch. Ich arbeite in einem Restaurant."},
-    {q:"Which sentence is correct?",o:["Ich bin ein Lehrer.","Ich bin Lehrer.","Ich Lehrer bin."],a:1,why:"Jobs go without an article: Ich bin Lehrer."},
-    {say:"Say in German: I live in Berlin.",de:"Ich wohne in Berlin."}
+    {"q":"Sie fragen nach dem Land. Was sagen Sie?","o":["Wo wohnst du?","Woher kommst du?","Wie heißt du?"],"a":1,"why":"Woher fragt nach dem Land. Wo wohnst du fragt nach der Wohnung.","en":{"q":"How do you ask someone where they come from?","why":"Woher means from where. Wo wohnst du asks where someone lives."}},
+    {"q":"Wo wohnt Tom?","o":["In Kreuzberg","In Dublin","In Pankow"],"a":2,"why":"Tom sagt: Ich wohne auch in Berlin, aber in Pankow.","en":{"q":"Where does Tom live?","o":["In Kreuzberg","In Dublin","In Pankow"],"why":"Tom says: Ich wohne auch in Berlin, aber in Pankow."}},
+    {"q":"Ergänzen Sie: Du ___ aus Spanien.","o":["komme","kommst","kommt"],"a":1,"why":"Mit du ist die Endung -st: du kommst.","en":{"q":"Complete: Du ___ aus Spanien.","why":"With du the verb ends in -st: du kommst."}},
+    {"q":"Was ist Tom von Beruf?","o":["Lehrer","Koch","Arzt"],"a":1,"why":"Ich bin Koch. Ich arbeite in einem Restaurant.","en":{"q":"What is Tom's job?","o":["He's a teacher","He's a cook","He's a doctor"]}},
+    {"q":"Welcher Satz ist richtig?","o":["Ich bin ein Lehrer.","Ich bin Lehrer.","Ich Lehrer bin."],"a":1,"why":"Vor Berufen steht kein Artikel: Ich bin Lehrer.","en":{"q":"Which sentence is correct?","why":"Jobs go without an article: Ich bin Lehrer."}},
+    {"say":"Bilden Sie einen Satz: ich / wohnen / in Berlin","de":"Ich wohne in Berlin.","en":{"q":"Say in German: I live in Berlin."}}
   ]
 },
 
 {
   id:"a1-cafe", level:"A1", title:"Im Café", en:"Ordering in a café", topic:"Food & drink",
   intro:[
-    "Hello and welcome back. I'm Frau Weber. Today we go to a café together.",
-    "You'll learn how to order something to drink and to eat, how to ask what something costs, and how to pay.",
-    "Remember: when you hear a pause, say the words out loud. Speaking is the fastest way to learn. Los geht's, let's go!"
+    ["Hallo! Schön, dass Sie wieder da sind. Ich bin Frau Weber. Heute gehen wir zusammen ins Café.","Hello and welcome back. I'm Frau Weber. Today we go to a café together."],
+    ["Sie lernen: Wie bestelle ich Essen und Trinken? Was kostet das? Und wie bezahle ich?","You'll learn how to order something to drink and to eat, how to ask what something costs, and how to pay."],
+    ["In der Pause sprechen Sie laut nach. Sprechen hilft sehr. Los geht's!","Remember: when you hear a pause, say the words out loud. Speaking is the fastest way to learn. Los geht's, let's go!"]
   ],
   vocab:[
-    ["der Kaffee","coffee","Ein Kaffee, bitte."],
-    ["der Tee","tea","Ich trinke gern Tee."],
-    ["das Wasser","water","Ein Wasser ohne Kohlensäure, bitte."],
-    ["der Kuchen","cake","Der Kuchen ist sehr lecker."],
-    ["das Brötchen","bread roll","Ich nehme ein Brötchen mit Käse."],
-    ["Ich möchte …","I would like …","Ich möchte einen Tee, bitte."],
-    ["Ich nehme …","I'll have …","Ich nehme den Apfelkuchen."],
-    ["mit Milch","with milk","Einen Kaffee mit Milch, bitte."],
-    ["ohne Zucker","without sugar","Den Tee bitte ohne Zucker."],
-    ["Was kostet das?","How much is that?","Entschuldigung, was kostet das?"],
-    ["Das macht … Euro","That comes to … euros","Das macht sieben Euro zwanzig."],
-    ["Zahlen, bitte!","The bill, please!","Entschuldigung, zahlen, bitte!"],
-    ["Stimmt so","Keep the change","Acht Euro. Stimmt so."],
-    ["lecker","tasty, delicious","Der Kaffee ist lecker."]
+    ["der Kaffee","Ein Getränk. Es ist heiß und schwarz. Viele Leute trinken es am Morgen.","Ein Kaffee, bitte.","coffee"],
+    ["der Tee","Ein heißes Getränk. Es gibt ihn grün oder schwarz.","Ich trinke gern Tee.","tea"],
+    ["das Wasser","Ein Getränk ohne Farbe. Es ist gut, wenn man Durst hat.","Ein Wasser ohne Kohlensäure, bitte.","water"],
+    ["der Kuchen","Er ist süß. Man isst ihn am Nachmittag oder am Geburtstag.","Der Kuchen ist sehr lecker.","cake"],
+    ["das Brötchen","Ein kleines Brot. Viele Deutsche essen es am Morgen.","Ich nehme ein Brötchen mit Käse.","bread roll"],
+    ["Ich möchte …","So sagt man höflich einen Wunsch.","Ich möchte einen Tee, bitte.","I would like …"],
+    ["Ich nehme …","So bestellt man auch. Es ist kurz und normal.","Ich nehme den Apfelkuchen.","I'll have …"],
+    ["mit Milch","Milch ist im Kaffee.","Einen Kaffee mit Milch, bitte.","with milk"],
+    ["ohne Zucker","Im Kaffee oder im Tee ist kein Zucker.","Den Tee bitte ohne Zucker.","without sugar"],
+    ["Was kostet das?","So fragt man nach dem Preis.","Entschuldigung, was kostet das?","How much is that?"],
+    ["Das macht … Euro","So sagt die Kellnerin den Preis.","Das macht sieben Euro zwanzig.","That comes to … euros"],
+    ["Zahlen, bitte!","Das sagt man am Ende. Man möchte bezahlen.","Entschuldigung, zahlen, bitte!","The bill, please!"],
+    ["Stimmt so","Die Kellnerin bekommt etwas mehr Geld. Sie gibt nichts zurück.","Acht Euro. Stimmt so.","Keep the change"],
+    ["lecker","Das Essen schmeckt sehr gut.","Der Kaffee ist lecker.","tasty, delicious"]
   ],
-  scene:"Now listen. Jonas is in a small café in Hamburg. The waitress comes to his table.",
+  scene:["Jetzt hören Sie ein Gespräch. Jonas ist in einem kleinen Café in Hamburg. Die Kellnerin kommt zu seinem Tisch.","Now listen. Jonas is in a small café in Hamburg. The waitress comes to his table."],
   speakers:{A:"Kellnerin",B:"Jonas"},
   dialogue:[
     ["A","Guten Tag! Was möchten Sie trinken?","Hello! What would you like to drink?"],
@@ -152,17 +157,17 @@ const AUDIO_CLASSES = [
     ["A","Vielen Dank! Einen schönen Tag noch!","Thank you very much! Have a nice day!"]
   ],
   points:[
-    {title:"Ich möchte and ich nehme",
-     say:["Two very useful phrases for ordering: Ich möchte, I would like, and ich nehme, I'll take. Both are polite and natural in a café.",
-          "Just add what you want after them. Ich möchte einen Tee. Ich nehme ein Brötchen."],
+    {title:"Ich möchte und ich nehme",
+     say:[["Zwei Sätze sind im Café sehr wichtig: Ich möchte und ich nehme. Beide sind freundlich und normal.","Two very useful phrases for ordering: Ich möchte, I would like, and ich nehme, I'll take. Both are polite and natural in a café."],
+          ["Danach sagen Sie einfach das Essen oder das Getränk. Ich möchte einen Tee. Ich nehme ein Brötchen.","Just add what you want after them. Ich möchte einen Tee. Ich nehme ein Brötchen."]],
      ex:[["Ich möchte einen Kaffee.","I'd like a coffee."],["Ich nehme ein Wasser.","I'll have a water."],["Ich möchte zahlen.","I'd like to pay."]]},
     {title:"Ein, eine, einen",
-     say:["Did you notice? He says ein Kaffee on the menu, but Ich möchte einen Kaffee. That's because Kaffee is masculine: der Kaffee.",
-          "After möchte and nehme, a masculine word changes ein to einen. Feminine and neuter words don't change: eine Cola, ein Wasser."],
+     say:[["Es heißt der Kaffee. Das Wort ist maskulin. Man sagt: Das ist ein Kaffee. Aber: Ich möchte einen Kaffee.","Did you notice? He says ein Kaffee on the menu, but Ich möchte einen Kaffee. That's because Kaffee is masculine: der Kaffee."],
+          ["Nach möchte und nehme sagt man bei der-Wörtern einen. Bei die und das ändert sich nichts: eine Cola, ein Wasser.","After möchte and nehme, a masculine word changes ein to einen. Feminine and neuter words don't change: eine Cola, ein Wasser."]],
      ex:[["der Tee: Ich möchte einen Tee.","I'd like a tea."],["die Cola: Ich möchte eine Cola.","I'd like a cola."],["das Wasser: Ich möchte ein Wasser.","I'd like a water."]]},
-    {title:"Prices",
-     say:["Prices are easy: say the euros, then Euro, then the cents. Drei Euro fünfzig is three fifty. Sieben Euro zwanzig is seven twenty.",
-          "And when you pay a little more and say Stimmt so, the waiter keeps the rest as a tip."],
+    {title:"Preise",
+     say:[["Preise sind einfach. Zuerst sagt man die Euros, dann das Wort Euro, dann die Cents: drei Euro fünfzig, sieben Euro zwanzig.","Prices are easy: say the euros, then Euro, then the cents. Drei Euro fünfzig is three fifty. Sieben Euro zwanzig is seven twenty."],
+          ["Sie geben etwas mehr Geld und sagen: Stimmt so. Dann ist der Rest für die Kellnerin. Das heißt Trinkgeld.","And when you pay a little more and say Stimmt so, the waiter keeps the rest as a tip."]],
      ex:[["zwei Euro achtzig","two euros eighty"],["vier Euro fünfzig","four euros fifty"],["zehn Euro","ten euros"]]}
   ],
   repeat:[
@@ -177,16 +182,16 @@ const AUDIO_CLASSES = [
     ["Der Kuchen ist lecker!","The cake is tasty!"]
   ],
   outro:[
-    "Sehr gut! Now you can order in a German café: Ich möchte einen Kaffee, ich nehme ein Stück Kuchen, was kostet das, and zahlen, bitte.",
-    "Next time you're in a café, try it in German. Now, if you like, take the quiz. Bis bald!"
+    ["Sehr gut! Jetzt können Sie im Café bestellen: Ich möchte einen Kaffee. Ich nehme ein Stück Kuchen. Was kostet das? Zahlen, bitte!","Sehr gut! Now you can order in a German café: Ich möchte einen Kaffee, ich nehme ein Stück Kuchen, was kostet das, and zahlen, bitte."],
+    ["Gehen Sie bald in ein Café? Dann sprechen Sie Deutsch! Jetzt kommt das Quiz. Bis bald!","Next time you're in a café, try it in German. Now, if you like, take the quiz. Bis bald!"]
   ],
   quiz:[
-    {q:"How does Jonas take his coffee?",o:["With milk and sugar","With milk, without sugar","Black"],a:1,why:"Mit Milch, aber ohne Zucker, bitte."},
-    {q:"Complete: Ich möchte ___ Tee. (der Tee)",o:["ein","eine","einen"],a:2,why:"Tee is masculine, so after möchte it's einen."},
-    {q:"How much does the apple cake cost?",o:["€3.50","€7.20","€8.00"],a:0,why:"Ein Stück kostet drei Euro fünfzig."},
-    {q:"What do you say to ask for the bill?",o:["Stimmt so!","Zahlen, bitte!","Bitte schön!"],a:1,why:"Zahlen, bitte! means the bill, please."},
-    {q:"What does 'Stimmt so' mean?",o:["That's wrong","Keep the change","That's all"],a:1,why:"You say it when you pay and the rest is a tip."},
-    {say:"Say in German: I'd like a water, please.",de:"Ich möchte ein Wasser, bitte.",accept:["Ein Wasser, bitte.","Ich nehme ein Wasser, bitte."]}
+    {"q":"Wie trinkt Jonas seinen Kaffee?","o":["Mit Milch und Zucker","Mit Milch, ohne Zucker","Ohne Milch und ohne Zucker"],"a":1,"why":"Mit Milch, aber ohne Zucker, bitte.","en":{"q":"How does Jonas take his coffee?","o":["With milk and sugar","With milk, without sugar","Black"]}},
+    {"q":"Ergänzen Sie: Ich möchte ___ Tee. (der Tee)","o":["ein","eine","einen"],"a":2,"why":"Der Tee ist maskulin. Nach möchte sagt man einen Tee.","en":{"q":"Complete: Ich möchte ___ Tee. (der Tee)","why":"Tee is masculine, so after möchte it's einen."}},
+    {"q":"Was kostet der Apfelkuchen?","o":["3,50 €","7,20 €","8,00 €"],"a":0,"why":"Ein Stück kostet drei Euro fünfzig.","en":{"q":"How much does the apple cake cost?","o":["€3.50","€7.20","€8.00"]}},
+    {"q":"Sie möchten bezahlen. Was sagen Sie?","o":["Stimmt so!","Zahlen, bitte!","Bitte schön!"],"a":1,"why":"Zahlen, bitte! Dann kommt die Kellnerin mit der Rechnung.","en":{"q":"What do you say to ask for the bill?","why":"Zahlen, bitte! means the bill, please."}},
+    {"q":"„Stimmt so“ bedeutet:","o":["Das ist falsch.","Der Rest ist Trinkgeld für Sie.","Ich möchte nichts mehr."],"a":1,"why":"Das sagt man beim Bezahlen. Sie bekommen kein Geld zurück.","en":{"q":"What does 'Stimmt so' mean?","o":["That's wrong","Keep the change","That's all"],"why":"You say it when you pay and the rest is a tip."}},
+    {"say":"Bestellen Sie höflich mit Ich möchte und bitte: Wasser","de":"Ich möchte ein Wasser, bitte.","accept":["Ein Wasser, bitte.","Ich nehme ein Wasser, bitte."],"en":{"q":"Say in German: I'd like a water, please."}}
   ]
 },
 
@@ -194,27 +199,27 @@ const AUDIO_CLASSES = [
 {
   id:"a2-wochenende", level:"A2", title:"Mein Wochenende", en:"Talking about your weekend (the Perfekt)", topic:"Free time",
   intro:[
-    "Hallo! Welcome to your A2 audio class. I'm Frau Weber.",
-    "On Monday morning, Germans love to ask: Wie war dein Wochenende? How was your weekend? Today you'll learn to answer that question, using the past tense people actually speak: the Perfekt.",
-    "Listen, repeat in the pauses, and by the end you'll be able to tell a short story about your weekend."
+    ["Hallo und willkommen! Ich bin Frau Weber.","Hallo! Welcome to your A2 audio class. I'm Frau Weber."],
+    ["Am Montag fragen viele Leute: Wie war dein Wochenende? Heute lernen Sie die Antwort. Dafür brauchen Sie das Perfekt. So sprechen wir über die Vergangenheit.","On Monday morning, Germans love to ask: Wie war dein Wochenende? How was your weekend? Today you'll learn to answer that question, using the past tense people actually speak: the Perfekt."],
+    ["Hören Sie zu und sprechen Sie in den Pausen nach. Am Ende können Sie von Ihrem Wochenende erzählen.","Listen, repeat in the pauses, and by the end you'll be able to tell a short story about your weekend."]
   ],
   vocab:[
-    ["das Wochenende","the weekend","Wie war dein Wochenende?"],
-    ["am Samstag","on Saturday","Am Samstag habe ich lange geschlafen."],
-    ["am Sonntag","on Sunday","Am Sonntag bin ich gewandert."],
-    ["ausschlafen","to sleep in","Ich habe endlich ausgeschlafen."],
-    ["Freunde treffen","to meet friends","Ich habe Freunde getroffen."],
-    ["kochen","to cook","Wir haben zusammen gekocht."],
-    ["wandern","to hike","Wir sind in den Bergen gewandert."],
-    ["ins Kino gehen","to go to the cinema","Am Abend bin ich ins Kino gegangen."],
-    ["fahren","to drive, to ride, to go by vehicle","Wir sind mit dem Fahrrad zum See gefahren."],
-    ["entspannt","relaxed","Das Wochenende war sehr entspannt."],
-    ["anstrengend","exhausting","Die Wanderung war anstrengend."],
-    ["leider","unfortunately","Leider hat es geregnet."],
-    ["danach","after that","Danach haben wir Pizza gegessen."],
-    ["Und du?","And you?","Ich war zu Hause. Und du?"]
+    ["das Wochenende","Samstag und Sonntag. Viele Leute arbeiten dann nicht.","Wie war dein Wochenende?","the weekend"],
+    ["am Samstag","Der Tag nach Freitag.","Am Samstag habe ich lange geschlafen.","on Saturday"],
+    ["am Sonntag","Der Tag nach Samstag.","Am Sonntag bin ich gewandert.","on Sunday"],
+    ["ausschlafen","Lange schlafen, bis man nicht mehr müde ist.","Ich habe endlich ausgeschlafen.","to sleep in"],
+    ["Freunde treffen","Mit Freunden zusammen sein.","Ich habe Freunde getroffen.","to meet friends"],
+    ["kochen","Essen warm machen, zum Beispiel eine Suppe.","Wir haben zusammen gekocht.","to cook"],
+    ["wandern","Lange zu Fuß gehen, zum Beispiel in den Bergen.","Wir sind in den Bergen gewandert.","to hike"],
+    ["ins Kino gehen","Einen Film sehen, aber nicht zu Hause.","Am Abend bin ich ins Kino gegangen.","to go to the cinema"],
+    ["fahren","Mit dem Auto, dem Zug oder dem Fahrrad reisen.","Wir sind mit dem Fahrrad zum See gefahren.","to drive, to ride, to go by vehicle"],
+    ["entspannt","Ruhig, ohne Stress.","Das Wochenende war sehr entspannt.","relaxed"],
+    ["anstrengend","Es macht müde und kostet viel Kraft.","Die Wanderung war anstrengend.","exhausting"],
+    ["leider","Das sagt man, wenn etwas nicht schön ist.","Leider hat es geregnet.","unfortunately"],
+    ["danach","Später, nach dieser Sache.","Danach haben wir Pizza gegessen.","after that"],
+    ["Und du?","So fragt man zurück.","Ich war zu Hause. Und du?","And you?"]
   ],
-  scene:"Listen to two colleagues, Sara and Mehmet, in the office kitchen on Monday morning.",
+  scene:["Jetzt hören Sie Sara und Mehmet. Sie arbeiten zusammen. Es ist Montagmorgen und sie sind in der Küche im Büro.","Listen to two colleagues, Sara and Mehmet, in the office kitchen on Monday morning."],
   speakers:{A:"Sara",B:"Mehmet"},
   dialogue:[
     ["A","Guten Morgen, Mehmet! Wie war dein Wochenende?","Good morning, Mehmet! How was your weekend?"],
@@ -238,17 +243,17 @@ const AUDIO_CLASSES = [
     ["B","Ja, bitte! Einen großen!","Yes, please! A big one!"]
   ],
   points:[
-    {title:"The Perfekt: haben plus past participle",
-     say:["When Germans talk about the past, they mostly use the Perfekt. It has two parts: a form of haben, or sein, in position two, and a past participle at the very end of the sentence.",
-          "Ich habe Freunde getroffen. Habe is in position two, getroffen is at the end. Many participles start with g e and end with t: machen becomes gemacht, kochen becomes gekocht, spielen becomes gespielt."],
+    {title:"Das Perfekt mit haben",
+     say:[["Beim Sprechen über die Vergangenheit benutzt man meistens das Perfekt. Es hat zwei Teile. Haben oder sein steht auf Position zwei. Das Partizip steht am Ende.","When Germans talk about the past, they mostly use the Perfekt. It has two parts: a form of haben, or sein, in position two, and a past participle at the very end of the sentence."],
+          ["Ich habe Freunde getroffen. Habe steht auf Position zwei, getroffen steht am Ende. Viele Partizipien beginnen mit g e und enden mit t: machen, gemacht. Kochen, gekocht. Spielen, gespielt.","Ich habe Freunde getroffen. Habe is in position two, getroffen is at the end. Many participles start with g e and end with t: machen becomes gemacht, kochen becomes gekocht, spielen becomes gespielt."]],
      ex:[["Ich habe gekocht.","I cooked."],["Wir haben Spiele gespielt.","We played games."],["Was hast du gemacht?","What did you do?"],["Ich habe ein Buch gelesen.","I read a book."]]},
-    {title:"Sein for movement",
-     say:["Some verbs use sein instead of haben. These are mostly verbs of movement from one place to another: gehen, fahren, wandern, fliegen, kommen.",
-          "Ich bin ins Kino gegangen. Wir sind gewandert. Er ist in die Berge gefahren."],
+    {title:"Das Perfekt mit sein",
+     say:[["Manche Verben brauchen sein. Das sind oft Verben mit Bewegung: Man geht von einem Ort zu einem anderen Ort. Zum Beispiel gehen, fahren, wandern, fliegen und kommen.","Some verbs use sein instead of haben. These are mostly verbs of movement from one place to another: gehen, fahren, wandern, fliegen, kommen."],
+          ["Ich bin ins Kino gegangen. Wir sind gewandert. Er ist in die Berge gefahren.","Ich bin ins Kino gegangen. Wir sind gewandert. Er ist in die Berge gefahren."]],
      ex:[["Ich bin ins Kino gegangen.","I went to the cinema."],["Wir sind gewandert.","We hiked."],["Sie ist nach Berlin gefahren.","She went to Berlin."]]},
-    {title:"Time first, then the verb",
-     say:["Listen again to this sentence: Am Samstag bin ich in die Berge gefahren. The time comes first, so the verb comes second and ich comes after the verb.",
-          "This is the verb-second rule again. Starting with a time expression sounds very natural when you tell a story."],
+    {title:"Zuerst die Zeit, dann das Verb",
+     say:[["Hören Sie noch einmal: Am Samstag bin ich in die Berge gefahren. Zuerst kommt die Zeit. Dann kommt das Verb. Danach kommt ich.","Listen again to this sentence: Am Samstag bin ich in die Berge gefahren. The time comes first, so the verb comes second and ich comes after the verb."],
+          ["Das Verb bleibt also auf Position zwei. So klingt eine Geschichte ganz natürlich.","This is the verb-second rule again. Starting with a time expression sounds very natural when you tell a story."]],
      ex:[["Am Sonntag habe ich ausgeschlafen.","On Sunday I slept in."],["Danach haben wir Pizza gegessen.","After that we ate pizza."],["Am Abend bin ich ins Kino gegangen.","In the evening I went to the cinema."]]}
   ],
   repeat:[
@@ -264,43 +269,43 @@ const AUDIO_CLASSES = [
     ["Das klingt toll!","That sounds great!"]
   ],
   outro:[
-    "Super gemacht! You now know the Perfekt: haben or sein in position two, and the participle at the end. With movement, like gehen or fahren, use sein.",
-    "Your task: say three sentences about your last weekend, out loud. Am Samstag habe ich … Am Sonntag bin ich … Then take the quiz. Bis zum nächsten Mal!"
+    ["Super gemacht! Sie kennen jetzt das Perfekt. Haben oder sein steht auf Position zwei, das Partizip steht am Ende. Bei Bewegung, zum Beispiel bei gehen und fahren, benutzt man sein.","Super gemacht! You now know the Perfekt: haben or sein in position two, and the participle at the end. With movement, like gehen or fahren, use sein."],
+    ["Ihre Aufgabe: Sagen Sie laut drei Sätze über Ihr Wochenende. Am Samstag habe ich … Am Sonntag bin ich … Dann kommt das Quiz. Bis zum nächsten Mal!","Your task: say three sentences about your last weekend, out loud. Am Samstag habe ich … Am Sonntag bin ich … Then take the quiz. Bis zum nächsten Mal!"]
   ],
   quiz:[
-    {q:"What did Mehmet do on Saturday?",o:["He went to the cinema","He went hiking in the mountains","He cooked with friends"],a:1,why:"Am Samstag bin ich mit meinem Bruder in die Berge gefahren. Wir sind fünf Stunden gewandert."},
-    {q:"Complete: Ich ___ ins Kino gegangen.",o:["habe","bin","war"],a:1,why:"Gehen is movement, so it takes sein: ich bin gegangen."},
-    {q:"Complete: Wir haben Lasagne ___.",o:["gekocht","kochen","gekochen"],a:0,why:"Kochen → gekocht."},
-    {q:"What did Sara see at the cinema?",o:["A French comedy","An American thriller","A German drama"],a:0,why:"Eine Komödie aus Frankreich."},
-    {q:"Which word order is correct?",o:["Am Sonntag ich habe gelesen.","Am Sonntag habe ich gelesen.","Am Sonntag habe gelesen ich."],a:1,why:"The verb is in position two, then the subject: Am Sonntag habe ich gelesen."},
-    {say:"Say in German: What did you do?",de:"Was hast du gemacht?"}
+    {"q":"Was hat Mehmet am Samstag gemacht?","o":["Er ist ins Kino gegangen.","Er ist in den Bergen gewandert.","Er hat mit Freunden gekocht."],"a":1,"why":"Am Samstag bin ich mit meinem Bruder in die Berge gefahren. Wir sind fünf Stunden gewandert.","en":{"q":"What did Mehmet do on Saturday?","o":["He went to the cinema","He went hiking in the mountains","He cooked with friends"]}},
+    {"q":"Ergänzen Sie: Ich ___ ins Kino gegangen.","o":["habe","bin","war"],"a":1,"why":"Gehen ist eine Bewegung. Darum sagt man: ich bin gegangen.","en":{"q":"Complete: Ich ___ ins Kino gegangen.","why":"Gehen is movement, so it takes sein: ich bin gegangen."}},
+    {"q":"Ergänzen Sie: Wir haben Lasagne ___.","o":["gekocht","kochen","gekochen"],"a":0,"why":"Das Partizip von kochen ist gekocht.","en":{"q":"Complete: Wir haben Lasagne ___.","why":"Kochen → gekocht."}},
+    {"q":"Welchen Film hat Sara gesehen?","o":["Eine Komödie aus Frankreich","Einen Krimi aus Amerika","Ein Drama aus Deutschland"],"a":0,"why":"Eine Komödie aus Frankreich.","en":{"q":"What did Sara see at the cinema?","o":["A French comedy","An American thriller","A German drama"]}},
+    {"q":"Welcher Satz ist richtig?","o":["Am Sonntag ich habe gelesen.","Am Sonntag habe ich gelesen.","Am Sonntag habe gelesen ich."],"a":1,"why":"Das Verb steht auf Position zwei, dann kommt das Subjekt.","en":{"q":"Which word order is correct?","why":"The verb is in position two, then the subject: Am Sonntag habe ich gelesen."}},
+    {"say":"Fragen Sie im Perfekt: was / du / machen","de":"Was hast du gemacht?","en":{"q":"Say in German: What did you do?"}}
   ]
 },
 
 {
   id:"a2-arzt", level:"A2", title:"Beim Arzt", en:"At the doctor's", topic:"Health",
   intro:[
-    "Hello, I'm Frau Weber, and welcome to today's class. Today's topic is something nobody likes, but everybody needs: going to the doctor.",
-    "You'll learn how to make an appointment, how to say what hurts, how to understand the doctor's questions, and some important words for the pharmacy.",
-    "Get comfortable, listen, and repeat in the pauses."
+    ["Hallo, ich bin Frau Weber. Herzlich willkommen! Heute gehen wir zum Arzt. Das macht keinen Spaß, aber es ist manchmal wichtig.","Hello, I'm Frau Weber, and welcome to today's class. Today's topic is something nobody likes, but everybody needs: going to the doctor."],
+    ["Sie lernen: Wie mache ich einen Termin? Wie sage ich, was wehtut? Was fragt der Arzt? Und Sie lernen Wörter für die Apotheke.","You'll learn how to make an appointment, how to say what hurts, how to understand the doctor's questions, and some important words for the pharmacy."],
+    ["Hören Sie in Ruhe zu und sprechen Sie in den Pausen nach.","Get comfortable, listen, and repeat in the pauses."]
   ],
   vocab:[
-    ["der Termin","appointment","Ich möchte einen Termin machen."],
-    ["die Praxis","the doctor's office","Die Praxis öffnet um acht Uhr."],
-    ["krank","ill, sick","Ich bin seit gestern krank."],
-    ["Mir tut … weh","My … hurts","Mir tut der Kopf weh."],
-    ["die Kopfschmerzen","headache","Ich habe starke Kopfschmerzen."],
-    ["der Hals","throat, neck","Mein Hals tut weh."],
-    ["das Fieber","fever","Ich habe Fieber, achtunddreißig Grad."],
-    ["husten","to cough","Ich huste die ganze Nacht."],
-    ["seit","since, for","Seit drei Tagen habe ich Husten."],
-    ["die Versichertenkarte","health insurance card","Haben Sie Ihre Versichertenkarte dabei?"],
-    ["das Rezept","prescription","Ich gebe Ihnen ein Rezept."],
-    ["die Apotheke","pharmacy","Die Apotheke ist gleich um die Ecke."],
-    ["die Tablette","pill, tablet","Nehmen Sie dreimal täglich eine Tablette."],
-    ["Gute Besserung!","Get well soon!","Gute Besserung und schönes Wochenende!"]
+    ["der Termin","Ein fester Tag und eine feste Uhrzeit für ein Treffen.","Ich möchte einen Termin machen.","appointment"],
+    ["die Praxis","Hier arbeitet der Arzt.","Die Praxis öffnet um acht Uhr.","the doctor's office"],
+    ["krank","Nicht gesund.","Ich bin seit gestern krank.","ill, sick"],
+    ["Mir tut … weh","So sagt man, wo man Schmerzen hat.","Mir tut der Kopf weh.","My … hurts"],
+    ["die Kopfschmerzen","Der Kopf tut weh.","Ich habe starke Kopfschmerzen.","headache"],
+    ["der Hals","Der Teil vom Körper zwischen Kopf und Schultern.","Mein Hals tut weh.","throat, neck"],
+    ["das Fieber","Der Körper ist zu heiß, zum Beispiel neununddreißig Grad.","Ich habe Fieber, achtunddreißig Grad.","fever"],
+    ["husten","Luft kommt laut aus dem Mund, zum Beispiel wenn man krank ist.","Ich huste die ganze Nacht.","to cough"],
+    ["seit","Es hat früher begonnen und ist jetzt noch so.","Seit drei Tagen habe ich Husten.","since, for"],
+    ["die Versichertenkarte","Eine Karte von der Krankenkasse. Man zeigt sie beim Arzt.","Haben Sie Ihre Versichertenkarte dabei?","health insurance card"],
+    ["das Rezept","Ein Papier vom Arzt. Damit bekommt man Medikamente.","Ich gebe Ihnen ein Rezept.","prescription"],
+    ["die Apotheke","Ein Geschäft für Medikamente.","Die Apotheke ist gleich um die Ecke.","pharmacy"],
+    ["die Tablette","Ein kleines Medikament. Man nimmt es mit Wasser.","Nehmen Sie dreimal täglich eine Tablette.","pill, tablet"],
+    ["Gute Besserung!","Das wünscht man einer kranken Person.","Gute Besserung und schönes Wochenende!","Get well soon!"]
   ],
-  scene:"First, Julia calls the doctor's office. Then we hear her conversation with the doctor, Doktor Braun.",
+  scene:["Zuerst ruft Julia in der Praxis an. Danach spricht sie mit dem Arzt. Er heißt Doktor Braun.","First, Julia calls the doctor's office. Then we hear her conversation with the doctor, Doktor Braun."],
   speakers:{A:"Praxis",B:"Julia",C:"Dr. Braun"},
   dialogue:[
     ["A","Praxis Doktor Braun, guten Morgen.","Doctor Braun's office, good morning."],
@@ -325,17 +330,17 @@ const AUDIO_CLASSES = [
     ["C","Ja, die bekommen Sie vorne an der Anmeldung. Gute Besserung!","Yes, you'll get it at the front desk. Get well soon!"]
   ],
   points:[
-    {title:"Saying what hurts",
-     say:["There are two easy ways to say what hurts. First: Mir tut … weh. Mir tut der Kopf weh, my head hurts. If more than one thing hurts, say tun: Mir tun die Füße weh.",
-          "Second: use a word with Schmerzen, pains. Kopfschmerzen, headache. Bauchschmerzen, stomach ache. Halsschmerzen, sore throat. Ich habe Kopfschmerzen."],
+    {title:"Was tut weh?",
+     say:[["Es gibt zwei einfache Wege. Der erste Weg: Mir tut der Kopf weh. Tun mehrere Dinge weh? Dann sagt man: Mir tun die Füße weh.","There are two easy ways to say what hurts. First: Mir tut … weh. Mir tut der Kopf weh, my head hurts. If more than one thing hurts, say tun: Mir tun die Füße weh."],
+          ["Der zweite Weg ist ein Wort mit Schmerzen: Kopfschmerzen, Bauchschmerzen, Halsschmerzen. Man sagt: Ich habe Kopfschmerzen.","Second: use a word with Schmerzen, pains. Kopfschmerzen, headache. Bauchschmerzen, stomach ache. Halsschmerzen, sore throat. Ich habe Kopfschmerzen."]],
      ex:[["Mir tut der Rücken weh.","My back hurts."],["Mir tun die Augen weh.","My eyes hurt."],["Ich habe Bauchschmerzen.","I have a stomach ache."],["Ich habe Halsschmerzen.","I have a sore throat."]]},
-    {title:"Seit: since and for",
-     say:["Seit means both since and for. And notice: German uses the present tense with seit, not the past.",
-          "Seit drei Tagen habe ich Husten means I have had a cough for three days. Literally: since three days I have a cough."],
+    {title:"Seit",
+     say:[["Etwas hat früher begonnen und ist jetzt noch so. Dann benutzt man seit. Das Verb steht im Präsens.","Seit means both since and for. And notice: German uses the present tense with seit, not the past."],
+          ["Seit drei Tagen habe ich Husten. Das heißt: Der Husten hat vor drei Tagen begonnen. Ich habe ihn heute immer noch.","Seit drei Tagen habe ich Husten means I have had a cough for three days. Literally: since three days I have a cough."]],
      ex:[["Seit gestern habe ich Fieber.","I've had a fever since yesterday."],["Ich bin seit Montag krank.","I've been ill since Monday."],["Seit einer Woche huste ich.","I've been coughing for a week."]]},
-    {title:"The doctor's instructions",
-     say:["The doctor gives instructions with the polite imperative: the verb first, then Sie. Nehmen Sie eine Tablette. Bleiben Sie im Bett. Trinken Sie viel Tee.",
-          "When you hear a verb at the start followed by Sie, it's usually an instruction."],
+    {title:"Was sagt der Arzt?",
+     say:[["Der Arzt sagt höflich, was Sie machen sollen. Zuerst kommt das Verb, dann Sie: Nehmen Sie eine Tablette. Bleiben Sie im Bett. Trinken Sie viel Tee.","The doctor gives instructions with the polite imperative: the verb first, then Sie. Nehmen Sie eine Tablette. Bleiben Sie im Bett. Trinken Sie viel Tee."],
+          ["Das Verb steht am Anfang und danach kommt Sie? Dann sollen Sie meistens etwas machen.","When you hear a verb at the start followed by Sie, it's usually an instruction."]],
      ex:[["Nehmen Sie dreimal täglich eine Tablette.","Take one tablet three times a day."],["Bleiben Sie zu Hause.","Stay at home."],["Kommen Sie nächste Woche wieder.","Come back next week."]]}
   ],
   repeat:[
@@ -350,16 +355,16 @@ const AUDIO_CLASSES = [
     ["Gute Besserung!","Get well soon!"]
   ],
   outro:[
-    "Very good! Now you can call the Praxis, ask for a Termin, say Mir tut der Hals weh or Ich habe Fieber, and understand instructions like Nehmen Sie eine Tablette.",
-    "I hope you won't need it soon! Take the quiz now if you like. Gute Besserung, and see you next time!"
+    ["Sehr gut! Sie können jetzt in der Praxis anrufen und einen Termin machen. Sie können sagen: Mir tut der Hals weh. Oder: Ich habe Fieber. Und Sie verstehen: Nehmen Sie eine Tablette.","Very good! Now you can call the Praxis, ask for a Termin, say Mir tut der Hals weh or Ich habe Fieber, and understand instructions like Nehmen Sie eine Tablette."],
+    ["Hoffentlich bleiben Sie gesund! Jetzt kommt das Quiz. Bis zum nächsten Mal!","I hope you won't need it soon! Take the quiz now if you like. Gute Besserung, and see you next time!"]
   ],
   quiz:[
-    {q:"What are Julia's symptoms?",o:["Stomach ache and fever","Sore throat, headache and fever","Back pain"],a:1,why:"Mir tut der Hals weh, und ich habe Kopfschmerzen … seit gestern habe ich auch Fieber."},
-    {q:"How often should she take the tablets?",o:["Once a day","Twice a day","Three times a day"],a:2,why:"Nehmen Sie dreimal täglich eine Tablette."},
-    {q:"Complete: Mir ___ die Füße weh.",o:["tut","tun","habe"],a:1,why:"Füße is plural, so tun."},
-    {q:"'Seit drei Tagen habe ich Husten' means…",o:["I had a cough three days ago","I've had a cough for three days","I'll have a cough in three days"],a:1,why:"Seit + present tense = something that started in the past and is still true."},
-    {q:"Where does Julia get her sick note?",o:["At the pharmacy","At the front desk","From her boss"],a:1,why:"Die bekommen Sie vorne an der Anmeldung."},
-    {say:"Say in German: My head hurts.",de:"Mir tut der Kopf weh.",accept:["Ich habe Kopfschmerzen."]}
+    {"q":"Was hat Julia?","o":["Bauchschmerzen und Fieber","Halsschmerzen, Kopfschmerzen und Fieber","Rückenschmerzen"],"a":1,"why":"Mir tut der Hals weh, und ich habe Kopfschmerzen … seit gestern habe ich auch Fieber.","en":{"q":"What are Julia's symptoms?","o":["Stomach ache and fever","Sore throat, headache and fever","Back pain"]}},
+    {"q":"Wie oft soll sie die Tabletten nehmen?","o":["Einmal am Tag","Zweimal am Tag","Dreimal am Tag"],"a":2,"why":"Nehmen Sie dreimal täglich eine Tablette.","en":{"q":"How often should she take the tablets?","o":["Once a day","Twice a day","Three times a day"]}},
+    {"q":"Ergänzen Sie: Mir ___ die Füße weh.","o":["tut","tun","habe"],"a":1,"why":"Die Füße sind Plural. Darum sagt man tun.","en":{"q":"Complete: Mir ___ die Füße weh.","why":"Füße is plural, so tun."}},
+    {"q":"„Seit drei Tagen habe ich Husten“ bedeutet:","o":["Der Husten war vor drei Tagen, jetzt ist er weg.","Der Husten hat vor drei Tagen begonnen und ist noch da.","Der Husten kommt in drei Tagen."],"a":1,"why":"Seit und Präsens: Es hat früher begonnen und ist jetzt noch so.","en":{"q":"'Seit drei Tagen habe ich Husten' means…","o":["I had a cough three days ago","I've had a cough for three days","I'll have a cough in three days"],"why":"Seit + present tense = something that started in the past and is still true."}},
+    {"q":"Wo bekommt Julia ihre Krankmeldung?","o":["In der Apotheke","Vorne an der Anmeldung","Von ihrem Chef"],"a":1,"why":"Die bekommen Sie vorne an der Anmeldung.","en":{"q":"Where does Julia get her sick note?","o":["At the pharmacy","At the front desk","From her boss"]}},
+    {"say":"Was tut weh? Bilden Sie einen Satz: mir / wehtun / der Kopf","de":"Mir tut der Kopf weh.","accept":["Ich habe Kopfschmerzen."],"en":{"q":"Say in German: My head hurts."}}
   ]
 },
 
@@ -367,27 +372,27 @@ const AUDIO_CLASSES = [
 {
   id:"b1-wohnung", level:"B1", title:"Wohnungssuche in der Stadt", en:"Finding a flat", topic:"Housing",
   intro:[
-    "Hello and welcome to your B1 class. I'm Frau Weber.",
-    "Finding a flat in a German city is famously hard, and the vocabulary is very specific: Kaltmiete, Nebenkosten, Kaution. Today we go to a flat viewing, a Wohnungsbesichtigung, together.",
-    "We'll also practise subordinate clauses with weil, dass and ob, which you need to give reasons and ask polite questions. Let's start."
+    ["Hallo und herzlich willkommen! Ich bin Frau Weber.","Hello and welcome to your B1 class. I'm Frau Weber."],
+    ["In deutschen Städten ist es schwer, eine Wohnung zu finden. Dafür braucht man besondere Wörter: Kaltmiete, Nebenkosten, Kaution. Heute sehen wir uns zusammen eine Wohnung an. Das nennt man Wohnungsbesichtigung.","Finding a flat in a German city is famously hard, and the vocabulary is very specific: Kaltmiete, Nebenkosten, Kaution. Today we go to a flat viewing, a Wohnungsbesichtigung, together."],
+    ["Wir üben auch Sätze mit weil, dass und ob. Damit können Sie Gründe nennen und höflich fragen. Fangen wir an!","We'll also practise subordinate clauses with weil, dass and ob, which you need to give reasons and ask polite questions. Let's start."]
   ],
   vocab:[
-    ["die Wohnungsbesichtigung","flat viewing","Die Wohnungsbesichtigung ist am Dienstag um achtzehn Uhr."],
-    ["der Vermieter","landlord","Der Vermieter wohnt im selben Haus."],
-    ["die Kaltmiete","rent without heating and utilities","Die Kaltmiete beträgt achthundert Euro."],
-    ["die Nebenkosten","utilities, service charges","Die Nebenkosten sind ziemlich hoch."],
-    ["die Warmmiete","total rent including heating and utilities","Die Warmmiete liegt bei neunhundertfünfzig Euro."],
-    ["die Kaution","deposit","Die Kaution beträgt drei Monatsmieten."],
-    ["möbliert","furnished","Die Wohnung ist teilweise möbliert."],
-    ["die Einbauküche","fitted kitchen","Gibt es eine Einbauküche?"],
-    ["der Altbau","old building, typically before 1945","Ich liebe die hohen Decken im Altbau."],
-    ["hell","bright, light","Das Wohnzimmer ist sehr hell."],
-    ["ruhig","quiet","Das Schlafzimmer liegt ruhig zum Hof."],
-    ["einziehen","to move in","Wann kann ich einziehen?"],
-    ["die Unterlagen","documents","Bitte schicken Sie mir Ihre Unterlagen per E-Mail."],
-    ["der Mietvertrag","rental contract, lease","Wir unterschreiben den Mietvertrag nächste Woche."]
+    ["die Wohnungsbesichtigung","Man trifft den Vermieter und sieht sich eine Wohnung an.","Die Wohnungsbesichtigung ist am Dienstag um achtzehn Uhr.","flat viewing"],
+    ["der Vermieter","Ihm gehört die Wohnung. Man bezahlt ihm die Miete.","Der Vermieter wohnt im selben Haus.","landlord"],
+    ["die Kaltmiete","Die Miete nur für die Wohnung, ohne Heizung und Wasser.","Die Kaltmiete beträgt achthundert Euro.","rent without heating and utilities"],
+    ["die Nebenkosten","Das Geld für Heizung, Wasser und Müll.","Die Nebenkosten sind ziemlich hoch.","utilities, service charges"],
+    ["die Warmmiete","Die ganze Miete: Kaltmiete und Nebenkosten zusammen.","Die Warmmiete liegt bei neunhundertfünfzig Euro.","total rent including heating and utilities"],
+    ["die Kaution","Geld für den Vermieter als Sicherheit. Beim Auszug bekommt man es meistens zurück.","Die Kaution beträgt drei Monatsmieten.","deposit"],
+    ["möbliert","In der Wohnung stehen schon Möbel.","Die Wohnung ist teilweise möbliert.","furnished"],
+    ["die Einbauküche","Eine Küche, die fest in der Wohnung ist, mit Schränken und Herd.","Gibt es eine Einbauküche?","fitted kitchen"],
+    ["der Altbau","Ein altes Haus, meistens von vor neunzehnhundertfünfundvierzig.","Ich liebe die hohen Decken im Altbau.","old building, typically before 1945"],
+    ["hell","Es gibt viel Licht.","Das Wohnzimmer ist sehr hell.","bright, light"],
+    ["ruhig","Man hört keinen Lärm.","Das Schlafzimmer liegt ruhig zum Hof.","quiet"],
+    ["einziehen","In eine neue Wohnung ziehen.","Wann kann ich einziehen?","to move in"],
+    ["die Unterlagen","Wichtige Papiere, zum Beispiel vom Arbeitgeber.","Bitte schicken Sie mir Ihre Unterlagen per E-Mail.","documents"],
+    ["der Mietvertrag","Das Papier, das Mieter und Vermieter unterschreiben.","Wir unterschreiben den Mietvertrag nächste Woche.","rental contract, lease"]
   ],
-  scene:"Listen. Clara is viewing a two-room flat in Leipzig. The landlord, Herr Wagner, shows her around.",
+  scene:["Jetzt hören Sie ein Gespräch. Clara sieht sich eine Wohnung mit zwei Zimmern in Leipzig an. Der Vermieter, Herr Wagner, zeigt ihr alles.","Listen. Clara is viewing a two-room flat in Leipzig. The landlord, Herr Wagner, shows her around."],
   speakers:{A:"Herr Wagner",B:"Clara"},
   dialogue:[
     ["A","Guten Abend, Sie sind sicher Frau Hoffmann. Kommen Sie herein!","Good evening, you must be Ms Hoffmann. Come in!"],
@@ -412,17 +417,17 @@ const AUDIO_CLASSES = [
     ["B","Mache ich, noch heute Abend. Vielen Dank, Herr Wagner!","I'll do that, this evening. Thank you very much, Mr Wagner!"]
   ],
   points:[
-    {title:"Weil and dass: verb to the end",
-     say:["Weil means because, dass means that. Both start a subordinate clause, and in a subordinate clause the conjugated verb goes to the very end.",
-          "Das Schlafzimmer ist ruhig, weil es zum Hof liegt. Liegt is at the end. Ich hoffe, dass ich eine Chance habe. Habe is at the end."],
+    {title:"Weil und dass: das Verb am Ende",
+     say:[["Mit weil nennt man einen Grund. Mit dass sagt man, was man denkt, hofft oder weiß. Beide Wörter beginnen einen Nebensatz. Dort steht das Verb ganz am Ende.","Weil means because, dass means that. Both start a subordinate clause, and in a subordinate clause the conjugated verb goes to the very end."],
+          ["Das Schlafzimmer ist ruhig, weil es zum Hof liegt. Liegt steht am Ende. Ich hoffe, dass ich eine Chance habe. Habe steht am Ende.","Das Schlafzimmer ist ruhig, weil es zum Hof liegt. Liegt is at the end. Ich hoffe, dass ich eine Chance habe. Habe is at the end."]],
      ex:[["Ich suche eine neue Wohnung, weil meine Wohnung zu klein ist.","I'm looking for a new flat because mine is too small."],["Ich glaube, dass die Miete zu hoch ist.","I think that the rent is too high."],["Er sagt, dass die Küche bleibt.","He says that the kitchen stays."]]},
-    {title:"Polite indirect questions with ob and question words",
-     say:["Direct questions can sound blunt. Germans often make them softer with an indirect question: Darf ich fragen, … or Können Sie mir sagen, …",
-          "For a yes or no question, use ob, meaning whether. For other questions, use the question word. And again, the verb goes to the end. Sind Haustiere erlaubt? becomes: Ich wollte fragen, ob Haustiere erlaubt sind."],
+    {title:"Höflich fragen mit ob",
+     say:[["Direkte Fragen klingen manchmal unhöflich. Darum beginnt man oft so: Darf ich fragen? Oder: Können Sie mir sagen?","Direct questions can sound blunt. Germans often make them softer with an indirect question: Darf ich fragen, … or Können Sie mir sagen, …"],
+          ["Bei einer Ja-Nein-Frage benutzt man ob. Bei anderen Fragen bleibt das Fragewort, zum Beispiel wie oder wann. Das Verb steht wieder am Ende. Sind Haustiere erlaubt? Höflicher ist: Ich wollte fragen, ob Haustiere erlaubt sind.","For a yes or no question, use ob, meaning whether. For other questions, use the question word. And again, the verb goes to the end. Sind Haustiere erlaubt? becomes: Ich wollte fragen, ob Haustiere erlaubt sind."]],
      ex:[["Darf ich fragen, wie hoch die Nebenkosten sind?","May I ask how high the utilities are?"],["Können Sie mir sagen, ob die Wohnung möbliert ist?","Can you tell me whether the flat is furnished?"],["Wissen Sie, wann ich einziehen kann?","Do you know when I can move in?"]]},
-    {title:"Kalt and warm rent",
-     say:["One cultural point. In Germany, rent is often given as Kaltmiete, cold rent: just the flat. Then come the Nebenkosten for water, heating, rubbish and so on. Together that's the Warmmiete.",
-          "Always ask for the Warmmiete, because that's what you really pay every month."],
+    {title:"Kaltmiete und Warmmiete",
+     say:[["Noch ein Tipp zum Leben in Deutschland: In Anzeigen steht oft nur die Kaltmiete. Das ist der Preis für die Wohnung. Dazu kommen die Nebenkosten für Wasser, Heizung und Müll. Zusammen ist das die Warmmiete.","One cultural point. In Germany, rent is often given as Kaltmiete, cold rent: just the flat. Then come the Nebenkosten for water, heating, rubbish and so on. Together that's the Warmmiete."],
+          ["Fragen Sie immer nach der Warmmiete. So viel bezahlen Sie wirklich jeden Monat.","Always ask for the Warmmiete, because that's what you really pay every month."]],
      ex:[["Wie hoch ist die Warmmiete?","How high is the total rent?"],["Sind die Nebenkosten in der Miete enthalten?","Are the utilities included in the rent?"]]}
   ],
   repeat:[
@@ -437,43 +442,43 @@ const AUDIO_CLASSES = [
     ["Die Wohnung gefällt mir sehr gut.","I like the flat very much."]
   ],
   outro:[
-    "Toll! You now know the key words for renting a flat, and you can give reasons with weil, state opinions with dass and ask polite questions with ob. Remember: in all of them, the verb goes to the end.",
-    "Imagine you're at a viewing: ask three polite questions out loud. Then try the quiz. Viel Glück bei der Wohnungssuche!"
+    ["Toll! Sie kennen jetzt die wichtigsten Wörter für die Wohnungssuche. Sie können Gründe mit weil nennen, Ihre Meinung mit dass sagen und höflich mit ob fragen. Denken Sie daran: Das Verb steht am Ende.","Toll! You now know the key words for renting a flat, and you can give reasons with weil, state opinions with dass and ask polite questions with ob. Remember: in all of them, the verb goes to the end."],
+    ["Ihre Aufgabe: Sie sehen sich eine Wohnung an. Stellen Sie laut drei höfliche Fragen. Dann kommt das Quiz. Viel Glück bei der Wohnungssuche!","Imagine you're at a viewing: ask three polite questions out loud. Then try the quiz. Viel Glück bei der Wohnungssuche!"]
   ],
   quiz:[
-    {q:"What is the Kaltmiete for this flat?",o:["€740","€900","€160"],a:0,why:"Die Kaltmiete ist siebenhundertvierzig Euro."},
-    {q:"Why is the bedroom quiet?",o:["It has new windows","It faces the courtyard","It's on the top floor"],a:1,why:"Weil es zum Hof liegt."},
-    {q:"Which sentence is correct?",o:["Ich frage, ob ist die Wohnung frei.","Ich frage, ob die Wohnung frei ist.","Ich frage, die Wohnung ob frei ist."],a:1,why:"Ob starts a subordinate clause: the verb ist goes to the end."},
-    {q:"Is Clara's cat allowed?",o:["Yes","No","Only if she pays more"],a:0,why:"Eine Katze ist kein Problem."},
-    {q:"What does 'die Kaution' mean?",o:["The deposit","The rental contract","The utilities"],a:0,why:"Die Kaution is the deposit, here three months' basic rent."},
-    {say:"Say in German: May I ask how high the utilities are?",de:"Darf ich fragen, wie hoch die Nebenkosten sind?"}
+    {"q":"Wie hoch ist die Kaltmiete?","o":["740 €","900 €","160 €"],"a":0,"why":"Die Kaltmiete ist siebenhundertvierzig Euro.","en":{"q":"What is the Kaltmiete for this flat?","o":["€740","€900","€160"]}},
+    {"q":"Warum ist das Schlafzimmer ruhig?","o":["Es hat neue Fenster.","Es liegt zum Hof.","Es ist ganz oben im Haus."],"a":1,"why":"Weil es zum Hof liegt.","en":{"q":"Why is the bedroom quiet?","o":["It has new windows","It faces the courtyard","It's on the top floor"]}},
+    {"q":"Welcher Satz ist richtig?","o":["Ich frage, ob ist die Wohnung frei.","Ich frage, ob die Wohnung frei ist.","Ich frage, die Wohnung ob frei ist."],"a":1,"why":"Nach ob kommt ein Nebensatz. Das Verb steht am Ende.","en":{"q":"Which sentence is correct?","why":"Ob starts a subordinate clause: the verb ist goes to the end."}},
+    {"q":"Darf Clara ihre Katze mitbringen?","o":["Ja","Nein","Nur, wenn sie mehr bezahlt"],"a":0,"why":"Eine Katze ist kein Problem.","en":{"q":"Is Clara's cat allowed?","o":["Yes","No","Only if she pays more"]}},
+    {"q":"Was ist die Kaution?","o":["Geld, das der Vermieter am Anfang als Sicherheit bekommt","Der Vertrag für die Wohnung","Geld für Wasser und Heizung"],"a":0,"why":"Die Kaution bekommt man beim Auszug meistens zurück.","en":{"q":"What does 'die Kaution' mean?","o":["The deposit","The rental contract","The utilities"],"why":"Die Kaution is the deposit, here three months' basic rent."}},
+    {"say":"Fragen Sie höflich mit Darf ich fragen: Wie hoch sind die Nebenkosten?","de":"Darf ich fragen, wie hoch die Nebenkosten sind?","en":{"q":"Say in German: May I ask how high the utilities are?"}}
   ]
 },
 
 {
   id:"b1-bewerbung", level:"B1", title:"Das Vorstellungsgespräch", en:"The job interview", topic:"Work",
   intro:[
-    "Welcome back! I'm Frau Weber. Today we prepare for a big moment: a job interview in German, ein Vorstellungsgespräch.",
-    "You'll hear a real-sounding interview for a job at a travel company, learn the typical questions, and practise talking about your experience and strengths.",
-    "We'll also look at two very useful structures: talking about the past with the Präteritum of modal verbs, and the polite Konjunktiv two: ich würde, ich könnte, ich hätte."
+    ["Schön, dass Sie wieder da sind! Ich bin Frau Weber. Heute üben wir für einen wichtigen Moment: das Vorstellungsgespräch.","Welcome back! I'm Frau Weber. Today we prepare for a big moment: a job interview in German, ein Vorstellungsgespräch."],
+    ["Sie hören ein Gespräch bei einer Reisefirma. Sie lernen typische Fragen. Und Sie üben, über Ihre Erfahrung und Ihre Stärken zu sprechen.","You'll hear a real-sounding interview for a job at a travel company, learn the typical questions, and practise talking about your experience and strengths."],
+    ["Dazu kommen zwei nützliche Themen aus der Grammatik. Erstens: musste, konnte und wollte. Zweitens: höfliche Sätze mit ich würde, ich könnte und ich hätte.","We'll also look at two very useful structures: talking about the past with the Präteritum of modal verbs, and the polite Konjunktiv two: ich würde, ich könnte, ich hätte."]
   ],
   vocab:[
-    ["das Vorstellungsgespräch","job interview","Morgen habe ich ein Vorstellungsgespräch."],
-    ["die Stelle","position, job","Ich habe mich auf die Stelle als Projektleiterin beworben."],
-    ["sich bewerben um","to apply for","Er bewirbt sich um eine Stelle in München."],
-    ["die Erfahrung","experience","Ich habe fünf Jahre Erfahrung im Vertrieb."],
-    ["die Stärke","strength","Meine größte Stärke ist meine Geduld."],
-    ["die Schwäche","weakness","Eine Schwäche von mir ist, dass ich zu perfektionistisch bin."],
-    ["zuständig für","responsible for","Ich war für zwölf Kunden zuständig."],
-    ["im Team arbeiten","to work in a team","Ich arbeite gern im Team."],
-    ["selbstständig","independently","In meinem letzten Job habe ich sehr selbstständig gearbeitet."],
-    ["das Gehalt","salary","Welche Gehaltsvorstellung haben Sie?"],
-    ["die Weiterbildung","further training","Die Firma bietet viele Weiterbildungen an."],
-    ["sich weiterentwickeln","to develop oneself further","Ich möchte mich beruflich weiterentwickeln."],
-    ["die Kündigungsfrist","notice period","Meine Kündigungsfrist beträgt drei Monate."],
-    ["sich melden","to get in touch","Wir melden uns bis Ende der Woche bei Ihnen."]
+    ["das Vorstellungsgespräch","Ein Gespräch mit einer Firma. Man möchte dort arbeiten.","Morgen habe ich ein Vorstellungsgespräch.","job interview"],
+    ["die Stelle","Ein Platz in einer Firma, ein Job.","Ich habe mich auf die Stelle als Projektleiterin beworben.","position, job"],
+    ["sich bewerben um","Einer Firma schreiben, weil man dort arbeiten möchte.","Er bewirbt sich um eine Stelle in München.","to apply for"],
+    ["die Erfahrung","Man hat etwas schon oft gemacht und kennt es gut.","Ich habe fünf Jahre Erfahrung im Vertrieb.","experience"],
+    ["die Stärke","Etwas, das man gut kann.","Meine größte Stärke ist meine Geduld.","strength"],
+    ["die Schwäche","Etwas, das man nicht so gut kann.","Eine Schwäche von mir ist, dass ich zu perfektionistisch bin.","weakness"],
+    ["zuständig für","Es ist meine Aufgabe. Ich muss mich darum kümmern.","Ich war für zwölf Kunden zuständig.","responsible for"],
+    ["im Team arbeiten","Zusammen mit Kollegen arbeiten.","Ich arbeite gern im Team.","to work in a team"],
+    ["selbstständig","Allein, ohne Hilfe.","In meinem letzten Job habe ich sehr selbstständig gearbeitet.","independently"],
+    ["das Gehalt","Das Geld, das man für seine Arbeit bekommt.","Welche Gehaltsvorstellung haben Sie?","salary"],
+    ["die Weiterbildung","Ein Kurs für den Beruf. Man lernt etwas Neues.","Die Firma bietet viele Weiterbildungen an.","further training"],
+    ["sich weiterentwickeln","Neues lernen und besser werden.","Ich möchte mich beruflich weiterentwickeln.","to develop oneself further"],
+    ["die Kündigungsfrist","Man kündigt. So lange muss man danach noch arbeiten.","Meine Kündigungsfrist beträgt drei Monate.","notice period"],
+    ["sich melden","Anrufen oder schreiben.","Wir melden uns bis Ende der Woche bei Ihnen.","to get in touch"]
   ],
-  scene:"Listen. Daniela Costa has an interview at Sonnenreisen, a travel company in Cologne. Herr Krüger from the HR department welcomes her.",
+  scene:["Jetzt hören Sie ein Vorstellungsgespräch. Daniela Costa ist bei der Reisefirma Sonnenreisen in Köln. Herr Krüger arbeitet in der Personalabteilung. Er begrüßt sie.","Listen. Daniela Costa has an interview at Sonnenreisen, a travel company in Cologne. Herr Krüger from the HR department welcomes her."],
   speakers:{A:"Herr Krüger",B:"Daniela"},
   dialogue:[
     ["A","Guten Tag, Frau Costa. Schön, dass Sie da sind. Haben Sie gut zu uns gefunden?","Hello, Ms Costa. Nice that you're here. Did you find us easily?"],
@@ -499,17 +504,17 @@ const AUDIO_CLASSES = [
     ["A","Auf jeden Fall. Wir melden uns bis Freitag bei Ihnen. Vielen Dank für das Gespräch!","Definitely. We'll get back to you by Friday. Thank you for the conversation!"]
   ],
   points:[
-    {title:"Modal verbs in the past: musste, konnte, wollte",
-     say:["When Germans speak about the past, they use the Perfekt for most verbs. But for modal verbs and for sein and haben, they usually use the simple past, the Präteritum.",
-          "Ich musste, I had to. Ich konnte, I could, I managed to. Ich wollte, I wanted to. Notice: no umlaut in the past. Können becomes konnte, müssen becomes musste."],
+    {title:"Musste, konnte, wollte",
+     say:[["Über die Vergangenheit spricht man meistens im Perfekt. Aber bei Modalverben und bei sein und haben benutzt man lieber das Präteritum. Es ist kürzer.","When Germans speak about the past, they use the Perfekt for most verbs. But for modal verbs and for sein and haben, they usually use the simple past, the Präteritum."],
+          ["Ich muss, ich musste. Ich kann, ich konnte. Ich will, ich wollte. Achtung: In der Vergangenheit gibt es keinen Umlaut. Aus können wird konnte, aus müssen wird musste.","Ich musste, I had to. Ich konnte, I could, I managed to. Ich wollte, I wanted to. Notice: no umlaut in the past. Können becomes konnte, müssen becomes musste."]],
      ex:[["Die Gruppe musste das Hotel wechseln.","The group had to change hotels."],["Ich konnte schnell neue Zimmer finden.","I managed to find new rooms quickly."],["Ich wollte schon immer im Tourismus arbeiten.","I always wanted to work in tourism."]]},
-    {title:"Polite wishes: würde, hätte, könnte",
-     say:["In an interview you want to sound polite but confident. The Konjunktiv two helps. Ich würde gern plus infinitive means I would like to.",
-          "Ich hätte gern means I would like to have. And könnten Sie or ich könnte means could. Compare: Ich will mehr Geld. That sounds rude. Ich hätte gern ein Gehalt von … sounds professional."],
+    {title:"Höflich mit würde, hätte und könnte",
+     say:[["Im Gespräch möchten Sie höflich und sicher klingen. Dabei hilft der Konjunktiv zwei. Ich würde gern sagt man vor einem Wunsch mit Verb: Ich würde gern Reisen planen.","In an interview you want to sound polite but confident. The Konjunktiv two helps. Ich würde gern plus infinitive means I would like to."],
+          ["Ich hätte gern sagt man, wenn man etwas bekommen möchte. Ich könnte zeigt eine Möglichkeit. Vergleichen Sie: Ich will mehr Geld. Das ist unhöflich. Ich hätte gern ein höheres Gehalt. Das klingt professionell.","Ich hätte gern means I would like to have. And könnten Sie or ich könnte means could. Compare: Ich will mehr Geld. That sounds rude. Ich hätte gern ein Gehalt von … sounds professional."]],
      ex:[["Ich würde gern mehr Verantwortung übernehmen.","I'd like to take on more responsibility."],["Ich hätte gern mehr Informationen über das Team.","I'd like more information about the team."],["Ich könnte im Juni anfangen.","I could start in June."]]},
-    {title:"Talking about responsibilities",
-     say:["To describe your job, use zuständig für, responsible for, or verantwortlich für. Ich bin für die Gruppenreisen zuständig.",
-          "Also useful: Zu meinen Aufgaben gehört … Among my tasks is … And: Ich habe Erfahrung mit, I have experience with."],
+    {title:"Über Aufgaben sprechen",
+     say:[["Was machen Sie in Ihrem Job? Sagen Sie: Ich bin zuständig für. Oder: Ich bin verantwortlich für. Zum Beispiel: Ich bin für die Gruppenreisen zuständig.","To describe your job, use zuständig für, responsible for, or verantwortlich für. Ich bin für die Gruppenreisen zuständig."],
+          ["Nützlich ist auch: Zu meinen Aufgaben gehört die Planung. Und: Ich habe Erfahrung mit Kunden.","Also useful: Zu meinen Aufgaben gehört … Among my tasks is … And: Ich habe Erfahrung mit, I have experience with."]],
      ex:[["Ich bin für zwölf Kunden zuständig.","I'm responsible for twelve clients."],["Zu meinen Aufgaben gehört die Planung von Events.","My tasks include planning events."],["Ich habe viel Erfahrung mit Kundenberatung.","I have a lot of experience with customer advice."]]}
   ],
   repeat:[
@@ -524,16 +529,16 @@ const AUDIO_CLASSES = [
     ["Gibt es Möglichkeiten zur Weiterbildung?","Are there opportunities for further training?"]
   ],
   outro:[
-    "Ausgezeichnet! You've heard a full job interview and practised the key phrases: zuständig für, meine Stärke ist, ich würde gern, ich könnte, and the past forms musste, konnte and wollte.",
-    "Now answer the classic question out loud: Erzählen Sie ein bisschen über sich. Speak for one minute. Then take the quiz. Viel Erfolg!"
+    ["Ausgezeichnet! Sie haben ein ganzes Vorstellungsgespräch gehört. Sie kennen jetzt wichtige Sätze: Ich bin zuständig für. Meine Stärke ist. Ich würde gern. Ich könnte. Und Sie kennen musste, konnte und wollte.","Ausgezeichnet! You've heard a full job interview and practised the key phrases: zuständig für, meine Stärke ist, ich würde gern, ich könnte, and the past forms musste, konnte and wollte."],
+    ["Jetzt kommt die typische Frage: Erzählen Sie ein bisschen über sich. Sprechen Sie eine Minute laut. Dann kommt das Quiz. Viel Erfolg!","Now answer the classic question out loud: Erzählen Sie ein bisschen über sich. Speak for one minute. Then take the quiz. Viel Erfolg!"]
   ],
   quiz:[
-    {q:"What is Daniela responsible for at her current job?",o:["Group travel","The hotel restaurant","Marketing"],a:0,why:"Dort bin ich für die Gruppenreisen zuständig."},
-    {q:"What happened last summer?",o:["She lost a group of tourists","A group had to change hotels because of water damage","The hotel closed"],a:1,why:"Eine Gruppe musste das Hotel wechseln, weil es einen Wasserschaden gab."},
-    {q:"Complete: Gestern ___ ich lange arbeiten. (müssen)",o:["müsste","musste","muss"],a:1,why:"Past of müssen: musste, without umlaut. Müsste is Konjunktiv II."},
-    {q:"Which sentence is the most polite?",o:["Ich will mehr Geld.","Ich hätte gern ein höheres Gehalt.","Geben Sie mir mehr Geld."],a:1,why:"Ich hätte gern is the polite Konjunktiv II."},
-    {q:"When could Daniela start?",o:["Immediately","On the first of June","In two years"],a:1,why:"Meine Kündigungsfrist beträgt zwei Monate, also könnte ich am ersten Juni anfangen."},
-    {say:"Say in German: I would like to develop professionally.",de:"Ich möchte mich beruflich weiterentwickeln.",accept:["Ich würde mich gern beruflich weiterentwickeln."]}
+    {"q":"Wofür ist Daniela in ihrem Job zuständig?","o":["Für die Gruppenreisen","Für das Restaurant im Hotel","Für das Marketing"],"a":0,"why":"Dort bin ich für die Gruppenreisen zuständig.","en":{"q":"What is Daniela responsible for at her current job?","o":["Group travel","The hotel restaurant","Marketing"]}},
+    {"q":"Was ist letzten Sommer passiert?","o":["Sie hat eine Gruppe verloren.","Eine Gruppe musste wegen eines Wasserschadens das Hotel wechseln.","Das Hotel hat geschlossen."],"a":1,"why":"Eine Gruppe musste das Hotel wechseln, weil es einen Wasserschaden gab.","en":{"q":"What happened last summer?","o":["She lost a group of tourists","A group had to change hotels because of water damage","The hotel closed"]}},
+    {"q":"Ergänzen Sie: Gestern ___ ich lange arbeiten. (müssen)","o":["müsste","musste","muss"],"a":1,"why":"In der Vergangenheit sagt man musste, ohne ü. Müsste ist der Konjunktiv zwei.","en":{"q":"Complete: Gestern ___ ich lange arbeiten. (müssen)","why":"Past of müssen: musste, without umlaut. Müsste is Konjunktiv II."}},
+    {"q":"Welcher Satz ist am höflichsten?","o":["Ich will mehr Geld.","Ich hätte gern ein höheres Gehalt.","Geben Sie mir mehr Geld."],"a":1,"why":"Ich hätte gern ist höflich. Das ist der Konjunktiv zwei.","en":{"q":"Which sentence is the most polite?","why":"Ich hätte gern is the polite Konjunktiv II."}},
+    {"q":"Wann könnte Daniela anfangen?","o":["Sofort","Am ersten Juni","In zwei Jahren"],"a":1,"why":"Meine Kündigungsfrist beträgt zwei Monate, also könnte ich am ersten Juni anfangen.","en":{"q":"When could Daniela start?","o":["Immediately","On the first of June","In two years"]}},
+    {"say":"Sprechen Sie über Ihre Zukunft: ich / möchte / sich beruflich weiterentwickeln","de":"Ich möchte mich beruflich weiterentwickeln.","accept":["Ich würde mich gern beruflich weiterentwickeln."],"en":{"q":"Say in German: I would like to develop professionally."}}
   ]
 },
 
@@ -541,27 +546,27 @@ const AUDIO_CLASSES = [
 {
   id:"b2-nachhaltig", level:"B2", title:"Nachhaltig leben – aber wie?", en:"Living sustainably", topic:"Society",
   intro:[
-    "Herzlich willkommen zu Ihrer B2-Stunde. Ich bin Frau Weber, und ab heute spreche ich in unseren Stunden hauptsächlich Deutsch. Keine Sorge: Ich spreche deutlich, und Sie können die Geschwindigkeit jederzeit anpassen.",
-    "Unser Thema heute ist Nachhaltigkeit im Alltag. Sie hören eine Radiosendung, in der eine Hörerin und ein Experte über Plastik, Ernährung und Mobilität diskutieren.",
-    "Dabei üben wir das Passiv, das in Nachrichten und Diskussionen ständig vorkommt, und Ausdrücke, mit denen man Meinungen abwägt."
+    "Herzlich willkommen! Ich bin Frau Weber. Sie können die Geschwindigkeit jederzeit ändern.",
+    "Unser Thema heute: Wie können wir im Alltag die Umwelt schützen? Sie hören eine Radiosendung. Eine Hörerin und ein Experte sprechen über Plastik, Essen und Verkehr.",
+    "Wir üben dabei das Passiv. Und Sie lernen, wie man zwei Seiten von einem Thema zeigt."
   ],
   vocab:[
-    ["die Nachhaltigkeit","wenn man so lebt, dass die Umwelt auch für zukünftige Generationen geschützt wird","Nachhaltigkeit ist für viele junge Menschen ein wichtiges Thema."],
-    ["der Verpackungsmüll","Abfall aus Verpackungen, zum Beispiel Plastikfolien und Kartons","In Deutschland entsteht sehr viel Verpackungsmüll."],
-    ["der Unverpackt-Laden","ein Geschäft, in dem man Lebensmittel ohne Verpackung kauft","Im Unverpackt-Laden bringe ich meine eigenen Gläser mit."],
-    ["regional und saisonal","aus der Nähe und passend zur Jahreszeit","Ich kaufe möglichst regional und saisonal ein."],
-    ["der CO₂-Fußabdruck","wie viel Treibhausgas eine Person oder ein Produkt verursacht","Mit dem Fahrrad verkleinert man seinen CO₂-Fußabdruck."],
-    ["verzichten auf","etwas freiwillig nicht nutzen oder nicht haben","Ich verzichte seit einem Jahr auf Flüge."],
-    ["die Mehrwegflasche","eine Flasche, die man zurückgibt und die wieder benutzt wird","Mehrwegflaschen werden bis zu fünfzigmal neu befüllt."],
-    ["der Pfand","Geld, das man zurückbekommt, wenn man die Flasche zurückbringt","Auf diese Flasche gibt es fünfundzwanzig Cent Pfand."],
-    ["umsteigen auf","von einer Sache zu einer anderen wechseln","Viele Pendler sind auf das Deutschlandticket umgestiegen."],
-    ["der Verbraucher","eine Person, die Produkte kauft und benutzt","Die Verbraucher wollen mehr Transparenz."],
-    ["einerseits … andererseits","man zeigt zwei Seiten eines Themas","Einerseits ist Bio teurer, andererseits ist es gesünder."],
-    ["sich lohnen","einen Vorteil bringen, die Mühe wert sein","Ein Lastenrad lohnt sich vor allem in der Stadt."],
-    ["auf Dauer","langfristig","Auf Dauer spart man mit Reparieren viel Geld."],
-    ["der Tropfen auf den heißen Stein","eine Maßnahme, die viel zu klein ist, um etwas zu ändern","Eine Papiertüte ist nur ein Tropfen auf den heißen Stein."]
+    ["die Nachhaltigkeit","So leben, dass die Umwelt auch für unsere Kinder gesund bleibt.","Nachhaltigkeit ist für viele junge Menschen ein wichtiges Thema."],
+    ["der Verpackungsmüll","Müll von Verpackungen, zum Beispiel aus Plastik oder Karton.","In Deutschland entsteht sehr viel Verpackungsmüll."],
+    ["der Unverpackt-Laden","Ein Geschäft für Lebensmittel ohne Verpackung. Man bringt eigene Dosen mit.","Im Unverpackt-Laden bringe ich meine eigenen Gläser mit."],
+    ["regional und saisonal","Aus der Nähe und passend zur Jahreszeit.","Ich kaufe möglichst regional und saisonal ein."],
+    ["der CO₂-Fußabdruck","So viel CO₂ produziert eine Person oder ein Produkt.","Mit dem Fahrrad verkleinert man seinen CO₂-Fußabdruck."],
+    ["verzichten auf","Etwas nicht nutzen oder nicht kaufen, obwohl man könnte.","Ich verzichte seit einem Jahr auf Flüge."],
+    ["die Mehrwegflasche","Eine Flasche, die man zurückgibt. Sie wird wieder benutzt.","Mehrwegflaschen werden bis zu fünfzigmal neu befüllt."],
+    ["der Pfand","Geld für eine Flasche. Man bekommt es zurück, wenn man die Flasche zurückbringt.","Auf diese Flasche gibt es fünfundzwanzig Cent Pfand."],
+    ["umsteigen auf","Von einer Sache zu einer anderen wechseln.","Viele Pendler sind auf das Deutschlandticket umgestiegen."],
+    ["der Verbraucher","Eine Person, die Produkte kauft und benutzt.","Die Verbraucher wollen mehr Transparenz."],
+    ["einerseits … andererseits","So zeigt man zwei Seiten von einem Thema.","Einerseits ist Bio teurer, andererseits ist es gesünder."],
+    ["sich lohnen","Es bringt einen Vorteil. Die Mühe ist nicht umsonst.","Ein Lastenrad lohnt sich vor allem in der Stadt."],
+    ["auf Dauer","Für eine lange Zeit.","Auf Dauer spart man mit Reparieren viel Geld."],
+    ["der Tropfen auf den heißen Stein","Eine Hilfe, die viel zu klein ist.","Eine Papiertüte ist nur ein Tropfen auf den heißen Stein."]
   ],
-  scene:"Hören Sie jetzt einen Ausschnitt aus der Radiosendung „Alltag im Wandel“. Die Moderatorin spricht mit der Hörerin Petra Lange und mit dem Umweltforscher Dr. Yusuf Demir.",
+  scene:"Jetzt hören Sie einen Teil aus der Radiosendung „Alltag im Wandel“. Die Moderatorin spricht mit der Hörerin Petra Lange und mit Doktor Yusuf Demir. Er forscht über die Umwelt.",
   speakers:{A:"Moderatorin",B:"Petra Lange",C:"Dr. Demir"},
   dialogue:[
     ["A","Herzlich willkommen zu „Alltag im Wandel“. Heute geht es um die Frage: Wie nachhaltig kann man im Alltag eigentlich leben? Frau Lange, Sie versuchen seit zwei Jahren, plastikfrei zu leben. Wie klappt das?"],
@@ -584,19 +589,19 @@ const AUDIO_CLASSES = [
     ["A","Vielen Dank Ihnen beiden für das spannende Gespräch!"]
   ],
   points:[
-    {title:"Das Passiv: Was gemacht wird",
-     say:["Schauen wir uns zuerst das Passiv an. Im Passiv ist nicht wichtig, wer etwas tut, sondern was passiert. Man bildet es mit werden und dem Partizip zwei.",
-          "Im Text haben Sie gehört: Mehr als zweihundert Kilo Verpackungsmüll wird pro Kopf produziert. Erdbeeren werden eingeflogen. Und in der Vergangenheit: Das Deutschlandticket wurde eingeführt.",
-          "Mit einem Modalverb steht werden am Ende, im Infinitiv: Die Infrastruktur muss ausgebaut werden."],
+    {title:"Das Passiv: Was wird gemacht?",
+     say:["Schauen wir uns zuerst das Passiv an. Hier ist nicht wichtig, wer etwas macht. Wichtig ist, was passiert. Man braucht werden und das Partizip zwei.",
+          "Im Text hören Sie: Viel Müll wird produziert. Erdbeeren werden eingeflogen. Für die Vergangenheit nimmt man wurde: Das Deutschlandticket wurde eingeführt.",
+          "Mit einem Modalverb steht werden am Ende: Die Infrastruktur muss ausgebaut werden."],
      ex:[["Mehrwegflaschen werden bis zu fünfzigmal neu befüllt.","Reusable bottles are refilled up to fifty times."],["Das Deutschlandticket wurde im Jahr 2023 eingeführt.","The Deutschlandticket was introduced in 2023."],["Das Problem kann nicht allein von den Verbrauchern gelöst werden.","The problem can't be solved by consumers alone."],["Plastik sollte vermieden werden.","Plastic should be avoided."]]},
-    {title:"Meinungen abwägen",
-     say:["In einer Diskussion auf B2-Niveau sagt man nicht nur, was man denkt, sondern wägt ab. Dr. Demir benutzt die klassische Struktur: einerseits, andererseits.",
-          "Achten Sie darauf: Nach einerseits und andererseits folgt direkt das Verb, weil diese Wörter auf Position eins stehen. Einerseits wird viel Müll produziert. Andererseits muss man ehrlich sagen …",
-          "Weitere nützliche Ausdrücke sind: Da haben Sie völlig recht. Das stimmt zwar, aber … Und: Ehrlich gesagt …"],
+    {title:"Zwei Seiten zeigen",
+     say:["In einer Diskussion ist oft nicht alles nur gut oder nur schlecht. Doktor Demir zeigt beide Seiten. Er sagt: einerseits, andererseits.",
+          "Diese Wörter stehen oft auf Position eins. Direkt danach kommt das Verb: Einerseits wird viel Müll produziert. Andererseits muss man ehrlich sein.",
+          "Auch diese Sätze helfen: Da haben Sie völlig recht. Das stimmt zwar, aber … Ehrlich gesagt …"],
      ex:[["Einerseits ist Bio teurer, andererseits ist es besser für die Umwelt.","On the one hand organic is more expensive, on the other it's better for the environment."],["Das stimmt zwar, aber auf dem Land ist es schwieriger.","That's true, but in the countryside it's harder."],["Ehrlich gesagt hätte ich das nicht gedacht.","Honestly, I wouldn't have thought that."]]},
-    {title:"Wer …, der … und Verben mit Präposition",
-     say:["Ein typischer Satz aus dem Gespräch war: Wer aufs Fahrrad umsteigt, spart viel CO₂ ein. Wer bedeutet hier: jede Person, die. Das klingt sehr natürlich und ein bisschen allgemein, wie eine Regel.",
-          "Außerdem gab es wichtige Verben mit fester Präposition: verzichten auf, umsteigen auf, sich engagieren in. Lernen Sie diese Verben immer zusammen mit ihrer Präposition."],
+    {title:"Sätze mit wer und Verben mit Präposition",
+     say:["Hören Sie diesen Satz: Wer aufs Fahrrad umsteigt, spart viel CO₂ ein. Wer heißt hier: jede Person, die das macht. Der Satz klingt wie eine Regel.",
+          "Manche Verben haben eine feste Präposition: verzichten auf, umsteigen auf, sich engagieren in. Lernen Sie das Verb immer zusammen mit der Präposition."],
      ex:[["Wer regional einkauft, unterstützt die Landwirtschaft vor Ort.","Whoever buys locally supports local farming."],["Ich verzichte auf Plastiktüten.","I do without plastic bags."],["Sie ist auf das Fahrrad umgestiegen.","She switched to the bike."]]}
   ],
   repeat:[
@@ -611,43 +616,43 @@ const AUDIO_CLASSES = [
     ["Fangen Sie mit einer Sache an.","Start with one thing."]
   ],
   outro:[
-    "Sehr gut gemacht! Sie haben heute über Nachhaltigkeit gehört und das Passiv geübt: wird produziert, wurde eingeführt, muss ausgebaut werden. Dazu Ausdrücke wie einerseits, andererseits und der Tropfen auf den heißen Stein.",
-    "Eine kleine Aufgabe: Sagen Sie laut, was Sie selbst für die Umwelt tun und was Sie schwierig finden. Benutzen Sie einerseits und andererseits. Danach können Sie das Quiz machen. Bis zum nächsten Mal!"
+    "Sehr gut! Sie haben heute das Passiv geübt: wird produziert, wurde eingeführt, muss ausgebaut werden. Und Sie können mit einerseits und andererseits zwei Seiten zeigen.",
+    "Ihre Aufgabe: Was machen Sie für die Umwelt? Was finden Sie schwierig? Sprechen Sie laut mit einerseits und andererseits. Dann kommt das Quiz. Bis zum nächsten Mal!"
   ],
   quiz:[
-    {q:"Wo kauft Frau Lange heute fast alles ein?",o:["Im Supermarkt","Im Unverpackt-Laden und auf dem Wochenmarkt","Online"],a:1,why:"Inzwischen kaufe ich fast alles im Unverpackt-Laden oder auf dem Wochenmarkt."},
-    {q:"Wodurch entsteht laut Dr. Demir der größte Teil unseres CO₂-Fußabdrucks?",o:["Durch Verpackungen","Durch Heizen, Mobilität und Ernährung","Durch Kleidung"],a:1,why:"Der größte Teil … entsteht nicht durch Verpackungen, sondern durch Heizen, Mobilität und Ernährung."},
-    {q:"Welcher Satz steht im Passiv?",o:["Die Firma produziert Flaschen.","Flaschen werden produziert.","Die Flaschen sind schön."],a:1,why:"werden + Partizip II = Passiv."},
-    {q:"Ergänzen Sie: Die Infrastruktur muss ausgebaut ___.",o:["werden","wird","worden"],a:0,why:"Passiv mit Modalverb: Partizip II + werden im Infinitiv am Ende."},
-    {q:"Was bedeutet „ein Tropfen auf den heißen Stein“?",o:["Eine sehr wirksame Lösung","Eine viel zu kleine Maßnahme","Ein Problem mit dem Wetter"],a:1,why:"Eine Maßnahme, die viel zu klein ist, um etwas zu ändern."},
-    {say:"Sagen Sie auf Deutsch: On the one hand it's more expensive, on the other hand it's more sustainable.",de:"Einerseits ist es teurer, andererseits ist es nachhaltiger.",accept:["Einerseits ist das teurer, andererseits ist das nachhaltiger.","Einerseits ist es teurer, andererseits nachhaltiger."]}
+    {"q":"Wo kauft Frau Lange heute fast alles ein?","o":["Im Supermarkt","Im Unverpackt-Laden und auf dem Wochenmarkt","Online"],"a":1,"why":"Inzwischen kaufe ich fast alles im Unverpackt-Laden oder auf dem Wochenmarkt."},
+    {"q":"Wodurch entsteht laut Dr. Demir der größte Teil unseres CO₂-Fußabdrucks?","o":["Durch Verpackungen","Durch Heizen, Mobilität und Ernährung","Durch Kleidung"],"a":1,"why":"Der größte Teil … entsteht nicht durch Verpackungen, sondern durch Heizen, Mobilität und Ernährung."},
+    {"q":"Welcher Satz steht im Passiv?","o":["Die Firma produziert Flaschen.","Flaschen werden produziert.","Die Flaschen sind schön."],"a":1,"why":"werden + Partizip II = Passiv."},
+    {"q":"Ergänzen Sie: Die Infrastruktur muss ausgebaut ___.","o":["werden","wird","worden"],"a":0,"why":"Passiv mit Modalverb: Partizip II + werden im Infinitiv am Ende."},
+    {"q":"Was bedeutet „ein Tropfen auf den heißen Stein“?","o":["Eine sehr wirksame Lösung","Eine viel zu kleine Maßnahme","Ein Problem mit dem Wetter"],"a":1,"why":"Eine Maßnahme, die viel zu klein ist, um etwas zu ändern."},
+    {"say":"Bilden Sie einen Satz mit einerseits und andererseits: es / sein / teurer / es / sein / nachhaltiger","de":"Einerseits ist es teurer, andererseits ist es nachhaltiger.","accept":["Einerseits ist das teurer, andererseits ist das nachhaltiger.","Einerseits ist es teurer, andererseits nachhaltiger."]}
   ]
 },
 
 {
   id:"b2-homeoffice", level:"B2", title:"Homeoffice: Fluch oder Segen?", en:"Remote work: blessing or curse?", topic:"Work",
   intro:[
-    "Willkommen zurück! Hier ist wieder Frau Weber. Heute sprechen wir über ein Thema, das seit einigen Jahren viele Menschen beschäftigt: das Homeoffice.",
-    "Sie hören ein Gespräch zwischen zwei Kolleginnen und ihrem Teamleiter, die über neue Regeln für die Arbeit von zu Hause diskutieren.",
-    "Grammatisch konzentrieren wir uns auf Konnektoren wie obwohl, trotzdem und während, und auf den Konjunktiv zwei in der Vergangenheit: Das hätte ich nicht gedacht."
+    "Willkommen zurück! Hier ist Frau Weber. Viele Menschen arbeiten heute zu Hause. Das nennt man Homeoffice. Darüber sprechen wir.",
+    "Sie hören zwei Kolleginnen und ihren Teamleiter. Sie sprechen über neue Regeln für die Arbeit zu Hause.",
+    "In der Grammatik üben wir obwohl, trotzdem und während. Und wir üben den Satz: Das hätte ich nicht gedacht."
   ],
   vocab:[
-    ["das Homeoffice","die Arbeit von zu Hause aus","Ich bin zwei Tage pro Woche im Homeoffice."],
-    ["die Präsenzpflicht","die Regel, dass man an bestimmten Tagen im Büro sein muss","Ab Januar gibt es eine Präsenzpflicht am Dienstag."],
-    ["pendeln","regelmäßig zwischen Wohnort und Arbeitsort hin- und herfahren","Sie pendelt jeden Tag eine Stunde nach Frankfurt."],
-    ["die Vereinbarkeit von Familie und Beruf","wenn man Familie und Arbeit gut zusammen organisieren kann","Homeoffice verbessert die Vereinbarkeit von Familie und Beruf."],
-    ["sich ablenken lassen","sich nicht konzentrieren, weil etwas anderes die Aufmerksamkeit bekommt","Zu Hause lasse ich mich leicht ablenken."],
-    ["der Austausch","das Gespräch und die Kommunikation zwischen Menschen","Der spontane Austausch in der Kaffeeküche fehlt mir."],
-    ["erreichbar sein","man kann jemanden kontaktieren","Ich bin bis siebzehn Uhr erreichbar."],
-    ["abschalten","nach der Arbeit nicht mehr an die Arbeit denken","Wenn Büro und Wohnung gleich sind, kann man schwer abschalten."],
-    ["die Flexibilität","die Möglichkeit, Dinge an die Situation anzupassen","Die Flexibilität ist für mich der größte Vorteil."],
-    ["der Kompromiss","eine Lösung, bei der beide Seiten etwas nachgeben","Am Ende haben wir einen guten Kompromiss gefunden."],
-    ["die Produktivität","wie viel man in einer bestimmten Zeit schafft","Studien zeigen, dass die Produktivität im Homeoffice nicht sinkt."],
-    ["vereinsamen","immer einsamer werden, weil man wenig Kontakt hat","Manche Kollegen vereinsamen im Homeoffice."],
-    ["unter einen Hut bringen","verschiedene Dinge miteinander vereinbaren","Wie bringst du Kinder und Job unter einen Hut?"],
-    ["auf Augenhöhe","gleichberechtigt, mit Respekt","Wir wollen die Regeln auf Augenhöhe besprechen."]
+    ["das Homeoffice","Man arbeitet zu Hause und nicht im Büro.","Ich bin zwei Tage pro Woche im Homeoffice."],
+    ["die Präsenzpflicht","Eine Regel: An bestimmten Tagen muss man im Büro sein.","Ab Januar gibt es eine Präsenzpflicht am Dienstag."],
+    ["pendeln","Jeden Tag von zu Hause zur Arbeit und zurück fahren.","Sie pendelt jeden Tag eine Stunde nach Frankfurt."],
+    ["die Vereinbarkeit von Familie und Beruf","Man kann sich gut um die Familie kümmern und auch arbeiten.","Homeoffice verbessert die Vereinbarkeit von Familie und Beruf."],
+    ["sich ablenken lassen","Man kann sich nicht konzentrieren, weil etwas anderes stört.","Zu Hause lasse ich mich leicht ablenken."],
+    ["der Austausch","Man spricht miteinander und teilt Ideen.","Der spontane Austausch in der Kaffeeküche fehlt mir."],
+    ["erreichbar sein","Andere können mich anrufen oder mir schreiben.","Ich bin bis siebzehn Uhr erreichbar."],
+    ["abschalten","Nach der Arbeit nicht mehr an die Arbeit denken.","Wenn Büro und Wohnung gleich sind, kann man schwer abschalten."],
+    ["die Flexibilität","Man kann seine Pläne leicht ändern.","Die Flexibilität ist für mich der größte Vorteil."],
+    ["der Kompromiss","Eine Lösung in der Mitte. Beide Seiten bekommen nicht alles.","Am Ende haben wir einen guten Kompromiss gefunden."],
+    ["die Produktivität","So viel schafft man in einer bestimmten Zeit.","Studien zeigen, dass die Produktivität im Homeoffice nicht sinkt."],
+    ["vereinsamen","Immer mehr allein sein, weil man wenige Menschen trifft.","Manche Kollegen vereinsamen im Homeoffice."],
+    ["unter einen Hut bringen","Verschiedene Dinge gleichzeitig schaffen.","Wie bringst du Kinder und Job unter einen Hut?"],
+    ["auf Augenhöhe","Mit Respekt. Keiner ist wichtiger als der andere.","Wir wollen die Regeln auf Augenhöhe besprechen."]
   ],
-  scene:"Hören Sie jetzt eine Teambesprechung in einer Softwarefirma in Stuttgart. Teamleiter Markus Brandt bespricht mit Aylin und Ines die neuen Homeoffice-Regeln.",
+  scene:"Jetzt hören Sie ein Gespräch in einer Softwarefirma in Stuttgart. Der Teamleiter Markus Brandt spricht mit Aylin und Ines über die neuen Regeln für das Homeoffice.",
   speakers:{A:"Markus",B:"Aylin",C:"Ines"},
   dialogue:[
     ["A","So, danke, dass ihr alle da seid. Wie ihr wisst, möchte die Geschäftsführung ab Januar eine neue Regel: drei Tage im Büro, zwei Tage Homeoffice. Ich wollte vorher eure Meinung hören."],
@@ -670,17 +675,18 @@ const AUDIO_CLASSES = [
   ],
   points:[
     {title:"Obwohl und trotzdem",
-     say:["Zwei Wörter, die man oft verwechselt: obwohl und trotzdem. Beide zeigen einen Gegensatz: etwas passiert, obwohl man etwas anderes erwarten würde.",
-          "Obwohl leitet einen Nebensatz ein. Das Verb steht am Ende. Obwohl ich zu Hause arbeite, bin ich produktiver.",
-          "Trotzdem ist ein Adverb im Hauptsatz. Danach kommt sofort das Verb. Jeder ist an anderen Tagen im Büro, trotzdem sitze ich allein da. Oder: Ich sitze trotzdem allein da."],
+     say:["Diese zwei Wörter verwechselt man leicht: obwohl und trotzdem. Beide zeigen eine Überraschung. Man hat etwas anderes erwartet.",
+          "Obwohl beginnt einen Nebensatz. Das Verb steht am Ende: Obwohl ich zu Hause arbeite, bin ich produktiver.",
+          "Trotzdem steht im Hauptsatz. Auf Position eins kommt danach sofort das Verb: Ich bin im Büro. Trotzdem sitze ich allein da."],
      ex:[["Obwohl Homeoffice praktisch ist, fehlt mir der Kontakt.","Although working from home is practical, I miss the contact."],["Homeoffice ist praktisch. Trotzdem fehlt mir der Kontakt.","Working from home is practical. Nevertheless I miss the contact."],["Obwohl sie lange pendelt, kommt sie nie zu spät.","Although she has a long commute, she's never late."]]},
-    {title:"Während: zeitlich und als Gegensatz",
-     say:["Während hat zwei Bedeutungen. Zeitlich heißt es: zur gleichen Zeit. Während die Kinder in der Schule sind, arbeite ich.",
-          "Es kann aber auch einen Kontrast zeigen, wie whereas im Englischen: Während Aylin gern zu Hause arbeitet, möchte Ines lieber ins Büro."],
+    {title:"Während hat zwei Bedeutungen",
+     say:["Die erste Bedeutung ist: zur gleichen Zeit. Während die Kinder in der Schule sind, arbeite ich.",
+          "Die zweite Bedeutung ist ein Kontrast. Aylin arbeitet gern zu Hause, aber Ines nicht. Man sagt: Während Aylin gern zu Hause arbeitet, geht Ines lieber ins Büro."],
      ex:[["Während ich koche, höre ich Podcasts.","While I cook, I listen to podcasts."],["Während Aylin das Homeoffice liebt, fühlt sich Ines einsam.","Whereas Aylin loves working from home, Ines feels lonely."]]},
-    {title:"Konjunktiv zwei der Vergangenheit",
-     say:["Aylin sagt einen wichtigen Satz: Hätte ich diese Flexibilität nicht gehabt, hätte ich wahrscheinlich gekündigt. Das ist eine irreale Bedingung in der Vergangenheit: Es ist nicht passiert.",
-          "Man bildet sie mit hätte oder wäre und dem Partizip zwei. Das hätte ich nicht gedacht. Ich wäre früher gekommen. Ohne wenn steht das Verb am Anfang: Hätte ich das gewusst, …"],
+    {title:"Was wäre gewesen, wenn?",
+     say:["Aylin sagt: Hätte ich diese Flexibilität nicht gehabt, hätte ich wahrscheinlich gekündigt. Das ist nicht passiert. Sie hatte die Flexibilität, und sie hat nicht gekündigt.",
+          "Für solche Sätze braucht man hätte oder wäre und das Partizip zwei: Das hätte ich nicht gedacht. Ich wäre früher gekommen.",
+          "Mit wenn steht das Verb am Ende: Wenn ich das gewusst hätte. Ohne wenn steht es am Anfang: Hätte ich das gewusst."],
      ex:[["Das hätte ich nicht gedacht.","I wouldn't have thought that."],["Wenn ich das gewusst hätte, wäre ich früher gekommen.","If I'd known that, I would have come earlier."],["Hätten wir mehr Zeit gehabt, hätten wir mehr besprochen.","If we'd had more time, we'd have discussed more."]]}
   ],
   repeat:[
@@ -695,16 +701,16 @@ const AUDIO_CLASSES = [
     ["Zu Hause kann man schlecht abschalten.","At home it's hard to switch off."]
   ],
   outro:[
-    "Prima! Sie kennen jetzt viele Ausdrücke rund ums Homeoffice und haben obwohl, trotzdem und während geübt, außerdem den Konjunktiv zwei der Vergangenheit: Das hätte ich nicht gedacht.",
-    "Ihre Aufgabe: Was ist Ihre Meinung? Sagen Sie laut einen Satz mit obwohl und einen mit trotzdem. Dann geht es zum Quiz. Bis bald!"
+    "Prima! Sie kennen jetzt viele Wörter zum Homeoffice. Sie haben obwohl, trotzdem und während geübt. Und Sie kennen den Satz: Das hätte ich nicht gedacht.",
+    "Ihre Aufgabe: Was denken Sie über das Homeoffice? Sagen Sie laut einen Satz mit obwohl und einen Satz mit trotzdem. Dann kommt das Quiz. Bis bald!"
   ],
   quiz:[
-    {q:"Warum möchte Aylin lieber im Homeoffice arbeiten?",o:["Sie mag ihre Kollegen nicht","Sie spart Pendelzeit und kann Familie und Arbeit besser verbinden","Ihr Büro ist zu klein"],a:1,why:"Sie pendelt über eine Stunde und bringt mit Homeoffice Kinder und Job besser unter einen Hut."},
-    {q:"Was fehlt Ines im Homeoffice?",o:["Der Austausch und spontane Gespräche","Ein guter Computer","Ruhe"],a:0,why:"Mir fehlt der Austausch … vor allem die spontanen Gespräche."},
-    {q:"Welcher Satz ist richtig?",o:["Obwohl es regnet, ich gehe spazieren.","Obwohl es regnet, gehe ich spazieren.","Trotzdem es regnet, gehe ich spazieren."],a:1,why:"Obwohl-Satz mit Verb am Ende, dann Hauptsatz mit Verb zuerst: gehe ich."},
-    {q:"Welchen Kompromiss schlägt Markus vor?",o:["Fünf Tage Büro","Zwei feste Teamtage, sonst flexible Wahl","Nur Homeoffice"],a:1,why:"Zwei feste Teamtage, sonst flexible Wahl, und klare Regeln zur Erreichbarkeit."},
-    {q:"Was bedeutet „Hätte ich das gewusst, wäre ich gekommen“?",o:["Ich wusste es und bin gekommen","Ich wusste es nicht und bin nicht gekommen","Ich werde kommen"],a:1,why:"Konjunktiv II der Vergangenheit: eine irreale Bedingung, die nicht passiert ist."},
-    {say:"Sagen Sie auf Deutsch: I wouldn't have thought that.",de:"Das hätte ich nicht gedacht."}
+    {"q":"Warum möchte Aylin lieber im Homeoffice arbeiten?","o":["Sie mag ihre Kollegen nicht","Sie spart Pendelzeit und kann Familie und Arbeit besser verbinden","Ihr Büro ist zu klein"],"a":1,"why":"Sie pendelt über eine Stunde und bringt mit Homeoffice Kinder und Job besser unter einen Hut."},
+    {"q":"Was fehlt Ines im Homeoffice?","o":["Der Austausch und spontane Gespräche","Ein guter Computer","Ruhe"],"a":0,"why":"Mir fehlt der Austausch … vor allem die spontanen Gespräche."},
+    {"q":"Welcher Satz ist richtig?","o":["Obwohl es regnet, ich gehe spazieren.","Obwohl es regnet, gehe ich spazieren.","Trotzdem es regnet, gehe ich spazieren."],"a":1,"why":"Obwohl-Satz mit Verb am Ende, dann Hauptsatz mit Verb zuerst: gehe ich."},
+    {"q":"Welchen Kompromiss schlägt Markus vor?","o":["Fünf Tage Büro","Zwei feste Teamtage, sonst flexible Wahl","Nur Homeoffice"],"a":1,"why":"Zwei feste Teamtage, sonst flexible Wahl, und klare Regeln zur Erreichbarkeit."},
+    {"q":"Was bedeutet „Hätte ich das gewusst, wäre ich gekommen“?","o":["Ich wusste es und bin gekommen","Ich wusste es nicht und bin nicht gekommen","Ich werde kommen"],"a":1,"why":"Konjunktiv II der Vergangenheit: eine irreale Bedingung, die nicht passiert ist."},
+    {"say":"Etwas hat Sie überrascht. Bilden Sie einen Satz mit hätte und beginnen Sie mit Das: ich / nicht / denken","de":"Das hätte ich nicht gedacht."}
   ]
 },
 
@@ -712,27 +718,27 @@ const AUDIO_CLASSES = [
 {
   id:"c1-viertagewoche", level:"C1", title:"Die Vier-Tage-Woche", en:"The four-day week debate", topic:"Economy",
   intro:[
-    "Herzlich willkommen zu Ihrer C1-Stunde. Hier ist Frau Weber. Auf diesem Niveau geht es darum, komplexe Argumentationen zu verstehen und selbst differenziert zu formulieren.",
-    "Unser Thema ist die Vier-Tage-Woche, über die in Deutschland seit einigen Jahren intensiv diskutiert wird. Sie hören einen Ausschnitt aus einer Podiumsdiskussion mit einer Gewerkschafterin und einem Unternehmer.",
-    "Sprachlich achten wir auf den Nominalstil, der für formelle und schriftnahe Sprache typisch ist, auf erweiterte Partizipialattribute und auf Redemittel, mit denen man Einwände geschickt einleitet."
+    "Herzlich willkommen! Hier ist Frau Weber. Heute hören Sie eine Diskussion mit guten Argumenten auf beiden Seiten.",
+    "Unser Thema ist die Vier-Tage-Woche. Sollen wir nur noch vier Tage pro Woche arbeiten? Eine Frau von der Gewerkschaft und ein Unternehmer haben verschiedene Meinungen.",
+    "Wir lernen drei Dinge: Wie macht man aus Verben Nomen? Wie versteht man lange Ausdrücke vor einem Nomen? Und wie sagt man höflich: Ich sehe das anders?"
   ],
   vocab:[
-    ["die Arbeitszeitverkürzung","die Reduzierung der wöchentlichen Arbeitszeit","Die Gewerkschaft fordert eine Arbeitszeitverkürzung bei vollem Lohnausgleich."],
-    ["der volle Lohnausgleich","man arbeitet weniger, bekommt aber dasselbe Gehalt","Ohne vollen Lohnausgleich wäre das Modell für viele unattraktiv."],
-    ["der Fachkräftemangel","es gibt zu wenige qualifizierte Arbeitskräfte","Der Fachkräftemangel betrifft besonders die Pflege und das Handwerk."],
-    ["das Pilotprojekt","ein erster Test eines neuen Modells über eine begrenzte Zeit","An dem Pilotprojekt nahmen rund fünfzig Unternehmen teil."],
-    ["die Wettbewerbsfähigkeit","die Fähigkeit, sich gegen Konkurrenz am Markt zu behaupten","Kritiker fürchten um die Wettbewerbsfähigkeit des Standorts."],
-    ["die Arbeitsverdichtung","in weniger Zeit muss dieselbe Arbeit erledigt werden","Eine Gefahr ist die Arbeitsverdichtung, also mehr Stress pro Stunde."],
-    ["der Krankenstand","der Anteil der Beschäftigten, die krank gemeldet sind","Der Krankenstand ist in den Testbetrieben gesunken."],
-    ["etwas in Frage stellen","an etwas zweifeln, es kritisch prüfen","Ich möchte diese Zahlen nicht grundsätzlich in Frage stellen."],
-    ["pauschal","ohne Unterschiede zu machen, für alle gleich","Eine pauschale Lösung für alle Branchen gibt es nicht."],
-    ["sich auf etwas berufen","etwas als Begründung oder Quelle nennen","Die Befürworter berufen sich auf Studien aus Großbritannien."],
-    ["zu kurz greifen","nicht weit genug gedacht sein, das Problem nicht ganz erfassen","Dieses Argument greift meiner Meinung nach zu kurz."],
-    ["die Kehrseite der Medaille","der Nachteil einer an sich positiven Sache","Die Kehrseite der Medaille ist der höhere Planungsaufwand."],
-    ["unterm Strich","am Ende, wenn man alles zusammenrechnet","Unterm Strich hat sich das Modell für uns gelohnt."],
-    ["einräumen","zugeben, dass der andere in einem Punkt recht hat","Ich muss einräumen, dass die Ergebnisse beeindruckend sind."]
+    ["die Arbeitszeitverkürzung","Man arbeitet weniger Stunden pro Woche.","Die Gewerkschaft fordert eine Arbeitszeitverkürzung bei vollem Lohnausgleich."],
+    ["der volle Lohnausgleich","Man arbeitet weniger, bekommt aber genauso viel Geld.","Ohne vollen Lohnausgleich wäre das Modell für viele unattraktiv."],
+    ["der Fachkräftemangel","Es gibt zu wenige Menschen mit der richtigen Ausbildung.","Der Fachkräftemangel betrifft besonders die Pflege und das Handwerk."],
+    ["das Pilotprojekt","Ein Test. Man probiert etwas Neues für kurze Zeit aus.","An dem Pilotprojekt nahmen rund fünfzig Unternehmen teil."],
+    ["die Wettbewerbsfähigkeit","Eine Firma ist gut genug, um gegen andere Firmen zu bestehen.","Kritiker fürchten um die Wettbewerbsfähigkeit des Standorts."],
+    ["die Arbeitsverdichtung","Man muss in weniger Zeit genauso viel arbeiten.","Eine Gefahr ist die Arbeitsverdichtung, also mehr Stress pro Stunde."],
+    ["der Krankenstand","So viele Mitarbeiter sind gerade krank.","Der Krankenstand ist in den Testbetrieben gesunken."],
+    ["etwas in Frage stellen","Man ist nicht sicher, ob etwas stimmt oder gut ist.","Ich möchte diese Zahlen nicht grundsätzlich in Frage stellen."],
+    ["pauschal","Für alle gleich, ohne auf Unterschiede zu achten.","Eine pauschale Lösung für alle Branchen gibt es nicht."],
+    ["sich auf etwas berufen","Sagen, woher man eine Information oder ein Recht hat.","Die Befürworter berufen sich auf Studien aus Großbritannien."],
+    ["zu kurz greifen","Die Idee ist zu einfach. Etwas Wichtiges fehlt.","Dieses Argument greift meiner Meinung nach zu kurz."],
+    ["die Kehrseite der Medaille","Der Nachteil von einer guten Sache.","Die Kehrseite der Medaille ist der höhere Planungsaufwand."],
+    ["unterm Strich","Am Ende, wenn man alles zusammen sieht.","Unterm Strich hat sich das Modell für uns gelohnt."],
+    ["einräumen","Sagen, dass der andere in einem Punkt recht hat.","Ich muss einräumen, dass die Ergebnisse beeindruckend sind."]
   ],
-  scene:"Hören Sie nun einen Ausschnitt aus einer Podiumsdiskussion. Es sprechen der Moderator, die Gewerkschafterin Sabine Roth und der Unternehmer Thomas Lehmann, der einen mittelständischen Maschinenbaubetrieb leitet.",
+  scene:"Jetzt hören Sie einen Teil aus der Diskussion. Es sprechen der Moderator, Sabine Roth von der Gewerkschaft und der Unternehmer Thomas Lehmann. Seine Firma baut Maschinen.",
   speakers:{A:"Moderator",B:"Sabine Roth",C:"Thomas Lehmann"},
   dialogue:[
     ["A","Frau Roth, Ihre Gewerkschaft fordert die Vier-Tage-Woche bei vollem Lohnausgleich. Warum gerade jetzt?"],
@@ -752,18 +758,19 @@ const AUDIO_CLASSES = [
     ["A","Da scheinen Sie sich ja näher zu sein, als man anfangs vermuten konnte. Vielen Dank Ihnen beiden."]
   ],
   points:[
-    {title:"Nominalstil",
-     say:["In der formellen Sprache, in Diskussionen, Nachrichten und Fachtexten, werden Handlungen oft als Nomen ausgedrückt. Das nennt man Nominalstil.",
-          "Statt zu sagen: Man verkürzt die Arbeitszeit, sagt man: die Verkürzung der Arbeitszeit. Statt: Die Arbeit wird verdichtet, sagt man: die Arbeitsverdichtung. Statt: weil die Kosten steigen, sagt man: wegen der Kostensteigerung.",
-          "Für ein C1-Niveau ist wichtig, dass Sie zwischen beiden Stilen wechseln können: verbal im Gespräch, nominal in formellen Situationen."],
+    {title:"Nominalstil: aus Verben werden Nomen",
+     say:["In Nachrichten und offiziellen Texten benutzt man gern Nomen statt Verben. Das nennt man Nominalstil.",
+          "Ein Beispiel: Man verkürzt die Arbeitszeit. Im Nominalstil sagt man: die Verkürzung der Arbeitszeit. Noch ein Beispiel: weil die Kosten steigen. Im Nominalstil sagt man: wegen der Kostensteigerung.",
+          "Im Gespräch klingen Verben natürlicher. In offiziellen Situationen passen Nomen gut. Üben Sie beides."],
      ex:[["Weil die Kosten steigen … → Wegen der Kostensteigerung …","Because costs rise … → Due to the cost increase …"],["Nachdem das Projekt beendet war … → Nach Beendigung des Projekts …","After the project ended … → After the end of the project …"],["Um die Mitarbeiter zu entlasten … → Zur Entlastung der Mitarbeiter …","To relieve the staff … → For the relief of the staff …"]]},
-    {title:"Erweiterte Partizipialattribute",
-     say:["Herr Lehmann sagt: Gerade die von Ihnen beschriebene Erschöpfung. Das ist ein erweitertes Partizipialattribut: ein ganzer Relativsatz wird vor das Nomen gestellt.",
-          "Die Erschöpfung, die von Ihnen beschrieben wurde, wird zu: die von Ihnen beschriebene Erschöpfung. Typisch für Zeitungen und Reden. Beim Hören hilft es, auf den Artikel zu achten und dann das Nomen am Ende zu erwarten."],
+    {title:"Viele Wörter vor dem Nomen",
+     say:["Herr Lehmann sagt: die von Ihnen beschriebene Erschöpfung. Zwischen dem Artikel und dem Nomen stehen hier drei Wörter.",
+          "Einfacher ist ein Relativsatz: die Erschöpfung, die Sie beschrieben haben. Beides bedeutet das Gleiche.",
+          "Ein Tipp zum Hören: Achten Sie auf den Artikel. Warten Sie dann auf das Nomen. Es kommt am Ende."],
      ex:[["die in Großbritannien durchgeführte Studie","the study carried out in Great Britain"],["die seit Jahren steigende Belastung","the workload that has been rising for years"],["das von der Gewerkschaft geforderte Modell","the model demanded by the union"]]},
-    {title:"Einwände und Zugeständnisse formulieren",
-     say:["In einer guten Diskussion widerspricht man selten direkt. Hören Sie, wie die beiden das machen: Das greift zu kurz. Ich möchte diese Zahlen gar nicht pauschal in Frage stellen. Allerdings …",
-          "Und das Zugeständnis: Teilweise ja, das räume ich ein. Ich gebe zu, dass ich skeptisch war. Diese Ausdrücke machen Sie in Diskussionen sofort überzeugender, weil Sie fair wirken."],
+    {title:"Höflich widersprechen",
+     say:["In einer guten Diskussion sagt man selten direkt: Das ist falsch. Man sagt zum Beispiel: Das greift zu kurz. Oder: Ich möchte das nicht pauschal in Frage stellen. Allerdings …",
+          "Hat der andere in einem Punkt recht? Dann sagen Sie: Das räume ich ein. Oder: Ich gebe zu, dass ich skeptisch war. Das klingt fair. Darum hören die anderen besser zu."],
      ex:[["Das mag zwar stimmen, allerdings sollte man bedenken, dass …","That may be true, but one should consider that …"],["Ich räume ein, dass die Ergebnisse beeindruckend sind.","I admit that the results are impressive."],["Dieses Argument greift meiner Ansicht nach zu kurz.","In my view this argument falls short."]]}
   ],
   repeat:[
@@ -778,43 +785,43 @@ const AUDIO_CLASSES = [
     ["Die Lösung muss gemeinsam entwickelt werden.","The solution has to be developed together."]
   ],
   outro:[
-    "Ausgezeichnet. Sie haben heute eine anspruchsvolle Diskussion verfolgt und den Nominalstil, erweiterte Partizipialattribute und diplomatische Redemittel geübt.",
-    "Zur Übung: Fassen Sie die Positionen von Frau Roth und Herrn Lehmann in drei Sätzen laut zusammen und sagen Sie, wem Sie eher zustimmen. Danach können Sie Ihr Verständnis im Quiz überprüfen."
+    "Ausgezeichnet! Das war eine schwierige Diskussion. Sie kennen jetzt den Nominalstil und lange Ausdrücke vor dem Nomen. Und Sie können höflich widersprechen.",
+    "Ihre Aufgabe: Was denkt Frau Roth? Was denkt Herr Lehmann? Wer hat recht? Antworten Sie laut in drei Sätzen. Dann kommt das Quiz."
   ],
   quiz:[
-    {q:"Womit begründet Frau Roth die Forderung vor allem?",o:["Mit höheren Gewinnen der Unternehmen","Mit hoher Belastung, hohem Krankenstand und dem Fachkräftemangel","Mit der Digitalisierung"],a:1,why:"Die Belastung ist gestiegen, der Krankenstand ist hoch … eine Antwort auf den Fachkräftemangel."},
-    {q:"Was kritisiert Herr Lehmann an den Pilotprojekten?",o:["Sie waren zu kurz","Es nahmen vor allem Bürobetriebe teil","Die Zahlen sind gefälscht"],a:1,why:"An den Projekten haben überwiegend Bürobetriebe teilgenommen."},
-    {q:"Was war das Ergebnis des Tests in Lehmanns Verwaltung?",o:["Mehr Krankmeldungen","Doppelt so viele Bewerbungen und keine Kündigungen","Höhere Kosten ohne Nutzen"],a:1,why:"Die Zahl der Bewerbungen hat sich verdoppelt, und niemand hat gekündigt."},
-    {q:"Welche Form ist Nominalstil für „weil die Kosten steigen“?",o:["wegen der Kostensteigerung","weil steigende Kosten","die Kosten steigend"],a:0,why:"Das Verb steigen wird zum Nomen Steigerung: wegen der Kostensteigerung."},
-    {q:"„die von Ihnen beschriebene Erschöpfung“ bedeutet:",o:["die Erschöpfung, die Sie beschrieben haben","die Erschöpfung, die Sie beschreiben werden","Sie sind erschöpft"],a:0,why:"Erweitertes Partizipialattribut = Relativsatz vor dem Nomen."},
-    {say:"Sagen Sie auf Deutsch: I admit that the results are impressive.",de:"Ich räume ein, dass die Ergebnisse beeindruckend sind.",accept:["Ich gebe zu, dass die Ergebnisse beeindruckend sind."]}
+    {"q":"Womit begründet Frau Roth die Forderung vor allem?","o":["Mit höheren Gewinnen der Unternehmen","Mit hoher Belastung, hohem Krankenstand und dem Fachkräftemangel","Mit der Digitalisierung"],"a":1,"why":"Die Belastung ist gestiegen, der Krankenstand ist hoch … eine Antwort auf den Fachkräftemangel."},
+    {"q":"Was kritisiert Herr Lehmann an den Pilotprojekten?","o":["Sie waren zu kurz","Es nahmen vor allem Bürobetriebe teil","Die Zahlen sind gefälscht"],"a":1,"why":"An den Projekten haben überwiegend Bürobetriebe teilgenommen."},
+    {"q":"Was war das Ergebnis des Tests in Lehmanns Verwaltung?","o":["Mehr Krankmeldungen","Doppelt so viele Bewerbungen und keine Kündigungen","Höhere Kosten ohne Nutzen"],"a":1,"why":"Die Zahl der Bewerbungen hat sich verdoppelt, und niemand hat gekündigt."},
+    {"q":"Welche Form ist Nominalstil für „weil die Kosten steigen“?","o":["wegen der Kostensteigerung","weil steigende Kosten","die Kosten steigend"],"a":0,"why":"Das Verb steigen wird zum Nomen Steigerung: wegen der Kostensteigerung."},
+    {"q":"„die von Ihnen beschriebene Erschöpfung“ bedeutet:","o":["die Erschöpfung, die Sie beschrieben haben","die Erschöpfung, die Sie beschreiben werden","Sie sind erschöpft"],"a":0,"why":"Erweitertes Partizipialattribut = Relativsatz vor dem Nomen."},
+    {"say":"Bilden Sie einen Satz mit dass: ich / einräumen / die Ergebnisse / beeindruckend / sein","de":"Ich räume ein, dass die Ergebnisse beeindruckend sind.","accept":["Ich gebe zu, dass die Ergebnisse beeindruckend sind."]}
   ]
 },
 
 {
   id:"c1-dialekte", level:"C1", title:"Dialekte und Hochdeutsch", en:"Dialects and standard German", topic:"Culture",
   intro:[
-    "Willkommen zu einer neuen C1-Stunde. Ich bin Frau Weber. Heute geht es um etwas, das viele Deutschlernende überrascht, sobald sie im Land sind: Dialekte.",
-    "Sie hören ein Interview mit einer Sprachwissenschaftlerin, die erklärt, wie es um die Dialekte im deutschsprachigen Raum steht, warum die Schweiz eine Ausnahme ist und was das für Lernende bedeutet.",
-    "Sprachlich üben wir die indirekte Rede mit dem Konjunktiv eins, der in Berichten und Interviews ständig vorkommt, und Ausdrücke zur Einschätzung von Wahrscheinlichkeit."
+    "Willkommen! Ich bin Frau Weber. Viele Menschen lernen Deutsch und kommen dann nach Bayern oder in die Schweiz. Dort sind sie überrascht: Die Leute sprechen ganz anders! Heute geht es um Dialekte.",
+    "Sie hören ein Interview mit einer Professorin. Sie erklärt: Wer spricht heute noch Dialekt? Warum ist die Schweiz anders? Und was bedeutet das für Sie?",
+    "Wir üben, wie man wiedergibt, was eine andere Person gesagt hat. Und Sie lernen, wie man sagt, ob etwas sicher oder unsicher ist."
   ],
   vocab:[
-    ["die Mundart","ein anderes Wort für Dialekt","In vielen Dörfern wird noch Mundart gesprochen."],
-    ["das Hochdeutsch","die Standardsprache, die in Schulen und Medien benutzt wird","In der Schule lernen alle Kinder Hochdeutsch."],
-    ["die Umgangssprache","die alltägliche, informelle Sprache","In der Umgangssprache sagt man oft „nee“ statt „nein“."],
-    ["der Regiolekt","eine regionale Färbung der Standardsprache, zwischen Dialekt und Hochdeutsch","Viele Menschen sprechen heute eher einen Regiolekt als einen echten Dialekt."],
-    ["die Färbung","ein leichter Akzent oder eine Prägung","Man hört eine leichte süddeutsche Färbung."],
-    ["verdrängen","etwas von seinem Platz wegschieben und ersetzen","Das Hochdeutsche hat viele Dialekte verdrängt."],
-    ["das Ansehen","der Ruf, das Prestige","Dialekte hatten lange ein geringes Ansehen."],
-    ["die Zweisprachigkeit","man benutzt zwei Sprachen oder Sprachformen","In der Schweiz spricht man von einer Art Zweisprachigkeit."],
-    ["die Diglossie","zwei Sprachformen haben in einer Gesellschaft klar getrennte Funktionen","Die Deutschschweiz ist ein klassisches Beispiel für Diglossie."],
-    ["identitätsstiftend","etwas, das ein Gefühl von Zugehörigkeit erzeugt","Der Dialekt ist für viele identitätsstiftend."],
-    ["aussterben","verschwinden, weil es niemand mehr gibt oder benutzt","Manche Dialekte drohen auszusterben."],
-    ["eine Renaissance erleben","wieder populär werden","Dialekte erleben in der Popmusik gerade eine Renaissance."],
-    ["sich etwas aneignen","etwas lernen und übernehmen","Man kann sich einen Dialekt auch als Erwachsener aneignen."],
-    ["mit großer Wahrscheinlichkeit","sehr wahrscheinlich","Mit großer Wahrscheinlichkeit werden Sie in Bayern Dialekt hören."]
+    ["die Mundart","Ein anderes Wort für Dialekt.","In vielen Dörfern wird noch Mundart gesprochen."],
+    ["das Hochdeutsch","Das Deutsch in der Schule und in den Nachrichten.","In der Schule lernen alle Kinder Hochdeutsch."],
+    ["die Umgangssprache","So spricht man im Alltag mit Freunden und Familie.","In der Umgangssprache sagt man oft „nee“ statt „nein“."],
+    ["der Regiolekt","Hochdeutsch, aber man hört, aus welcher Region jemand kommt.","Viele Menschen sprechen heute eher einen Regiolekt als einen echten Dialekt."],
+    ["die Färbung","Ein kleiner Unterschied im Klang, zum Beispiel ein leichter Akzent.","Man hört eine leichte süddeutsche Färbung."],
+    ["verdrängen","Etwas Neues kommt, und das Alte verschwindet langsam.","Das Hochdeutsche hat viele Dialekte verdrängt."],
+    ["das Ansehen","So denken andere über eine Person oder eine Sache.","Dialekte hatten lange ein geringes Ansehen."],
+    ["die Zweisprachigkeit","Man benutzt zwei Sprachen.","In der Schweiz spricht man von einer Art Zweisprachigkeit."],
+    ["die Diglossie","In einem Land gibt es zwei Formen von einer Sprache. Eine benutzt man im Alltag, die andere zum Beispiel beim Schreiben.","Die Deutschschweiz ist ein klassisches Beispiel für Diglossie."],
+    ["identitätsstiftend","Es gibt Menschen das Gefühl: Wir gehören zusammen.","Der Dialekt ist für viele identitätsstiftend."],
+    ["aussterben","Ganz verschwinden, weil niemand es mehr benutzt.","Manche Dialekte drohen auszusterben."],
+    ["eine Renaissance erleben","Etwas Altes wird wieder beliebt.","Dialekte erleben in der Popmusik gerade eine Renaissance."],
+    ["sich etwas aneignen","Etwas lernen, bis man es gut kann.","Man kann sich einen Dialekt auch als Erwachsener aneignen."],
+    ["mit großer Wahrscheinlichkeit","Es ist fast sicher.","Mit großer Wahrscheinlichkeit werden Sie in Bayern Dialekt hören."]
   ],
-  scene:"Hören Sie nun ein Interview aus einem Kulturmagazin im Radio. Der Journalist spricht mit der Sprachwissenschaftlerin Professorin Katharina Albers.",
+  scene:"Jetzt hören Sie ein Interview im Radio. Der Journalist spricht mit Professorin Katharina Albers. Sie forscht über Sprache.",
   speakers:{A:"Journalist",B:"Prof. Albers"},
   dialogue:[
     ["A","Frau Professorin Albers, viele Menschen behaupten, die Dialekte in Deutschland würden aussterben. Stimmt das?"],
@@ -834,18 +841,18 @@ const AUDIO_CLASSES = [
     ["A","Das ist tröstlich. Vielen Dank für das Gespräch!"]
   ],
   points:[
-    {title:"Indirekte Rede mit Konjunktiv eins",
-     say:["Wenn man in Berichten wiedergibt, was jemand gesagt hat, benutzt man im formellen Deutsch den Konjunktiv eins. Damit zeigt man: Das ist nicht meine Aussage, sondern die eines anderen.",
-          "Der Konjunktiv eins wird aus dem Infinitiv gebildet: sie sagt, der Dialekt sei identitätsstiftend. Er habe, sie komme, es gebe.",
-          "Wenn der Konjunktiv eins genauso aussieht wie der Indikativ, nimmt man den Konjunktiv zwei. Wie im Interview: Viele Eltern glaubten, ihre Kinder hätten Nachteile."],
+    {title:"Wiedergeben, was andere sagen",
+     say:["In Nachrichten hört man oft: Sie sagt, der Dialekt sei wichtig. Hier steht sei und nicht ist. Das ist der Konjunktiv eins. Er zeigt: Das ist nicht meine Meinung. Eine andere Person hat es gesagt.",
+          "Man bildet ihn aus dem Infinitiv: haben, er habe. Kommen, sie komme. Geben, es gebe. Nur sein ist anders: er sei.",
+          "Manchmal sieht der Konjunktiv eins genauso aus wie das Präsens. Dann nimmt man den Konjunktiv zwei. Darum heißt es im Interview: Viele Eltern glaubten, ihre Kinder hätten Nachteile."],
      ex:[["Albers sagt, Plattdeutsch höre man kaum noch.","Albers says you hardly hear Low German anymore."],["Sie erklärt, es gebe eine Gegenbewegung.","She explains there is a countermovement."],["Viele behaupten, die Dialekte würden aussterben.","Many claim that dialects are dying out."],["Sie meint, Lernende sollten zuerst Hochdeutsch lernen.","She thinks learners should first learn standard German."]]},
-    {title:"Ausweichende und präzisierende Antworten",
-     say:["Hören Sie, wie die Professorin antwortet: Jein. Das ist eine Mischung aus ja und nein, sehr umgangssprachlich, aber auch bei Experten beliebt.",
-          "Weitere Ausdrücke, mit denen man differenziert antwortet: Das kann man so pauschal nicht sagen. Das hängt davon ab. Durchaus, im Sinne von ja, auf jeden Fall. Und: An mehreren Faktoren, um Gründe einzuleiten."],
+    {title:"Nicht nur ja oder nein",
+     say:["Die Professorin antwortet: Jein. Das ist ja und nein zusammen. Man sagt es gern im Gespräch.",
+          "Andere gute Antworten sind: Das kann man so pauschal nicht sagen. Oder: Das hängt davon ab. Durchaus heißt: ja, das stimmt schon."],
      ex:[["Jein, das kommt darauf an.","Yes and no, it depends."],["Das kann man so pauschal nicht sagen.","You can't say that across the board."],["Gibt es Ausnahmen? Durchaus.","Are there exceptions? Certainly."]]},
-    {title:"Wahrscheinlichkeit einschätzen",
-     say:["Auf C1-Niveau sollten Sie ausdrücken können, wie sicher Sie sich sind. Vom Sichersten zum Unsichersten: Mit Sicherheit. Mit großer Wahrscheinlichkeit. Vermutlich. Es ist denkbar, dass. Es ist kaum anzunehmen, dass.",
-          "Auch das Modalverb dürfen im Konjunktiv drückt eine Vermutung aus: Das dürfte schwierig sein, das ist wahrscheinlich schwierig."],
+    {title:"Wie sicher ist das?",
+     say:["Manchmal ist man ganz sicher, manchmal nicht. Hören Sie die Wörter von sehr sicher bis sehr unsicher: mit Sicherheit, mit großer Wahrscheinlichkeit, vermutlich, es ist denkbar, es ist kaum anzunehmen.",
+          "Auch dürfte zeigt eine Vermutung. Das dürfte schwierig sein heißt: Das ist wahrscheinlich schwierig."],
      ex:[["Mit großer Wahrscheinlichkeit hören Sie in Bayern Dialekt.","You will very probably hear dialect in Bavaria."],["Das dürfte für Lernende schwierig sein.","That's probably difficult for learners."],["Es ist kaum anzunehmen, dass alle Dialekte verschwinden.","It's hardly likely that all dialects will disappear."]]}
   ],
   repeat:[
@@ -859,8 +866,8 @@ const AUDIO_CLASSES = [
     ["Moin! Servus! Grüezi!","Hello in Hamburg, Vienna and Zurich."]
   ],
   outro:[
-    "Sehr schön. Sie wissen jetzt, was Regiolekte und Diglossie sind, warum die Schweiz eine Sonderrolle hat, und Sie haben die indirekte Rede mit dem Konjunktiv eins geübt.",
-    "Zur Übung: Geben Sie drei Aussagen von Professorin Albers in indirekter Rede wieder, zum Beispiel: Sie sagt, Plattdeutsch höre man kaum noch. Dann geht es zum Quiz. Servus und bis bald!"
+    "Sehr schön! Sie wissen jetzt, was ein Regiolekt ist und warum die Schweiz anders ist. Und Sie können wiedergeben, was andere sagen.",
+    "Ihre Aufgabe: Was sagt Professorin Albers? Sagen Sie laut drei Sätze, zum Beispiel: Sie sagt, Plattdeutsch höre man kaum noch. Dann kommt das Quiz. Servus und bis bald!"
   ],
   quiz:[
     {q:"Was ist ein Regiolekt?",o:["Ein sehr alter Dialekt","Hochdeutsch mit regionaler Färbung","Eine Fremdsprache"],a:1,why:"Die Menschen sprechen Hochdeutsch, aber mit einer deutlichen regionalen Färbung."},
@@ -876,27 +883,27 @@ const AUDIO_CLASSES = [
 {
   id:"c2-modalpartikeln", level:"C2", title:"Doch, halt, eben, ja: Die kleinen Wörter", en:"Modal particles: the small words that carry tone", topic:"Language",
   intro:[
-    "Herzlich willkommen zu Ihrer C2-Stunde. Hier ist Frau Weber. Auf diesem Niveau geht es nicht mehr darum, ob ein Satz grammatisch richtig ist, sondern darum, wie er klingt.",
-    "Unser Thema sind die Modalpartikeln: doch, ja, halt, eben, mal, wohl, schon, eigentlich. Diese kleinen Wörter haben oft keine direkte Übersetzung, aber sie entscheiden darüber, ob ein Satz freundlich, genervt, überrascht oder resigniert klingt.",
-    "Sie hören ein Gespräch zwischen einem Paar, das einen Umzug plant. Achten Sie dabei weniger auf den Inhalt als auf den Ton."
+    "Herzlich willkommen! Hier ist Frau Weber. Heute geht es nicht um richtig oder falsch. Es geht darum, wie ein Satz klingt.",
+    "Unser Thema sind kleine Wörter: doch, ja, halt, eben, mal, wohl, schon und eigentlich. Man kann sie oft nicht direkt übersetzen. Aber sie zeigen ein Gefühl: freundlich, überrascht oder genervt.",
+    "Sie hören ein Paar. Die beiden planen vielleicht einen Umzug. Achten Sie heute besonders auf den Ton."
   ],
   vocab:[
-    ["die Modalpartikel","ein kleines, unbetontes Wort, das die Haltung des Sprechers ausdrückt","Ohne Modalpartikeln klingt Deutsch oft hart und mechanisch."],
-    ["doch","widerspricht einer Erwartung oder erinnert an Bekanntes, oft mit leichtem Vorwurf","Das habe ich dir doch gestern gesagt!"],
-    ["ja","markiert etwas als bekannt oder bestätigt Überraschung","Du bist ja ganz nass!"],
-    ["halt","drückt Resignation aus: es ist nun mal so, typisch süddeutsch","Das ist halt so."],
-    ["eben","wie halt, aber norddeutscher; oder: genau das wollte ich sagen","Dann müssen wir eben früher aufstehen."],
-    ["mal","macht Aufforderungen weicher und beiläufiger","Kannst du mal kurz herkommen?"],
-    ["wohl","drückt eine Vermutung aus","Er hat den Zug wohl verpasst."],
-    ["schon","beruhigt oder schränkt ein: im Grunde ja, aber …","Das wird schon klappen."],
-    ["eigentlich","lenkt das Gespräch beiläufig auf ein neues Thema, oder: im Grunde","Was machst du eigentlich am Wochenende?"],
-    ["ruhig","erlaubt etwas ausdrücklich: du kannst das ohne Sorge tun","Nimm dir ruhig noch ein Stück Kuchen."],
-    ["denn","macht Fragen interessierter und freundlicher","Wie geht's dir denn?"],
-    ["bloß","verstärkt Warnungen oder drückt Ratlosigkeit aus","Wo habe ich bloß meinen Schlüssel hingelegt?"],
-    ["der Unterton","eine Haltung, die man indirekt mithört","In ihrer Antwort lag ein ironischer Unterton."],
-    ["den Ton treffen","so sprechen, wie es zur Situation passt","Mit den richtigen Partikeln trifft man im Deutschen den Ton."]
+    ["die Modalpartikel","Ein kleines Wort. Es zeigt, was der Sprecher fühlt oder denkt.","Ohne Modalpartikeln klingt Deutsch oft hart und mechanisch."],
+    ["doch","Man erinnert an etwas, das der andere schon weiß. Oft ist man ein bisschen böse.","Das habe ich dir doch gestern gesagt!"],
+    ["ja","Beide wissen es schon. Oder: Man ist überrascht.","Du bist ja ganz nass!"],
+    ["halt","Es ist so, und man kann es nicht ändern. Das hört man oft in Süddeutschland.","Das ist halt so."],
+    ["eben","Es bedeutet das Gleiche wie halt. Das hört man öfter in Norddeutschland. Allein heißt eben: genau!","Dann müssen wir eben früher aufstehen."],
+    ["mal","Eine Bitte klingt damit freundlicher und lockerer.","Kannst du mal kurz herkommen?"],
+    ["wohl","Man glaubt es, aber man ist nicht ganz sicher.","Er hat den Zug wohl verpasst."],
+    ["schon","Man beruhigt jemanden. Oder: im Prinzip ja, aber …","Das wird schon klappen."],
+    ["eigentlich","Man beginnt ein neues Thema. Oder: im Prinzip.","Was machst du eigentlich am Wochenende?"],
+    ["ruhig","Du darfst das. Es ist kein Problem.","Nimm dir ruhig noch ein Stück Kuchen."],
+    ["denn","Eine Frage klingt damit freundlich und interessiert.","Wie geht's dir denn?"],
+    ["bloß","Eine Warnung wird stärker. Oder: Man weiß nicht weiter.","Wo habe ich bloß meinen Schlüssel hingelegt?"],
+    ["der Unterton","Ein Gefühl, das man hört, aber nicht direkt sagt.","In ihrer Antwort lag ein ironischer Unterton."],
+    ["den Ton treffen","So sprechen, wie es zur Situation passt.","Mit den richtigen Partikeln trifft man im Deutschen den Ton."]
   ],
-  scene:"Hören Sie nun Jana und Felix in ihrer Küche in Leipzig. Felix hat eine Stelle in München angeboten bekommen, und die beiden überlegen, ob sie umziehen.",
+  scene:"Jetzt hören Sie Jana und Felix. Sie sind in ihrer Küche in Leipzig. Felix kann in München arbeiten. Sollen sie umziehen?",
   speakers:{A:"Jana",B:"Felix"},
   dialogue:[
     ["B","Jana, hast du mal kurz Zeit? Ich muss dir was erzählen."],
@@ -921,20 +928,20 @@ const AUDIO_CLASSES = [
     ["A","Ich weiß. Das sag ich dir ja schon seit Jahren."]
   ],
   points:[
-    {title:"Doch und ja: geteiltes Wissen",
-     say:["Doch und ja haben etwas gemeinsam: Beide zeigen, dass etwas eigentlich bekannt ist. Der Unterschied liegt im Ton.",
-          "Ja klingt neutral oder überrascht: Du siehst ja ganz aufgeregt aus. Die sind ja nicht aus der Welt. Der Sprecher sagt: Das sehen wir beide, das wissen wir beide.",
-          "Doch hat oft einen leichten Vorwurf oder Widerspruch: Ich hab dir doch gesagt, dass die dich nehmen. Das heißt: Warum hast du mir nicht geglaubt? In Aufforderungen macht doch dagegen einen Vorschlag freundlich und drängend zugleich: Lass uns doch einfach hinfahren."],
+    {title:"Doch und ja: Das wissen wir beide",
+     say:["Doch und ja sind ähnlich. Beide zeigen: Das ist schon bekannt. Aber der Ton ist anders.",
+          "Ja klingt neutral oder überrascht: Du siehst ja ganz aufgeregt aus. Das heißt: Ich sehe es, und du weißt es auch.",
+          "Doch klingt oft ein bisschen böse: Ich hab dir doch gesagt, dass die dich nehmen. Das heißt: Warum hast du mir nicht geglaubt? Bei einem Vorschlag klingt doch aber freundlich: Lass uns doch einfach hinfahren."],
      ex:[["Das weißt du doch!","You know that! (Why are you asking?)"],["Das weißt du ja.","As you know."],["Komm doch mit!","Come along! (Why not?)"],["Es regnet ja!","Oh, it's raining!"]]},
-    {title:"Halt und eben: so ist es nun mal",
-     say:["Halt und eben drücken aus, dass man eine Situation akzeptiert, weil man sie nicht ändern kann. Halt ist eher süddeutsch und umgangssprachlich, eben eher norddeutsch und neutraler.",
-          "Jetzt müssen wir halt entscheiden. Die Mieten sind eben nicht mit Leipzig zu vergleichen. Dann bleiben wir eben hier.",
-          "Achtung: Eben kann als Antwort allein auch bedeuten: genau, das meine ich. Die Mieten sind teuer. Eben!"],
+    {title:"Halt und eben: So ist es",
+     say:["Mit halt und eben sagt man: Die Situation ist so. Ich kann sie nicht ändern. Halt hört man mehr im Süden, eben mehr im Norden.",
+          "Jetzt müssen wir halt entscheiden. Dann bleiben wir eben hier.",
+          "Achtung: Eben kann auch allein stehen. Dann heißt es: genau! Die Mieten sind teuer. Eben!"],
      ex:[["Das ist halt so.","That's just how it is."],["Dann nehmen wir eben den späteren Zug.","Then we'll just take the later train."],["Er ist eben kein Morgenmensch.","He's just not a morning person."]]},
-    {title:"Mal, ruhig, schon, wohl: Weichmacher und Vermutungen",
-     say:["Mal macht Bitten beiläufiger: Hast du mal kurz Zeit? Ohne mal klingt die Frage fast dringend.",
-          "Ruhig gibt ausdrücklich Erlaubnis: Nimm dir ruhig Zeit. Schon beruhigt: Das wird schon klappen. Und wohl drückt eine Vermutung aus: Das stimmt wohl.",
-          "Ein Tipp für die Aussprache: Modalpartikeln sind fast immer unbetont. Wenn man sie betont, ändert sich oft die Bedeutung. Das wird SCHON klappen klingt eher wie ein Trotz, das wird schon KLAPPEN beruhigt."],
+    {title:"Mal, ruhig, schon und wohl",
+     say:["Mal macht eine Bitte locker: Hast du mal kurz Zeit? Ohne mal klingt die Frage ernster.",
+          "Mit ruhig gibt man eine Erlaubnis: Nimm dir ruhig Zeit. Schon beruhigt: Das wird schon klappen. Wohl ist eine Vermutung: Das stimmt wohl.",
+          "Ein Tipp zur Aussprache: Sprechen Sie diese kleinen Wörter leise und kurz. Betonen Sie das wichtige Wort danach: Das wird schon klappen."],
      ex:[["Schau mal!","Have a look!"],["Setz dich ruhig!","Go ahead and sit down!"],["Das wird schon gutgehen.","It'll be fine."],["Sie ist wohl krank.","She's probably ill."]]}
   ],
   repeat:[
@@ -950,8 +957,8 @@ const AUDIO_CLASSES = [
     ["Wo habe ich bloß meinen Schlüssel?","Where on earth is my key?"]
   ],
   outro:[
-    "Wunderbar. Sie haben heute die wichtigsten Modalpartikeln im Einsatz gehört. Sie sind der Unterschied zwischen korrektem und wirklich natürlichem Deutsch.",
-    "Zur Übung: Hören Sie das Gespräch ruhig noch einmal und achten Sie nur auf die Partikeln. Sprechen Sie dann einige Sätze laut nach, einmal mit und einmal ohne Partikel, und spüren Sie den Unterschied. Danach wartet das Quiz auf Sie."
+    "Wunderbar! Sie kennen jetzt die wichtigsten kleinen Wörter. Mit ihnen klingt Ihr Deutsch sehr natürlich.",
+    "Ihre Aufgabe: Hören Sie das Gespräch noch einmal. Sprechen Sie einige Sätze laut nach, zuerst mit dem kleinen Wort und dann ohne. Hören Sie den Unterschied? Dann kommt das Quiz."
   ],
   quiz:[
     {q:"Warum muss Jana nicht überredet werden?",o:["Sie will unbedingt nach München","Sie sieht es gelassen und würde notfalls auch in Leipzig bleiben","Sie hat schon eine Stelle in München"],a:1,why:"Das wird schon klappen … und wenn es uns nicht gefällt, dann bleiben wir eben hier."},
@@ -966,27 +973,27 @@ const AUDIO_CLASSES = [
 {
   id:"c2-mauer", level:"C2", title:"Die Mauer im Kopf", en:"Memory of the Berlin Wall and German reunification", topic:"History",
   intro:[
-    "Willkommen zu einer weiteren C2-Stunde. Ich bin Frau Weber. Heute verbinden wir Sprache mit Geschichte.",
-    "Sie hören einen Essay im Stil eines Radiofeuilletons über die Berliner Mauer und die Frage, ob es mehr als drei Jahrzehnte nach der Wiedervereinigung noch eine Mauer in den Köpfen gibt.",
-    "Der Text ist dicht, literarisch und voller Anspielungen. Wir besprechen danach Wendungen des gehobenen Stils, Metaphern und historische Schlüsselbegriffe, die man kennen muss, um deutsche Debatten wirklich zu verstehen."
+    "Willkommen! Ich bin Frau Weber. Heute sprechen wir über Geschichte und über Sprache.",
+    "Von neunzehnhunderteinundsechzig bis neunzehnhundertneunundachtzig stand in Berlin eine Mauer. Heute ist sie weg. Aber gibt es noch eine Mauer in den Köpfen? Darüber hören Sie einen Text aus dem Radio.",
+    "Der Text ist nicht leicht. Er hat viele Bilder und besondere Wörter. Danach erkläre ich Ihnen die wichtigsten Wörter ganz einfach."
   ],
   vocab:[
-    ["die Wende","der politische Umbruch in der DDR 1989 und 1990","Nach der Wende hat sich ihr Leben völlig verändert."],
-    ["die Wiedervereinigung","die Vereinigung von BRD und DDR am 3. Oktober 1990","Der Tag der Deutschen Einheit erinnert an die Wiedervereinigung."],
-    ["der Mauerfall","die Öffnung der Berliner Mauer am 9. November 1989","Den Abend des Mauerfalls wird sie nie vergessen."],
-    ["Ossi und Wessi","umgangssprachlich, oft ironisch: Menschen aus Ost- und Westdeutschland","Die Begriffe Ossi und Wessi hört man heute seltener."],
-    ["die Mauer im Kopf","die mentale Trennung zwischen Ost und West, die geblieben ist","Manche sagen, die Mauer im Kopf stehe noch immer."],
-    ["die Ostalgie","nostalgische Erinnerung an bestimmte Seiten des Lebens in der DDR","Ostalgie ist mehr als die Sehnsucht nach alten Produkten."],
-    ["die Treuhand","die Behörde, die nach 1990 die DDR-Betriebe privatisierte","Die Arbeit der Treuhand ist bis heute umstritten."],
-    ["der Umbruch","eine grundlegende, oft plötzliche Veränderung","Die neunziger Jahre waren eine Zeit des Umbruchs."],
-    ["die Biografie mit Bruch","ein Lebenslauf, der durch ein Ereignis plötzlich die Richtung ändert","Viele Ostdeutsche haben eine Biografie mit Bruch."],
-    ["sich etwas zu eigen machen","etwas als das Eigene übernehmen","Sie hat sich die neue Freiheit schnell zu eigen gemacht."],
-    ["im Nachhinein","später, rückblickend","Im Nachhinein sieht vieles anders aus."],
-    ["zwiespältig","mit widersprüchlichen Gefühlen","Ihr Verhältnis zur Vergangenheit ist zwiespältig."],
-    ["Spuren hinterlassen","eine bleibende Wirkung haben","Die Teilung hat tiefe Spuren hinterlassen."],
-    ["über etwas Gras wachsen lassen","warten, bis etwas vergessen ist","Über manches ist längst Gras gewachsen, über anderes nicht."]
+    ["die Wende","Die große politische Veränderung in der DDR in den Jahren 1989 und 1990.","Nach der Wende hat sich ihr Leben völlig verändert."],
+    ["die Wiedervereinigung","Aus zwei deutschen Staaten wurde wieder ein Land. Das war am 3. Oktober 1990.","Der Tag der Deutschen Einheit erinnert an die Wiedervereinigung."],
+    ["der Mauerfall","Der 9. November 1989. An diesem Tag ging die Berliner Mauer auf.","Den Abend des Mauerfalls wird sie nie vergessen."],
+    ["Ossi und Wessi","Alltagswörter für Menschen aus Ostdeutschland und Westdeutschland. Manche finden sie lustig, manche nicht.","Die Begriffe Ossi und Wessi hört man heute seltener."],
+    ["die Mauer im Kopf","Die Mauer ist weg, aber viele denken noch immer an Ost und West.","Manche sagen, die Mauer im Kopf stehe noch immer."],
+    ["die Ostalgie","Man denkt gern an manche Dinge aus der DDR zurück.","Ostalgie ist mehr als die Sehnsucht nach alten Produkten."],
+    ["die Treuhand","Ein Amt nach 1990. Es verkaufte oder schloss die Firmen der DDR.","Die Arbeit der Treuhand ist bis heute umstritten."],
+    ["der Umbruch","Vieles ändert sich plötzlich und sehr stark.","Die neunziger Jahre waren eine Zeit des Umbruchs."],
+    ["die Biografie mit Bruch","Ein Leben, das sich durch ein Ereignis plötzlich ganz ändert.","Viele Ostdeutsche haben eine Biografie mit Bruch."],
+    ["sich etwas zu eigen machen","Etwas von anderen übernehmen, bis es zu einem gehört.","Sie hat sich die neue Freiheit schnell zu eigen gemacht."],
+    ["im Nachhinein","Später, wenn man an etwas zurückdenkt.","Im Nachhinein sieht vieles anders aus."],
+    ["zwiespältig","Man hat zwei Gefühle gleichzeitig, zum Beispiel Freude und Trauer.","Ihr Verhältnis zur Vergangenheit ist zwiespältig."],
+    ["Spuren hinterlassen","Man merkt noch lange, dass etwas passiert ist.","Die Teilung hat tiefe Spuren hinterlassen."],
+    ["über etwas Gras wachsen lassen","Warten, bis niemand mehr daran denkt.","Über manches ist längst Gras gewachsen, über anderes nicht."]
   ],
-  scene:"Hören Sie nun den Essay „Die Mauer im Kopf“. Er wird von zwei Stimmen gelesen: einer Erzählerin und einem Zeitzeugen, der seine Erinnerungen schildert.",
+  scene:"Jetzt hören Sie den Text „Die Mauer im Kopf“. Zwei Personen lesen ihn: eine Erzählerin und ein Mann, der damals dabei war.",
   speakers:{A:"Erzählerin",B:"Zeitzeuge"},
   dialogue:[
     ["A","Wer heute an der Bernauer Straße in Berlin steht, sieht nicht viel. Ein paar rostige Stahlstangen markieren den Verlauf, wo einst die Mauer stand. Touristen fotografieren, Schulklassen hören zu, Radfahrer fahren vorbei, ohne den Blick zu heben."],
@@ -1004,18 +1011,18 @@ const AUDIO_CLASSES = [
     ["A","Vielleicht ist das die eigentliche Pointe der Geschichte: dass die Mauer im Kopf nicht mit einem Datum fällt, sondern mit Generationen. Langsam, leise, und ohne dass jemand eine Flasche Sekt öffnet."]
   ],
   points:[
-    {title:"Gehobener Stil: Wortstellung und Wortwahl",
-     say:["Dieser Essay ist in einem gehobenen, literarischen Stil geschrieben. Achten Sie auf Wörter wie einst, binnen, jener, unzählige. Im Alltag sagt man früher, innerhalb, dieser, sehr viele.",
-          "Typisch ist auch die Voranstellung für Wirkung: Was folgte, war ein Umbruch. Statt: Danach kam ein Umbruch. Oder der Satzanfang mit Und doch, der einen Gedanken dramatisch wendet."],
+    {title:"Besondere Wörter in schönen Texten",
+     say:["Dieser Text klingt wie Literatur. Darum gibt es Wörter, die man im Alltag selten sagt. Einst heißt früher. Binnen heißt innerhalb von. Jener heißt dieser. Unzählige heißt sehr viele.",
+          "Auch der Satzbau ist besonders: Was folgte, war ein Umbruch. Einfach heißt das: Danach kam eine große Veränderung. So wartet man auf das wichtige Wort am Ende."],
      ex:[["wo einst die Mauer stand","where the Wall once stood"],["Binnen eines Jahres verschwand ein Staat.","Within a year a state disappeared."],["Was folgte, war ein Umbruch.","What followed was an upheaval."],["Und doch fragen sich viele …","And yet many ask themselves …"]]},
-    {title:"Metaphern und feste Bilder",
-     say:["Der Text arbeitet mit Bildern. Die Mauer im Kopf ist die zentrale Metapher: Die physische Grenze ist weg, die mentale nicht.",
-          "Über etwas wächst Gras heißt: Es wird vergessen. Etwas nicht verwinden heißt: über einen Verlust nie hinwegkommen. Und die Pointe ist das Bild am Schluss: Die Mauer fällt nicht mit einem Datum, sondern mit Generationen.",
-          "Gerade auf C2-Niveau lohnt es sich, solche Bilder aktiv zu verwenden, denn sie lassen Ihr Deutsch idiomatisch und präzise klingen."],
+    {title:"Bilder in der Sprache",
+     say:["Der Text benutzt Bilder. Das wichtigste Bild ist die Mauer im Kopf. Die echte Mauer ist weg. Aber die Menschen denken noch in Ost und West.",
+          "Über etwas wächst Gras. Das heißt: Man vergisst es langsam. Etwas nicht verwinden heißt: lange traurig über etwas sein.",
+          "Am Ende sagt der Text: Die Mauer im Kopf fällt nicht mit einem Datum, sondern mit Generationen. Das heißt: Es dauert sehr lange. Vielleicht denken erst die Kinder und Enkel anders."],
      ex:[["Über die Sache ist längst Gras gewachsen.","That matter has long been forgotten."],["Sie hat den Verlust nie verwunden.","She never got over the loss."],["Die Teilung hat tiefe Spuren hinterlassen.","The division left deep marks."]]},
-    {title:"Nuancen der Haltung: belächeln, kränken, zwiespältig",
-     say:["Achten Sie auf Wörter, die Gefühle sehr genau beschreiben. Belächeln heißt: über etwas leicht herablassend lächeln, es nicht ernst nehmen. Gekränkt sein heißt: emotional verletzt sein, oft durch mangelnde Anerkennung.",
-          "Und zwiespältig beschreibt widersprüchliche Gefühle zugleich: dankbar und gekränkt. Diese Präzision unterscheidet ein sehr gutes von einem herausragenden Deutsch."],
+    {title:"Wörter für Gefühle",
+     say:["Einige Wörter zeigen Gefühle sehr genau. Jemanden belächeln heißt: über ihn lächeln und ihn nicht ernst nehmen. Gekränkt sein heißt: traurig und verletzt sein, weil jemand keinen Respekt gezeigt hat.",
+          "Zwiespältig heißt: Man hat zwei Gefühle gleichzeitig. Man ist zum Beispiel dankbar und auch verletzt."],
      ex:[["Seine Sorgen wurden belächelt.","His worries were smiled at condescendingly."],["Sie war gekränkt, weil niemand ihre Arbeit würdigte.","She was hurt because no one appreciated her work."],["Ich habe ein zwiespältiges Verhältnis zu dieser Stadt.","I have mixed feelings about this city."]]}
   ],
   repeat:[
@@ -1029,8 +1036,8 @@ const AUDIO_CLASSES = [
     ["Und doch stellt sich die Frage, ob sie wirklich verschwunden ist.","And yet the question is whether it has really disappeared."]
   ],
   outro:[
-    "Ich danke Ihnen für Ihre Aufmerksamkeit. Sie haben heute einen anspruchsvollen literarischen Text gehört und Elemente des gehobenen Stils, zentrale Metaphern und präzise Gefühlswörter kennengelernt.",
-    "Zur Übung: Beschreiben Sie in fünf Sätzen laut ein Ereignis, das Ihr Land oder Ihre Familie geprägt hat. Verwenden Sie mindestens ein Bild aus dieser Stunde. Danach können Sie im Quiz Ihr Verständnis überprüfen."
+    "Vielen Dank fürs Zuhören! Das war ein schwieriger Text. Sie kennen jetzt besondere Wörter, starke Bilder und genaue Wörter für Gefühle.",
+    "Ihre Aufgabe: Welches Ereignis war wichtig für Ihr Land oder Ihre Familie? Erzählen Sie laut in fünf Sätzen. Benutzen Sie ein Bild aus dieser Stunde. Dann kommt das Quiz."
   ],
   quiz:[
     {q:"Wie reagierten der Zeitzeuge und seine Freunde zuerst auf die Nachricht von der offenen Grenze?",o:["Sie liefen sofort los","Sie lachten und hielten den Boten für betrunken","Sie riefen ihre Familien an"],a:1,why:"Wir haben gelacht. Wir dachten, er sei betrunken."},
@@ -1049,35 +1056,38 @@ const AUDIO_CLASSES = [
           text, lang: "en" | "de", en: translation shown in the transcript, gap: seconds to repeat after it, rate} */
 const AC_LEVELS=["A1","A2","B1","B2","C1","C2"];
 function acBuild(c){
-  const L=AC_LEVELS.indexOf(c.level), en=L<=2, nl=en?"en":"de";
-  const T=en?{intro:"Introduction",vocab:"Key words",listen:"Listen",line:"Line by line",spot:"Spotlight",rep:"Listen and repeat",again:"Listen again",end:"Summary"}
-            :{intro:"Einführung",vocab:"Wortschatz",listen:"Hören",line:"Satz für Satz",spot:"Im Fokus",rep:"Nachsprechen",again:"Noch einmal hören",end:"Zusammenfassung"};
+  const L=AC_LEVELS.indexOf(c.level);
+  // Classes Frau Weber wrote before lessons became all-German still have an English narrator up to B1.
+  const nl=c.kind!=="grammar"&&/^ai-/.test(c.id)&&!c.german&&L<=2?"en":"de";
   const S=[], lines=[];
   const sec=t=>{ S.push(t); return S.length-1; };
   const add=(s,who,text,lang,o)=>lines.push(Object.assign({s,who,text,lang},o||{}));
   const gapFor=t=>Math.round((1.2+t.length/12)*10)/10; // time to say it back
   if(c.kind==="grammar") return acBuildGrammar(c,L,S,lines,sec,add);
-  let s=sec(T.intro); c.intro.forEach(t=>add(s,"n",t,nl));
-  s=sec(T.vocab);
-  add(s,"n",en?"First, the key words. Repeat each word after me in the pause.":"Zuerst der Wortschatz. Sprechen Sie jedes Wort in der Pause nach.",nl);
-  c.vocab.forEach(([de,mean,ex])=>{ add(s,"t",de,"de",{gap:gapFor(de)}); add(s,"n",mean,nl); add(s,"t",ex,"de",{gap:L<=1?gapFor(ex)*0.8:0}); });
-  const slow=L<=1?0.85:L<=2?0.92:1;
-  s=sec(T.listen); add(s,"n",c.scene,nl);
-  if(L<=2) add(s,"n",en?"Don't worry if you don't understand everything the first time. Just listen.":"",nl);
+  const nr=L<=0?0.88:L<=1?0.92:L<=2?0.96:1, slow=L<=1?0.85:L<=2?0.92:1;
+  // Narrator text is a German string, or [German, English]; the English is only shown when asked for.
+  const nar=(s,x)=>{ const [t,en]=Array.isArray(x)?x:[x,""]; add(s,"n",t,nl,{en:en||"",rate:nr}); };
+  const own=(s,t,en)=>add(s,"n",t,"de",{en,rate:nr});
+  let s=sec("Einführung"); c.intro.forEach(x=>nar(s,x));
+  s=sec("Wortschatz");
+  own(s,"Zuerst kommen die wichtigen Wörter. Sprechen Sie jedes Wort in der Pause nach.","First, the key words. Repeat each word in the pause.");
+  c.vocab.forEach(([de,mean,ex,en])=>{ add(s,"t",de,"de",{en:en||"",gap:gapFor(de)}); nar(s,mean); add(s,"t",ex,"de",{gap:L<=1?gapFor(ex)*0.8:0}); });
+  s=sec("Hören"); nar(s,c.scene);
+  if(L<=2) own(s,"Sie verstehen nicht alles? Das ist kein Problem. Hören Sie einfach zu.","You don't understand everything? No problem. Just listen.");
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||"",rate:slow}));
   if(L<=2){
-    s=sec(T.line); add(s,"n","Now let's go through it line by line, with the English.","en");
-    c.dialogue.forEach(([k,de,tr])=>{ add(s,k,de,"de",{rate:slow}); if(tr) add(s,"n",tr,"en"); });
+    s=sec("Satz für Satz"); own(s,"Jetzt hören Sie jeden Satz noch einmal. Sprechen Sie ihn in der Pause nach.","Now you hear each sentence again. Repeat it in the pause.");
+    c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||"",rate:slow,gap:gapFor(de)}));
   }
-  s=sec(T.spot);
-  c.points.forEach(p=>{ p.say.forEach(t=>add(s,"n",t,nl)); p.ex.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0}); if(L<=1) add(s,"n",tr,"en"); }); });
-  s=sec(T.rep);
-  add(s,"n",en?"Now it's your turn to speak. Listen, then say each sentence out loud in the pause. You'll hear it once more to check.":"Jetzt sind Sie dran. Hören Sie zu und sprechen Sie jeden Satz in der Pause laut nach. Danach hören Sie ihn noch einmal zur Kontrolle.",nl);
+  s=sec("Im Fokus");
+  c.points.forEach(p=>{ p.say.forEach(x=>nar(s,x)); p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0})); });
+  s=sec("Nachsprechen");
+  own(s,"Jetzt sind Sie dran. Hören Sie zu und sprechen Sie jeden Satz in der Pause laut nach. Danach hören Sie ihn noch einmal.","Now it's your turn. Listen and say each sentence out loud in the pause. Then you hear it once more.");
   c.repeat.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:gapFor(de)}); add(s,"t",de,"de",{en:tr,gap:0.8}); });
-  s=sec(T.again);
-  add(s,"n",en?"Now listen to the conversation one more time, at normal speed. You'll understand much more now.":"Hören Sie den Text jetzt noch einmal. Sie werden jetzt viel mehr verstehen.",nl);
+  s=sec("Noch einmal hören");
+  own(s,"Hören Sie das Gespräch jetzt noch einmal. Sie verstehen jetzt viel mehr.","Now listen to the conversation once more. You'll understand much more now.");
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
-  s=sec(T.end); c.outro.forEach(t=>add(s,"n",t,nl));
+  s=sec("Zusammenfassung"); c.outro.forEach(x=>nar(s,x));
   return {sections:S, lines:lines.filter(l=>l.text)};
 }
 // Grammar classes are passive and entirely in (simple) German:

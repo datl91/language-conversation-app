@@ -49,12 +49,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz. Viel Spaß!"
   ],
   quiz:[
-    {"q":"Complete: Du ___ in Berlin. (wohnen)","o":["wohne","wohnst","wohnt"],"a":1,"why":"du → -st."},
-    {"q":"Complete: Wir ___ Freunde. (sein)","o":["sind","seid","sein"],"a":0,"why":"wir sind."},
-    {"q":"Complete: Er ___ zwei Kinder. (haben)","o":["habt","hat","haben"],"a":1,"why":"er hat."},
-    {"q":"Where are Karl and Lisa from?","o":["Hamburg","Graz in Austria","Berlin"],"a":1,"why":"Wir kommen aus Österreich, aus Graz."},
-    {"q":"You ask two friends where they're from:","o":["Woher kommst du?","Woher kommt ihr?","Woher kommen Sie?"],"a":1,"why":"Several friends: ihr kommt."},
-    {"say":"Say in German: We live in Cologne.","de":"Wir wohnen in Köln."}
+    {"q":"Ergänzen Sie: Du ___ in Berlin. (wohnen)","o":["wohne","wohnst","wohnt"],"a":1,"why":"Mit du ist die Endung -st: du wohnst.","en":{"q":"Complete: Du ___ in Berlin. (wohnen)","why":"du → -st."}},
+    {"q":"Ergänzen Sie: Wir ___ Freunde. (sein)","o":["sind","seid","sein"],"a":0,"why":"Sein ist unregelmäßig: wir sind.","en":{"q":"Complete: Wir ___ Freunde. (sein)","why":"wir sind."}},
+    {"q":"Ergänzen Sie: Er ___ zwei Kinder. (haben)","o":["habt","hat","haben"],"a":1,"why":"Haben ist unregelmäßig: er hat.","en":{"q":"Complete: Er ___ zwei Kinder. (haben)","why":"er hat."}},
+    {"q":"Woher kommen Karl und Lisa?","o":["Aus Hamburg","Aus Graz in Österreich","Aus Berlin"],"a":1,"why":"Wir kommen aus Österreich, aus Graz.","en":{"q":"Where are Karl and Lisa from?","o":["Hamburg","Graz in Austria","Berlin"]}},
+    {"q":"Sie fragen zwei Freunde nach ihrem Land. Was sagen Sie?","o":["Woher kommst du?","Woher kommt ihr?","Woher kommen Sie?"],"a":1,"why":"Zwei Freunde: ihr. Also: Woher kommt ihr?","en":{"q":"You ask two friends where they're from:","why":"Several friends: ihr kommt."}},
+    {"say":"Bilden Sie einen Satz: wir / wohnen / in Köln","de":"Wir wohnen in Köln.","en":{"q":"Say in German: We live in Cologne."}}
   ],
   notes:[
     ["Ich wohne im ersten Stock.","Ich wohne: Die Person ist ich, also hat das Verb die Endung e."],
@@ -115,12 +115,12 @@ const GRAMMAR_A1 = [
     "Jetzt testen Sie Ihr Wissen im Quiz."
   ],
   quiz:[
-    {"q":"Complete: Du ___ Deutsch. (sprechen)","o":["sprechst","sprichst","sprecht"],"a":1,"why":"e → i: du sprichst."},
-    {"q":"Complete: Er ___ nach Hause. (fahren)","o":["fahrt","fährt","fähre"],"a":1,"why":"a → ä: er fährt."},
-    {"q":"Complete: Wir ___ ein Buch. (lesen)","o":["liest","lesen","liesen"],"a":1,"why":"No change with wir: wir lesen."},
-    {"q":"How does Julia get to uni?","o":["By bus","She walks","By bike"],"a":1,"why":"Ich laufe. Es ist nicht weit."},
-    {"q":"Who is still sleeping?","o":["Can","Julia","Max"],"a":2,"why":"Max schläft immer bis zehn."},
-    {"say":"Say in German: Do you speak German? (du)","de":"Sprichst du Deutsch?"}
+    {"q":"Ergänzen Sie: Du ___ Deutsch. (sprechen)","o":["sprechst","sprichst","sprecht"],"a":1,"why":"Aus e wird i: du sprichst.","en":{"q":"Complete: Du ___ Deutsch. (sprechen)","why":"e → i: du sprichst."}},
+    {"q":"Ergänzen Sie: Er ___ nach Hause. (fahren)","o":["fahrt","fährt","fähre"],"a":1,"why":"Aus a wird ä: er fährt.","en":{"q":"Complete: Er ___ nach Hause. (fahren)","why":"a → ä: er fährt."}},
+    {"q":"Ergänzen Sie: Wir ___ ein Buch. (lesen)","o":["liest","lesen","liesen"],"a":1,"why":"Mit wir ändert sich der Vokal nicht: wir lesen.","en":{"q":"Complete: Wir ___ ein Buch. (lesen)","why":"No change with wir: wir lesen."}},
+    {"q":"Wie kommt Julia zur Uni?","o":["Mit dem Bus","Zu Fuß","Mit dem Fahrrad"],"a":1,"why":"Julia sagt: Ich laufe. Es ist nicht weit.","en":{"q":"How does Julia get to uni?","o":["By bus","She walks","By bike"],"why":"Ich laufe. Es ist nicht weit."}},
+    {"q":"Wer schläft noch?","o":["Can","Julia","Max"],"a":2,"why":"Max schläft immer bis zehn.","en":{"q":"Who is still sleeping?"}},
+    {"say":"Fragen Sie mit du: sprechen / Deutsch","de":"Sprichst du Deutsch?","en":{"q":"Say in German: Do you speak German? (du)"}}
   ],
   notes:[
     ["Was isst du da?","Essen mit du: du isst. Aus e wird i."],
@@ -181,12 +181,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Which word order is correct?","o":["Heute ich fahre nach Berlin.","Heute fahre ich nach Berlin.","Heute fahre nach Berlin ich."],"a":1,"why":"Verb in position two, then the subject."},
-    {"q":"Which is a yes/no question?","o":["Wo wohnst du?","Wohnst du hier?","Du wohnst hier."],"a":1,"why":"Verb first."},
-    {"q":"'Hast du keine Zeit?' You do have time. You answer:","o":["Ja.","Nein.","Doch."],"a":2,"why":"Doch = yes to a negative question."},
-    {"q":"Where does Sara work?","o":["In Berlin","In Leipzig","At the station"],"a":1,"why":"Ich kenne Leipzig gut! Ich arbeite dort."},
-    {"q":"Complete: ___ fährt der Zug? — Um zehn Uhr.","o":["Wo","Wann","Wer"],"a":1,"why":"Time: wann."},
-    {"say":"Say in German: Where are you going? (du)","de":"Wohin fährst du?"}
+    {"q":"Welcher Satz ist richtig?","o":["Heute ich fahre nach Berlin.","Heute fahre ich nach Berlin.","Heute fahre nach Berlin ich."],"a":1,"why":"Das Verb steht auf Position zwei. Danach kommt das Subjekt.","en":{"q":"Which word order is correct?","why":"Verb in position two, then the subject."}},
+    {"q":"Welche Frage beantwortet man mit Ja oder Nein?","o":["Wo wohnst du?","Wohnst du hier?","Du wohnst hier."],"a":1,"why":"Bei einer Ja-Nein-Frage steht das Verb am Anfang.","en":{"q":"Which is a yes/no question?","why":"Verb first."}},
+    {"q":"„Hast du keine Zeit?“ Sie haben Zeit. Was antworten Sie?","o":["Ja.","Nein.","Doch."],"a":2,"why":"Die Frage ist negativ, die Antwort ist positiv. Dann sagt man doch.","en":{"q":"'Hast du keine Zeit?' You do have time. You answer:","why":"Doch = yes to a negative question."}},
+    {"q":"Wo arbeitet Sara?","o":["In Berlin","In Leipzig","Am Bahnhof"],"a":1,"why":"Ich kenne Leipzig gut! Ich arbeite dort.","en":{"q":"Where does Sara work?","o":["In Berlin","In Leipzig","At the station"]}},
+    {"q":"Ergänzen Sie: ___ fährt der Zug? Um zehn Uhr.","o":["Wo","Wann","Wer"],"a":1,"why":"Man fragt nach der Zeit: wann?","en":{"q":"Complete: ___ fährt der Zug? — Um zehn Uhr.","why":"Time: wann."}},
+    {"say":"Fragen Sie mit du: wohin / fahren","de":"Wohin fährst du?","en":{"q":"Say in German: Where are you going? (du)"}}
   ],
   notes:[
     ["Wohin fährst du?","Eine W-Frage: zuerst das Fragewort wohin, dann das Verb fährst auf Position zwei."],
@@ -247,12 +247,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"What is the plural article?","o":["der","die","das"],"a":1,"why":"Always die."},
-    {"q":"Plural of 'das Kind'?","o":["die Kinds","die Kinder","die Kinde"],"a":1,"why":"Short neuter nouns often take -er."},
-    {"q":"Plural of 'die Blume'?","o":["die Blumen","die Blümer","die Blumes"],"a":0,"why":"Feminine nouns ending in -e add -n."},
-    {"q":"What does Max's mum want?","o":["Bananas","Flowers","Potatoes"],"a":1,"why":"Mama möchte Blumen!"},
-    {"q":"'Die Lehrer sind nett.' How many teachers?","o":["One","More than one"],"a":1,"why":"die + sind = plural."},
-    {"say":"Say in German: Six eggs and four apples.","de":"Sechs Eier und vier Äpfel."}
+    {"q":"Wie heißt der Artikel im Plural?","o":["der","die","das"],"a":1,"why":"Im Plural ist der Artikel immer die.","en":{"q":"What is the plural article?","why":"Always die."}},
+    {"q":"Wie heißt der Plural von „das Kind“?","o":["die Kinds","die Kinder","die Kinde"],"a":1,"why":"Kurze neutrale Nomen haben oft die Endung -er: die Kinder.","en":{"q":"Plural of 'das Kind'?","why":"Short neuter nouns often take -er."}},
+    {"q":"Wie heißt der Plural von „die Blume“?","o":["die Blumen","die Blümer","die Blumes"],"a":0,"why":"Feminine Nomen auf -e bekommen ein -n: die Blumen.","en":{"q":"Plural of 'die Blume'?","why":"Feminine nouns ending in -e add -n."}},
+    {"q":"Was möchte die Mutter von Max?","o":["Bananen","Blumen","Kartoffeln"],"a":1,"why":"Mama möchte Blumen!","en":{"q":"What does Max's mum want?","o":["Bananas","Flowers","Potatoes"]}},
+    {"q":"„Die Lehrer sind nett.“ Wie viele Lehrer sind das?","o":["Ein Lehrer","Mehrere Lehrer"],"a":1,"why":"Die und sind zeigen den Plural.","en":{"q":"'Die Lehrer sind nett.' How many teachers?","o":["One","More than one"],"why":"die + sind = plural."}},
+    {"say":"Sagen Sie die Wörter im Plural: sechs / Ei / und / vier / Apfel","de":"Sechs Eier und vier Äpfel.","en":{"q":"Say in German: Six eggs and four apples."}}
   ],
   notes:[
     ["Sechs Eier, ein Kilo Tomaten, vier Äpfel und zwei Brote.","Vier Pluralformen in einem Satz: Eier mit e r, Tomaten mit n, Äpfel mit Umlaut, und Brote mit e."],
@@ -310,12 +310,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Complete: Das ist ___ Schwester. (my)","o":["mein","meine","meinen"],"a":1,"why":"Schwester is feminine: meine."},
-    {"q":"Complete: Ich besuche ___ Bruder. (my)","o":["mein","meine","meinen"],"a":2,"why":"Accusative masculine: meinen."},
-    {"q":"'Anna und ___ Mann' (her)","o":["sein","ihr","dein"],"a":1,"why":"Her: ihr."},
-    {"q":"Who is Thomas?","o":["Elif's brother","Derya's husband","Jan's father"],"a":1,"why":"Das ist ihr Mann Thomas."},
-    {"q":"Where do Jan's parents live?","o":["Bavaria","Kiel","Vienna"],"a":1,"why":"Meine Eltern wohnen in Kiel."},
-    {"say":"Say in German: I'm visiting my father.","de":"Ich besuche meinen Vater."}
+    {"q":"Sie sprechen über Ihre Familie. Ergänzen Sie: Das ist ___ Schwester. (ich)","o":["mein","meine","meinen"],"a":1,"why":"Schwester ist feminin: meine Schwester.","en":{"q":"Complete: Das ist ___ Schwester. (my)","why":"Schwester is feminine: meine."}},
+    {"q":"Ergänzen Sie: Ich besuche ___ Bruder. (ich)","o":["mein","meine","meinen"],"a":2,"why":"Bruder ist maskulin und hier im Akkusativ: meinen Bruder.","en":{"q":"Complete: Ich besuche ___ Bruder. (my)","why":"Accusative masculine: meinen."}},
+    {"q":"Ergänzen Sie: Anna und ___ Mann. (Es ist Annas Mann.)","o":["sein","ihr","dein"],"a":1,"why":"Anna ist eine Frau. Man sagt: ihr Mann.","en":{"q":"'Anna und ___ Mann' (her)","why":"Her: ihr."}},
+    {"q":"Wer ist Thomas?","o":["Der Bruder von Elif","Der Mann von Derya","Der Vater von Jan"],"a":1,"why":"Das ist ihr Mann Thomas.","en":{"q":"Who is Thomas?","o":["Elif's brother","Derya's husband","Jan's father"]}},
+    {"q":"Wo wohnen die Eltern von Jan?","o":["In Bayern","In Kiel","In Wien"],"a":1,"why":"Meine Eltern wohnen in Kiel.","en":{"q":"Where do Jan's parents live?","o":["Bavaria","Kiel","Vienna"]}},
+    {"say":"Bilden Sie einen Satz mit mein: ich / besuchen / Vater","de":"Ich besuche meinen Vater.","en":{"q":"Say in German: I'm visiting my father."}}
   ],
   notes:[
     ["Das ist meine Schwester Derya. Es war ihre Hochzeit.","Meine Schwester: Die Schwester gehört zu mir. Ihre Hochzeit: Die Hochzeit gehört zu Derya, einer Frau, also ihr."],
@@ -374,12 +374,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"'I like reading' is…","o":["Ich mag lesen gern.","Ich lese gern.","Ich möchte lesen."],"a":1,"why":"Verb + gern."},
-    {"q":"Complete: ___ du Katzen? (mögen)","o":["Magst","Möchtest","Mögst"],"a":0,"why":"du magst."},
-    {"q":"What does Lena like most of all?","o":["Swimming","Travelling","Cooking"],"a":1,"why":"Am liebsten reise ich."},
-    {"q":"What doesn't Ahmed like doing?","o":["Cooking","Cleaning and getting up early","Reading"],"a":1,"why":"Ich putze nicht gern. Und ich stehe nicht gern früh auf!"},
-    {"q":"You're in a café. You say:","o":["Ich mag einen Kaffee.","Ich möchte einen Kaffee.","Ich trinke gern einen Kaffee."],"a":1,"why":"A wish now: möchte."},
-    {"say":"Say in German: I prefer tea.","de":"Ich trinke lieber Tee."}
+    {"q":"Lesen macht Ihnen Spaß. Was sagen Sie?","o":["Ich mag lesen gern.","Ich lese gern.","Ich möchte lesen."],"a":1,"why":"Man benutzt das Verb und gern: Ich lese gern.","en":{"q":"'I like reading' is…","why":"Verb + gern."}},
+    {"q":"Ergänzen Sie: ___ du Katzen? (mögen)","o":["Magst","Möchtest","Mögst"],"a":0,"why":"Mit du sagt man: du magst.","en":{"q":"Complete: ___ du Katzen? (mögen)","why":"du magst."}},
+    {"q":"Was macht Lena am liebsten?","o":["Schwimmen","Reisen","Kochen"],"a":1,"why":"Am liebsten reise ich.","en":{"q":"What does Lena like most of all?","o":["Swimming","Travelling","Cooking"]}},
+    {"q":"Was macht Ahmed nicht gern?","o":["Kochen","Putzen und früh aufstehen","Lesen"],"a":1,"why":"Ich putze nicht gern. Und ich stehe nicht gern früh auf!","en":{"q":"What doesn't Ahmed like doing?","o":["Cooking","Cleaning and getting up early","Reading"]}},
+    {"q":"Sie sind in einem Café. Was sagen Sie?","o":["Ich mag einen Kaffee.","Ich möchte einen Kaffee.","Ich trinke gern einen Kaffee."],"a":1,"why":"Sie haben jetzt einen Wunsch. Dann sagt man: Ich möchte.","en":{"q":"You're in a café. You say:","why":"A wish now: möchte."}},
+    {"say":"Kaffee ist gut, aber Tee ist besser. Bilden Sie einen Satz mit lieber: ich / trinken / Tee","de":"Ich trinke lieber Tee.","en":{"q":"Say in German: I prefer tea."}}
   ],
   notes:[
     ["Ich möchte die Suppe.","Ein Wunsch, jetzt, im Café. Deshalb möchte."],
@@ -438,12 +438,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Which is correct?","o":["Ich aufstehe um sieben.","Ich stehe um sieben auf.","Ich stehe auf um sieben."],"a":1,"why":"The prefix goes to the end."},
-    {"q":"Which is correct?","o":["Ich muss früh aufstehen.","Ich muss früh stehen auf.","Ich muss aufstehen früh."],"a":0,"why":"With a modal, the verb stays together at the end."},
-    {"q":"When does Nina get up on Mondays?","o":["At six","At seven","At eight"],"a":0,"why":"Ich stehe um sechs Uhr auf."},
-    {"q":"What does Nina do in the evening?","o":["She watches TV","She reads","She goes shopping"],"a":1,"why":"Ich sehe nicht fern. Ich lese."},
-    {"q":"Which verb is NOT separable?","o":["anrufen","bezahlen","einkaufen"],"a":1,"why":"be- never separates."},
-    {"say":"Say in German: I'll call you tomorrow.","de":"Ich rufe dich morgen an."}
+    {"q":"Welcher Satz ist richtig?","o":["Ich aufstehe um sieben.","Ich stehe um sieben auf.","Ich stehe auf um sieben."],"a":1,"why":"Das Präfix auf steht am Ende.","en":{"q":"Which is correct?","why":"The prefix goes to the end."}},
+    {"q":"Welcher Satz ist richtig?","o":["Ich muss früh aufstehen.","Ich muss früh stehen auf.","Ich muss aufstehen früh."],"a":0,"why":"Mit einem Modalverb bleibt das Verb zusammen. Es steht am Ende.","en":{"q":"Which is correct?","why":"With a modal, the verb stays together at the end."}},
+    {"q":"Wann steht Nina am Montag auf?","o":["Um sechs","Um sieben","Um acht"],"a":0,"why":"Ich stehe um sechs Uhr auf.","en":{"q":"When does Nina get up on Mondays?","o":["At six","At seven","At eight"]}},
+    {"q":"Was macht Nina am Abend?","o":["Sie sieht fern.","Sie liest.","Sie kauft ein."],"a":1,"why":"Ich sehe nicht fern. Ich lese.","en":{"q":"What does Nina do in the evening?","o":["She watches TV","She reads","She goes shopping"]}},
+    {"q":"Welches Verb ist nicht trennbar?","o":["anrufen","bezahlen","einkaufen"],"a":1,"why":"Das Präfix be- trennt man nie: ich bezahle.","en":{"q":"Which verb is NOT separable?","why":"be- never separates."}},
+    {"say":"Bilden Sie einen Satz: ich / anrufen / dich / morgen","de":"Ich rufe dich morgen an.","en":{"q":"Say in German: I'll call you tomorrow."}}
   ],
   notes:[
     ["Ich stehe um sechs Uhr auf.","Aufstehen: stehe auf Position zwei, auf ganz am Ende."],
@@ -501,12 +501,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Imperative of 'du nimmst'?","o":["Nimmst!","Nimm!","Nehm!"],"a":1,"why":"Drop -st and du: Nimm!"},
-    {"q":"Polite form of 'come in'?","o":["Komm herein!","Kommen Sie herein!","Kommt herein!"],"a":1,"why":"Sie: verb first + Sie."},
-    {"q":"Imperative of 'du fährst'?","o":["Fähr!","Fahr!","Fahrst!"],"a":1,"why":"a/ä verbs lose the umlaut: Fahr!"},
-    {"q":"What should Tim not forget?","o":["The knives","The bread","The salt"],"a":1,"why":"Vergiss das Brot nicht!"},
-    {"q":"Imperative of sein for several friends:","o":["Seid!","Sei!","Sind!"],"a":0,"why":"ihr seid → Seid!"},
-    {"say":"Say politely: Please come in! (Sie)","de":"Kommen Sie bitte herein!"}
+    {"q":"Wie heißt der Imperativ von „du nimmst“?","o":["Nimmst!","Nimm!","Nehm!"],"a":1,"why":"Ohne du und ohne -st: Nimm!","en":{"q":"Imperative of 'du nimmst'?","why":"Drop -st and du: Nimm!"}},
+    {"q":"Ein Gast steht vor der Tür. Sie sind höflich und sagen Sie. Was ist richtig?","o":["Komm herein!","Kommen Sie herein!","Kommt herein!"],"a":1,"why":"Zuerst kommt das Verb, dann Sie: Kommen Sie herein!","en":{"q":"Polite form of 'come in'?","why":"Sie: verb first + Sie."}},
+    {"q":"Wie heißt der Imperativ von „du fährst“?","o":["Fähr!","Fahr!","Fahrst!"],"a":1,"why":"Im Imperativ gibt es hier kein ä: Fahr!","en":{"q":"Imperative of 'du fährst'?","why":"a/ä verbs lose the umlaut: Fahr!"}},
+    {"q":"Was soll Tim nicht vergessen?","o":["Die Messer","Das Brot","Das Salz"],"a":1,"why":"Vergiss das Brot nicht!","en":{"q":"What should Tim not forget?","o":["The knives","The bread","The salt"]}},
+    {"q":"Sie sprechen mit mehreren Freunden. Wie heißt der Imperativ von sein?","o":["Seid!","Sei!","Sind!"],"a":0,"why":"Ihr seid. Im Imperativ sagt man: Seid!","en":{"q":"Imperative of sein for several friends:","why":"ihr seid → Seid!"}},
+    {"say":"Seien Sie höflich und sagen Sie es mit Sie: Komm bitte herein!","de":"Kommen Sie bitte herein!","en":{"q":"Say politely: Please come in! (Sie)"}}
   ],
   notes:[
     ["Kommen Sie bitte herein und nehmen Sie eine Schürze.","Die Teilnehmer sind fremde Erwachsene, also Sie: kommen Sie, nehmen Sie."],
@@ -566,12 +566,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Complete: ___ Montag habe ich frei.","o":["Um","Am","Im"],"a":1,"why":"Days: am."},
-    {"q":"Complete: Der Zug kommt ___ zehn Uhr.","o":["um","am","im"],"a":0,"why":"Clock time: um."},
-    {"q":"'halb vier' means…","o":["3:30","4:30","3:15"],"a":0,"why":"Half on the way to four: 3:30."},
-    {"q":"When is Sophie's appointment?","o":["Tuesday at 10:30","Wednesday at 4","Thursday at 6"],"a":2,"why":"Am Donnerstag um sechs."},
-    {"q":"Complete: ___ Sommer fahren wir ans Meer.","o":["Am","Im","Um"],"a":1,"why":"Seasons: im."},
-    {"say":"Say in German: I work from nine to five.","de":"Ich arbeite von neun bis fünf."}
+    {"q":"Ergänzen Sie: ___ Montag habe ich frei.","o":["Um","Am","Im"],"a":1,"why":"Vor Tagen steht am: am Montag.","en":{"q":"Complete: ___ Montag habe ich frei.","why":"Days: am."}},
+    {"q":"Ergänzen Sie: Der Zug kommt ___ zehn Uhr.","o":["um","am","im"],"a":0,"why":"Vor der Uhrzeit steht um: um zehn Uhr.","en":{"q":"Complete: Der Zug kommt ___ zehn Uhr.","why":"Clock time: um."}},
+    {"q":"Wie spät ist es um „halb vier“?","o":["3:30 Uhr","4:30 Uhr","3:15 Uhr"],"a":0,"why":"Halb vier heißt: eine halbe Stunde vor vier.","en":{"q":"'halb vier' means…","o":["3:30","4:30","3:15"],"why":"Half on the way to four: 3:30."}},
+    {"q":"Wann ist der Termin von Sophie?","o":["Am Dienstag um 10:30 Uhr","Am Mittwoch um 4 Uhr","Am Donnerstag um 6 Uhr"],"a":2,"why":"Am Donnerstag um sechs.","en":{"q":"When is Sophie's appointment?","o":["Tuesday at 10:30","Wednesday at 4","Thursday at 6"]}},
+    {"q":"Ergänzen Sie: ___ Sommer fahren wir ans Meer.","o":["Am","Im","Um"],"a":1,"why":"Vor Jahreszeiten steht im: im Sommer.","en":{"q":"Complete: ___ Sommer fahren wir ans Meer.","why":"Seasons: im."}},
+    {"say":"Ihre Arbeit beginnt um neun und endet um fünf. Bilden Sie einen Satz mit von und bis: ich / arbeiten","de":"Ich arbeite von neun bis fünf.","en":{"q":"Say in German: I work from nine to five."}}
   ],
   notes:[
     ["Haben Sie am Dienstag Zeit?","Ein Tag: am Dienstag."],
@@ -628,12 +628,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Complete: Ich fahre ___ Berlin.","o":["zu","nach","in"],"a":1,"why":"Cities: nach."},
-    {"q":"Complete: Ich gehe ___ Arzt.","o":["nach","zum","beim"],"a":1,"why":"Places/people: zu → zum."},
-    {"q":"'I'm at home' is…","o":["Ich bin nach Hause.","Ich bin zu Hause.","Ich bin bei Hause."],"a":1,"why":"Location: zu Hause."},
-    {"q":"Where does Rosa live now?","o":["In Santiago","In Hamburg","In Munich"],"a":1,"why":"Jetzt wohne ich in Hamburg."},
-    {"q":"Complete: Sie kommt ___ der Schweiz.","o":["aus","von","in"],"a":0,"why":"Origin: aus der Schweiz."},
-    {"say":"Say in German: I'm going home.","de":"Ich gehe nach Hause.","accept":["Ich fahre nach Hause."]}
+    {"q":"Ergänzen Sie: Ich fahre ___ Berlin.","o":["zu","nach","in"],"a":1,"why":"Vor Städten steht nach: nach Berlin.","en":{"q":"Complete: Ich fahre ___ Berlin.","why":"Cities: nach."}},
+    {"q":"Ergänzen Sie: Ich gehe ___ Arzt.","o":["nach","zum","beim"],"a":1,"why":"Vor Personen steht zu. Zu dem Arzt wird zu: zum Arzt.","en":{"q":"Complete: Ich gehe ___ Arzt.","why":"Places/people: zu → zum."}},
+    {"q":"Sie sind in Ihrer Wohnung. Was ist richtig?","o":["Ich bin nach Hause.","Ich bin zu Hause.","Ich bin bei Hause."],"a":1,"why":"Wo sind Sie? Zu Hause. Wohin gehen Sie? Nach Hause.","en":{"q":"'I'm at home' is…","why":"Location: zu Hause."}},
+    {"q":"Wo wohnt Rosa jetzt?","o":["In Santiago","In Hamburg","In München"],"a":1,"why":"Jetzt wohne ich in Hamburg.","en":{"q":"Where does Rosa live now?","o":["In Santiago","In Hamburg","In Munich"]}},
+    {"q":"Ergänzen Sie: Sie kommt ___ der Schweiz.","o":["aus","von","in"],"a":0,"why":"Woher? Man sagt aus: aus der Schweiz.","en":{"q":"Complete: Sie kommt ___ der Schweiz.","why":"Origin: aus der Schweiz."}},
+    {"say":"Die Arbeit ist fertig. Bilden Sie einen Satz: ich / gehen / Hause","de":"Ich gehe nach Hause.","accept":["Ich fahre nach Hause."],"en":{"q":"Say in German: I'm going home."}}
   ],
   notes:[
     ["Ich fahre nach München und dann weiter nach Salzburg.","Wohin? Zwei Städte als Ziel, deshalb nach."],
@@ -690,12 +690,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Complete: Gestern ___ ich im Kino.","o":["war","hatte","bin"],"a":0,"why":"sein → war."},
-    {"q":"Complete: Wir ___ keine Zeit.","o":["waren","hatten","hattet"],"a":1,"why":"haben → wir hatten."},
-    {"q":"Complete: ___ du krank?","o":["Warst","War","Wart"],"a":0,"why":"du warst."},
-    {"q":"Where was Mara on holiday?","o":["Lisbon","Rome","Madrid"],"a":0,"why":"Ich war in Portugal, in Lissabon."},
-    {"q":"What was the problem in the office?","o":["The computer was broken","The boss was ill","There was no coffee"],"a":1,"why":"Der Chef war krank."},
-    {"say":"Say in German: I had no time.","de":"Ich hatte keine Zeit."}
+    {"q":"Ergänzen Sie: Gestern ___ ich im Kino.","o":["war","hatte","bin"],"a":0,"why":"Das Verb ist sein. Gestern: ich war.","en":{"q":"Complete: Gestern ___ ich im Kino.","why":"sein → war."}},
+    {"q":"Ergänzen Sie: Wir ___ keine Zeit.","o":["waren","hatten","hattet"],"a":1,"why":"Das Verb ist haben: wir hatten.","en":{"q":"Complete: Wir ___ keine Zeit.","why":"haben → wir hatten."}},
+    {"q":"Ergänzen Sie: ___ du krank?","o":["Warst","War","Wart"],"a":0,"why":"Mit du sagt man: du warst.","en":{"q":"Complete: ___ du krank?","why":"du warst."}},
+    {"q":"Wo war Mara im Urlaub?","o":["In Lissabon","In Rom","In Madrid"],"a":0,"why":"Ich war in Portugal, in Lissabon.","en":{"q":"Where was Mara on holiday?","o":["Lisbon","Rome","Madrid"]}},
+    {"q":"Was war das Problem im Büro?","o":["Der Computer war kaputt.","Der Chef war krank.","Es gab keinen Kaffee."],"a":1,"why":"Der Chef war krank.","en":{"q":"What was the problem in the office?","o":["The computer was broken","The boss was ill","There was no coffee"]}},
+    {"say":"Sagen Sie es für gestern: Ich habe keine Zeit.","de":"Ich hatte keine Zeit.","en":{"q":"Say in German: I had no time."}}
   ],
   notes:[
     ["Wo warst du letzte Woche?","War mit du: warst. Und letzte Woche zeigt die Vergangenheit."],
@@ -750,12 +750,12 @@ const GRAMMAR_A1 = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Which is correct?","o":["Ich bleibe hier, denn ich bin müde.","Ich bleibe hier, denn bin ich müde.","Ich bleibe hier, denn ich müde bin."],"a":0,"why":"After denn: normal order."},
-    {"q":"Complete: Er ist nicht alt, ___ jung.","o":["aber","sondern","oder"],"a":1,"why":"Correction after nicht: sondern."},
-    {"q":"Why do they take the train?","o":["It's cheaper and faster","They have no car","Kim doesn't like driving"],"a":0,"why":"Der Zug ist billiger und schneller."},
-    {"q":"Why do they want a holiday flat?","o":["It's cheaper","They can cook themselves","It's near the sea"],"a":1,"why":"Denn dann können wir selbst kochen."},
-    {"q":"Complete: Das Essen ist gut, ___ teuer.","o":["aber","sondern","denn"],"a":0,"why":"Contrast: aber."},
-    {"say":"Say in German: I'm staying at home because I'm ill. Use denn.","de":"Ich bleibe zu Hause, denn ich bin krank."}
+    {"q":"Welcher Satz ist richtig?","o":["Ich bleibe hier, denn ich bin müde.","Ich bleibe hier, denn bin ich müde.","Ich bleibe hier, denn ich müde bin."],"a":0,"why":"Nach denn ist die Wortstellung normal: zuerst das Subjekt, dann das Verb.","en":{"q":"Which is correct?","why":"After denn: normal order."}},
+    {"q":"Ergänzen Sie: Er ist nicht alt, ___ jung.","o":["aber","sondern","oder"],"a":1,"why":"Nach nicht kommt eine Korrektur. Dann sagt man sondern.","en":{"q":"Complete: Er ist nicht alt, ___ jung.","why":"Correction after nicht: sondern."}},
+    {"q":"Warum nehmen sie den Zug?","o":["Er ist billiger und schneller.","Sie haben kein Auto.","Kim fährt nicht gern Auto."],"a":0,"why":"Der Zug ist billiger und schneller.","en":{"q":"Why do they take the train?","o":["It's cheaper and faster","They have no car","Kim doesn't like driving"]}},
+    {"q":"Warum möchten sie eine Ferienwohnung?","o":["Sie ist billiger.","Sie können dort selbst kochen.","Sie ist am Meer."],"a":1,"why":"Denn dann können wir selbst kochen.","en":{"q":"Why do they want a holiday flat?","o":["It's cheaper","They can cook themselves","It's near the sea"]}},
+    {"q":"Ergänzen Sie: Das Essen ist gut, ___ teuer.","o":["aber","sondern","denn"],"a":0,"why":"Gut und teuer: Das ist ein Kontrast. Man sagt aber.","en":{"q":"Complete: Das Essen ist gut, ___ teuer.","why":"Contrast: aber."}},
+    {"say":"Verbinden Sie die Sätze mit denn: Ich bleibe zu Hause. Ich bin krank.","de":"Ich bleibe zu Hause, denn ich bin krank.","en":{"q":"Say in German: I'm staying at home because I'm ill. Use denn."}}
   ],
   notes:[
     ["Fahren wir am Wochenende ans Meer oder in die Berge?","Oder: eine Wahl zwischen zwei Zielen."],

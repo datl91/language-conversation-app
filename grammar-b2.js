@@ -367,7 +367,7 @@ const GRAMMAR_B2 = [
     {"q":"Wohin fährt Frau Petersen?","o":["Nach Spanien","Nach Portugal","Nach Italien"],"a":1,"why":"Ich fahre nämlich nach Portugal."},
     {"q":"Wo sind laut Frau Petersen die besten Ideen entstanden?","o":["In Meetings","In den Kaffeepausen","Zu Hause"],"a":1,"why":"Die Kaffeepausen, wo die besten Ideen entstanden sind."},
     {"q":"Ergänzen Sie: Das ist etwas, ___ ich mich freue.","o":["über das","worüber","was"],"a":1,"why":"etwas + Präposition: wo(r) + Präposition."},
-    {"say":"Sagen Sie auf Deutsch: Everything he says is true.","de":"Alles, was er sagt, stimmt.","accept":["Alles, was er sagt, ist wahr."]}
+    {"say":"Verbinden Sie die Sätze mit was und beginnen Sie mit Alles: Er sagt etwas. Alles stimmt.","de":"Alles, was er sagt, stimmt.","accept":["Alles, was er sagt, ist wahr."]}
   ],
   notes:[
     ["wer Frau Petersen kennt, weiß: Ohne sie läuft hier nichts.","Wer: jede Person, die sie kennt."],

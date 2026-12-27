@@ -48,12 +48,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Past of 'ich kann':","o":["ich könnte","ich konnte","ich kannte"],"a":1,"why":"können → konnte, without umlaut."},
-    {"q":"Complete: Gestern ___ ich lange arbeiten.","o":["muss","musste","müsste"],"a":1,"why":"Past: musste."},
-    {"q":"What did Daniel want to be?","o":["A vet","A pilot","A doctor"],"a":1,"why":"Ich wollte Pilot werden."},
-    {"q":"Why didn't Hanna become a vet?","o":["She couldn't stand the sight of blood","Her parents said no","She didn't like animals"],"a":0,"why":"Ich konnte aber kein Blut sehen!"},
-    {"q":"'Ich könnte morgen kommen' is about…","o":["the past","a possibility now or later"],"a":1,"why":"könnte with umlaut = Konjunktiv II, a possibility."},
-    {"say":"Say in German: I couldn't sleep.","de":"Ich konnte nicht schlafen."}
+    {"q":"Wie heißt „ich kann“ in der Vergangenheit?","o":["ich könnte","ich konnte","ich kannte"],"a":1,"why":"In der Vergangenheit gibt es kein ö: ich konnte.","en":{"q":"Past of 'ich kann':","why":"können → konnte, without umlaut."}},
+    {"q":"Ergänzen Sie: Gestern ___ ich lange arbeiten.","o":["muss","musste","müsste"],"a":1,"why":"Gestern ist Vergangenheit: ich musste.","en":{"q":"Complete: Gestern ___ ich lange arbeiten.","why":"Past: musste."}},
+    {"q":"Was wollte Daniel werden?","o":["Tierarzt","Pilot","Arzt"],"a":1,"why":"Ich wollte Pilot werden.","en":{"q":"What did Daniel want to be?","o":["A vet","A pilot","A doctor"]}},
+    {"q":"Warum ist Hanna nicht Tierärztin geworden?","o":["Sie konnte kein Blut sehen.","Ihre Eltern waren dagegen.","Sie mochte keine Tiere."],"a":0,"why":"Ich konnte aber kein Blut sehen!","en":{"q":"Why didn't Hanna become a vet?","o":["She couldn't stand the sight of blood","Her parents said no","She didn't like animals"]}},
+    {"q":"„Ich könnte morgen kommen“ spricht über:","o":["die Vergangenheit","eine Möglichkeit jetzt oder später"],"a":1,"why":"Könnte mit ö ist der Konjunktiv zwei. Es zeigt eine Möglichkeit.","en":{"q":"'Ich könnte morgen kommen' is about…","o":["the past","a possibility now or later"],"why":"könnte with umlaut = Konjunktiv II, a possibility."}},
+    {"say":"Sagen Sie es für gestern: Ich kann nicht schlafen.","de":"Ich konnte nicht schlafen.","en":{"q":"Say in German: I couldn't sleep."}}
   ],
   notes:[
     ["Was durftest du als Kind nicht machen?","Durftest: dürfen im Präteritum mit du. Kein Umlaut, und die Endung s t."],
@@ -114,12 +114,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Ich helfe ___ Bruder.","o":["mein","meinen","meinem"],"a":2,"why":"helfen + dative: meinem."},
-    {"q":"'I like the shoes' is…","o":["Ich gefalle die Schuhe.","Die Schuhe gefallen mir.","Mir gefällt die Schuhe."],"a":1,"why":"The thing is the subject: die Schuhe gefallen mir."},
-    {"q":"What does Moritz give his dad?","o":["A scarf","A cookbook","A history book"],"a":1,"why":"Dann schenke ich ihm ein Kochbuch."},
-    {"q":"Complete: Wie geht es ___? (polite)","o":["Sie","Ihnen","Ihr"],"a":1,"why":"Dative polite: Ihnen."},
-    {"q":"Complete: Das Auto gehört ___ Frau.","o":["die","der","den"],"a":1,"why":"Dative feminine: der."},
-    {"say":"Say in German: Can you help me? (du)","de":"Kannst du mir helfen?"}
+    {"q":"Ergänzen Sie: Ich helfe ___ Bruder.","o":["mein","meinen","meinem"],"a":2,"why":"Nach helfen steht der Dativ: meinem Bruder.","en":{"q":"Complete: Ich helfe ___ Bruder.","why":"helfen + dative: meinem."}},
+    {"q":"Sie finden die Schuhe schön. Was ist richtig?","o":["Ich gefalle die Schuhe.","Die Schuhe gefallen mir.","Mir gefällt die Schuhe."],"a":1,"why":"Die Schuhe sind das Subjekt. Die Person steht im Dativ: mir.","en":{"q":"'I like the shoes' is…","why":"The thing is the subject: die Schuhe gefallen mir."}},
+    {"q":"Was schenkt Moritz seinem Vater?","o":["Einen Schal","Ein Kochbuch","Ein Geschichtsbuch"],"a":1,"why":"Dann schenke ich ihm ein Kochbuch.","en":{"q":"What does Moritz give his dad?","o":["A scarf","A cookbook","A history book"]}},
+    {"q":"Ergänzen Sie höflich: Wie geht es ___?","o":["Sie","Ihnen","Ihr"],"a":1,"why":"Der Dativ von Sie ist Ihnen.","en":{"q":"Complete: Wie geht es ___? (polite)","why":"Dative polite: Ihnen."}},
+    {"q":"Ergänzen Sie: Das Auto gehört ___ Frau.","o":["die","der","den"],"a":1,"why":"Nach gehören steht der Dativ. Feminin: der Frau.","en":{"q":"Complete: Das Auto gehört ___ Frau.","why":"Dative feminine: der."}},
+    {"say":"Fragen Sie mit du: können / mir / helfen","de":"Kannst du mir helfen?","en":{"q":"Say in German: Can you help me? (du)"}}
   ],
   notes:[
     ["Lea, kannst du mir helfen?","Helfen braucht den Dativ: mir."],
@@ -179,12 +179,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Ich fahre mit ___ Bus.","o":["den","dem","der"],"a":1,"why":"mit + dative: dem Bus."},
-    {"q":"Complete: Das Geschenk ist für ___ Vater.","o":["meinem","meinen","mein"],"a":1,"why":"für + accusative: meinen."},
-    {"q":"How does Felix get to work in winter?","o":["By bike","By underground","By car"],"a":1,"why":"Im Winter fahre ich mit der U-Bahn."},
-    {"q":"Which preposition takes the accusative?","o":["mit","ohne","seit"],"a":1,"why":"ohne = accusative."},
-    {"q":"'zu der Arbeit' is shortened to…","o":["zum Arbeit","zur Arbeit","zu Arbeit"],"a":1,"why":"zu der → zur."},
-    {"say":"Say in German: I go to work by bus.","de":"Ich fahre mit dem Bus zur Arbeit."}
+    {"q":"Ergänzen Sie: Ich fahre mit ___ Bus.","o":["den","dem","der"],"a":1,"why":"Nach mit steht der Dativ: mit dem Bus.","en":{"q":"Complete: Ich fahre mit ___ Bus.","why":"mit + dative: dem Bus."}},
+    {"q":"Ergänzen Sie: Das Geschenk ist für ___ Vater.","o":["meinem","meinen","mein"],"a":1,"why":"Nach für steht der Akkusativ: für meinen Vater.","en":{"q":"Complete: Das Geschenk ist für ___ Vater.","why":"für + accusative: meinen."}},
+    {"q":"Wie kommt Felix im Winter zur Arbeit?","o":["Mit dem Fahrrad","Mit der U-Bahn","Mit dem Auto"],"a":1,"why":"Im Winter fahre ich mit der U-Bahn.","en":{"q":"How does Felix get to work in winter?","o":["By bike","By underground","By car"]}},
+    {"q":"Nach welcher Präposition steht der Akkusativ?","o":["mit","ohne","seit"],"a":1,"why":"Nach ohne steht der Akkusativ.","en":{"q":"Which preposition takes the accusative?","why":"ohne = accusative."}},
+    {"q":"Wie sagt man „zu der Arbeit“ kürzer?","o":["zum Arbeit","zur Arbeit","zu Arbeit"],"a":1,"why":"Zu der wird zu: zur.","en":{"q":"'zu der Arbeit' is shortened to…","why":"zu der → zur."}},
+    {"say":"Bilden Sie einen Satz: ich / fahren / mit / der Bus / zur Arbeit","de":"Ich fahre mit dem Bus zur Arbeit.","en":{"q":"Say in German: I go to work by bus."}}
   ],
   notes:[
     ["Wie kommst du eigentlich zur Arbeit?","Zur ist zu der. Zu hat immer den Dativ."],
@@ -244,12 +244,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Wir treffen ___ um acht.","o":["sich","uns","euch"],"a":1,"why":"wir → uns."},
-    {"q":"'I'm looking forward to the weekend':","o":["Ich freue mich über das Wochenende.","Ich freue mich auf das Wochenende.","Ich freue mich für das Wochenende."],"a":1,"why":"Future: sich freuen auf."},
-    {"q":"Complete: Ich putze ___ die Zähne.","o":["mich","mir","sich"],"a":1,"why":"Another object (die Zähne) → dative: mir."},
-    {"q":"Why is Sarah getting impatient?","o":["Tom takes too long to get ready","Tom is ill","The concert is cancelled"],"a":0,"why":"Du ziehst dich seit zwanzig Minuten an!"},
-    {"q":"How does Sarah feel today?","o":["Still ill","Much better","Tired"],"a":1,"why":"Ich fühle mich schon viel besser."},
-    {"say":"Say in German: I'm looking forward to the holiday.","de":"Ich freue mich auf den Urlaub."}
+    {"q":"Ergänzen Sie: Wir treffen ___ um acht.","o":["sich","uns","euch"],"a":1,"why":"Zu wir gehört uns.","en":{"q":"Complete: Wir treffen ___ um acht.","why":"wir → uns."}},
+    {"q":"Das Wochenende kommt bald und Sie sind froh. Was sagen Sie?","o":["Ich freue mich über das Wochenende.","Ich freue mich auf das Wochenende.","Ich freue mich für das Wochenende."],"a":1,"why":"Etwas kommt in der Zukunft: sich freuen auf.","en":{"q":"'I'm looking forward to the weekend':","why":"Future: sich freuen auf."}},
+    {"q":"Ergänzen Sie: Ich putze ___ die Zähne.","o":["mich","mir","sich"],"a":1,"why":"Es gibt schon ein Objekt: die Zähne. Darum steht mir im Dativ.","en":{"q":"Complete: Ich putze ___ die Zähne.","why":"Another object (die Zähne) → dative: mir."}},
+    {"q":"Warum wird Sarah ungeduldig?","o":["Tom braucht zu lange zum Anziehen.","Tom ist krank.","Das Konzert fällt aus."],"a":0,"why":"Du ziehst dich seit zwanzig Minuten an!","en":{"q":"Why is Sarah getting impatient?","o":["Tom takes too long to get ready","Tom is ill","The concert is cancelled"]}},
+    {"q":"Wie fühlt sich Sarah heute?","o":["Noch krank","Viel besser","Müde"],"a":1,"why":"Ich fühle mich schon viel besser.","en":{"q":"How does Sarah feel today?","o":["Still ill","Much better","Tired"]}},
+    {"say":"Bilden Sie einen Satz: ich / sich freuen / auf / der Urlaub","de":"Ich freue mich auf den Urlaub.","en":{"q":"Say in German: I'm looking forward to the holiday."}}
   ],
   notes:[
     ["Tom, beeil dich!","Ein Imperativ mit du: beeil dich."],
@@ -308,12 +308,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Ich warte ___ den Bus.","o":["für","auf","an"],"a":1,"why":"warten auf."},
-    {"q":"Question about a thing: ___ denkst du?","o":["An wen","Woran","Wo"],"a":1,"why":"Things: wo(r) + preposition."},
-    {"q":"What is Malte waiting for?","o":["A bus","An answer from a company","His neighbour"],"a":1,"why":"Ich warte auf eine Antwort von der Firma."},
-    {"q":"Who will take care of the dog?","o":["Ida","His neighbour","His mother"],"a":1,"why":"Darum kümmert sich mein Nachbar."},
-    {"q":"'I'm looking forward to it' is…","o":["Ich freue mich auf es.","Ich freue mich darauf.","Ich freue mich worauf."],"a":1,"why":"Things: da(r) + preposition."},
-    {"say":"Say in German: What are you waiting for? (du)","de":"Worauf wartest du?"}
+    {"q":"Ergänzen Sie: Ich warte ___ den Bus.","o":["für","auf","an"],"a":1,"why":"Das Verb heißt warten auf.","en":{"q":"Complete: Ich warte ___ den Bus.","why":"warten auf."}},
+    {"q":"Sie fragen nach einer Sache: ___ denkst du?","o":["An wen","Woran","Wo"],"a":1,"why":"Bei Sachen fragt man mit wo und der Präposition: woran?","en":{"q":"Question about a thing: ___ denkst du?","why":"Things: wo(r) + preposition."}},
+    {"q":"Worauf wartet Malte?","o":["Auf einen Bus","Auf eine Antwort von einer Firma","Auf seinen Nachbarn"],"a":1,"why":"Ich warte auf eine Antwort von der Firma.","en":{"q":"What is Malte waiting for?","o":["A bus","An answer from a company","His neighbour"]}},
+    {"q":"Wer kümmert sich um den Hund?","o":["Ida","Der Nachbar von Malte","Die Mutter von Malte"],"a":1,"why":"Darum kümmert sich mein Nachbar.","en":{"q":"Who will take care of the dog?","o":["Ida","His neighbour","His mother"]}},
+    {"q":"Bald ist Urlaub. Sie sind froh. Welcher Satz ist richtig?","o":["Ich freue mich auf es.","Ich freue mich darauf.","Ich freue mich worauf."],"a":1,"why":"Bei Sachen sagt man da und die Präposition: darauf.","en":{"q":"'I'm looking forward to it' is…","why":"Things: da(r) + preposition."}},
+    {"say":"Fragen Sie mit du nach einer Sache: warten auf","de":"Worauf wartest du?","en":{"q":"Say in German: What are you waiting for? (du)"}}
   ],
   notes:[
     ["Worauf wartest du?","Warten auf. Eine Frage nach einer Sache: worauf."],
@@ -372,12 +372,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Der Zug ist schneller ___ das Auto.","o":["wie","als","so"],"a":1,"why":"Comparative + als."},
-    {"q":"Comparative of 'gut':","o":["guter","besser","güter"],"a":1,"why":"gut, besser, am besten."},
-    {"q":"Comparative of 'alt':","o":["alter","älter","mehr alt"],"a":1,"why":"Short adjective with umlaut: älter."},
-    {"q":"Which flat do they choose?","o":["Lindenstraße","The flat by the park"],"a":1,"why":"Die Wohnung am Park ist die beste Wahl."},
-    {"q":"Why is the park flat practical for Miriam?","o":["It's closer to her work","It has the best kitchen","It's bigger"],"a":0,"why":"Sie ist näher an deiner Arbeit."},
-    {"say":"Say in German: She's older than me.","de":"Sie ist älter als ich."}
+    {"q":"Ergänzen Sie: Der Zug ist schneller ___ das Auto.","o":["wie","als","so"],"a":1,"why":"Nach dem Komparativ steht als.","en":{"q":"Complete: Der Zug ist schneller ___ das Auto.","why":"Comparative + als."}},
+    {"q":"Wie heißt der Komparativ von „gut“?","o":["guter","besser","güter"],"a":1,"why":"Gut ist unregelmäßig: gut, besser, am besten.","en":{"q":"Comparative of 'gut':","why":"gut, besser, am besten."}},
+    {"q":"Wie heißt der Komparativ von „alt“?","o":["alter","älter","mehr alt"],"a":1,"why":"Kurze Adjektive bekommen oft einen Umlaut: älter.","en":{"q":"Comparative of 'alt':","why":"Short adjective with umlaut: älter."}},
+    {"q":"Welche Wohnung nehmen sie?","o":["Die Wohnung in der Lindenstraße","Die Wohnung am Park"],"a":1,"why":"Die Wohnung am Park ist die beste Wahl.","en":{"q":"Which flat do they choose?","o":["Lindenstraße","The flat by the park"]}},
+    {"q":"Warum ist die Wohnung am Park praktisch für Miriam?","o":["Sie ist näher an ihrer Arbeit.","Sie hat die beste Küche.","Sie ist größer."],"a":0,"why":"Sie ist näher an deiner Arbeit.","en":{"q":"Why is the park flat practical for Miriam?","o":["It's closer to her work","It has the best kitchen","It's bigger"]}},
+    {"say":"Sie ist dreißig, ich bin zwanzig. Vergleichen Sie: sie / sein / alt / ich","de":"Sie ist älter als ich.","en":{"q":"Say in German: She's older than me."}}
   ],
   notes:[
     ["Die Wohnung in der Lindenstraße ist größer.","Komparativ von groß, mit Umlaut: größer."],
@@ -436,12 +436,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"The most polite way to order:","o":["Ich will einen Kaffee.","Ich hätte gern einen Kaffee.","Gib mir einen Kaffee."],"a":1,"why":"ich hätte gern = polite."},
-    {"q":"Complete: ___ Sie mir helfen?","o":["Könnten","Konnten","Können du"],"a":0,"why":"Polite request: Könnten Sie."},
-    {"q":"Advice: Du ___ zum Arzt gehen.","o":["solltest","würdest","hättest"],"a":0,"why":"Advice: solltest."},
-    {"q":"What does Laura's friend recommend?","o":["A museum","A coffee house and Sachertorte","A boat trip"],"a":1,"why":"Du solltest ins Kaffeehaus gehen … Sachertorte probieren."},
-    {"q":"How long is Laura staying?","o":["One night","Two nights","A week"],"a":1,"why":"Ein Zimmer für zwei Nächte."},
-    {"say":"Say politely: Could you help me? (Sie)","de":"Könnten Sie mir helfen?","accept":["Könnten Sie mir bitte helfen?"]}
+    {"q":"Wie bestellen Sie sehr höflich?","o":["Ich will einen Kaffee.","Ich hätte gern einen Kaffee.","Gib mir einen Kaffee."],"a":1,"why":"Ich hätte gern ist sehr höflich.","en":{"q":"The most polite way to order:","why":"ich hätte gern = polite."}},
+    {"q":"Ergänzen Sie: ___ Sie mir helfen?","o":["Könnten","Konnten","Können du"],"a":0,"why":"Eine höfliche Bitte beginnt mit: Könnten Sie?","en":{"q":"Complete: ___ Sie mir helfen?","why":"Polite request: Könnten Sie."}},
+    {"q":"Sie geben einen Rat: Du ___ zum Arzt gehen.","o":["solltest","würdest","hättest"],"a":0,"why":"Für einen Rat benutzt man sollte: du solltest.","en":{"q":"Advice: Du ___ zum Arzt gehen.","why":"Advice: solltest."}},
+    {"q":"Was empfiehlt die Freundin von Laura?","o":["Ein Museum","Ein Kaffeehaus und Sachertorte","Eine Fahrt mit dem Schiff"],"a":1,"why":"Du solltest ins Kaffeehaus gehen … Sachertorte probieren.","en":{"q":"What does Laura's friend recommend?","o":["A museum","A coffee house and Sachertorte","A boat trip"]}},
+    {"q":"Wie lange bleibt Laura?","o":["Eine Nacht","Zwei Nächte","Eine Woche"],"a":1,"why":"Ein Zimmer für zwei Nächte.","en":{"q":"How long is Laura staying?","o":["One night","Two nights","A week"]}},
+    {"say":"Fragen Sie sehr höflich mit Sie: können / mir / helfen","de":"Könnten Sie mir helfen?","accept":["Könnten Sie mir bitte helfen?"],"en":{"q":"Say politely: Could you help me? (Sie)"}}
   ],
   notes:[
     ["Ich hätte gern ein Zimmer für zwei Nächte.","Ein höflicher Wunsch mit Nomen: hätte gern."],
@@ -497,12 +497,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Which is correct?","o":["Wissen Sie, wo ist die Post?","Wissen Sie, wo die Post ist?","Wissen Sie, die Post wo ist?"],"a":1,"why":"Verb to the end."},
-    {"q":"Indirect form of 'Kommt er heute?':","o":["Weißt du, wenn er heute kommt?","Weißt du, ob er heute kommt?","Weißt du, kommt er heute?"],"a":1,"why":"Yes/no question → ob."},
-    {"q":"When is the museum open?","o":["Only on weekends","Every day, nine to five","Not on Mondays"],"a":1,"why":"Jeden Tag, von neun bis siebzehn Uhr."},
-    {"q":"How much is the entrance fee?","o":["About ten euros","About fifteen euros","It's free"],"a":1,"why":"Ich glaube, fünfzehn Euro."},
-    {"q":"Complete: Wissen Sie, wann der Bus ___?","o":["ankommt","kommt an","an kommt"],"a":0,"why":"Separable verb joins at the end: ankommt."},
-    {"say":"Make it indirect: Wo ist der Bahnhof? Start with 'Wissen Sie'.","de":"Wissen Sie, wo der Bahnhof ist?"}
+    {"q":"Welcher Satz ist richtig?","o":["Wissen Sie, wo ist die Post?","Wissen Sie, wo die Post ist?","Wissen Sie, die Post wo ist?"],"a":1,"why":"In der indirekten Frage steht das Verb am Ende.","en":{"q":"Which is correct?","why":"Verb to the end."}},
+    {"q":"Wie fragt man indirekt: „Kommt er heute?“","o":["Weißt du, wenn er heute kommt?","Weißt du, ob er heute kommt?","Weißt du, kommt er heute?"],"a":1,"why":"Aus einer Ja-Nein-Frage macht man einen Satz mit ob.","en":{"q":"Indirect form of 'Kommt er heute?':","why":"Yes/no question → ob."}},
+    {"q":"Wann ist das Museum offen?","o":["Nur am Wochenende","Jeden Tag von neun bis siebzehn Uhr","Nicht am Montag"],"a":1,"why":"Jeden Tag, von neun bis siebzehn Uhr.","en":{"q":"When is the museum open?","o":["Only on weekends","Every day, nine to five","Not on Mondays"]}},
+    {"q":"Wie viel kostet der Eintritt?","o":["Ungefähr zehn Euro","Ungefähr fünfzehn Euro","Er ist kostenlos."],"a":1,"why":"Ich glaube, fünfzehn Euro.","en":{"q":"How much is the entrance fee?","o":["About ten euros","About fifteen euros","It's free"]}},
+    {"q":"Ergänzen Sie: Wissen Sie, wann der Bus ___?","o":["ankommt","kommt an","an kommt"],"a":0,"why":"Am Ende steht das trennbare Verb wieder zusammen: ankommt.","en":{"q":"Complete: Wissen Sie, wann der Bus ___?","why":"Separable verb joins at the end: ankommt."}},
+    {"say":"Fragen Sie indirekt: Wo ist der Bahnhof? Beginnen Sie mit: Wissen Sie …","de":"Wissen Sie, wo der Bahnhof ist?","en":{"q":"Make it indirect: Wo ist der Bahnhof? Start with 'Wissen Sie'."}}
   ],
   notes:[
     ["wissen Sie, wo das Deutsche Museum ist?","Das Fragewort wo bleibt, das Verb ist steht am Ende."],
@@ -558,12 +558,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Which is correct?","o":["Deshalb ich bleibe zu Hause.","Deshalb bleibe ich zu Hause.","Deshalb bleibe zu Hause ich."],"a":1,"why":"Verb right after deshalb."},
-    {"q":"'Es war kalt. ___ sind wir geschwommen.'","o":["Deshalb","Trotzdem","Weil"],"a":1,"why":"Unexpected: trotzdem."},
-    {"q":"Why was Sven late to the office?","o":["He overslept","His car was broken and the bus was late","He was ill"],"a":1,"why":"Mein Auto war kaputt … der Bus … deswegen war ich zu spät."},
-    {"q":"Why is Sven going to Cologne?","o":["For work","For his sister's birthday","For football"],"a":1,"why":"Meine Schwester hat Geburtstag. Deshalb fahre ich nach Köln."},
-    {"q":"Deshalb means…","o":["although","that's why","because"],"a":1,"why":"Consequence: that's why."},
-    {"say":"Say in German: It's raining. We're playing football anyway. Use trotzdem.","de":"Es regnet. Trotzdem spielen wir Fußball."}
+    {"q":"Welcher Satz ist richtig?","o":["Deshalb ich bleibe zu Hause.","Deshalb bleibe ich zu Hause.","Deshalb bleibe zu Hause ich."],"a":1,"why":"Direkt nach deshalb kommt das Verb.","en":{"q":"Which is correct?","why":"Verb right after deshalb."}},
+    {"q":"Ergänzen Sie: Es war kalt. ___ sind wir geschwommen.","o":["Deshalb","Trotzdem","Weil"],"a":1,"why":"Das ist eine Überraschung. Darum sagt man trotzdem.","en":{"q":"'Es war kalt. ___ sind wir geschwommen.'","why":"Unexpected: trotzdem."}},
+    {"q":"Warum war Sven zu spät im Büro?","o":["Er hat zu lange geschlafen.","Sein Auto war kaputt und der Bus war zu spät.","Er war krank."],"a":1,"why":"Mein Auto war kaputt … der Bus … deswegen war ich zu spät.","en":{"q":"Why was Sven late to the office?","o":["He overslept","His car was broken and the bus was late","He was ill"]}},
+    {"q":"Warum fährt Sven nach Köln?","o":["Er arbeitet dort.","Seine Schwester hat Geburtstag.","Er geht zum Fußball."],"a":1,"why":"Meine Schwester hat Geburtstag. Deshalb fahre ich nach Köln.","en":{"q":"Why is Sven going to Cologne?","o":["For work","For his sister's birthday","For football"]}},
+    {"q":"Welches Wort hat die gleiche Bedeutung wie deshalb?","o":["obwohl","darum","weil"],"a":1,"why":"Deshalb und darum zeigen eine Folge.","en":{"q":"Deshalb means…","o":["although","that's why","because"],"why":"Consequence: that's why."}},
+    {"say":"Verbinden Sie die Sätze mit trotzdem: Es regnet. Wir spielen Fußball.","de":"Es regnet. Trotzdem spielen wir Fußball.","en":{"q":"Say in German: It's raining. We're playing football anyway. Use trotzdem."}}
   ],
   notes:[
     ["Am Montag war mein Auto kaputt, deshalb musste ich mit dem Bus fahren.","Der Grund: das Auto war kaputt. Die Folge mit deshalb: musste direkt danach."],
@@ -620,12 +620,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Das Brot ___ gebacken.","o":["wird","werden","ist"],"a":0,"why":"One thing: wird."},
-    {"q":"Complete: Die Brötchen ___ um fünf gebacken.","o":["wird","werden","sind"],"a":1,"why":"Several: werden."},
-    {"q":"Who makes the pretzels?","o":["A machine","Frau Huber's husband","Frau Huber"],"a":1,"why":"Die Brezeln werden von meinem Mann gemacht."},
-    {"q":"What happens to yesterday's bread?","o":["It's thrown away","It's sold cheaper or donated","It's eaten by the bakers"],"a":1,"why":"Billiger verkauft oder an die Tafel gespendet."},
-    {"q":"'Er wird Bäcker' means…","o":["He's being baked","He's becoming a baker","He will bake"],"a":1,"why":"werden alone = to become."},
-    {"say":"Make it passive: Man spricht hier Deutsch.","de":"Hier wird Deutsch gesprochen."}
+    {"q":"Ergänzen Sie: Das Brot ___ gebacken.","o":["wird","werden","ist"],"a":0,"why":"Ein Brot ist Singular: wird.","en":{"q":"Complete: Das Brot ___ gebacken.","why":"One thing: wird."}},
+    {"q":"Ergänzen Sie: Die Brötchen ___ um fünf gebacken.","o":["wird","werden","sind"],"a":1,"why":"Mehrere Brötchen sind Plural: werden.","en":{"q":"Complete: Die Brötchen ___ um fünf gebacken.","why":"Several: werden."}},
+    {"q":"Wer macht die Brezeln?","o":["Eine Maschine","Der Mann von Frau Huber","Frau Huber"],"a":1,"why":"Die Brezeln werden von meinem Mann gemacht.","en":{"q":"Who makes the pretzels?","o":["A machine","Frau Huber's husband","Frau Huber"]}},
+    {"q":"Was passiert mit dem Brot von gestern?","o":["Man wirft es weg.","Man verkauft es billiger oder spendet es.","Die Bäcker essen es."],"a":1,"why":"Billiger verkauft oder an die Tafel gespendet.","en":{"q":"What happens to yesterday's bread?","o":["It's thrown away","It's sold cheaper or donated","It's eaten by the bakers"]}},
+    {"q":"„Er wird Bäcker“ bedeutet:","o":["Jemand backt ihn.","Er lernt den Beruf Bäcker.","Er kauft beim Bäcker ein."],"a":1,"why":"Hier gibt es kein Partizip. Werden mit einem Beruf heißt: Er hat später diesen Beruf.","en":{"q":"'Er wird Bäcker' means…","o":["He's being baked","He's becoming a baker","He will bake"],"why":"werden alone = to become."}},
+    {"say":"Sagen Sie es im Passiv und beginnen Sie mit Hier: Man spricht hier Deutsch.","de":"Hier wird Deutsch gesprochen.","en":{"q":"Make it passive: Man spricht hier Deutsch."}}
   ],
   notes:[
     ["Hier wird jeden Tag frisches Brot gebacken.","Wird gebacken: Passiv. Wer backt? Das ist nicht wichtig."],
@@ -683,12 +683,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"'No one is there':","o":["Jemand ist nicht da.","Niemand ist da.","Nichts ist da."],"a":1,"why":"No one = niemand."},
-    {"q":"'I didn't hear anything':","o":["Ich habe nichts gehört.","Ich habe nicht nichts gehört.","Ich habe etwas nicht gehört."],"a":0,"why":"Only one negative: nichts."},
-    {"q":"Where was Paula's key?","o":["In her bag","Under the printer","With the caretaker"],"a":1,"why":"Da liegt etwas unter dem Drucker."},
-    {"q":"Hast du einen Schirm? — Nein, ich habe ___.","o":["keine","keinen","nichts"],"a":1,"why":"Schirm is masculine: keinen."},
-    {"q":"'Wie sagt man das?' means…","o":["How does the man say it?","How do you say that?","What does he say?"],"a":1,"why":"man = people in general."},
-    {"say":"Say in German: Has anyone seen my key?","de":"Hat jemand meinen Schlüssel gesehen?"}
+    {"q":"Das Haus ist leer. Was sagen Sie?","o":["Jemand ist nicht da.","Niemand ist da.","Nichts ist da."],"a":1,"why":"Keine Person ist da. Man sagt: niemand.","en":{"q":"'No one is there':","why":"No one = niemand."}},
+    {"q":"Es war ganz still. Was sagen Sie?","o":["Ich habe nichts gehört.","Ich habe nicht nichts gehört.","Ich habe etwas nicht gehört."],"a":0,"why":"Man benutzt nur ein negatives Wort: nichts.","en":{"q":"'I didn't hear anything':","why":"Only one negative: nichts."}},
+    {"q":"Wo war der Schlüssel von Paula?","o":["In ihrer Tasche","Unter dem Drucker","Beim Hausmeister"],"a":1,"why":"Da liegt etwas unter dem Drucker.","en":{"q":"Where was Paula's key?","o":["In her bag","Under the printer","With the caretaker"]}},
+    {"q":"Ergänzen Sie: Hast du einen Schirm? Nein, ich habe ___.","o":["keine","keinen","nichts"],"a":1,"why":"Schirm ist maskulin, hier im Akkusativ: keinen.","en":{"q":"Hast du einen Schirm? — Nein, ich habe ___.","why":"Schirm is masculine: keinen."}},
+    {"q":"Wer ist man in „Wie sagt man das?“","o":["Ein bestimmter Mann","Alle Menschen, die Leute","Der Lehrer"],"a":1,"why":"Man heißt: die Leute, alle Menschen.","en":{"q":"'Wie sagt man das?' means…","o":["How does the man say it?","How do you say that?","What does he say?"],"why":"man = people in general."}},
+    {"say":"Fragen Sie im Perfekt: jemand / sehen / meinen Schlüssel","de":"Hat jemand meinen Schlüssel gesehen?","en":{"q":"Say in German: Has anyone seen my key?"}}
   ],
   notes:[
     ["Hat jemand meinen Schlüssel gesehen?","Jemand: irgendeine Person im Büro."],
@@ -747,12 +747,12 @@ const GRAMMAR_A2 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"'I've been living here for three years':","o":["Ich wohne seit drei Jahren hier.","Ich wohne vor drei Jahren hier.","Ich habe drei Jahre hier gewohnt."],"a":0,"why":"Still true: seit + present."},
-    {"q":"'Two years ago':","o":["seit zwei Jahren","vor zwei Jahren","in zwei Jahren"],"a":1,"why":"ago = vor."},
-    {"q":"How long has Mr Novak been learning German?","o":["Four years","Two years","Since April"],"a":1,"why":"Ich lerne seit zwei Jahren Deutsch."},
-    {"q":"When does his contract end?","o":["End of March","In April","Next Friday"],"a":0,"why":"Mein Vertrag läuft nur bis Ende März."},
-    {"q":"Complete: ___ dem Essen gehen wir spazieren.","o":["Nach","Seit","Ab"],"a":0,"why":"after = nach."},
-    {"say":"Say in German: I've been learning German for two years.","de":"Ich lerne seit zwei Jahren Deutsch."}
+    {"q":"Sie wohnen immer noch hier. Was ist richtig?","o":["Ich wohne seit drei Jahren hier.","Ich wohne vor drei Jahren hier.","Ich habe drei Jahre hier gewohnt."],"a":0,"why":"Es ist jetzt noch so. Darum: seit und Präsens.","en":{"q":"'I've been living here for three years':","why":"Still true: seit + present."}},
+    {"q":"Heute ist 2026. Es war 2024. Was sagt man?","o":["seit zwei Jahren","vor zwei Jahren","in zwei Jahren"],"a":1,"why":"Ein Moment in der Vergangenheit: vor zwei Jahren.","en":{"q":"'Two years ago':","why":"ago = vor."}},
+    {"q":"Wie lange lernt Herr Novak schon Deutsch?","o":["Seit vier Jahren","Seit zwei Jahren","Seit April"],"a":1,"why":"Ich lerne seit zwei Jahren Deutsch.","en":{"q":"How long has Mr Novak been learning German?","o":["Four years","Two years","Since April"]}},
+    {"q":"Wann endet sein Vertrag?","o":["Ende März","Im April","Am nächsten Freitag"],"a":0,"why":"Mein Vertrag läuft nur bis Ende März.","en":{"q":"When does his contract end?","o":["End of March","In April","Next Friday"]}},
+    {"q":"Zuerst essen wir. Ergänzen Sie: ___ dem Essen gehen wir spazieren.","o":["Nach","Seit","Ab"],"a":0,"why":"Zuerst das Essen, dann der Spaziergang: nach dem Essen.","en":{"q":"Complete: ___ dem Essen gehen wir spazieren.","why":"after = nach."}},
+    {"say":"Sie haben vor zwei Jahren begonnen und lernen immer noch. Bilden Sie einen Satz mit seit: ich / lernen / zwei Jahre / Deutsch","de":"Ich lerne seit zwei Jahren Deutsch.","en":{"q":"Say in German: I've been learning German for two years."}}
   ],
   notes:[
     ["Herr Novak, seit wann leben Sie in Deutschland?","Seit wann, mit Präsens: Er lebt immer noch hier."],

@@ -110,6 +110,7 @@ body.session main{padding-bottom:0}
 .msg .en{color:var(--muted);font-size:16px;margin-top:6px}
 .msg .fb,.msg .tip{border-radius:12px;padding:10px 14px;font-size:15px}
 .msg .fb{background:var(--near-bg);margin-bottom:12px}.msg .tip{background:var(--tint);margin-top:12px}
+.msg .tip.scene{margin:0 0 12px}
 .msg .fb b,.msg .tip b{display:block;font-size:14px}.msg .fb b{color:var(--near)}.msg .tip b{color:var(--accent)}
 .msg .acts{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 0 -12px}
 .msg .acts button{border-color:transparent;background:none;color:var(--accent);padding:8px 12px;font-size:15px}
@@ -183,6 +184,8 @@ body.reading main{padding-bottom:180px}body.acplay main{padding-bottom:230px}
 .ac-ask{position:absolute;z-index:20;border-radius:99px;background:var(--accent);color:var(--accent-ink);border:0;box-shadow:0 4px 14px #0004;white-space:nowrap}
 .ac-explain{position:fixed;z-index:16;inset:auto max(16px,calc(50vw - 364px)) calc(200px + var(--safe));max-height:45vh;overflow:auto;background:var(--raise);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #0004;padding:16px}
 .ac-explain .q{font-weight:700;margin:0 44px 8px 0;min-height:32px}.ac-explain .a{white-space:pre-wrap}
+.ac-explain .tr{font-weight:600;margin-bottom:8px;white-space:pre-wrap}.ac-explain .tr:empty{display:none}
+.ac-explain.inline .q{display:none}.ac-explain.inline .tr{margin-right:44px;min-height:32px}.ac-explain.inline .tr:empty{display:block}.ac-explain.inline{position:relative;inset:auto;z-index:auto;max-height:none;box-shadow:none;margin-top:12px}
 .ac-explain .round{position:absolute;top:8px;right:8px}
 /* quiz: one question at a time */
 .ac-quiz{margin-top:36px;scroll-margin-top:72px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -261,7 +264,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
 <main>
   <!-- ===== Conversation: setup ===== -->
   <section id="setupView">
-    <div class="hero"><div><h2>Talk with Frau&nbsp;Weber</h2><p>Speak German out loud. She answers and corrects you as you go.</p></div><svg class="face" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-weber"/></svg></div>
+    <div class="hero"><div><h2>Talk with Frau&nbsp;Weber</h2><p>She speaks simple German and corrects you as you go. Ask for English when you need it.</p></div><svg class="face" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-weber"/></svg></div>
     <div class="notice" id="aiNotice" hidden></div>
     <button class="resume" id="resumeBtn" hidden><span><small>Continue your last lesson</small><b id="resumeTopic" lang="de"></b></span><svg class="ico"><use href="#i-play"/></svg></button>
     <h3 class="label">Lesson type</h3>
@@ -304,13 +307,14 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
   <!-- ===== Audio classes ===== -->
   <section id="classesView" hidden>
     <div id="acLib">
-      <div class="hero"><div><h2>Listen to a class</h2><p>7 to 15 minutes each, from A1 to C2, with a short quiz at the end.</p></div></div>
+      <div class="hero"><div><h2>Listen to a class</h2><p>In simple German, from A1 to C2, 7 to 17 minutes each. English help is one tap away.</p></div></div>
       <button class="resume" id="acNextUp" hidden></button>
       <div class="libhead"><div class="seg" id="acKinds" role="group" aria-label="Class type"></div><button data-sheet="genSheet"><svg class="ico"><use href="#i-plus"/></svg>New</button></div>
       <div class="chips scroll" id="acLevels" role="group" aria-label="Level"></div>
       <details class="how"><summary>How classes work</summary>
         <p><b>Topic classes</b> teach the words and phrases for a real-life situation, with pauses for you to repeat.</p>
-        <p><b>Grammar classes</b> are entirely in simple German and fully passive: first the rule, then the key words, a scene that uses the form, and a walk through its sentences. You only take part in the quiz.</p></details>
+        <p><b>Grammar classes</b> are fully passive: first the rule, then the key words, a scene that uses the form, and a walk through its sentences. You only take part in the quiz.</p>
+        <p><b>Everything is in simple German.</b> When you need help, tap “EN?” in the player or “Explain in English” in the quiz.</p></details>
       <div id="acList"><p class="muted">Loading classes…</p></div>
     </div>
     <div id="acPlayer" hidden>
@@ -321,10 +325,9 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
       </div>
       <p class="ac-en" id="acEn"></p>
       <div class="chips scroll" id="acChaps" role="group" aria-label="Parts of the class"></div>
-      <p class="muted" style="margin-top:8px">Tap a line to hear it. Select words to get them explained in English.</p>
+      <p class="muted" style="margin-top:8px">Tap a line to hear it. Tap “EN?” or select words to get an English explanation.</p>
       <div class="ac-tr" id="acTr"></div>
       <button class="ac-ask" id="acAsk" hidden>Explain in English</button>
-      <div class="ac-explain" id="acExplain" role="region" aria-label="Explanation" hidden><button class="round" id="acExplainX" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button><div class="q" id="acExplainQ" lang="de"></div><div class="a" id="acExplainA"></div></div>
       <div class="ac-quiz" id="acQuiz"></div>
     </div>
   </section>
@@ -335,7 +338,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
       <select id="modeSel" aria-label="Exercise type">
         <option value="all">All exercises</option>
         <option value="repeat">Repeat after me</option>
-        <option value="translate">Say it in German</option>
+        <option value="translate">What do you say?</option>
         <option value="answer">Answer the question</option>
       </select>
       <select id="topicSel" aria-label="Topic"><option value="all">All topics</option></select>
@@ -348,6 +351,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
         <button id="playBtn"><svg class="ico"><use href="#i-sound"/></svg>Listen</button>
         <button id="slowBtn">Slower</button>
         <button id="hintBtn">Hint</button>
+        <button id="drillEnBtn">Explain in English</button>
       </div>
       <div class="heard" id="heard" role="status"></div>
       <div class="result" id="result" hidden>
@@ -394,16 +398,21 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
       <button id="acBack10" aria-label="Back 10 seconds">−10 s</button>
       <button class="main" id="acToggle" aria-label="Play"><svg class="fill" viewBox="0 0 24 24" id="acIcon"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>
       <button id="acNext" aria-label="Next part"><svg class="fill" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5.5v13a.8.8 0 0 0 1.25.66l9.3-6.5a.8.8 0 0 0 0-1.32l-9.3-6.5A.8.8 0 0 0 4 5.5z"/></svg></button>
-      <button id="acEnBtn" aria-label="Show English" aria-pressed="false">EN</button>
+      <button id="acEnBtn" aria-label="Explain this line in English">EN?</button>
     </div>
   </div>
+</div>
+
+<div class="ac-explain" id="explain" role="region" aria-label="Explanation in English" hidden>
+  <button class="round" id="explainX" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <div class="q" id="explainQ" lang="de"></div><div class="tr" id="explainTr" lang="en"></div><div class="a" id="explainA" lang="en" role="status"></div>
 </div>
 
 <dialog id="setSheet" aria-labelledby="setT">
   <div class="sheet-h"><h2 id="setT">Settings</h2><button class="round" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
   <label class="set"><span>Read replies aloud</span><input type="checkbox" id="optSpeak" checked></label>
   <label class="set"><span>Send when I stop talking<small>Turn off to check the text first</small></span><input type="checkbox" id="optAutoSend" checked></label>
-  <label class="set"><span>Show English<small>When off, tap “Show English” under a reply</small></span><input type="checkbox" id="optEn" checked></label>
+  <label class="set"><span>Always show English<small>When off, tap “Explain in English” when you need it</small></span><input type="checkbox" id="optEn"></label>
   <label class="set"><span>Speaking speed</span><select id="rdRate"><option value="0.8">0.8×</option><option value="1">1× (normal)</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label>
   <label class="set"><span>Voice</span><select id="voiceSel"></select></label>
   <p class="note" id="engineNote"></p>
@@ -413,7 +422,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
   <div class="sheet-h"><h2 id="acSheetT">Class settings</h2><button class="round" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
   <h3 class="label" style="margin-top:8px">Speed</h3>
   <div class="seg" id="acRates" role="group" aria-label="Speed"></div>
-  <label class="set"><span>Show English</span><input type="checkbox" id="acShowEn" checked></label>
+  <label class="set"><span>Always show English<small>When off, tap “EN?” when you need it</small></span><input type="checkbox" id="acShowEn"></label>
   <label class="set" id="acPausesL"><span>Pauses to repeat<small>Stops after a phrase so you can say it</small></span><input type="checkbox" id="acPauses" checked></label>
   <label class="set"><span>Voice</span><select id="acVoice"></select></label>
   <p class="note" id="acEngine"></p>
@@ -431,28 +440,29 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
 
 <script>
 /* ---------------- Content (level guess: A1–A2) ---------------- */
-// mode: repeat = hear and repeat; translate = English shown, say German; answer = German question, reply.
+// mode: repeat = hear and repeat; translate = a situation in simple German (ask), say the fitting sentence; answer = German question, reply.
+// en: English, only shown when the learner asks for it.
 // accept: accepted answers. "*" matches any one word (e.g. a name).
 const ITEMS = [
   // Greetings & intro
   {t:"Basics",m:"repeat",de:"Guten Morgen, wie geht es dir?",en:"Good morning, how are you?"},
   {t:"Basics",m:"repeat",de:"Ich heiße Anna und ich komme aus Spanien.",en:"My name is Anna and I come from Spain."},
-  {t:"Basics",m:"translate",en:"Nice to meet you.",de:"Freut mich.",accept:["Freut mich","Freut mich sehr","Schön dich kennenzulernen","Schön Sie kennenzulernen","Sehr erfreut"]},
-  {t:"Basics",m:"translate",en:"Thank you very much!",de:"Vielen Dank!",accept:["Vielen Dank","Danke schön","Danke sehr","Herzlichen Dank"]},
+  {t:"Basics",m:"translate",ask:"Sie treffen eine neue Person. Sie sind froh. Was sagen Sie?",en:"Nice to meet you.",de:"Freut mich.",accept:["Freut mich","Freut mich sehr","Schön dich kennenzulernen","Schön Sie kennenzulernen","Sehr erfreut"]},
+  {t:"Basics",m:"translate",ask:"Jemand hat Ihnen sehr geholfen. Was sagen Sie?",en:"Thank you very much!",de:"Vielen Dank!",accept:["Vielen Dank","Danke schön","Danke sehr","Herzlichen Dank"]},
   {t:"Basics",m:"answer",de:"Wie heißt du?",en:"What's your name?",accept:["Ich heiße *","Mein Name ist *","Ich bin *"],hint:"Ich heiße …"},
   {t:"Basics",m:"answer",de:"Woher kommst du?",en:"Where are you from?",accept:["Ich komme aus *","Aus *"],hint:"Ich komme aus …"},
   {t:"Basics",m:"answer",de:"Wie geht es dir?",en:"How are you?",accept:["Mir geht es gut","Mir geht's gut","Gut danke","Sehr gut danke","Es geht","Nicht so gut","Mir geht es gut danke und dir"],hint:"Mir geht es …"},
   // Café
   {t:"Café",m:"repeat",de:"Ich hätte gern einen Kaffee, bitte.",en:"I'd like a coffee, please."},
   {t:"Café",m:"repeat",de:"Die Rechnung, bitte.",en:"The bill, please."},
-  {t:"Café",m:"translate",en:"A glass of water, please.",de:"Ein Glas Wasser, bitte.",accept:["Ein Glas Wasser bitte","Ich hätte gern ein Glas Wasser","Ich möchte ein Glas Wasser bitte","Ich hätte gern ein Glas Wasser bitte"]},
-  {t:"Café",m:"translate",en:"How much does that cost?",de:"Wie viel kostet das?",accept:["Wie viel kostet das","Was kostet das"]},
+  {t:"Café",m:"translate",ask:"Sie haben Durst. Bestellen Sie ein Glas Wasser.",en:"A glass of water, please.",de:"Ein Glas Wasser, bitte.",accept:["Ein Glas Wasser bitte","Ich hätte gern ein Glas Wasser","Ich möchte ein Glas Wasser bitte","Ich hätte gern ein Glas Wasser bitte"]},
+  {t:"Café",m:"translate",ask:"Sie möchten etwas kaufen. Fragen Sie nach dem Preis.",en:"How much does that cost?",de:"Wie viel kostet das?",accept:["Wie viel kostet das","Was kostet das"]},
   {t:"Café",m:"answer",de:"Was möchten Sie trinken?",en:"What would you like to drink?",accept:["Ich möchte *","Ich hätte gern *","Einen Kaffee bitte","Einen Tee bitte","Ein Wasser bitte","Ich nehme *"],hint:"Ich möchte einen Tee, bitte."},
   // Directions
   {t:"Unterwegs",m:"repeat",de:"Entschuldigung, wo ist der Bahnhof?",en:"Excuse me, where is the train station?"},
   {t:"Unterwegs",m:"repeat",de:"Gehen Sie geradeaus und dann links.",en:"Go straight ahead and then left."},
-  {t:"Unterwegs",m:"translate",en:"I don't understand.",de:"Ich verstehe das nicht.",accept:["Ich verstehe das nicht","Ich verstehe nicht","Das verstehe ich nicht"]},
-  {t:"Unterwegs",m:"translate",en:"Can you speak more slowly, please?",de:"Können Sie bitte langsamer sprechen?",accept:["Können Sie bitte langsamer sprechen","Können Sie langsamer sprechen bitte","Kannst du bitte langsamer sprechen","Können Sie bitte etwas langsamer sprechen"]},
+  {t:"Unterwegs",m:"translate",ask:"Jemand spricht Deutsch, aber es ist zu schwer. Sie verstehen es nicht. Was sagen Sie?",en:"I don't understand.",de:"Ich verstehe das nicht.",accept:["Ich verstehe das nicht","Ich verstehe nicht","Das verstehe ich nicht"]},
+  {t:"Unterwegs",m:"translate",ask:"Jemand spricht sehr schnell. Bitten Sie höflich: langsamer sprechen.",en:"Can you speak more slowly, please?",de:"Können Sie bitte langsamer sprechen?",accept:["Können Sie bitte langsamer sprechen","Können Sie langsamer sprechen bitte","Kannst du bitte langsamer sprechen","Können Sie bitte etwas langsamer sprechen"]},
   // Pronunciation focus
   {t:"Aussprache",m:"repeat",de:"Zwölf Zwerge züchten Zucchini.",en:"Twelve dwarfs grow zucchini. (z = ts)"},
   {t:"Aussprache",m:"repeat",de:"Ich möchte die Brötchen für München.",en:"I'd like the rolls for Munich. (ch, ö, ü)"},
@@ -460,7 +470,7 @@ const ITEMS = [
   {t:"Aussprache",m:"repeat",de:"Das Mädchen spielt Schach im Garten.",en:"The girl plays chess in the garden. (sp, sch)"},
   {t:"Aussprache",m:"repeat",de:"Die Straße ist schön und breit.",en:"The street is nice and wide. (ß, ei, st)"},
 ];
-const MODE_LABEL={repeat:"Repeat after me",translate:"Say it in German",answer:"Answer the question"};
+const MODE_LABEL={repeat:"Sprechen Sie nach",translate:"Was sagen Sie?",answer:"Antworten Sie"};
 
 /* ---------------- Text matching ---------------- */
 function norm(s){
@@ -515,32 +525,50 @@ function bestOf(targets, heard){
 }
 
 /* ---------------- Pronunciation tips ---------------- */
+// [pattern, tip in simple German, the same in English for "Explain in English"]
 const SOUND_TIPS=[
-  [/ü/,"ü: say “ee” while rounding your lips like “oo”."],
-  [/ö/,"ö: say “eh” with rounded lips, as in a French “eu”."],
-  [/ä/,"ä: an open “eh”, like in English “bed”."],
-  [/(^|[^s])ch/,"ch: after i/e/ü/ö/ä/ei it is a soft hiss (ich); after a/o/u/au it is a throaty sound (Bach)."],
-  [/^z|z/,"z is always “ts”, as in “cats”."],
-  [/^w/,"w sounds like English “v”."],
-  [/^v/,"v usually sounds like English “f” (Vater)."],
-  [/ei/,"ei sounds like English “eye”."],
-  [/ie/,"ie is a long “ee”."],
-  [/eu|äu/,"eu/äu sounds like “oy” in “boy”."],
-  [/^st|^sp/,"st/sp at the start of a word: “sht”/“shp”."],
-  [/sch/,"sch is “sh”."],
-  [/r/,"German r is made at the back of the throat; at word end it softens toward “ah”."],
-  [/[bdg]$/,"b/d/g at the end of a word harden to p/t/k."],
-  [/h$|[aeiouäöü]h/,"h after a vowel is silent and makes the vowel long."],
+  [/ü/,"ü: Sagen Sie i. Machen Sie dabei den Mund rund wie bei u.","ü: say “ee” while rounding your lips like “oo”."],
+  [/ö/,"ö: Sagen Sie e. Machen Sie dabei den Mund rund wie bei o.","ö: say “eh” with rounded lips, as in a French “eu”."],
+  [/ä/,"ä: wie e in „nett“, mit offenem Mund.","ä: an open “eh”, like in English “bed”."],
+  [/(^|[^s])ch/,"ch: nach i, e, ä, ö und ü weich, wie in „ich“. Nach a, o und u hinten im Hals, wie in „Bach“.","ch: after i/e/ü/ö/ä/ei it is a soft hiss (ich); after a/o/u/au it is a throaty sound (Bach)."],
+  [/^z|z/,"z: immer t und s zusammen, wie am Ende von „Katz“.","z is always “ts”, as in “cats”."],
+  [/^w/,"w: Die Zähne berühren die Lippe. Die Stimme klingt mit, wie in „Wasser“.","w sounds like English “v”."],
+  [/^v/,"v: meistens wie f, zum Beispiel in „Vater“.","v usually sounds like English “f” (Vater)."],
+  [/ei/,"ei: wie a und i zusammen, zum Beispiel in „mein“.","ei sounds like English “eye”."],
+  [/ie/,"ie: ein langes i, wie in „Liebe“.","ie is a long “ee”."],
+  [/eu|äu/,"eu und äu: wie o und i zusammen, zum Beispiel in „neu“.","eu/äu sounds like “oy” in “boy”."],
+  [/^st|^sp/,"st und sp am Anfang: wie scht und schp, zum Beispiel in „Straße“.","st/sp at the start of a word: “sht”/“shp”."],
+  [/sch/,"sch: ein Laut, wie in „Schule“. Machen Sie den Mund rund.","sch is “sh”."],
+  [/r/,"r: Man macht es hinten im Hals. Am Ende klingt es fast wie a, zum Beispiel in „Mutter“.","German r is made at the back of the throat; at word end it softens toward “ah”."],
+  [/[bdg]$/,"b, d und g am Ende: hart wie p, t und k. „Tag“ klingt wie „Tak“.","b/d/g at the end of a word harden to p/t/k."],
+  [/h$|[aeiouäöü]h/,"h nach einem Vokal hört man nicht. Der Vokal ist lang, wie in „gehen“.","h after a vowel is silent and makes the vowel long."],
 ];
 function tipsFor(ops){
   const words=ops.filter(o=>(o.type==="near"||o.type==="miss")&&o.target&&!o.wild).map(o=>o.target.toLowerCase());
   const out=[], seen=new Set();
-  for(const w of words) for(const [re,tip] of SOUND_TIPS){ if(re.test(w)&&!seen.has(tip)){seen.add(tip);out.push({w,tip});break;} }
+  for(const w of words) for(const [re,tip,en] of SOUND_TIPS){ if(re.test(w)&&!seen.has(tip)){seen.add(tip);out.push({w,tip,en});break;} }
   return out.slice(0,3);
 }
 
 
 /* ================= Shared helpers ================= */
+/* ---- "Explain in English": lessons are in German, English comes only when asked for ----
+   title: the German text; tr: English we already have (shown at once); prompt: what Claude explains, or null. */
+let explainCtl=null;
+function explainClose(){ if(explainCtl) explainCtl.abort(); explainCtl=null; const x=$("explain"); x.hidden=true; x.classList.remove("inline"); if(x.parentNode!==document.body) document.body.append(x); }
+async function explain(title,tr,prompt,host){ // host: show it inside this element instead of floating above the page
+  explainClose(); if(host){ $("explain").classList.add("inline"); host.append($("explain")); }
+  const A=$("explainA"); $("explain").hidden=false; $("explain").scrollTop=0;
+  $("explainQ").textContent=title; $("explainTr").textContent=tr||""; A.textContent="";
+  const show=()=>{ if(host) keepInView($("explain"),$("acBar").offsetHeight+16); }; show();
+  if(!prompt) return;
+  if(!csample){ A.textContent=tr?"":"Explanations need Claude: open this app on claude.ai."; return; }
+  const ctl=explainCtl=new AbortController(); A.textContent="Thinking…";
+  try{
+    const {text}=await csample(prompt,{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>{ if(explainCtl===ctl) A.textContent=text; }});
+    if(explainCtl===ctl) A.textContent=text.replace(/\*\*?|^#+\s*/gm,""); if(explainCtl===ctl) show();
+  }catch(err){ if(explainCtl===ctl&&!ctl.signal.aborted) A.textContent=tr?"":"Sorry, that didn't work. Try again in a moment."; }
+}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // New element with a class, text and (optionally) the language of the text.
@@ -562,7 +590,7 @@ function setPlayBtn(btn,icon,playing){
 }
 const ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 // Microphone buttons: icon and label follow the state.
-function micUI(btn,on,text){ btn.classList.toggle("rec",on); btn.classList.toggle("primary",!on); btn.innerHTML=ico(on?"stop":"mic")+(text?(on?"Stop":"Speak"):""); btn.setAttribute("aria-label",on?"Stop recording":"Speak"); }
+function micUI(btn,on,text){ btn.classList.toggle("rec",on); btn.classList.toggle("primary",!on); btn.innerHTML=ico(on?"stop":"mic")+(text?(on?"Stopp":"Sprechen"):""); btn.setAttribute("aria-label",on?"Stop recording":"Speak"); }
 // Inside a conversation or a class the main navigation steps aside on phones.
 function shell(){ document.body.classList.toggle("session",!$("chatView").hidden||(!$("classesView").hidden&&!$("acPlayer").hidden)); }
 // Bottom sheets
@@ -821,29 +849,34 @@ $("levels").onclick=e=>{ const b=e.target.closest("[data-level]"); if(!b) return
 /* ================= Conversation: the AI teacher ================= */
 let conv=null, busy=null;
 function rules(c){
-  const fbLang=/A/.test(c.level)?"Englisch":"Deutsch";
   const mode={
-    grammar:`Gib eine Grammatikstunde zum Thema „${c.topic}“. Erkläre in kleinen Schritten, immer nur einen Punkt pro Nachricht, mit einem klaren Beispielsatz. Gib danach eine kurze Übung (einen Satz zum Ergänzen, Umformen oder Übersetzen) und warte auf die Antwort. Korrigiere, lobe kurz und gehe dann zum nächsten Schritt. Am Ende der Stunde: eine kurze Zusammenfassung und drei Übungssätze.`,
+    grammar:`Gib eine Grammatikstunde zum Thema „${c.topic}“. Erkläre in kleinen Schritten, immer nur einen Punkt pro Nachricht, mit einem klaren Beispielsatz. Gib danach eine kurze Übung (einen Satz zum Ergänzen, Umformen oder Antworten) und warte auf die Antwort. Korrigiere, lobe kurz und gehe dann zum nächsten Schritt. Am Ende der Stunde: eine kurze Zusammenfassung und drei Übungssätze.`,
     theme:`Führe ein Gespräch über das Thema „${c.topic}“. Stelle immer nur eine Frage, reagiere persönlich und natürlich auf die Antworten, erzähle auch kurz etwas von dir und bringe nach und nach nützliche neue Wörter ein. Lass den Lernenden möglichst viel sprechen.`,
-    situation:`Rollenspiel: „${c.topic}“. Du spielst die andere Person in dieser Situation (z. B. Kellner, Ärztin, Vermieter, Beamtin) und bleibst in TEACHER immer in dieser Rolle. Beschreibe in deiner ersten Nachricht in EN kurz die Szene ("Scene: …") und sag in TEACHER deinen ersten Satz in der Rolle. Korrekturen gehören nur in FEEDBACK. Wenn die Szene natürlich endet, sag das und schlage eine Variante vor.`,
+    situation:`Rollenspiel: „${c.topic}“. Du spielst die andere Person in dieser Situation (z. B. Kellner, Ärztin, Vermieter, Beamtin) und bleibst in TEACHER immer in dieser Rolle. Beschreibe in deiner ersten Nachricht in SCENE kurz und sehr einfach die Szene auf Deutsch (wo wir sind, wer du bist, was der Lernende möchte) und sag in TEACHER deinen ersten Satz in der Rolle. Korrekturen gehören nur in FEEDBACK. Wenn die Szene natürlich endet, sag das und schlage eine Variante vor.`,
   }[c.mode];
   return `Du bist Frau Weber, eine freundliche, geduldige Deutschlehrerin in einer Sprech-App. Der Lernende spricht meist per Spracherkennung: ignoriere fehlende Satzzeichen und Groß-/Kleinschreibung und korrigiere nur echte Grammatik- und Wortfehler.
 Niveau des Lernenden: ${c.level} (GER). Passe Wortschatz, Satzlänge und Tempo streng an dieses Niveau an.
 ${mode}
+Sprache:
+- Sprich immer einfaches, leicht verständliches Deutsch, auch bei Erklärungen und Korrekturen und auf jedem Niveau: kurze Sätze, häufige Wörter, ein Gedanke pro Satz.
+- Erkläre schwere Wörter und Grammatikwörter sofort mit einfachen deutschen Wörtern oder einem Beispiel, nicht mit einer Übersetzung.
+- Englisch steht nur in EN und HELP. Der Lernende sieht EN nur, wenn er darum bittet.
 Regeln:
 - Halte TEACHER kurz (höchstens 3–4 kurze Sätze), denn es wird vorgelesen. Beende TEACHER fast immer mit einer Frage oder Aufgabe.
-- Schreibt der Lernende auf Englisch oder fragt etwas, hilf kurz und führe zurück ins Deutsche.
+- Bittet der Lernende um eine Erklärung auf Englisch, gib sie in HELP und sag in TEACHER das Wichtigste noch einmal in einfachem Deutsch. Schreibt er nur auf Englisch, zeig ihm in TEACHER, wie man das auf Deutsch sagt.
 - Kein Markdown, keine Emojis, keine Aufzählungen.
 Antworte IMMER genau in diesem Format, jede Zeile beginnt mit ihrem Etikett:
-FEEDBACK: <nur wenn die letzte Nachricht des Lernenden Fehler hatte: die korrigierte Fassung, dann eine ganz kurze Erklärung auf ${fbLang}. Sonst diese Zeile weglassen.>
+FEEDBACK: <nur wenn die letzte Nachricht des Lernenden Fehler hatte: die korrigierte Fassung, dann eine ganz kurze Erklärung in einfachem Deutsch. Sonst diese Zeile weglassen.>
+SCENE: <nur in der ersten Nachricht eines Rollenspiels>
 TEACHER: <was du auf Deutsch sagst>
-EN: <englische Übersetzung von TEACHER>
-TIP: <optional: ein nützliches Wort oder ein Satzanfang für die Antwort, mit Übersetzung>`;
+EN: <englische Übersetzung von TEACHER und, wenn es FEEDBACK gibt, danach eine kurze englische Erklärung des Fehlers>
+HELP: <nur wenn der Lernende um Englisch gebeten hat: kurze, klare Erklärung auf Englisch>
+TIP: <optional: ein nützliches Wort oder ein Satzanfang für die Antwort, nur auf Deutsch, neue Wörter kurz und einfach auf Deutsch erklärt>`;
 }
 function parseTeacher(t){
-  const out={fb:"",say:"",en:"",tip:""}, K={FEEDBACK:"fb",TEACHER:"say",EN:"en",TIP:"tip"}; let k="say";
+  const out={fb:"",scene:"",say:"",en:"",help:"",tip:""}, K={FEEDBACK:"fb",SCENE:"scene",TEACHER:"say",EN:"en",HELP:"help",TIP:"tip"}; let k="say";
   for(const line of String(t).split("\n")){
-    const m=line.match(/^\s*\**\s*(FEEDBACK|TEACHER|EN|TIP)\s*\**\s*:\s*\**\s*(.*)$/i);
+    const m=line.match(/^\s*\**\s*(FEEDBACK|SCENE|TEACHER|EN|HELP|TIP)\s*\**\s*:\s*\**\s*(.*)$/i);
     if(m){ k=K[m[1].toUpperCase()]; if(m[2].trim()) out[k]+=(out[k]?" ":"")+m[2].trim(); }
     else if(line.trim()) out[k]+=(out[k]?" ":"")+line.trim();
   }
@@ -859,7 +892,8 @@ function showChat(){
   talkScreen="chat"; $("setupView").hidden=true; $("chatView").hidden=false;
   $("convMode").textContent=`${MODES[conv.mode].label} · ${conv.level}`; $("convTitle").textContent=conv.topic; shell(); talkUI();
 }
-function showSetup(){ rdStop(); stopMic(); if(busy) busy.abort(); talkScreen="setup"; $("chatView").hidden=true; $("setupView").hidden=false; renderSetup(); shell(); scrollTo({top:0}); }
+function showSetup(){ explainClose(); rdStop(); stopMic(); if(busy) busy.abort(); talkScreen="setup"; $("chatView").hidden=true; $("setupView").hidden=false; renderSetup(); shell(); scrollTo({top:0}); }
+const EXPLAIN_BTN='<button data-act="en">Explain in English</button>';
 function msgEl(m, idx){
   const d=document.createElement("div");
   if(m.who==="u"){ d.className="msg u"; d.innerHTML=`<div class="who">You</div>`; d.append(el("div","",m.text,"de")); return d; }
@@ -869,22 +903,24 @@ function msgEl(m, idx){
     m.data.paragraphs.forEach(p=>{ const de=el("p","rd-p",null,"de"); rdFill(de,p.de); d.append(de);
       if(p.en){ const en=el("p","en",p.en); en.hidden=!$("optEn").checked; d.append(en); } });
     const acts=el("div","acts");
-    acts.innerHTML=`<button data-act="read">${ico("play")}Read along</button><button data-act="quiz">Ask me about it</button>`; d.append(acts);
+    acts.innerHTML=`<button data-act="read">${ico("play")}Read along</button><button data-act="quiz">Ask me about it</button>${EXPLAIN_BTN}`; d.append(acts);
     return d;
   }
   // teacher
-  const p=m.raw!=null?parseTeacher(m.raw):{fb:"",say:"",en:"",tip:""};
+  const p=m.raw!=null?parseTeacher(m.raw):parseTeacher("");
   d.className="msg t"; d.dataset.rd="Frau Weber"; d.dataset.idx=idx;
   d.innerHTML=`<div class="who"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-weber"/></svg>Frau Weber</div>`;
-  if(p.fb) { const f=el("div","fb"); f.append(el("b","","Correction"),p.fb); d.append(f); }
+  if(p.fb) { const f=el("div","fb"); f.lang="de"; f.append(el("b","","Korrektur"),p.fb); d.append(f); }
+  if(p.scene) { const t=el("div","tip scene",null,"de"); t.append(el("b","","Die Situation"),p.scene); d.append(t); }
   const say=el("div","say rd-p",null,"de");
   if(m.pending&&!p.say) { say.className="say thinking"; say.textContent=m.raw?"…":"Frau Weber is thinking…"; }
   else if(m.pending) say.textContent=p.say; else rdFill(say,p.say);
   d.append(say);
   if(p.en){ const en=el("div","en",p.en,"en"); en.hidden=!$("optEn").checked; d.append(en); }
-  if(p.tip) { const t=el("div","tip"); t.append(el("b","","Useful for your answer"),p.tip); d.append(t); }
+  if(p.tip) { const t=el("div","tip"); t.append(el("b","","Hilfe für Ihre Antwort"),p.tip); t.lang="de"; d.append(t); }
+  if(p.help) { const t=el("div","tip",null,"en"); t.append(el("b","","In English"),p.help); d.append(t); }
   if(m.error) d.append(el("div","err",m.error));
-  if(!m.pending&&p.say){ const acts=el("div","acts"); acts.innerHTML=`<button data-act="read">${ico("sound")}Listen</button>`+(p.en&&!$("optEn").checked?`<button data-act="en">Show English</button>`:""); d.append(acts); }
+  if(!m.pending&&p.say){ const acts=el("div","acts"); acts.innerHTML=`<button data-act="read">${ico("sound")}Listen</button>`+EXPLAIN_BTN; d.append(acts); }
   return d;
 }
 function renderChat(){
@@ -901,7 +937,7 @@ function errCopy(e){
   return "The reply was interrupted. Send your message again.";
 }
 async function askTeacher(userText, {hidden=false}={}){
-  if(!csample||busy) return;
+  if(!csample||busy) return; explainClose();
   conv.turns.push({role:"user",content:userText});
   if(!hidden) conv.msgs.push({who:"u",text:userText});
   conv.msgs.push({who:"t",raw:"",pending:true}); const i=conv.msgs.length-1;
@@ -981,16 +1017,24 @@ $("talkMic").onclick=()=>{
       if($("optAutoSend").checked&&$("talkInput").value.trim()) sendTalk(); },
   });
 };
+function explainMsg(m){
+  if(!m) return; rdStop();
+  const who=`A learner of German (level ${conv.level}) is in a spoken lesson on "${conv.topic}".`, how="Plain text only, no markdown symbols.";
+  if(m.who==="r"){ const ps=m.data.paragraphs;
+    explain(m.data.title,ps.map(p=>p.en).filter(Boolean).join("\n\n"),`${who} They read this text:\n${ps.map(p=>p.de).join("\n")}\n\nThey can already see a translation. Explain in clear, simple English the five most useful words or phrases and one grammar point in it, each with a short German example. Under 180 words. ${how}`); return; }
+  const p=parseTeacher(m.raw);
+  explain(p.say,p.en,`${who} The teacher wrote:\n${[p.fb&&"Correction: "+p.fb,p.scene&&"Scene: "+p.scene,"Teacher: "+p.say,p.tip&&"Tip: "+p.tip].filter(Boolean).join("\n")}\n\nThey can already see a translation of the teacher's lines. Explain in clear, simple English ${p.fb?"what was wrong in their sentence and the rule behind it, then ":""}the difficult words and the grammar, with one extra German example and its English. If the teacher asks for an exercise, say what to do but do not give the answer. Under 150 words. ${how}`);
+}
 $("chat").addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b) return; const m=b.closest(".msg");
   if(b.dataset.act==="read") rdStart(m,m.dataset.rd);
-  if(b.dataset.act==="en"){ m.querySelector(".en").hidden=false; b.remove(); }
+  if(b.dataset.act==="en"){ const i=[...$("chat").children].indexOf(m); explainMsg(conv.msgs[i]); }
   if(b.dataset.act==="quiz") askTeacher("Stell mir bitte ein paar Fragen zu dem Lesetext, eine nach der anderen.");
 });
-$("optEn").onchange=()=>{ LS.set("en",$("optEn").checked); if(conv&&!busy&&RD.state==="idle") renderChat(); else document.querySelectorAll(".msg .en").forEach(e=>e.hidden=!$("optEn").checked); };
+$("optEn").onchange=()=>{ LS.set("show_en",$("optEn").checked); if(conv&&!busy&&RD.state==="idle") renderChat(); else document.querySelectorAll(".msg .en").forEach(e=>e.hidden=!$("optEn").checked); };
 $("optSpeak").onchange=()=>LS.set("speak",$("optSpeak").checked);
 $("optAutoSend").onchange=()=>{ LS.set("autosend",$("optAutoSend").checked); talkUI(); };
-$("optEn").checked=LS.get("en",true); $("optSpeak").checked=LS.get("speak",true); $("optAutoSend").checked=LS.get("autosend",true);
+$("optEn").checked=LS.get("show_en",false); $("optSpeak").checked=LS.get("speak",true); $("optAutoSend").checked=LS.get("autosend",true);
 $("startBtn").onclick=()=>{ const topic=$("customTopic").value.trim()||setup.topic; startConv({mode:setup.mode,topic,level:setup.level}); };
 $("resumeBtn").onclick=()=>{ const s=LS.get("conv",null); if(!s) return; conv=s; showChat(); renderChat(); scrollChat(); };
 $("newBtn").onclick=showSetup;
@@ -999,6 +1043,7 @@ $("readingBtn").onclick=readingText;
 /* ================= Tabs ================= */
 let talkScreen="setup"; // which conversation screen is open: "setup" or "chat"
 function setView(v){
+  explainClose();
   rdStop(); stopMic(); stopSpeech(); if(AC.state==="playing"||AC.state==="gap") acPause();
   document.querySelectorAll("[data-view]").forEach(b=>b.toggleAttribute("aria-current",b.dataset.view===v)||b.removeAttribute("aria-current"));
   $("drillView").hidden=v!=="drill";
@@ -1013,6 +1058,7 @@ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ setView(b.da
 
 /* ================= Pronunciation drill (original prototype) ================= */
 const micBtn=$("micBtn"), heard=$("heard"); let drillErr="";
+let drillEn=""; // English for the feedback on screen, shown on request
 let pool=[], cur=null, hintShown=false, transcript="", srConfidence=null, finalAlts=[];
 let stats={tried:0,correct:0,streak:0};
 try{ stats=Object.assign(stats,JSON.parse(localStorage.getItem("sprechen-stats")||"{}")); }catch(e){}
@@ -1035,8 +1081,8 @@ function next(autoSpeak){
   drillResult(false); renderHeard("");
   $("modeLabel").textContent=MODE_LABEL[cur.m]+" · "+cur.t;
   const showGerman=cur.m!=="translate";
-  $("prompt").textContent=showGerman?cur.de:cur.en; $("prompt").lang=showGerman?"de":"en";
-  $("sub").textContent=cur.m==="repeat"?cur.en:cur.m==="answer"?cur.en:"";
+  $("prompt").textContent=showGerman?cur.de:cur.ask; $("prompt").lang="de";
+  $("sub").textContent=""; drillEn=""; explainClose();
   $("playBtn").disabled=$("slowBtn").disabled=(cur.m==="translate");
   $("hintBtn").style.display=(cur.m==="repeat")?"none":"";
   if(autoSpeak&&cur.m!=="translate") speak(cur.de);
@@ -1045,21 +1091,25 @@ function evaluate(text, alts){
   let r=bestMatch(cur,text);
   if(alts&&alts.length>1){ for(const a of alts.slice(1)){ const ar=bestMatch(cur,a.t); if(ar.score>r.score+0.05){ r=ar; r.alt=a.t; } } }
   const pct=Math.round(r.score*100), v=$("verdict"); let cls,label;
-  if(r.score>=0.9){cls="ok";label="Richtig!";} else if(r.score>=0.6){cls="near";label="Fast! Almost there.";} else {cls="bad";label="Nochmal. Try once more.";}
+  if(r.score>=0.9){cls="ok";label="Richtig!";} else if(r.score>=0.6){cls="near";label="Fast richtig!";} else {cls="bad";label="Noch einmal, bitte.";}
   v.className="verdict "+cls; v.textContent=label;
   const words=$("words"); words.innerHTML="";
   r.ops.forEach(o=>words.append(el("span","w "+o.type,
-    o.type==="ok"?"✓ "+o.target:o.type==="near"?`${o.target}, heard “${o.heard}”`:o.type==="miss"?"Missing: "+o.target:"Extra: "+o.heard)));
+    o.type==="ok"?"✓ "+o.target:o.type==="near"?`${o.target}, gehört: „${o.heard}“`:o.type==="miss"?"Es fehlt: "+o.target:"Zu viel: "+o.heard)));
   const tips=$("tips"); tips.innerHTML="";
   // One thing to fix first; everything else stays under "More detail".
   const all=tipsFor(r.ops), miss=r.ops.find(o=>o.type==="miss"), f=$("focus"); f.textContent="";
   const end=r.ops.find(o=>o.type==="near"&&norm(o.target).join("").startsWith(norm(o.heard).join("")));
-  if(end) f.append(el("b","","Work on “"+end.target+"”"),`It sounded like “${end.heard}”. Say the ending clearly.`); else if(all.length&&r.score<1) f.append(el("b","","Work on “"+all[0].w+"”"),all[0].tip); else if(miss&&r.score<0.9) f.append(el("b","","Don't forget “"+miss.target+"”"),"Listen once more, then say the whole sentence.");
-  tips.append(el("li","",`Match with the sentence: ${pct}%`));
-  if(srConfidence!=null&&srConfidence>0)tips.append(el("li","",`Recognizer confidence: ${Math.round(srConfidence*100)}%${srConfidence<0.6?". Speak a bit slower and clearer.":""}`));
-  if(r.alt)tips.append(el("li","",`Matched on a second-best hearing (“${r.alt}”). Your pronunciation was ambiguous.`));
+  const fix=end?[`Üben Sie „${end.target}“`,`Ich habe „${end.heard}“ gehört. Sprechen Sie das Ende deutlich.`,`Work on “${end.target}”. It sounded like “${end.heard}”. Say the ending clearly.`]
+    :all.length&&r.score<1?[`Üben Sie „${all[0].w}“`,all[0].tip,`Work on “${all[0].w}”. ${all[0].en}`]
+    :miss&&r.score<0.9?[`Vergessen Sie „${miss.target}“ nicht`,"Hören Sie noch einmal zu. Sagen Sie dann den ganzen Satz.",`Don't forget “${miss.target}”. Listen once more, then say the whole sentence.`]:null;
+  if(fix) f.append(el("b","",fix[0]),fix[1]);
+  drillEn=[fix&&fix[2],...all.slice(1).map(t=>`${t.w}: ${t.en}`)].filter(Boolean).join("\n");
+  tips.append(el("li","",`So viel war richtig: ${pct} %`));
+  if(srConfidence!=null&&srConfidence>0)tips.append(el("li","",`So gut habe ich Sie gehört: ${Math.round(srConfidence*100)} %${srConfidence<0.6?". Sprechen Sie langsamer und deutlicher.":""}`));
+  if(r.alt)tips.append(el("li","",`Ich war nicht ganz sicher. Vielleicht haben Sie das gesagt: „${r.alt}“.`));
   all.slice(1).forEach(({w,tip})=>{ const li=el("li"); li.append(el("b","",w+": "),tip); tips.append(li); });
-  $("answer").textContent=(cur.m!=="repeat")?`Model answer: ${cur.de}`+(cur.m==="answer"?` (${cur.hint||""})`:""):"";
+  $("answer").textContent=(cur.m!=="repeat")?cur.m==="answer"?`Zum Beispiel: ${cur.hint||""}`:`Richtig ist: ${cur.de}`:"";
   drillResult(true); renderHeard(""); $("nextBtn").focus({preventScroll:true}); keepInView($("result"),180);
   stats.tried++; if(r.score>=0.9){stats.correct++;stats.streak++;} else stats.streak=0; saveStats();
   if(r.score>=0.9&&cur.m!=="repeat") speak(cur.m==="answer"?r.target.replace("*","…"):cur.de);
@@ -1079,7 +1129,12 @@ micBtn.onclick=()=>{
 };
 $("playBtn").onclick=()=>speak(cur.de);
 $("slowBtn").onclick=()=>speak(cur.de,true);
-$("hintBtn").onclick=()=>{ $("sub").textContent="Hint: "+(cur.m==="translate"?cur.de.split(" ").slice(0,2).join(" ")+" …":(cur.hint||cur.accept[0].replace("*","…"))); if(cur.m==="answer") speak(cur.hint||""); };
+$("hintBtn").onclick=()=>{ $("sub").textContent="Hilfe: "+(cur.m==="translate"?cur.de.split(" ").slice(0,2).join(" ")+" …":(cur.hint||cur.accept[0].replace("*","…"))); if(cur.m==="answer") speak(cur.hint||""); };
+$("drillEnBtn").onclick=()=>{
+  if(!cur) return; stopSpeech(); const done=!$("result").hidden, ask=cur.m==="translate";
+  const tr=(ask&&!done?`Situation: you want to say “${cur.en}”`:cur.en)+(done&&drillEn?"\n\n"+drillEn:"");
+  explain(ask&&!done?cur.ask:cur.de,tr,ask&&!done?null:`A learner of German (level A1–A2) is practising this sentence out loud: "${cur.de}" (${cur.en}). Explain it in clear, simple English: the words and the grammar that make it work, and what to watch in the pronunciation. Under 120 words. Plain text only, no markdown symbols.`);
+};
 $("checkBtn").onclick=()=>{ const v=$("typed").value.trim(); if(v){ srConfidence=null; renderHeard(v); evaluate(v); } };
 $("typed").onkeydown=e=>{ if(e.key==="Enter") $("checkBtn").click(); };
 $("retryBtn").onclick=()=>{ drillResult(false); renderHeard(""); $("typed").value=""; if(cur.m!=="translate") speak(cur.de); };
@@ -1150,10 +1205,9 @@ function acOpen(id){
   const c=acFind(id); if(!c) return;
   acStop(); AC.c=c; AC.sc=acBuild(c); const p=acPos()[id]; AC.i=p&&!p.done?Math.min(p.i,AC.sc.lines.length-1):0;
   $("acLib").hidden=true; $("acPlayer").hidden=false; LS.set("ac_open",id);
-  const L=AC_LEVELS.indexOf(c.level);
   $("acMeta").textContent=`${c.level} · ${c.topic||""} · ${acTotalMin(c)} min`; $("acTitle").textContent=c.title; $("acEn").textContent=c.en||"";
-  $("acShowEn").checked=LS.get("ac_en",L<=3);
-  $("acEnBtn").setAttribute("aria-pressed",String($("acShowEn").checked)); $("acSeek").max=Math.round(acSeconds(AC.sc));
+  $("acShowEn").checked=LS.get("ac_show_en",false); $("acEn").hidden=!$("acShowEn").checked; explainClose();
+  $("acSeek").max=Math.round(acSeconds(AC.sc));
   $("acPausesL").hidden=c.kind==="grammar";
   const names=Object.assign({n:"Frau Weber",t:"Frau Weber"},c.speakers||{});
   const lines=AC.sc.lines, spk=l=>l.who==="t"?"n":l.who;
@@ -1171,7 +1225,7 @@ function acOpen(id){
   $("acChaps").innerHTML=AC.sc.sections.map((t,k)=>`<button data-ac-sec="${k}">${esc(t)}</button>`).join("")+`<button data-ac-quiz>Quiz</button>`; $("acChaps").scrollLeft=0;
   acRenderQuiz(); acMark(AC.i,false); shell(); acUI(); scrollTo({top:0});
 }
-function acBackToLib(){ $("acExplain").hidden=true; $("acAsk").hidden=true; acStop(); AC.c=null; AC.sc=null; acUI(); LS.set("ac_open",null); $("acPlayer").hidden=true; $("acLib").hidden=false; acRenderLib(); shell(); scrollTo({top:0}); }
+function acBackToLib(){ explainClose(); $("acAsk").hidden=true; acStop(); AC.c=null; AC.sc=null; acUI(); LS.set("ac_open",null); $("acPlayer").hidden=true; $("acLib").hidden=false; acRenderLib(); shell(); scrollTo({top:0}); }
 function acSavePos(done){
   if(!AC.c) return; const p=acPos(); p[AC.c.id]={t:Date.now(),i:done?0:AC.i,n:AC.sc.lines.length,done:!!(done||(p[AC.c.id]&&p[AC.c.id].done))}; LS.set("ac_pos",p);
 }
@@ -1189,7 +1243,7 @@ function acUI(){
   if(cur.s!==AC.sec){ AC.sec=cur.s; const row=$("acChaps"); [...row.children].forEach((b,k)=>{ b.className=k===cur.s?"now":k<cur.s?"past":""; if(k===cur.s) row.scrollTo({left:b.offsetLeft-row.offsetLeft-16,behavior:REDUCED_MOTION.matches?"auto":"smooth"}); }); }
   const turn=AC.state==="gap";
   $("acBar").classList.toggle("your",turn);
-  const say=turn?(cur.think?"What does it mean?":"Your turn: say it out loud"):""; if($("acTurn").textContent!==say) $("acTurn").textContent=say;
+  const say=turn?"Sie sind dran: Sprechen Sie laut nach":""; if($("acTurn").textContent!==say) $("acTurn").textContent=say;
   $("acBarPos").textContent=AC.sc.sections[cur.s]; if($("acNote").textContent!==AC.note) $("acNote").textContent=AC.note;
   setPlayBtn($("acToggle"),$("acIcon"),AC.state==="playing"||AC.state==="gap");
 }
@@ -1316,12 +1370,11 @@ const acSkip=d=>acSeekTo(Math.max(0,Math.min(AC.left.length-1,d<0?Math.min(AC.i-
 $("acBack10").onclick=()=>acSkip(-10);
 $("acSeek").oninput=e=>{ AC.drag=true; $("acTime").textContent=`${fmtMin(+e.target.value)} of ${fmtMin(AC.left[0])}`; };
 $("acSeek").onchange=e=>{ AC.drag=false; acSeekTo(acLineAt(+e.target.value)); };
-$("acEnBtn").onclick=()=>$("acShowEn").click();
 function acRateUI(){ $("acRateBtn").textContent=AC.rate+"×"; $("acRates").innerHTML=[0.8,0.9,1,1.1,1.25].map(r=>`<button data-rate="${r}" aria-pressed="${r===AC.rate}">${r}×</button>`).join(""); }
 acRateUI();
 $("acRates").onclick=e=>{ const b=e.target.closest("[data-rate]"); if(!b) return; AC.rate=+b.dataset.rate; LS.set("ac_rate",AC.rate); acRateUI(); $("acRates").querySelector("[aria-pressed=true]").focus(); if(AC.state==="playing") acPlay(AC.i); else if(AC.state==="paused") AC.dead=true; };
 $("acVoice").onchange=e=>{ LS.set("ac_voice",e.target.value); acVoiceUI(); if(AC.state==="playing") acPlay(AC.i); };
-$("acShowEn").onchange=e=>{ LS.set("ac_en",e.target.checked); $("acTr").classList.toggle("no-en",!e.target.checked); $("acEnBtn").setAttribute("aria-pressed",String(e.target.checked)); };
+$("acShowEn").onchange=e=>{ LS.set("ac_show_en",e.target.checked); $("acTr").classList.toggle("no-en",!e.target.checked); $("acEn").hidden=!e.target.checked; };
 $("acPauses").checked=LS.get("ac_pauses",true);
 $("acPauses").onchange=e=>LS.set("ac_pauses",e.target.checked);
 $("acBack").onclick=acBackToLib;
@@ -1356,28 +1409,24 @@ function acAskPlace(){
 }
 let acAskT=0; document.addEventListener("selectionchange",()=>{ clearTimeout(acAskT); acAskT=setTimeout(acAskPlace,250); });
 $("acAsk").addEventListener("mousedown",e=>e.preventDefault());
-$("acExplainX").onclick=()=>{ acAskCtl&&acAskCtl.abort(); $("acExplain").hidden=true; };
-$("acAsk").onclick=async()=>{
-  const s=acAskSel; if(!s) return; $("acAsk").hidden=true; getSelection().removeAllRanges();
+$("acAsk").onclick=()=>{
+  const q=acAskSel; if(!q) return; $("acAsk").hidden=true; getSelection().removeAllRanges(); acExplain(q.text,"",q.i0,q.i1);
+};
+$("acEnBtn").onclick=()=>{ const l=AC.sc&&AC.sc.lines[AC.i]; if(l) acExplain(l.text,l.en,AC.i,AC.i); };
+// Explains a line or a selected part of the class. The class pauses meanwhile.
+function acExplain(text,tr,i0,i1){
   if(AC.state==="playing"||AC.state==="gap") acPause();
-  $("acExplain").hidden=false; $("acExplainQ").textContent=s.text;
-  const A=$("acExplainA");
-  if(!csample){ A.textContent="Explanations need Claude: open this app on claude.ai."; return; }
-  acAskCtl&&acAskCtl.abort(); const ctl=acAskCtl=new AbortController(); A.textContent="Thinking…";
-  const L=AC.sc.lines, from=Math.max(0,Math.min(s.i0,s.i1)-2), to=Math.min(L.length-1,Math.max(s.i0,s.i1)+2);
+  const L=AC.sc.lines, from=Math.max(0,Math.min(i0,i1)-2), to=Math.min(L.length-1,Math.max(i0,i1)+2);
   const ctx=L.slice(from,to+1).map(l=>l.text).join("\n"), c=AC.c;
-  const prompt=`A learner of German (level ${c.level}) is listening to an audio class: "${c.title}"${c.en?` (${c.en})`:""}, section "${AC.sc.sections[L[s.i0].s]||""}".
+  explain(text,tr,`A learner of German (level ${c.level}) is listening to an audio class: "${c.title}"${c.en?` (${c.en})`:""}, section "${AC.sc.sections[L[i0].s]||""}".
 Nearby lines of the class:
 ${ctx}
 
-The learner selected: "${s.text}"
+The learner wants help with: "${text}"
 
-Explain the selection in clear, simple English for a ${c.level} learner. Give what it means (translate it), then explain the grammar or words that make it work, with the rule behind it, and one or two extra German examples with English. If it is a single word, give its meaning, gender or forms where useful. Keep it under 180 words. Plain text only, no markdown symbols.`;
-  try{
-    const {text}=await csample(prompt,{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>{ if(acAskCtl===ctl) A.textContent=text; }});
-    if(acAskCtl===ctl) A.textContent=text.replace(/\*\*?|^#+\s*/gm,"");
-  }catch(err){ if(acAskCtl===ctl&&!ctl.signal.aborted) A.textContent="Sorry, that didn't work. Try again in a moment."; }
-};
+Explain it in clear, simple English for a ${c.level} learner. ${tr?`They can already see this translation: "${tr}". Explain`:"Give what it means (translate it), then explain"} the grammar or words that make it work, with the rule behind it, and one or two extra German examples with English. If it is a single word, give its meaning, gender or forms where useful. Keep it under 180 words. Plain text only, no markdown symbols.`);
+}
+$("explainX").onclick=explainClose;
 document.addEventListener("keydown",e=>{
   if($("classesView").hidden||$("acPlayer").hidden||!["Space","ArrowLeft","ArrowRight"].includes(e.code)||document.querySelector("dialog[open]")) return;
   const a=document.activeElement.tagName; if(a==="INPUT"||a==="TEXTAREA"||a==="SELECT"||(a==="BUTTON"&&e.code==="Space")) return;
@@ -1387,59 +1436,69 @@ document.addEventListener("keydown",e=>{
 /* ---- Quiz ---- */
 const AC_QZ={answers:{},order:[],k:0,full:true}; // order: the questions of this round, k: the one on screen
 function acRenderQuiz(only){
-  const c=AC.c, box=$("acQuiz"), de=AC_LEVELS.indexOf(c.level)>=3; AC_QZ.answers={}; AC_QZ.k=0;
+  const c=AC.c, box=$("acQuiz"); AC_QZ.answers={}; AC_QZ.k=0;
   AC_QZ.full=!Array.isArray(only); AC_QZ.order=AC_QZ.full?c.quiz.map((q,i)=>i):only;
-  box.innerHTML=`<h2>${AC_QZ.full?"Quiz":"The ones you missed"}</h2><p class="muted" id="acQPos"></p><div class="steps" id="acSteps" aria-hidden="true"></div>`;
+  box.innerHTML=`<h2>${AC_QZ.full?"Quiz":"Noch einmal: Ihre Fehler"}</h2><p class="muted" id="acQPos"></p><div class="steps" id="acSteps" aria-hidden="true"></div>`;
   AC_QZ.order.forEach(qi=>{
     const q=c.quiz[qi], d=el("div","ac-q"); d.dataset.q=qi; d.hidden=true;
-    d.append(el("div","qt",q.say||q.q,de?"de":"en"));
+    d.append(el("div","qt",q.say||q.q,"de"));
     if(q.say){
-      d.insertAdjacentHTML("beforeend",`<button class="primary wide" data-qmic>${ico("mic")}Speak</button>
-        <div class="typed"><input placeholder="Can't speak now? Type it" aria-label="Type your answer" autocomplete="off" spellcheck="false" lang="de"><button data-qcheck>Check</button></div><div class="heard"></div>`);
+      d.insertAdjacentHTML("beforeend",`<button class="primary wide" data-qmic>${ico("mic")}Sprechen</button>
+        <div class="typed"><input placeholder="Oder hier schreiben" aria-label="Ihre Antwort" autocomplete="off" spellcheck="false" lang="de"><button data-qcheck>Prüfen</button></div><div class="heard"></div>`);
     } else {
       const o=el("div","opts");
       q.o.forEach((txt,oi)=>{ const b=el("button","",txt); b.dataset.qopt=oi; o.append(b); }); d.append(o);
     }
     const w=el("div","why"); w.setAttribute("role","status"); d.append(w);
-    const n=el("button","primary wide","Continue"); n.dataset.qnext=""; n.hidden=true; d.append(n);
+    const n=el("button","primary wide","Weiter"); n.dataset.qnext=""; n.hidden=true; d.append(n);
+    const x=el("button","wide quiet","Explain in English"); x.dataset.qen=""; d.append(x);
     box.append(d);
   });
   const end=el("div"); end.id="acEnd"; end.hidden=true; box.append(end); acQuizShow();
 }
 function acQuizShow(){
   const {order,k,answers}=AC_QZ;
-  $("acQPos").textContent=k<order.length?`Question ${k+1} of ${order.length}`:"";
+  $("acQPos").textContent=k<order.length?`Frage ${k+1} von ${order.length}`:"";
   $("acSteps").innerHTML=order.map((qi,j)=>`<i class="${qi in answers?(answers[qi]?"r":"f"):j===k?"c":""}"></i>`).join("");
   document.querySelectorAll(".ac-q").forEach((d,j)=>d.hidden=j!==k);
 }
 function acQuizEnd(){
   const n=AC_QZ.order.length, missed=AC_QZ.order.filter(qi=>!AC_QZ.answers[qi]), got=n-missed.length, end=$("acEnd"); end.hidden=false;
-  end.append(el("div","ac-score",`${got} of ${n} correct`),el("p","muted",got===n?"Ausgezeichnet!":got>=n*0.7?"Sehr gut!":"Listen once more, then try the ones you missed."));
+  end.append(el("div","ac-score",`${got} von ${n} richtig`),el("p","muted",got===n?"Ausgezeichnet!":got>=n*0.7?"Sehr gut!":"Hören Sie noch einmal zu. Üben Sie dann Ihre Fehler."));
   const add=(cls,t,f)=>{ const b=el("button",cls,t); b.onclick=f; end.append(b); };
-  if(missed.length) add("primary wide","Practise the ones I missed",()=>acRenderQuiz(missed));
-  add(missed.length?"wide":"primary wide","Back to all classes",acBackToLib);
-  add("wide quiet","Take the whole quiz again",()=>acRenderQuiz());
+  if(missed.length) add("primary wide","Fehler noch einmal üben",()=>acRenderQuiz(missed));
+  add(missed.length?"wide":"primary wide","Zurück zu allen Stunden",acBackToLib);
+  add("wide quiet","Das ganze Quiz noch einmal",()=>acRenderQuiz());
 }
 function acAnswer(qi,ok,why){
   if(qi in AC_QZ.answers) return; AC_QZ.answers[qi]=ok;
   const d=document.querySelector(`.ac-q[data-q="${qi}"]`), w=d.querySelector(".why");
-  w.className="why "+(ok?"ok":"no"); w.append(el("b","",ok?"Correct":"Not quite"),why);
+  w.className="why "+(ok?"ok":"no"); w.append(el("b","",ok?"Richtig!":"Noch nicht richtig."),why);
   const nx=d.querySelector("[data-qnext]"); nx.hidden=false; nx.focus({preventScroll:true}); keepInView(nx,$("acBar").offsetHeight+16); acQuizShow();
   const n=AC.c.quiz.length, got=Object.values(AC_QZ.answers).filter(Boolean).length;
   if(AC_QZ.full&&Object.keys(AC_QZ.answers).length===n){
     const s=acScores(), prev=s[AC.c.id]; s[AC.c.id]={best:Math.max(got,prev?prev.best:0),total:n}; LS.set("ac_scores",s);
   }
 }
+// Before the answer only the question is explained, so the help never gives the solution away.
+function acQuizExplain(qi){
+  const q=AC.c.quiz[qi], en=q.en||{}, done=qi in AC_QZ.answers, opts=q.o?q.o.join(" / "):"";
+  const tr=[en.q,en.o&&en.o.join(" / "),done&&en.why].filter(Boolean).join("\n");
+  acStop();
+  explain(q.say||q.q,tr,`A learner of German (level ${AC.c.level}) is taking the quiz of a class on "${AC.c.title}". Question: "${q.say||q.q}"${opts?` Options: ${opts}.`:""}
+${done?`They have answered. The right answer is "${q.say?q.de:q.o[q.a]}". ${q.why?`The class explains: "${q.why}" `:""}Explain in clear, simple English why this is right${opts?" and the others are not":""}, with the rule and one more German example.`:`They have not answered yet. Explain in clear, simple English what the question asks and what the words mean. Do NOT give or hint at the right answer.`} Under 120 words. Plain text only, no markdown symbols.`,document.querySelector(`.ac-q[data-q="${qi}"]`));
+}
 function acSayCheck(qi,text){
   const q=AC.c.quiz[qi], d=document.querySelector(`.ac-q[data-q="${qi}"]`);
   const best=bestOf([q.de,...(q.accept||[])],text);
-  d.querySelector(".heard").textContent=`You said: “${text}”`; d.querySelectorAll("[data-qmic],.typed").forEach(e=>e.hidden=true);
-  acAnswer(qi,best.score>=0.85,(best.score>=0.85?"Richtig! ":best.score>=0.6?"Almost. ":"")+`Model answer: ${q.de}`);
+  d.querySelector(".heard").textContent=`Sie haben gesagt: „${text}“`; d.querySelectorAll("[data-qmic],.typed").forEach(e=>e.hidden=true);
+  acAnswer(qi,best.score>=0.85,(best.score>=0.85?"":best.score>=0.6?"Fast! ":"")+`So ist es richtig: ${q.de}`);
   speak(q.de);
 }
 $("acQuiz").addEventListener("click",e=>{
   const d=e.target.closest(".ac-q"); if(!d) return; const qi=+d.dataset.q, q=AC.c.quiz[qi];
-  if(e.target.closest("[data-qnext]")){ AC_QZ.k++; acQuizShow(); if(AC_QZ.k>=AC_QZ.order.length) acQuizEnd(); $("acQuiz").scrollIntoView({block:"nearest"}); return; }
+  if(e.target.closest("[data-qen]")){ acQuizExplain(qi); return; }
+  if(e.target.closest("[data-qnext]")){ explainClose(); AC_QZ.k++; acQuizShow(); if(AC_QZ.k>=AC_QZ.order.length) acQuizEnd(); $("acQuiz").scrollIntoView({block:"nearest"}); return; }
   const ob=e.target.closest("[data-qopt]");
   if(ob&&!(qi in AC_QZ.answers)){ const oi=+ob.dataset.qopt, ok=oi===q.a;
     d.querySelectorAll("[data-qopt]").forEach(b=>{ b.disabled=true; if(+b.dataset.qopt===q.a) b.classList.add("right"); else if(b===ob) b.classList.add("wrong"); });
@@ -1455,7 +1514,7 @@ $("acQuiz").addEventListener("click",e=>{
       onPartial:t=>{ d.querySelector(".heard").textContent=(said+" "+t).trim(); },
       onFinal:t=>{ said=(said+" "+t).trim(); d.querySelector(".heard").textContent=said; },
       onEnd:r=>{ micUI(mb,false,true);
-        if(said) acSayCheck(qi,said); else if(String(r).startsWith("error:")) d.querySelector(".heard").textContent="The microphone isn't available here. Type your answer instead."; },
+        if(said) acSayCheck(qi,said); else if(String(r).startsWith("error:")) d.querySelector(".heard").textContent="Das Mikrofon geht hier nicht. Schreiben Sie Ihre Antwort."; },
     });
   }
 });
@@ -1464,12 +1523,15 @@ $("acQuiz").addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.tagName
 /* ---- New class on any topic (Claude writes it) ---- */
 let acGenCtl=null;
 function acPrompt(topic,level,kind){
-  const L=AC_LEVELS.indexOf(level), en=L<=2, gr=kind==="grammar";
+  const L=AC_LEVELS.indexOf(level), gr=kind==="grammar", de=x=>Array.isArray(x)?x[0]:x;
   const short=AUDIO_CLASSES.find(c=>c.level===level&&(c.kind==="grammar")===gr)||AUDIO_CLASSES[0];
-  const sample=JSON.stringify({...short,vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),points:short.points.slice(0,1),quiz:short.quiz.slice(0,2),...(gr?{notes:(short.notes||[]).slice(0,2)}:{repeat:(short.repeat||[]).slice(0,2)})});
+  const sample=JSON.stringify({...short,intro:short.intro.map(de),scene:de(short.scene),outro:short.outro.map(de),vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),
+    points:short.points.slice(0,1).map(p=>({...p,say:p.say.map(de)})),quiz:[...short.quiz.slice(0,2),...short.quiz.filter(q=>q.say)].map(({en,...q})=>q),...(gr?{notes:(short.notes||[]).slice(0,2)}:{repeat:(short.repeat||[]).slice(0,2)})});
+  const simple=`Everything the learner hears or reads is in simple, easy German at every level: intro, word explanations, rule explanations, outro, and the quiz with its questions, options and reasons. Short sentences (mostly under 12 words), common words, one idea per sentence; explain any difficult word or grammar term in easy German. ${L>2?`Only the scene itself is at ${level}. `:""}No English in any German field; English belongs only in the translation slots. The quiz never asks for a translation: spoken items give the building blocks, like "Bilden Sie einen Satz: ich / wohnen / in Berlin". Address the learner as Sie. Spell out numbers in spoken lines.`;
   if(gr) return `You write listen-along German grammar audio classes for a language app. The teacher is Frau Weber.
 Write one new grammar class on "${topic}" for CEFR level ${level}. If that grammar point is unusual for ${level}, still teach it, but keep vocabulary and sentences at ${level}. One grammar point only. It is listened to, not read: natural spoken German.
-The class is fully passive: the learner only listens, and only answers in the quiz at the end. Everything the narrator says is in German${L<=2?", in simple, clear German (short sentences, no English words)":""}. Spell out numbers in spoken lines.
+${simple}
+The class is fully passive: the learner only listens, and only answers in the quiz at the end.
 Order: intro, then the rule taught as a full lesson, then key words, then a scene that uses the form many times, then "notes" that explain sentences from the scene, then a short summary.
 The rule ("points") is a real class on the topic: what the form is and why German uses it, how it is built, special cases, and typical mistakes, each part with examples.
 Sizes: intro 2 lines; points 5 to 7 parts, each {title, say: 2 to 4 explanation lines, ex: 2 to 4 [German, English]}; vocab 6 to 8 key forms [form, short German explanation, German example]; scene 1 line; speakers 2 or 3 named people; dialogue ${L<=2?"12 short lines as [speaker key, German, English]":"8 to 11 turns of 2 to 3 sentences as [speaker key, German]"}; notes 5 or 6 [an exact sentence from the dialogue, a German explanation of what it shows]; outro 2 lines, the second one "Jetzt kommt das Quiz. Viel Erfolg!"; quiz 5 multiple-choice {q, o: three options, a: index of the right one, why} then 1 spoken item {say, de, accept: []}.
@@ -1477,16 +1539,16 @@ Answer with JSON only, in exactly this shape (a shortened example of another gra
 ${sample}`;
   return `You write listen-along German audio classes for a language app. The teacher is Frau Weber.
 Write one new class on the topic "${topic}" at CEFR level ${level}. It is listened to, not read: natural spoken German, vocabulary and grammar strictly at ${level}, a realistic scene with ${L<=2?"short, everyday":"longer, natural"} turns.
-Narrator lines (intro, meanings in vocab, points.say, outro, quiz questions) are in ${en?"English":"German"}. Everything else is German. Spell out numbers in spoken lines.
-Sizes: intro 3 lines; vocab 14 items [word or phrase with article, meaning${en?" in English":" explained in simple German"}, German example sentence]; scene 1 line; speakers 2 or 3 people with names; dialogue ${L<=2?"18 to 20 short lines":"13 to 17 turns of 2 to 3 sentences"} as [speaker key, German${L<=2?", English translation":""}]; points: 3 grammar or usage points that appear in the dialogue, each with title, 2 to 3 explanation lines, 3 or 4 [German example, English translation]; repeat: 9 useful [German sentence, English]; outro 2 lines with a speaking task; quiz: 5 multiple-choice items {q, o: three options, a: index of the right one, why} on the dialogue and the grammar, then 1 spoken item {say: prompt, de: model answer, accept: [other correct answers]}.
+${simple}
+Sizes: intro 3 lines; vocab 14 items [word or phrase with article, explanation in simple German, German example sentence, English meaning]; scene 1 line; speakers 2 or 3 people with names; dialogue ${L<=2?"18 to 20 short lines":"13 to 17 turns of 2 to 3 sentences"} as [speaker key, German${L<=2?", English translation":""}]; points: 3 grammar or usage points that appear in the dialogue, each with title, 2 to 3 explanation lines, 3 or 4 [German example, English translation]; repeat: 9 useful [German sentence, English]; outro 2 lines with a speaking task; quiz: 5 multiple-choice items {q, o: three options, a: index of the right one, why} on the dialogue and the grammar, then 1 spoken item {say: prompt, de: model answer, accept: [other correct answers]}.
 Answer with JSON only, in exactly this shape (this is a shortened example of another class):
 ${sample}`;
 }
 function acClean(raw,level,topic,kind){
   const S=v=>String(v==null?"":v).trim(), A=v=>Array.isArray(v)?v:[];
-  const c={id:"ai-"+Date.now().toString(36),level,topic:S(raw.topic||topic).slice(0,40),title:S(raw.title)||topic,en:S(raw.en),
+  const c={id:"ai-"+Date.now().toString(36),german:true,level,topic:S(raw.topic||topic).slice(0,40),title:S(raw.title)||topic,en:S(raw.en),
     intro:A(raw.intro).map(S).filter(Boolean),outro:A(raw.outro).map(S).filter(Boolean),scene:S(raw.scene),
-    speakers:{}, vocab:A(raw.vocab).filter(v=>Array.isArray(v)&&v[0]).map(v=>[S(v[0]),S(v[1]),S(v[2])]),
+    speakers:{}, vocab:A(raw.vocab).filter(v=>Array.isArray(v)&&v[0]).map(v=>[S(v[0]),S(v[1]),S(v[2]),S(v[3])]),
     points:A(raw.points).map(p=>({title:S(p&&p.title),say:A(p&&p.say).map(S).filter(Boolean),ex:A(p&&p.ex).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])])})).filter(p=>p.say.length),
     repeat:A(raw.repeat).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]),quiz:[]};
   if(kind==="grammar"){ c.kind="grammar"; c.notes=A(raw.notes).filter(x=>Array.isArray(x)&&x[0]&&x[1]).map(x=>[S(x[0]),S(x[1])]); }

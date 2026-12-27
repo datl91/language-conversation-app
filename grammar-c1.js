@@ -9,8 +9,8 @@ const GRAMMAR_C1 = [
   en:"Correlates: darauf, dass … and subject and object clauses",
   topic:"Grammar · Sentence structure",
   intro:[
-    "Willkommen! Hier ist Frau Weber. Auf C1-Niveau verbinden Sie Verben mit Präposition nicht nur mit Nomen, sondern mit ganzen Sätzen. Ich bestehe auf einer Antwort, aber auch: Ich bestehe darauf, dass Sie antworten.",
-    "Das kleine Wort darauf, daran, damit nennt man Korrelat. Es kündigt den Nebensatz an. Heute lernen Sie, wann es Pflicht ist, wann es optional ist, und wie Subjekt- und Objektsätze funktionieren.",
+    "Willkommen! Hier ist Frau Weber. Manche Verben haben eine Präposition: Ich bestehe auf einer Antwort. Nach der Präposition kann aber auch ein ganzer Satz kommen: Ich bestehe darauf, dass Sie antworten.",
+    "Das kleine Wort darauf nennt man Korrelat. Es sagt: Gleich kommt noch ein Satz. Heute lernen Sie, wann man dieses Wort braucht und wann nicht.",
     "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
@@ -22,7 +22,7 @@ const GRAMMAR_C1 = [
     ["Es ärgert mich, dass …","Ein Subjektsatz mit es als Korrelat.","Es ärgert mich, dass niemand anruft."],
     ["Was mich stört, ist …","Ein Subjektsatz mit was am Anfang.","Was mich stört, ist der Lärm."]
   ],
-  scene:"Jetzt hören Sie eine Verhandlung zwischen einer Betriebsrätin, Frau Kowalski, und dem Personalchef, Herrn Dr. Lenz. Achten Sie auf darauf, davon, damit und daran vor dass, ob und zu.",
+  scene:"Jetzt hören Sie Frau Kowalski und Herrn Doktor Lenz. Sie vertritt die Mitarbeiter, er ist der Personalchef. Achten Sie auf darauf, davon, damit und daran.",
   speakers:{"A":"Frau Kowalski","B":"Dr. Lenz"},
   dialogue:[
     ["A","Herr Dr. Lenz, ich bestehe darauf, dass wir heute eine verbindliche Lösung für die Schichtpläne finden."],
@@ -73,8 +73,8 @@ const GRAMMAR_C1 = [
   en:"Advanced connectors: zumal, wohingegen, insofern, geschweige denn",
   topic:"Grammar · Connectors",
   intro:[
-    "Willkommen! Auf C1-Niveau geht es nicht mehr nur um weil und obwohl. Sie brauchen Konnektoren, die feine logische Beziehungen ausdrücken.",
-    "Heute: zumal, ein zusätzlicher Grund; wohingegen, ein Gegensatz; insofern, als, eine Einschränkung; soweit, ein Umfang; und geschweige denn, eine Steigerung im Negativen. Hören Sie eine Debatte.",
+    "Willkommen! Ich bin Frau Weber. Weil und obwohl kennen Sie schon. Heute lernen Sie neue Wörter, die Sätze verbinden.",
+    "Zumal nennt noch einen Grund. Wohingegen zeigt einen Kontrast. Insofern, als sagt genau, in welchem Punkt etwas stimmt. Soweit zeigt eine Grenze. Und geschweige denn heißt: und das andere noch viel weniger.",
     "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
@@ -86,7 +86,7 @@ const GRAMMAR_C1 = [
     ["ungeachtet dessen","trotzdem, formell","Ungeachtet dessen halten wir am Plan fest."],
     ["andernfalls, sonst","wenn nicht","Wir müssen handeln, andernfalls verlieren wir Kunden."]
   ],
-  scene:"Jetzt hören Sie eine Podiumsdiskussion über ein Tempolimit auf deutschen Autobahnen. Es diskutieren die Verkehrsexpertin Frau Dr. Hahn und der Vertreter eines Automobilclubs, Herr Wenzel.",
+  scene:"Jetzt hören Sie eine Diskussion. Soll man auf der Autobahn langsamer fahren müssen? Es sprechen Frau Doktor Hahn und Herr Wenzel von einem Automobilclub.",
   speakers:{"A":"Moderatorin","B":"Dr. Hahn","C":"Herr Wenzel"},
   dialogue:[
     ["A","Frau Dr. Hahn, warum befürworten Sie ein Tempolimit?"],
@@ -137,8 +137,8 @@ const GRAMMAR_C1 = [
   en:"The gerundive: zu + Partizip I as an adjective",
   topic:"Grammar · Style",
   intro:[
-    "Willkommen! Heute lernen Sie eine Struktur, die typisch für Fachtexte, Verwaltung und Nachrichten ist: das Gerundivum. Die zu lösenden Aufgaben. Die noch zu klärenden Fragen. Ein nicht zu unterschätzendes Risiko.",
-    "Es ist die Adjektivform von sein plus zu plus Infinitiv: Die Aufgaben sind zu lösen. Daraus wird: die zu lösenden Aufgaben.",
+    "Willkommen! Ich bin Frau Weber. Heute lernen Sie eine Form aus offiziellen Texten: die zu lösenden Aufgaben. Das heißt: die Aufgaben, die man lösen muss.",
+    "Diese Form heißt Gerundivum. Sie kommt von einem einfachen Satz: Die Aufgaben sind zu lösen. Daraus wird: die zu lösenden Aufgaben.",
     "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
@@ -149,7 +149,7 @@ const GRAMMAR_C1 = [
     ["der einzureichende Antrag","Ein Antrag, der eingereicht werden muss.","Der einzureichende Antrag liegt bei."],
     ["die Machbarkeitsstudie","Eine Untersuchung, ob etwas möglich ist.","Die Machbarkeitsstudie ist fertig."]
   ],
-  scene:"Jetzt hören Sie die Eröffnung einer Projektsitzung. Der Projektleiter Herr Dr. Seidel spricht über den Bau einer neuen Straßenbahnlinie. Achten Sie auf zu plus Partizip vor dem Nomen.",
+  scene:"Jetzt hören Sie den Anfang von einer Sitzung. Herr Doktor Seidel leitet ein Projekt. Eine neue Straßenbahn wird gebaut. Achten Sie auf zu vor dem Nomen.",
   speakers:{"A":"Dr. Seidel","B":"Frau Okonkwo"},
   dialogue:[
     ["A","Guten Morgen. Ich möchte zuerst die bis Jahresende zu erledigenden Aufgaben vorstellen."],
@@ -200,8 +200,8 @@ const GRAMMAR_C1 = [
   en:"Passive with modal verbs in the past and Konjunktiv",
   topic:"Grammar · Verbs",
   intro:[
-    "Willkommen! Das Passiv im Präsens und Präteritum beherrschen Sie. Auf C1-Niveau kommen die komplexen Formen dazu: Passiv mit Modalverben in der Vergangenheit und im Konjunktiv.",
-    "Das musste gemacht werden. Das hat gemacht werden müssen. Und vor allem: Das hätte verhindert werden können. Diese Sätze hört man in jeder Diskussion über Fehler und Verantwortung.",
+    "Willkommen! Ich bin Frau Weber. Das einfache Passiv kennen Sie schon. Heute kommt ein Modalverb dazu, und wir sprechen über die Vergangenheit.",
+    "Das musste gemacht werden. Das hat gemacht werden müssen. Und besonders wichtig: Das hätte verhindert werden können. So spricht man oft über Fehler.",
     "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
@@ -212,7 +212,7 @@ const GRAMMAR_C1 = [
     ["die Sanierung","Die Renovierung oder Reparatur.","Die Sanierung wurde verschoben."],
     ["die Wartung","Die regelmäßige Kontrolle.","Die Wartung wurde vernachlässigt."]
   ],
-  scene:"Jetzt hören Sie einen Ausschnitt aus einem Untersuchungsausschuss. Es geht um die Sperrung einer maroden Autobahnbrücke. Achten Sie auf werden am Satzende mit Modalverben.",
+  scene:"Jetzt hören Sie ein offizielles Gespräch. Eine kaputte Autobahnbrücke wurde geschlossen. Wer hat einen Fehler gemacht? Achten Sie auf werden am Ende der Sätze.",
   speakers:{"A":"Abgeordnete","B":"Gutachter"},
   dialogue:[
     ["A","Herr Professor, musste die Brücke wirklich von einem Tag auf den anderen gesperrt werden?"],
@@ -264,8 +264,8 @@ const GRAMMAR_C1 = [
   en:"Modal-like verbs: scheinen, pflegen, haben zu, sein zu",
   topic:"Grammar · Verbs",
   intro:[
-    "Willkommen! Heute geht es um Verben, die wie Modalverben funktionieren, aber zu brauchen: scheinen zu, pflegen zu, haben zu und sein zu.",
-    "Er scheint krank zu sein: Es sieht so aus. Sie pflegt, früh aufzustehen: Das ist ihre Gewohnheit. Sie haben zu gehorchen: Sie müssen. Und das ist nicht zu ändern: Das kann man nicht ändern.",
+    "Willkommen! Ich bin Frau Weber. Heute lernen Sie vier Verben mit zu: scheinen zu, pflegen zu, haben zu und sein zu.",
+    "Er scheint krank zu sein: Es sieht so aus. Sie pflegt, früh aufzustehen: Das macht sie immer. Sie haben zu warten: Sie müssen warten. Das ist nicht zu ändern: Man kann es nicht ändern.",
     "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
@@ -277,7 +277,7 @@ const GRAMMAR_C1 = [
     ["versprechen zu","Man erwartet, dass.","Der Abend verspricht, spannend zu werden."],
     ["vermögen zu","Können. Sehr gehoben.","Niemand vermag zu sagen, was passiert."]
   ],
-  scene:"Jetzt hören Sie zwei Kollegen in einem Verlag, Frau Brenner und Herrn Adler, die über ihren neuen Chef sprechen. Achten Sie auf scheinen, pflegen, haben und sein mit zu.",
+  scene:"Jetzt hören Sie Frau Brenner und Herrn Adler. Sie arbeiten zusammen und sprechen über ihren neuen Chef. Achten Sie auf scheinen, pflegen, haben und sein mit zu.",
   speakers:{"A":"Frau Brenner","B":"Herr Adler"},
   dialogue:[
     ["A","Wie finden Sie den neuen Verlagsleiter?"],
@@ -328,8 +328,8 @@ const GRAMMAR_C1 = [
   en:"Fixed prepositions with nouns, adjectives and verbs",
   topic:"Grammar · Vocabulary",
   intro:[
-    "Willkommen! Auf C1-Niveau werden Fehler bei Präpositionen besonders auffällig. Man sagt Interesse an, nicht Interesse für. Stolz auf, abhängig von, die Kritik an, der Einfluss auf.",
-    "Nicht nur Verben, auch Nomen und Adjektive haben feste Präpositionen. Diese Verbindung nennt man Rektion. Heute lernen Sie die wichtigsten Muster, damit Sie präzise argumentieren.",
+    "Willkommen! Ich bin Frau Weber. Welche Präposition ist richtig? Man sagt Interesse an, stolz auf und abhängig von. Das muss man lernen.",
+    "Nicht nur Verben haben feste Präpositionen, sondern auch Nomen und Adjektive. Das nennt man Rektion. Heute lernen Sie die wichtigsten.",
     "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
@@ -342,7 +342,7 @@ const GRAMMAR_C1 = [
     ["verantwortlich für","Zuständig für eine Aufgabe.","Sie ist verantwortlich für das Budget."],
     ["die Voraussetzung für","Die Bedingung für etwas.","Deutsch ist Voraussetzung für die Stelle."]
   ],
-  scene:"Jetzt hören Sie einen Ausschnitt aus einer Wirtschaftssendung. Die Moderatorin interviewt die Gründerin eines Start-ups, Frau Nguyen. Achten Sie auf Nomen und Adjektive mit Präpositionen.",
+  scene:"Jetzt hören Sie ein Interview. Frau Nguyen hat eine Firma gegründet. Achten Sie auf Nomen und Adjektive mit einer Präposition.",
   speakers:{"A":"Moderatorin","B":"Frau Nguyen"},
   dialogue:[
     ["A","Frau Nguyen, Ihr Start-up stellt Verpackungen aus Algen her. Woher kommt Ihr Interesse an diesem Thema?"],
@@ -373,7 +373,7 @@ const GRAMMAR_C1 = [
     {"q":"Woraus stellt das Start-up Verpackungen her?","o":["Aus Holz","Aus Algen","Aus Papier"],"a":1,"why":"Verpackungen aus Algen."},
     {"q":"Was ist laut Frau Nguyen die Voraussetzung für niedrigere Preise?","o":["Mehr Investoren","Eine größere Produktion","Neue Patente"],"a":1,"why":"Eine größere Produktion."},
     {"q":"Ergänzen Sie: der Einfluss ___ die Preise","o":["auf","über","an"],"a":0,"why":"Einfluss auf + Akkusativ."},
-    {"say":"Sagen Sie auf Deutsch: We're proud of the result.","de":"Wir sind stolz auf das Ergebnis."}
+    {"say":"Bilden Sie einen Satz: wir / sein / stolz / das Ergebnis","de":"Wir sind stolz auf das Ergebnis."}
   ],
   notes:[
     ["Woher kommt Ihr Interesse an diesem Thema?","Interesse an, mit Dativ."],
@@ -393,8 +393,8 @@ const GRAMMAR_C1 = [
   en:"Separable vs inseparable prefixes: über-, unter-, um-, durch-, wieder-",
   topic:"Grammar · Verbs",
   intro:[
-    "Willkommen! Einige Präfixe können trennbar oder untrennbar sein, und das ändert die Bedeutung. Der Fährmann setzt uns über: trennbar, betont auf über, wörtlich. Ich übersetze den Text: untrennbar, betont auf setzen, übertragen.",
-    "Die wichtigsten sind über, unter, um, durch und wieder. Hören Sie genau auf die Betonung.",
+    "Willkommen! Ich bin Frau Weber. Manche Verben gibt es zweimal, und die Bedeutung ist anders. Ein Mann mit einem Boot setzt uns über: Er bringt uns auf die andere Seite. Aber: Ich übersetze den Text in eine andere Sprache.",
+    "Das passiert mit über, unter, um, durch und wieder. Hören Sie genau: Welchen Teil spricht man stark?",
     "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
@@ -405,7 +405,7 @@ const GRAMMAR_C1 = [
     ["wiederholen, trennbar und untrennbar","noch einmal sagen oder zurückholen","Können Sie das wiederholen?"],
     ["umgehen, trennbar und untrennbar","vermeiden oder behandeln","Er umgeht das Problem. Er geht gut mit Kritik um."]
   ],
-  scene:"Jetzt hören Sie zwei Freunde, Ole und Sina, auf einer Autofahrt an die Ostsee. Achten Sie darauf, ob das Präfix betont und abgetrennt wird.",
+  scene:"Jetzt hören Sie Ole und Sina. Sie fahren mit dem Auto an die Ostsee. Achten Sie auf den ersten Teil der Verben. Ist er stark? Steht er am Ende?",
   speakers:{"A":"Sina","B":"Ole"},
   dialogue:[
     ["A","Laut Navi ist vor Lübeck ein Stau. Sollen wir ihn umfahren?"],
@@ -435,7 +435,7 @@ const GRAMMAR_C1 = [
     {"q":"Wie kommen Ole und Sina nach Fehmarn?","o":["Mit dem Zug","Mit der Fähre","Über eine Brücke"],"a":1,"why":"Mit der Fähre übersetzen."},
     {"q":"Was wollte der Vermieter?","o":["Bar bezahlt werden und die Kaution umgehen","Mehr Geld","Den Vertrag ändern"],"a":0,"why":"Er wollte die Kaution umgehen und bar bezahlt werden."},
     {"q":"'mit Kritik umgehen' bedeutet…","o":["Kritik vermeiden","Kritik behandeln, mit ihr zurechtkommen"],"a":1,"why":"Trennbar: umgehen mit = behandeln."},
-    {"say":"Sagen Sie auf Deutsch: I saw through him.","de":"Ich habe ihn durchschaut."}
+    {"say":"Er wollte mich täuschen, aber ich habe es gemerkt. Bilden Sie einen Satz im Perfekt: ich / ihn / durchschauen","de":"Ich habe ihn durchschaut."}
   ],
   notes:[
     ["Sollen wir ihn umfahren?","Untrennbar: um den Stau herumfahren."],
