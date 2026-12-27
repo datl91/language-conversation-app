@@ -311,7 +311,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
       <div class="chips scroll" id="acLevels" role="group" aria-label="Level"></div>
       <details class="how"><summary>How classes work</summary>
         <p><b>Topic classes</b> teach the words and phrases for a real-life situation. You just listen.</p>
-        <p><b>Grammar classes</b> are fully passive: first the rule, then the key words, a scene that uses the form, and a walk through its sentences. You only take part in the quiz.</p>
+        <p><b>Grammar classes</b> are fully passive: first the rule, then a scene that uses the form, a walk through its sentences, and the key words at the end. You only take part in the quiz.</p>
         <p><b>Everything is in simple German.</b> When you need help, tap “EN?” in the player or “Explain in English” in the quiz.</p></details>
       <div id="acList"><p class="muted">Loading classes…</p></div>
     </div>
@@ -1191,6 +1191,7 @@ document.addEventListener("keydown",e=>{ if($("drillView").hidden||!$("drillDone
    without stopping: the learner only listens. Falls back to the device voice. */
 // c: open class, sc: its script, left[i]: seconds from line i to the end, els[i]: transcript line, now: the marked one, sec: chapter shown as current
 const AC={c:null,sc:null,left:[],els:[],now:null,sec:-1,i:0,state:"idle",tok:0,mode:null,timer:null,rate:+LS.get("class_speed",1)||1,dead:false,note:""};
+// v:2 marks positions saved since the grammar moved to the front; older ones point at other lines, so those classes start again.
 const acPos=()=>LS.get("ac_pos",{}), acScores=()=>LS.get("ac_scores",{});
 let acReady=false, acBuiltin=[]; // set by acInit once the class files are loaded
 function acSort(list){
@@ -1245,7 +1246,7 @@ function acGenUI(){
 /* ---- Player view ---- */
 function acOpen(id){
   const c=acFind(id); if(!c) return;
-  acStop(); AC.c=c; AC.sc=acBuild(c); const p=acPos()[id]; AC.i=p&&!p.done?Math.min(p.i,AC.sc.lines.length-1):0;
+  acStop(); AC.c=c; AC.sc=acBuild(c); const p=acPos()[id]; AC.i=p&&!p.done&&p.v===2?Math.min(p.i,AC.sc.lines.length-1):0;
   $("acLib").hidden=true; $("acPlayer").hidden=false; LS.set("ac_open",id);
   acMetaUI(); $("acTitle").textContent=c.title; $("acEn").textContent=c.en||"";
   $("acShowEn").checked=LS.get("ac_show_en",false); $("acEn").hidden=!$("acShowEn").checked; explainClose();
@@ -1268,7 +1269,7 @@ function acOpen(id){
 }
 function acBackToLib(){ explainClose(); $("acAsk").hidden=true; acStop(); AC.c=null; AC.sc=null; acUI(); LS.set("ac_open",null); $("acPlayer").hidden=true; $("acLib").hidden=false; acRenderLib(); shell(); scrollTo({top:0}); }
 function acSavePos(done){
-  if(!AC.c) return; const p=acPos(); p[AC.c.id]={t:Date.now(),i:done?0:AC.i,n:AC.sc.lines.length,done:!!(done||(p[AC.c.id]&&p[AC.c.id].done))}; LS.set("ac_pos",p);
+  if(!AC.c) return; const p=acPos(); p[AC.c.id]={t:Date.now(),v:2,i:done?0:AC.i,n:AC.sc.lines.length,done:!!(done||(p[AC.c.id]&&p[AC.c.id].done))}; LS.set("ac_pos",p);
 }
 function acUnmark(){ if(AC.now) AC.now.classList.remove("now"); AC.now=null; }
 function acMark(i,scroll=true){
@@ -1556,19 +1557,23 @@ function acPrompt(topic,level,kind){
   const sample=JSON.stringify({...short,intro:short.intro.map(de),scene:de(short.scene),outro:short.outro.map(de),vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),
     points:short.points.slice(0,1).map(p=>({...p,say:p.say.map(de)})),quiz:[...short.quiz.slice(0,2),...short.quiz.filter(q=>q.say)].map(({en,...q})=>q),...(gr?{notes:(short.notes||[]).slice(0,2)}:{})});
   const simple=`Everything the learner hears or reads is in simple, easy German at every level: intro, word explanations, rule explanations, outro, and the quiz with its questions, options and reasons. Short sentences (mostly under 12 words), common words, one idea per sentence; explain any difficult word or grammar term in easy German. ${L>2?`Only the scene itself is at ${level}. `:""}No English in any German field; English belongs only in the translation slots. The quiz never asks for a translation: spoken items give the building blocks, like "Bilden Sie einen Satz: ich / wohnen / in Berlin". Address the learner as Sie. It must sound like a person talking calmly: complete sentences joined naturally with words like und, aber, dann, also, never a string of clipped fragments. Spell out numbers in spoken lines. The learner only listens: never ask them to repeat or say anything before the quiz.`;
+  const uses=`Every point also has "use": specific everyday situations that show when and how to use the form, each one string with the situation and then what one says, like "Sie kommen zu spät. Sie erklären: Ich musste lange auf den Bus warten."`;
   if(gr) return `You write listen-along German grammar audio classes for a language app. The teacher is Frau Weber.
 Write one new grammar class on "${topic}" for CEFR level ${level}. If that grammar point is unusual for ${level}, still teach it, but keep vocabulary and sentences at ${level}. One grammar point only. It is listened to, not read: natural spoken German.
 ${simple}
+${uses}
 The class is fully passive: the learner only listens, and only answers in the quiz at the end.
-Order: intro, then the rule taught as a full lesson, then key words, then a scene that uses the form many times, then "notes" that explain sentences from the scene, then a short summary.
+Order: intro, then the rule taught as a full lesson, then a scene that uses the form many times, then "notes" that explain sentences from the scene, then key words, then a short summary.
 The rule ("points") is a real class on the topic: what the form is and why German uses it, how it is built, special cases, and typical mistakes, each part with examples.
-Sizes: intro 2 lines; points 5 to 7 parts, each {title, say: 2 to 4 explanation lines, ex: 2 to 4 [German, English]}; vocab 6 to 8 key forms [form, short German explanation, German example]; scene 1 line; speakers 2 or 3 named people; dialogue ${L<=2?"12 short lines as [speaker key, German, English]":"8 to 11 turns of 2 to 3 sentences as [speaker key, German]"}; notes 5 or 6 [an exact sentence from the dialogue, a German explanation of what it shows]; outro 2 lines, the second one "Jetzt kommt das Quiz. Viel Erfolg!"; quiz 5 multiple-choice {q, o: three options, a: index of the right one, why} then 1 spoken item {say, de, accept: []}.
+Sizes: intro 2 lines; points 5 to 7 parts, each {title, say: 2 to 4 explanation lines, ex: 2 to 4 [German, English], use: 1 or 2 [German, English]}; vocab 6 to 8 key forms [form, short German explanation, German example]; scene 1 line; speakers 2 or 3 named people; dialogue ${L<=2?"12 short lines as [speaker key, German, English]":"8 to 11 turns of 2 to 3 sentences as [speaker key, German]"}; notes 5 or 6 [an exact sentence from the dialogue, a German explanation of what it shows]; outro 2 lines, the second one "Jetzt kommt das Quiz. Viel Erfolg!"; quiz 5 multiple-choice {q, o: three options, a: index of the right one, why} then 1 spoken item {say, de, accept: []}.
 Answer with JSON only, in exactly this shape (a shortened example of another grammar class):
 ${sample}`;
   return `You write listen-along German audio classes for a language app. The teacher is Frau Weber.
 Write one new class on the topic "${topic}" at CEFR level ${level}. It is listened to, not read: natural spoken German, vocabulary and grammar strictly at ${level}, a realistic scene with ${L<=2?"short, everyday":"longer, natural"} turns.
 ${simple}
-Sizes: intro 3 lines; vocab 14 items [word or phrase with article, explanation in simple German, German example sentence, English meaning]; scene 1 line; speakers 2 or 3 people with names; dialogue ${L<=2?"18 to 20 short lines":"13 to 17 turns of 2 to 3 sentences"} as [speaker key, German${L<=2?", English translation":""}]; points: 3 grammar or usage points that appear in the dialogue, each with title, 2 to 3 explanation lines, 3 or 4 [German example, English translation]; outro 2 lines; quiz: 5 multiple-choice items {q, o: three options, a: index of the right one, why} on the dialogue and the grammar, then 1 spoken item {say: prompt, de: model answer, accept: [other correct answers]}.
+${uses}
+Order in which it is heard: intro, points (the grammar), scene and dialogue, vocab, outro, quiz. So the points must be clear without knowing the dialogue: never write "in the text you heard" there.
+Sizes: intro 3 lines; vocab 14 items [word or phrase with article, explanation in simple German, German example sentence, English meaning]; scene 1 line; speakers 2 or 3 people with names; dialogue ${L<=2?"18 to 20 short lines":"13 to 17 turns of 2 to 3 sentences"} as [speaker key, German${L<=2?", English translation":""}]; points: 3 grammar or usage points that appear in the dialogue, each with title, 2 to 3 explanation lines, 3 or 4 [German example, English translation], and use: 2 or 3 [German, English]; outro 2 lines; quiz: 5 multiple-choice items {q, o: three options, a: index of the right one, why} on the dialogue and the grammar, then 1 spoken item {say: prompt, de: model answer, accept: [other correct answers]}.
 Answer with JSON only, in exactly this shape (this is a shortened example of another class):
 ${sample}`;
 }
@@ -1577,7 +1582,7 @@ function acClean(raw,level,topic,kind){
   const c={id:"ai-"+Date.now().toString(36),german:true,level,topic:S(raw.topic||topic).slice(0,40),title:S(raw.title)||topic,en:S(raw.en),
     intro:A(raw.intro).map(S).filter(Boolean),outro:A(raw.outro).map(S).filter(Boolean),scene:S(raw.scene),
     speakers:{}, vocab:A(raw.vocab).filter(v=>Array.isArray(v)&&v[0]).map(v=>[S(v[0]),S(v[1]),S(v[2]),S(v[3])]),
-    points:A(raw.points).map(p=>({title:S(p&&p.title),say:A(p&&p.say).map(S).filter(Boolean),ex:A(p&&p.ex).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])])})).filter(p=>p.say.length),quiz:[]};
+    points:A(raw.points).map(p=>({title:S(p&&p.title),say:A(p&&p.say).map(S).filter(Boolean),ex:A(p&&p.ex).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])]),use:A(p&&p.use).filter(x=>Array.isArray(x)&&x[0]).map(x=>[S(x[0]),S(x[1])])})).filter(p=>p.say.length),quiz:[]};
   if(kind==="grammar"){ c.kind="grammar"; c.notes=A(raw.notes).filter(x=>Array.isArray(x)&&x[0]&&x[1]).map(x=>[S(x[0]),S(x[1])]); }
   const sp=raw.speakers&&typeof raw.speakers==="object"?raw.speakers:{};
   ["A","B","C"].forEach(k=>{ if(sp[k]) c.speakers[k]=S(sp[k]).slice(0,30); });

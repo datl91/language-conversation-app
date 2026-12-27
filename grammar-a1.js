@@ -10,7 +10,7 @@ const GRAMMAR_A1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und herzlich willkommen! Ich bin Frau Weber. Heute lernen wir das Präsens. Das Präsens ist die Gegenwart: Was passiert jetzt? Was mache ich jeden Tag?",
-    "Zuerst erkläre ich Ihnen die Regel. Dann hören Sie die wichtigen Wörter und ein Gespräch. Sie müssen nichts sagen. Hören Sie einfach zu."
+    "Zuerst erkläre ich Ihnen die Regel. Dann hören Sie ein Gespräch und die wichtigen Wörter. Sie müssen nichts sagen. Hören Sie einfach zu."
   ],
   vocab:[
     ["ich, du, er, sie, es","Das sind die Personen im Singular, also eine Person.","Ich bin Anna. Du bist Tom."],

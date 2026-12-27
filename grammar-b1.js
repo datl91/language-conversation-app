@@ -10,7 +10,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute geht es um die Zukunft. Wie spricht man auf Deutsch über Pläne, Versprechen und Vorhersagen?",
-    "Sie lernen, wann man einfach das Präsens benutzt, wann man werden braucht, und wie man mit werden eine Vermutung ausdrückt. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen, wann man einfach das Präsens benutzt, wann man werden braucht, und wie man mit werden eine Vermutung ausdrückt. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["Ich werde … machen","Das Futur eins: werden plus Infinitiv.","Ich werde dich anrufen."],
@@ -75,7 +75,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Sentence structure",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir den Infinitiv mit zu. Zum Beispiel: Ich habe vergessen, dich anzurufen.",
-    "Sie lernen, nach welchen Verben und Ausdrücken zu kommt, wo zu bei trennbaren Verben steht, und wann man kein zu braucht. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen, nach welchen Verben und Ausdrücken zu kommt, wo zu bei trennbaren Verben steht, und wann man kein zu braucht. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["vergessen, … zu …","Ein Verb, nach dem zu kommt.","Ich habe vergessen, den Müll rauszubringen."],
@@ -139,7 +139,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Connectors",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute geht es um Ziele und Zwecke. Wie sagt man, warum man etwas macht, mit welchem Ziel?",
-    "Sie lernen um zu und damit, und dazu ohne zu und statt zu. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen um zu und damit, und dazu ohne zu und statt zu. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["um … zu","Ein Ziel, wenn es die gleiche Person ist.","Ich lerne Deutsch, um in Wien zu arbeiten."],
@@ -203,7 +203,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir den Konjunktiv zwei für Träume, Wünsche und Ratschläge. Zum Beispiel: Wenn ich mehr Zeit hätte, würde ich reisen.",
-    "Sie kennen schon die höfliche Form: Ich hätte gern. Heute geht es um Situationen, die nicht real sind. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie kennen schon die höfliche Form: Ich hätte gern. Heute geht es um Situationen, die nicht real sind. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["Wenn ich … hätte","Eine irreale Bedingung mit haben.","Wenn ich Geld hätte, würde ich ein Haus kaufen."],
@@ -266,7 +266,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Connectors",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir Konjunktionen für die Zeit: bevor, während, seitdem, bis und sobald.",
-    "Mit diesen Wörtern können Sie genau sagen, wann etwas passiert, im Vergleich zu etwas anderem. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Mit diesen Wörtern können Sie genau sagen, wann etwas passiert, im Vergleich zu etwas anderem. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["bevor","Die Handlung im Hauptsatz kommt früher.","Bevor ich ins Bett gehe, lese ich."],
@@ -330,7 +330,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Cases",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir den Genitiv, den vierten Fall im Deutschen. Und die Präpositionen wegen, trotz und während.",
-    "Den Genitiv hören Sie besonders in Durchsagen, Nachrichten und in der Schriftsprache. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Den Genitiv hören Sie besonders in Durchsagen, Nachrichten und in der Schriftsprache. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["des Mannes, der Frau","Genitiv: des und s am Nomen, oder der bei feminin.","Das ist das Auto des Mannes."],
@@ -392,7 +392,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Connectors",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir zweiteilige Konnektoren: entweder oder, weder noch, sowohl als auch, nicht nur sondern auch, zwar aber, und je desto.",
-    "Mit diesen Paaren klingt Ihr Deutsch viel eleganter und klarer. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Mit diesen Paaren klingt Ihr Deutsch viel eleganter und klarer. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["entweder … oder","Eine von zwei Möglichkeiten.","Entweder wir fahren ans Meer oder in die Berge."],
@@ -453,7 +453,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Adjectives",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir Partizipien als Adjektive. Zum Beispiel: das kochende Wasser, der gekochte Reis.",
-    "Diese Formen hört man oft in Rezepten, Anleitungen, Nachrichten und Beschreibungen. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Diese Formen hört man oft in Rezepten, Anleitungen, Nachrichten und Beschreibungen. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["kochend","Partizip eins: gerade jetzt, aktiv.","das kochende Wasser"],
@@ -515,7 +515,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir das Verb lassen. Es ist ein kleines Wort mit vielen Bedeutungen.",
-    "Sie lernen: etwas machen lassen, jemanden etwas machen lassen, etwas liegen lassen, und lass uns. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen: etwas machen lassen, jemanden etwas machen lassen, etwas liegen lassen, und lass uns. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["etwas machen lassen","Eine andere Person macht es für mich.","Ich lasse mir die Haare schneiden."],
@@ -577,7 +577,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Nouns",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir die n-Deklination. Den Kollegen, dem Studenten, Herrn Schmidt.",
-    "Das ist eine kleine Gruppe von maskulinen Nomen, die eine besondere Endung haben. Wenn Sie sie kennen, klingt Ihr Deutsch viel korrekter. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Das ist eine kleine Gruppe von maskulinen Nomen, die eine besondere Endung haben. Wenn Sie sie kennen, klingt Ihr Deutsch viel korrekter. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["der Kollege, den Kollegen","Nomen auf e: n im Akkusativ.","Ich frage meinen Kollegen."],
@@ -640,7 +640,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Vocabulary",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir, wie man im Deutschen Wörter bildet. Freiheit, Zeitung, unmöglich, kostenlos.",
-    "Wenn Sie die wichtigsten Endungen und Vorsilben kennen, verstehen Sie viele neue Wörter sofort. Und Sie wissen oft auch den Artikel. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Wenn Sie die wichtigsten Endungen und Vorsilben kennen, verstehen Sie viele neue Wörter sofort. Und Sie wissen oft auch den Artikel. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["-ung (die)","Macht aus einem Verb ein Nomen. Immer feminin.","wohnen, die Wohnung"],
@@ -702,7 +702,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute geht es um Pflicht, Verbot und keine Pflicht. Müssen, nicht müssen, nicht dürfen und nicht brauchen zu.",
-    "Hier gibt es eine wichtige Falle, besonders für Menschen, die Englisch sprechen. Hören Sie gut zu. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Hier gibt es eine wichtige Falle, besonders für Menschen, die Englisch sprechen. Hören Sie gut zu. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["müssen","Eine Pflicht.","Ich muss morgen arbeiten."],

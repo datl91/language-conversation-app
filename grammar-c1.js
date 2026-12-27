@@ -11,7 +11,7 @@ const GRAMMAR_C1 = [
   intro:[
     "Willkommen! Hier ist Frau Weber. Manche Verben haben eine Präposition: Ich bestehe auf einer Antwort. Nach der Präposition kann aber auch ein ganzer Satz kommen: Ich bestehe darauf, dass Sie antworten.",
     "Das kleine Wort darauf nennt man Korrelat. Es sagt: Gleich kommt noch ein Satz. Heute lernen Sie, wann man dieses Wort braucht und wann nicht.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["bestehen auf, darauf, dass","Etwas fest verlangen. Das Korrelat ist darauf.","Ich bestehe darauf, dass wir pünktlich beginnen."],
@@ -75,7 +75,7 @@ const GRAMMAR_C1 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Weil und obwohl kennen Sie schon. Heute lernen Sie neue Wörter, die Sätze verbinden.",
     "Zumal nennt noch einen Grund. Wohingegen zeigt einen Kontrast. Insofern, als sagt genau, in welchem Punkt etwas stimmt. Soweit zeigt eine Grenze. Und geschweige denn heißt: und das andere noch viel weniger.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["zumal","besonders weil, zusätzlicher Grund","Ich bleibe zu Hause, zumal es regnet."],
@@ -139,7 +139,7 @@ const GRAMMAR_C1 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Heute lernen Sie eine Form aus offiziellen Texten: die zu lösenden Aufgaben. Das heißt: die Aufgaben, die man lösen muss.",
     "Diese Form heißt Gerundivum. Sie kommt von einem einfachen Satz: Die Aufgaben sind zu lösen. Daraus wird: die zu lösenden Aufgaben.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["die zu lösende Aufgabe","Eine Aufgabe, die gelöst werden muss.","Das ist die zu lösende Aufgabe."],
@@ -202,7 +202,7 @@ const GRAMMAR_C1 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Das einfache Passiv kennen Sie schon. Heute kommt ein Modalverb dazu, und wir sprechen über die Vergangenheit.",
     "Das musste gemacht werden. Das hat gemacht werden müssen. Und besonders wichtig: Das hätte verhindert werden können. So spricht man oft über Fehler.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["musste gemacht werden","Präteritum Passiv mit Modalverb.","Die Brücke musste gesperrt werden."],
@@ -266,7 +266,7 @@ const GRAMMAR_C1 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Heute lernen Sie vier Verben mit zu: scheinen zu, pflegen zu, haben zu und sein zu.",
     "Er scheint krank zu sein: Es sieht so aus. Sie pflegt, früh aufzustehen: Das macht sie immer. Sie haben zu warten: Sie müssen warten. Das ist nicht zu ändern: Man kann es nicht ändern.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["scheinen zu","Es sieht so aus, als ob.","Er scheint müde zu sein."],
@@ -330,7 +330,7 @@ const GRAMMAR_C1 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Welche Präposition ist richtig? Man sagt Interesse an, stolz auf und abhängig von. Das muss man lernen.",
     "Nicht nur Verben haben feste Präpositionen, sondern auch Nomen und Adjektive. Das nennt man Rektion. Heute lernen Sie die wichtigsten.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["das Interesse an plus Dativ","Das Interesse an, mit Dativ.","Er zeigt großes Interesse an Politik."],
@@ -395,7 +395,7 @@ const GRAMMAR_C1 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Manche Verben gibt es zweimal, und die Bedeutung ist anders. Ein Mann mit einem Boot setzt uns über: Er bringt uns auf die andere Seite. Aber: Ich übersetze den Text in eine andere Sprache.",
     "Das passiert mit über, unter, um, durch und wieder. Hören Sie genau: Welchen Teil spricht man stark?",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["übersetzen, trennbar und untrennbar","in eine andere Sprache oder ans andere Ufer bringen","Ich übersetze den Brief. Die Fähre setzt uns über."],

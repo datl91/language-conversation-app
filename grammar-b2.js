@@ -11,7 +11,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Hier ist Frau Weber. Sie kennen das Passiv mit werden. Heute lernen Sie die Formen, mit denen Muttersprachler das Passiv oft ersetzen, weil sie kürzer oder eleganter sind.",
     "Das Problem lässt sich lösen. Das Problem ist lösbar. Das Problem ist zu lösen. Alle drei Sätze bedeuten: Das Problem kann gelöst werden. Hören Sie zu.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["sich lassen plus Infinitiv","Sich lassen plus Infinitiv bedeutet: kann gemacht werden.","Das Fenster lässt sich nicht öffnen."],
@@ -75,7 +75,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Heute geht es um die Frage: Wie? Auf welche Weise? Wie kann man Energie sparen? Indem man die Heizung herunterdreht.",
     "Sie lernen indem und dadurch dass für das Mittel, und ohne dass und statt dass, die großen Geschwister von ohne zu und statt zu.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["indem","Das Mittel oder die Methode. Die Frage dazu ist: wie?","Man spart Energie, indem man weniger heizt."],
@@ -138,7 +138,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Bedingungen kennen Sie mit wenn. Heute lernen Sie die Alternativen, die Ihre Sprache präziser machen: falls, sofern, vorausgesetzt, dass, und es sei denn.",
     "Außerdem hören Sie eine Konstruktion, die in Verträgen, Anleitungen und auch in Gesprächen vorkommt: die Bedingung ohne wenn, mit dem Verb am Anfang. Sollten Sie Fragen haben, melden Sie sich.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["falls","Für den Fall, dass. Vielleicht passiert es.","Falls es regnet, bleiben wir drin."],
@@ -202,7 +202,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Heute geht es um das Futur zwei: werden, Partizip zwei und haben oder sein. Bis Freitag werde ich den Bericht geschrieben haben.",
     "Ehrlich gesagt benutzen Muttersprachler es selten für die Zukunft. Viel häufiger dient es als Vermutung über die Vergangenheit: Er wird den Termin vergessen haben. Er hat den Termin wahrscheinlich vergessen.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["werden … gemacht haben","Futur zwei mit haben.","Bis morgen werde ich es geschafft haben."],
@@ -263,7 +263,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Heute geht es um besondere Infinitive. Sie kennen den normalen Infinitiv: machen. Es gibt aber auch den Infinitiv Perfekt: gemacht haben, gegangen sein. Und den Infinitiv Passiv: gemacht werden.",
     "Man braucht sie nach Modalverben und in Infinitivsätzen mit zu: Ich bin froh, die Prüfung bestanden zu haben. Das Projekt muss bis Montag abgeschlossen werden.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["gemacht haben, gegangen sein","Der Infinitiv Perfekt: eine Handlung vorher.","Ich freue mich, dich kennengelernt zu haben."],
@@ -326,7 +326,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Relativsätze mit der, die, das kennen Sie. Heute lernen Sie die Relativsätze mit wer, was, wo und wo plus Präposition, also worüber, womit, woran.",
     "Diese Formen braucht man, wenn es kein konkretes Nomen gibt, auf das man sich beziehen kann: Wer rastet, der rostet. Alles, was du sagst. Das Beste, was mir passiert ist.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["Wer …, (der) …","Wer bedeutet: jede Person, die.","Wer mitmachen will, muss sich anmelden."],
@@ -389,7 +389,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Wegen, trotz und während kennen Sie. Auf B2-Niveau kommen viele weitere Präpositionen mit Genitiv dazu. Sie hören sie ständig in Nachrichten, Briefen und Ansagen.",
     "Aufgrund, infolge, innerhalb, außerhalb, oberhalb, unterhalb, statt, anstelle, laut, mithilfe und bezüglich. Hören Sie die Nachrichten.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["aufgrund, infolge","Grund und Folge, mit Genitiv.","Aufgrund des Sturms fallen Züge aus."],
@@ -453,7 +453,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Im Deutschen sagt man nicht eine Entscheidung machen, sondern eine Entscheidung treffen. Nicht eine Frage fragen, sondern eine Frage stellen.",
     "Solche festen Verbindungen aus Nomen und Verb nennt man Nomen-Verb-Verbindungen. Auf B2-Niveau sollten Sie die wichtigsten sicher beherrschen. Lernen Sie sie immer als Paar.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["eine Entscheidung treffen","Entscheiden.","Wir müssen bald eine Entscheidung treffen."],
@@ -519,7 +519,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Heute geht es um ein kleines, aber sehr vielseitiges Wort: es. Es ist nicht nur ein Pronomen für das Kind oder das Buch.",
     "Es steht als festes Subjekt bei Wetter und Zeit, in festen Ausdrücken wie es gibt, als Platzhalter am Satzanfang, und als Verweis auf einen Nebensatz. Hören Sie, wie oft es in einem ganz normalen Gespräch vorkommt.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["es regnet, es ist kalt","Es als festes Subjekt beim Wetter.","Es regnet seit Stunden."],
@@ -583,7 +583,7 @@ const GRAMMAR_B2 = [
   intro:[
     "Willkommen! Heute geht es um die kleinen Wörter, die gesprochenes Deutsch lebendig machen: ja, doch, mal, denn, eben, halt, eigentlich, wohl, schon.",
     "Sie verändern nicht den Inhalt, sondern die Stimmung eines Satzes. Komm mal her klingt freundlicher als komm her. Das ist doch klar klingt ungeduldiger als das ist klar. Wer sie richtig benutzt, klingt sofort natürlicher.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["mal","Macht Bitten freundlicher.","Kannst du mal kurz helfen?"],

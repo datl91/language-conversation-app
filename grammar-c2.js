@@ -11,7 +11,7 @@ const GRAMMAR_C2 = [
   intro:[
     "Willkommen! Hier ist Frau Weber. Den Konjunktiv eins kennen Sie aus den Nachrichten. Es gibt ihn aber auch in Rezepten, in Wünschen und in festen Sätzen.",
     "Man nehme drei Eier. Es lebe die Freiheit! Gott sei Dank. Diese Sätze klingen schön, manchmal alt und manchmal lustig.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["Man nehme …","Anweisung, Rezeptsprache","Man nehme zwei Eier und etwas Zucker."],
@@ -75,7 +75,7 @@ const GRAMMAR_C2 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Heute lernen Sie eine kurze Form aus Büchern: In Berlin angekommen, suchte sie ein Café. Das heißt: Als sie in Berlin angekommen war, suchte sie ein Café.",
     "Man braucht also keinen ganzen Nebensatz. Ein Partizip reicht. Das nennt man Partizipialsatz. Sie hören ihn in Romanen und in Reden.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["In Berlin angekommen, …","Nachdem sie in Berlin angekommen war.","In Berlin angekommen, rief sie ihn an."],
@@ -138,7 +138,7 @@ const GRAMMAR_C2 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Im Buch steht oft anderes Deutsch als auf der Straße. Beim Sprechen sagen viele: weil, ich hatte keine Zeit. Oder: Der Thomas, der kommt heute nicht.",
     "Heute lernen Sie, wie Menschen wirklich sprechen. Und Sie lernen, wann das passt und wann nicht.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["weil plus Verbzweitstellung","Eine Begründung als eigene Aussage, im Gespräch.","Ich komme nicht, weil, ich bin krank."],
@@ -202,7 +202,7 @@ const GRAMMAR_C2 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Heute lernen Sie Wörter, die zeigen: Wie sicher bin ich? Und wie finde ich das?",
     "Zum Beispiel vermutlich, zweifellos, angeblich, offenbar und bedauerlicherweise. Ein einziges Wort ändert den ganzen Satz. Er ist zweifellos krank: Ich bin sicher. Er ist angeblich krank: Man sagt es, aber ich weiß es nicht.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["zweifellos, zweifelsohne","sicher","Das ist zweifellos ein Erfolg."],
@@ -266,7 +266,7 @@ const GRAMMAR_C2 = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Heute lernen Sie Präpositionen aus offiziellen Texten. Man findet sie in Gesetzen, in Zeitungen und in Reden.",
     "Zum Beispiel angesichts, mittels, zwecks, ungeachtet und gemäß. Nach den meisten steht der Genitiv, nach einigen der Dativ. Im Alltag sagt man einfachere Wörter. Die lernen Sie heute auch.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["angesichts plus Genitiv","wenn man … betrachtet","Angesichts der Lage ist Eile geboten."],

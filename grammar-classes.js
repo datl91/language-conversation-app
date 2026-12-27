@@ -1,7 +1,7 @@
 /* Grammar classes: one grammar point per class, A1 to C2, entirely in simple German and fully passive.
    Topics cover the grammar inventory of the Goethe/telc exams (Profile deutsch), one class per point, in teaching order (n).
-   A class plays as: intro → the rule, explained with how and why, with examples → key words → a scene that uses
-   the form many times → "Im Gespräch": sentences from the scene, explained → summary. The only active part is the quiz.
+   A class plays as: intro → the rule, explained with how and why, with examples → a scene that uses
+   the form many times → "Im Gespräch": sentences from the scene, explained → key words → summary. The only active part is the quiz.
 
    Fields (see audio-classes.js for the shared ones; for grammar classes every narrator text is German):
    - kind: "grammar", n: position in the level's curriculum
@@ -219,7 +219,7 @@ const GRAMMAR_CLASSES = [
   topic:"Grammar · Past tense",
   intro:[
     "Hallo und willkommen! Ich bin Frau Weber. Heute lernen wir das Perfekt. Das Perfekt ist die wichtigste Zeitform, wenn man im Gespräch über die Vergangenheit spricht.",
-    "Zuerst erkläre ich Ihnen die ganze Regel, Schritt für Schritt. Danach hören Sie die wichtigen Wörter und ein Gespräch. Sie müssen nichts sagen, hören Sie einfach zu."
+    "Zuerst erkläre ich Ihnen die ganze Regel, Schritt für Schritt. Danach hören Sie ein Gespräch und die wichtigen Wörter. Sie müssen nichts sagen, hören Sie einfach zu."
   ],
   vocab:[
     ["machen, gemacht","Regelmäßig: ge plus Stamm plus t.","Was hast du gemacht?"],
@@ -418,7 +418,7 @@ const GRAMMAR_CLASSES = [
   topic:"Grammar · Past tense",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute geht es um das Erzählen. Wie erzählt man eine Geschichte auf Deutsch, so dass sie lebendig und klar klingt?",
-    "Sie lernen das Präteritum für Geschichten, das Plusquamperfekt für die Zeit davor, und die Konjunktionen als, wenn und nachdem. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen das Präteritum für Geschichten, das Plusquamperfekt für die Zeit davor, und die Konjunktionen als, wenn und nachdem. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["war, hatte","Präteritum von sein und haben. Auch im Gespräch sehr häufig.","Es war kalt, und ich hatte keine Jacke."],
@@ -486,7 +486,7 @@ const GRAMMAR_CLASSES = [
   topic:"Grammar · Sentence structure",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir Relativsätze. Zum Beispiel: Der Mann, der am Fenster steht, ist mein Kollege.",
-    "Mit Relativsätzen können Sie Personen und Dinge genauer beschreiben, ohne viele kurze Sätze. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Mit Relativsätzen können Sie Personen und Dinge genauer beschreiben, ohne viele kurze Sätze. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["der Mann, der …","Relativpronomen im Nominativ, maskulin.","Der Mann, der dort steht, ist mein Chef."],
@@ -553,7 +553,7 @@ const GRAMMAR_CLASSES = [
   topic:"Grammar · Adjectives",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir die Adjektivendungen. Ein netter Mann, die nette Frau, mit kaltem Wasser.",
-    "Viele Lernende haben Angst vor diesem Thema. Aber es gibt ein klares System, und heute verstehen Sie es. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Viele Lernende haben Angst vor diesem Thema. Aber es gibt ein klares System, und heute verstehen Sie es. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["der neue Kollege","Nach der: e.","Der neue Kollege heißt Max."],
@@ -618,7 +618,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen zur Grammatikstunde auf B2-Niveau. Ich bin Frau Weber. Heute geht es um das Passiv, das in Nachrichten, Anleitungen und Berichten überall vorkommt.",
     "Wir lernen das Vorgangspassiv in allen wichtigen Zeiten, das Passiv mit Modalverben, das Zustandspassiv und typische Ersatzformen wie man, sich lassen und sein plus zu.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["wird gebaut","Präsens Passiv: Der Vorgang passiert gerade.","Die Brücke wird gebaut."],
@@ -685,7 +685,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen! Hier ist Frau Weber. Heute geht es um Konnektoren, die Wörter, die Ihre Argumente verbinden. Auf B2-Niveau sollten Sie Gegensätze, Folgen und Ziele präzise ausdrücken können.",
     "Das Schwierige ist nicht die Bedeutung, sondern die Wortstellung. Es gibt drei Gruppen: Konjunktionen ohne Einfluss auf die Wortstellung, wie aber und denn; Subjunktionen mit Verb am Ende, wie obwohl, sodass und damit; und Adverbien mit Verb direkt danach, wie trotzdem, deshalb und folglich. Dazu kommen zweiteilige Konnektoren.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["obwohl","Ein Gegensatz. Das Verb steht am Ende.","Obwohl es teuer ist, kaufe ich es."],
@@ -755,7 +755,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Hallo, hier ist Frau Weber. Heute geht es um den Konjunktiv zwei, die Form für alles, was nicht real ist: Wünsche, Träume, irreale Bedingungen, Ratschläge und höfliche Bitten.",
     "Wir lernen die Gegenwart, also ich hätte, ich wäre, ich würde, und die Vergangenheit, also ich hätte gemacht, ich wäre gegangen. Und wir hören, wie man mit als ob einen falschen Eindruck beschreibt.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["ich hätte","Konjunktiv zwei von haben.","Wenn ich Zeit hätte, würde ich reisen."],
@@ -824,7 +824,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Heute lernen Sie: Wie gibt man wieder, was andere gesagt haben? Das nennt man indirekte Rede. Man hört sie oft in Nachrichten.",
     "Wir lernen, wie man den Konjunktiv eins bildet und wann man den Konjunktiv zwei nimmt. Wir üben auch Vergangenheit, Zukunft, Fragen und Bitten.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["er sei","Konjunktiv I von sein","Der Minister sagte, die Lage sei ernst."],
@@ -888,7 +888,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen! Hier ist Frau Weber. Offizielle Texte benutzen oft viele Nomen und wenige Verben. Das nennt man Nominalstil. Er ist am Anfang schwer zu verstehen.",
     "Heute lernen Sie zwei Dinge: Wie macht man aus einem Verb ein Nomen? Und wie macht man einen langen, schweren Satz wieder einfach?",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["die Einführung","nominal für: etwas wird eingeführt","Nach der Einführung des Systems sanken die Kosten."],
@@ -952,7 +952,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Sie kennen die Modalverben schon. Heute lernen Sie eine zweite Bedeutung. Sie überrascht viele Lernende.",
     "Er soll reich sein. Das heißt hier: Die Leute sagen, er ist reich. Er will alles allein geschafft haben. Das heißt: Er sagt es, aber ich glaube es nicht ganz. So zeigt man, wie sicher eine Information ist.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["muss","fast sicher: Ich schließe es aus Fakten","Das muss ein Fehler sein."],
@@ -1019,7 +1019,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen! Hier ist Frau Weber. Heute geht es um die Reihenfolge der Wörter. Oft sind mehrere Sätze richtig. Aber sie klingen verschieden.",
     "Was ist schon bekannt? Was ist neu? Was möchte man betonen? Danach wählt man die Reihenfolge. Wir schauen uns den Anfang, die Mitte und das Ende vom Satz an.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["das Vorfeld","die Position vor dem konjugierten Verb","Im Vorfeld steht meist das Thema oder ein Kontrast."],
@@ -1087,7 +1087,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Heute lernen Sie feste Paare aus einem Nomen und einem Verb: in Frage stellen, zur Verfügung stehen, Kritik üben. Das Nomen ist hier wichtig. Das Verb sagt nicht mehr viel.",
     "Man nennt diese Paare Funktionsverbgefüge. Man hört sie in der Politik, im Amt und in der Wissenschaft. Sie lernen heute auch, wann ein einfaches Verb besser ist.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["zur Sprache bringen","ein Thema ansprechen","Sie brachte das Problem in der Sitzung zur Sprache."],
@@ -1152,7 +1152,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen! Ich bin Frau Weber. Heute lernen Sie besondere Wörter, die Sätze und Argumente verbinden.",
     "Zwar, aber. Allerdings. Vielmehr. Insofern, als. Gleichwohl. Mithin. Im Alltag hört man manche von ihnen selten. In Reden und Zeitungen hört man sie oft. Mit ihnen kann man genau zeigen, wie zwei Gedanken zusammengehören.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["zwar …, aber","einräumen und dann widersprechen","Die Idee ist zwar gut, aber kaum umsetzbar."],
