@@ -307,7 +307,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
   <!-- ===== Audio classes ===== -->
   <section id="classesView" hidden>
     <div id="acLib">
-      <div class="hero"><div><h2>Listen to a class</h2><p>In simple German, from A1 to C2, 7 to 17 minutes each. English help is one tap away.</p></div></div>
+      <div class="hero"><div><h2>Listen to a class</h2><p>In simple German, from A1 to C2, 7 to 19 minutes each. English help is one tap away.</p></div></div>
       <button class="resume" id="acNextUp" hidden></button>
       <div class="libhead"><div class="seg" id="acKinds" role="group" aria-label="Class type"></div><button data-sheet="genSheet"><svg class="ico"><use href="#i-plus"/></svg>New</button></div>
       <div class="chips scroll" id="acLevels" role="group" aria-label="Level"></div>
@@ -377,7 +377,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
   <div class="reader-in">
     <div class="reader-info"><b id="rdTitle">Reading</b><span id="rdPos"></span></div>
     <div class="reader-ctl">
-      <button data-sheet="setSheet" id="rdRateBtn" aria-label="Speed and voice">1×</button>
+      <button data-sheet="setSheet" id="rdRateBtn" aria-label="Speed and voice">0.85×</button>
       <button id="rdPrev" aria-label="Previous paragraph"><svg class="fill" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5.5v13a.8.8 0 0 1-1.25.66l-9.3-6.5a.8.8 0 0 1 0-1.32l9.3-6.5A.8.8 0 0 1 20 5.5z"/></svg></button>
       <button class="main" id="rdToggle" aria-label="Pause"><svg class="fill" viewBox="0 0 24 24" id="rdIcon"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
       <button id="rdNext" aria-label="Next paragraph"><svg class="fill" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5.5v13a.8.8 0 0 0 1.25.66l9.3-6.5a.8.8 0 0 0 0-1.32l-9.3-6.5A.8.8 0 0 0 4 5.5z"/></svg></button>
@@ -413,7 +413,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
   <label class="set"><span>Read replies aloud</span><input type="checkbox" id="optSpeak" checked></label>
   <label class="set"><span>Send when I stop talking<small>Turn off to check the text first</small></span><input type="checkbox" id="optAutoSend" checked></label>
   <label class="set"><span>Always show English<small>When off, tap “Explain in English” when you need it</small></span><input type="checkbox" id="optEn"></label>
-  <label class="set"><span>Speaking speed</span><select id="rdRate"><option value="0.8">0.8×</option><option value="1">1× (normal)</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label>
+  <label class="set"><span>Speaking speed</span><select id="rdRate"><option value="0.7">0.7× (slow)</option><option value="0.85">0.85× (easy)</option><option value="1">1× (normal)</option><option value="1.15">1.15×</option></select></label>
   <label class="set"><span>Voice</span><select id="voiceSel"></select></label>
   <p class="note" id="engineNote"></p>
 </dialog>
@@ -643,22 +643,59 @@ function renderVoiceSel(){
 }
 
 /* ================= Speech engine =================
-   speakLines(lines, handlers, rate): reads a list of German sentences as ONE reading.
+   speakLines(lines, handlers, rate, paras): reads German sentences as ONE reading.
+   paras[i] is the paragraph of sentence i. Sentences of a paragraph are handed to the voice together: a voice that
+   gets one sentence at a time starts its melody anew each time and sounds choppy.
    handlers.onLine(i) when sentence i starts, onWord(i, charIndex) for word highlighting, onEnd(reason).
-   Claude's voice gives line starts and milliseconds heard (no word timings), so the word is estimated from
-   elapsed time; the device voice reports real word boundaries. */
-const SP={token:0,h:null,mode:null,cur:-1,rate:1,lines:[],paused:false};
-const CPS=14; // German characters per second at 1x, for the word estimate with Claude's voice
+   Claude's voice reports only the milliseconds heard, so sentence and word are estimated inside a paragraph;
+   the device voice reports real word boundaries. */
+const PACE=0.85; // default pace: a little slower than normal, the same for every line so the rhythm stays even
+const SP={token:0,h:null,mode:null,cur:-1,rate:1,lines:[],chunks:[],paused:false,ms:0};
+let CPS=14; // German characters per second at 1x with Claude's voice; corrected from what each paragraph really took
+const SENT_REST=0.3; // seconds between two sentences
+// What the voice gets: signs that are only for the eye would break the rhythm or be read out.
+function spoken(t){
+  let x=String(t).replace(/CO₂/g,"C O zwei").replace(/[„“”"]/g,"").replace(/\s*→\s*/g,". ").replace(/\s*\|\s*/g," ").replace(/\s*\(([^)]*)\)(?=\s|$|[.,])/g,", $1").replace(/[()]/g,"").replace(/(^|\s)-(?=\p{L})/gu,"$1")
+    .replace(/\s*…\s*(?=[.,!?]|$)/g,"").replace(/\s*…\s*/g,", ").replace(/\.\s*\./g,".").replace(/,\s*,/g,",").replace(/\s+/g," ").replace(/^[,.\s]+/,"").trim();
+  if(!x) return String(t);
+  return /[.!?:;,]$/.test(x)?x:x+"."; // a full stop lets the voice fall at the end of a single word or phrase
+}
 function spEnd(my,reason){ if(my!==SP.token) return; const h=SP.h; SP.h=null; SP.token++; h&&h.onEnd&&h.onEnd(reason); }
-function speakLines(lines, h, rate){
+// Groups sentences from..end into pieces of one paragraph, at most `max` characters each.
+function spChunks(from,max){
+  const out=[]; let c=null;
+  for(let i=from;i<SP.lines.length;i++){
+    const t=spoken(SP.lines[i]), p=SP.paras?SP.paras[i]:i;
+    if(!c||c.p!==p||c.text.length+t.length+1>max){ c={p,text:"",from:i,starts:[]}; out.push(c); }
+    else c.text+=" ";
+    c.starts.push(c.text.length); c.text+=t;
+  }
+  return out;
+}
+// Character `ci` of chunk c is being spoken: report the sentence and the word.
+function spAt(c,ci){
+  let k=0; while(k<c.starts.length-1&&c.starts[k+1]<=ci) k++;
+  const i=c.from+k; if(i!==SP.cur){ SP.cur=i; SP.h&&SP.h.onLine&&SP.h.onLine(i); }
+  SP.h&&SP.h.onWord&&SP.h.onWord(i,ci-c.starts[k]);
+}
+function spGuess(c,ms){ // where the voice is after ms of this chunk
+  let t=ms/1000*SP.rate;
+  for(let k=0;k<c.starts.length;k++){ const end=k+1<c.starts.length?c.starts[k+1]:c.text.length, d=(end-c.starts[k])/CPS;
+    if(t<d||k===c.starts.length-1) return Math.min(end-1,c.starts[k]+Math.floor(t*CPS)); t-=d; if(t<SENT_REST) return end-1; t-=SENT_REST; }
+  return 0;
+}
+function spLearn(c){ // the chunk is over: SP.ms is how long it took
+  const t=SP.ms/1000*SP.rate-SENT_REST*(c.starts.length-1); if(c.text.length>60&&t>1) CPS=Math.max(9,Math.min(20,(CPS+c.text.length/t)/2));
+}
+function speakLines(lines, h, rate, paras){
   if(AC.state==="playing"||AC.state==="gap") acPause();
   const old=SP.h; SP.h=null; SP.token++; old&&old.onEnd&&old.onEnd("replaced");
   try{ speechSynthesis.cancel(); }catch(e){}
-  const my=++SP.token; Object.assign(SP,{h,cur:-1,rate:rate||1,lines,paused:false});
+  const my=++SP.token; Object.assign(SP,{h,cur:-1,rate:rate||PACE,lines,paras:paras||null,paused:false,ms:0});
   const v=currentVoice();
   if(v.startsWith("claude:")&&ctts){
-    SP.mode="claude";
-    ctts.speak(lines.map((t,i)=>({text:t,id:my+":"+i})),{voice:v.slice(7),language:"de-DE",rate:SP.rate})
+    SP.mode="claude"; const ch=SP.chunks=spChunks(0,1800);
+    ctts.speak(ch.map((c,i)=>({text:c.text,id:my+":"+i,...(i?{gapBeforeMs:500}:{})})),{voice:v.slice(7),language:"de-DE",rate:SP.rate})
       .then(()=>spEnd(my,"done"))
       .catch(e=>{
         if(my!==SP.token) return;
@@ -677,15 +714,15 @@ function deviceSpeak(my, from){
   SP.mode="device";
   if(!("speechSynthesis" in window)){ spEnd(my,"error"); return; }
   speechSynthesis.cancel();
-  const v=deviceVoice("de"), lines=SP.lines;
-  for(let i=from;i<lines.length;i++){
-    const u=new SpeechSynthesisUtterance(lines[i]); u.lang="de-DE"; if(v){u.voice=v;u.lang=v.lang;} u.rate=SP.rate*0.95;
-    u.onstart=()=>{ if(my!==SP.token) return; SP.cur=i; SP.h&&SP.h.onLine&&SP.h.onLine(i); };
-    u.onboundary=e=>{ if(my===SP.token&&(!e.name||e.name==="word")) SP.h&&SP.h.onWord&&SP.h.onWord(i,e.charIndex); };
+  const v=deviceVoice("de"), ch=SP.chunks=spChunks(from,180); // some device voices break off after about 15 seconds
+  ch.forEach((c,n)=>{
+    const u=new SpeechSynthesisUtterance(c.text); u.lang="de-DE"; if(v){u.voice=v;u.lang=v.lang;} u.rate=SP.rate;
+    u.onstart=()=>{ if(my===SP.token) spAt(c,0); };
+    u.onboundary=e=>{ if(my===SP.token&&(!e.name||e.name==="word")) spAt(c,e.charIndex); };
     u.onerror=e=>{ if(my!==SP.token||e.error==="interrupted"||e.error==="canceled") return; spEnd(my,"error"); };
-    if(i===lines.length-1) u.onend=()=>spEnd(my,"done");
+    if(n===ch.length-1) u.onend=()=>spEnd(my,"done");
     speechSynthesis.speak(u);
-  }
+  });
 }
 function stopSpeech(){
   const my=SP.token; const wasClaude=SP.mode==="claude";
@@ -698,11 +735,11 @@ function resumeSpeech(){ SP.paused=false; if(SP.mode==="claude"&&ctts) ctts.resu
 function setSpeechRate(r){ SP.rate=r; if(SP.mode==="claude"&&ctts&&ctts.setRate) ctts.setRate(r).catch(()=>{}); }
 function wireClaudeVoice(){
   ctts.onLine(({id})=>{ if(String(id||"").startsWith("ac:")){ const [,t,k]=String(id).split(":"); acOnLine(t,k); return; }
-    const [tok,i]=String(id||"").split(":"); if(+tok!==SP.token) return; SP.cur=+i; SP.h&&SP.h.onLine&&SP.h.onLine(+i); });
-  ctts.onPosition(({ms,id})=>{ const [tok,i]=String(id||"").split(":"); if(+tok!==SP.token||!SP.h||!SP.h.onWord) return; SP.h.onWord(+i, Math.floor(ms/1000*CPS*SP.rate)); });
+    const [tok,i]=String(id||"").split(":"); if(+tok!==SP.token||!SP.chunks[+i]) return; if(+i) spLearn(SP.chunks[+i-1]); SP.ms=0; spAt(SP.chunks[+i],0); });
+  ctts.onPosition(({ms,id})=>{ const [tok,i]=String(id||"").split(":"); const c=SP.chunks[+i]; if(+tok!==SP.token||!SP.h||!c) return; SP.ms=ms; spAt(c,spGuess(c,ms)); });
 }
 // One-off phrase (pronunciation drill).
-function speak(text, slow){ speakLines([text],{},slow?0.7:1); }
+function speak(text, slow){ speakLines([text],{},slow?0.7:PACE); }
 
 /* ================= Read-along =================
    Any element with .rd-p paragraphs made by rdFill() can be read along: sentence + word highlighting,
@@ -745,7 +782,7 @@ function rdPlay(from){
     onLine:i=>{ if(tok===RD.tok) rdMark(from+i); },
     onWord:(i,ci)=>{ if(tok===RD.tok&&RD.i===from+i) rdWord(from+i,ci); },
     onEnd:r=>{ if(tok!==RD.tok||r==="replaced") return; rdClose(); },
-  }, +$("rdRate").value||1);
+  }, +$("rdRate").value||PACE, RD.flat.slice(from).map(x=>x.p));
 }
 function rdStart(root, title, fromEl){
   stopMic();
@@ -770,8 +807,8 @@ function rdUI(){
   setPlayBtn($("rdToggle"),$("rdIcon"),RD.state==="playing");
 }
 $("rdPrev").onclick=rdPrev; $("rdNext").onclick=rdNext; $("rdToggle").onclick=rdToggle; $("rdStop").onclick=rdStop;
-$("rdRate").value=String(LS.get("rate",1)); $("rdRateBtn").textContent=$("rdRate").value+"×";
-$("rdRate").onchange=e=>{ const r=+e.target.value; LS.set("rate",r); $("rdRateBtn").textContent=r+"×"; setSpeechRate(r); if(SP.mode==="device"&&RD.state==="playing") rdPlay(RD.i); };
+$("rdRate").value=String(LS.get("talk_pace",PACE)); $("rdRateBtn").textContent=$("rdRate").value+"×";
+$("rdRate").onchange=e=>{ const r=+e.target.value; LS.set("talk_pace",r); $("rdRateBtn").textContent=r+"×"; setSpeechRate(r); if(SP.mode==="device"&&RD.state==="playing") rdPlay(RD.i); };
 $("voiceSel").onchange=e=>{ voicePref=e.target.value; LS.set("voice",voicePref); updateEngineNote(); if(RD.state==="playing") rdPlay(RD.i); };
 // Click a sentence: jump there while reading, or start reading from it.
 document.addEventListener("click",e=>{
@@ -859,6 +896,7 @@ Niveau des Lernenden: ${c.level} (GER). Passe Wortschatz, Satzlänge und Tempo s
 ${mode}
 Sprache:
 - Sprich immer einfaches, leicht verständliches Deutsch, auch bei Erklärungen und Korrekturen und auf jedem Niveau: kurze Sätze, häufige Wörter, ein Gedanke pro Satz.
+- TEACHER wird laut vorgelesen. Es soll klingen, wie ein Mensch ruhig spricht: ganze Sätze, natürlich verbunden mit Wörtern wie „und“, „aber“, „dann“ oder „also“. Keine abgehackten Stichwörter, Klammern, Schrägstriche oder Auslassungspunkte.
 - Erkläre schwere Wörter und Grammatikwörter sofort mit einfachen deutschen Wörtern oder einem Beispiel, nicht mit einer Übersetzung.
 - Englisch steht nur in EN und HELP. Der Lernende sieht EN nur, wenn er darum bittet.
 Regeln:
@@ -1148,7 +1186,7 @@ document.addEventListener("keydown",e=>{ if($("drillView").hidden||!$("drillDone
    stopping after "repeat" lines for the learner to speak. Falls back to the device voice. */
 const AC_VOICE="buttery"; // one voice for the whole class (Daniel asked for the narrator's voice throughout)
 // c: open class, sc: its script, left[i]: seconds from line i to the end, els[i]: transcript line, now: the marked one, sec: chapter shown as current
-const AC={c:null,sc:null,left:[],els:[],now:null,sec:-1,i:0,state:"idle",tok:0,mode:null,timer:null,gapLeft:0,gapEnd:0,rate:+LS.get("ac_rate",1)||1,dead:false,note:""};
+const AC={c:null,sc:null,left:[],els:[],now:null,sec:-1,i:0,state:"idle",tok:0,mode:null,timer:null,gapLeft:0,gapEnd:0,rate:+LS.get("class_pace",PACE)||PACE,dead:false,note:""};
 const acPos=()=>LS.get("ac_pos",{}), acScores=()=>LS.get("ac_scores",{});
 let acReady=false, acBuiltin=[]; // set by acInit once the class files are loaded
 function acSort(list){
@@ -1283,9 +1321,9 @@ function acResume(){
   AC.state="playing"; ctts.resume().catch(()=>acPlay(AC.i)); acUI();
 }
 function acToggle(){ if(AC.state==="playing"||AC.state==="gap") acPause(); else if(AC.state==="paused") acResume(); else acPlay(AC.i); }
-function acGroupEnd(i){ // a reading runs until a line the learner repeats (or 12 lines)
+function acGroupEnd(i){ // a reading runs until a line the learner repeats (or 30 lines: each new reading starts with a short wait)
   const L=AC.sc.lines, pauses=$("acPauses").checked; let j=i;
-  while(j<L.length-1&&j-i<11&&!(pauses&&L[j].gap)) j++;
+  while(j<L.length-1&&j-i<29&&!(pauses&&L[j].gap)) j++;
   return j;
 }
 // Line `end` has been read: wait for the learner if it is a "repeat" line, then go on with `run` (acRun or acDevice).
@@ -1293,7 +1331,8 @@ function acAfter(end,tok,run=acRun){
   if(tok!==AC.tok) return;
   const l=AC.sc.lines[end];
   if($("acPauses").checked&&l.gap){ AC.i=end; AC.state="gap"; acGap(l.gap/Math.min(AC.rate,1),tok,true); return; }
-  acNextLine(end+1,tok,run);
+  const n=AC.sc.lines[end+1], rest=run===acRun||!n?0:acRest(l,n)/2;
+  if(rest) AC.timer=setTimeout(()=>{ if(tok===AC.tok&&AC.state==="playing") acNextLine(end+1,tok,run); },rest); else acNextLine(end+1,tok,run);
 }
 function acNextLine(i,tok,run){
   AC.i=i; if(i>=AC.sc.lines.length){ acFinish(); return; }
@@ -1304,12 +1343,14 @@ function acGap(sec,tok,fresh){
   AC.gapEnd=Date.now()+sec*1000; AC.gapLeft=0; acUI();
   AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="gap") return; AC.state="playing"; acNextLine(AC.i+1,tok,acRun); },sec*1000);
 }
+// Silence before a line, in ms: long before a new part or word, short inside a conversation, like a person reading aloud.
+function acRest(a,b){ return a.s!==b.s?1000:b.rest||(/[ABC]/.test(a.who+b.who)?350:500); }
 function acRun(tok){
   if(tok!==AC.tok||AC.state!=="playing") return;
   const i=AC.i, end=acGroupEnd(i), group=AC.sc.lines.slice(i,end+1);
   if(acVoiceMode()==="claude"){
     AC.mode="claude"; AC.dead=false;
-    ctts.speak(group.map((l,k)=>({text:l.text,id:`ac:${tok}:${i+k}`,voice:AC_VOICE,language:l.lang==="de"?"de-DE":"en",rate:Math.max(0.7,Math.min(1.5,(l.rate||1)*AC.rate))})))
+    ctts.speak(group.map((l,k)=>({text:l.lang==="de"?spoken(l.text):l.text,...(k?{gapBeforeMs:acRest(group[k-1],l)}:{}),id:`ac:${tok}:${i+k}`,voice:AC_VOICE,language:l.lang==="de"?"de-DE":"en",rate:AC.rate})))
       .then(()=>acAfter(end,tok))
       .catch(e=>{
         if(tok!==AC.tok) return;
@@ -1328,7 +1369,7 @@ function acOnLine(tok,i){ if(+tok!==AC.tok||AC.state!=="playing") return; AC.i=+
 // Some in-app browsers (e.g. the Android Claude app) have no working speech at all: then the class
 // runs silently at reading pace, so it can still be followed on screen.
 const AC_SILENT_NOTE="No voice in this app, so the text moves at reading pace. Open the link in Chrome for sound.";
-function acLineSec(l){ return l.text.length/(l.lang==="de"?13.5:15)/((l.rate||1)*AC.rate)+0.6; }
+function acLineSec(l){ return l.text.length/(l.lang==="de"?13.5:15)/AC.rate+0.6; }
 function acSilentLine(tok){
   AC.mode="silent"; if(!AC.note) AC.note=AC_SILENT_NOTE; acUI();
   AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="playing") return; acAfter(AC.i,tok,acDevice); },acLineSec(AC.sc.lines[AC.i])*1000);
@@ -1336,9 +1377,9 @@ function acSilentLine(tok){
 function acDevice(tok){
   if(tok!==AC.tok||AC.state!=="playing") return;
   if(AC.silent||!("speechSynthesis" in window)){ AC.silent=true; acSilentLine(tok); return; }
-  const l=AC.sc.lines[AC.i], u=new SpeechSynthesisUtterance(l.text), v=deviceVoice(l.lang), at=AC.i;
+  const l=AC.sc.lines[AC.i], u=new SpeechSynthesisUtterance(l.lang==="de"?spoken(l.text):l.text), v=deviceVoice(l.lang), at=AC.i;
   u.lang=l.lang==="de"?"de-DE":"en-US"; if(v){ u.voice=v; u.lang=v.lang; }
-  u.rate=(l.rate||1)*AC.rate*0.95; u.pitch=1;
+  u.rate=AC.rate; u.pitch=1;
   let started=false, done=false;
   const next=()=>{ if(done||tok!==AC.tok||AC.state!=="playing"||AC.i!==at) return; done=true; clearTimeout(AC.timer); acAfter(AC.i,tok,acDevice); };
   u.onstart=()=>{ started=true; AC.deviceOk=true;
@@ -1370,9 +1411,9 @@ const acSkip=d=>acSeekTo(Math.max(0,Math.min(AC.left.length-1,d<0?Math.min(AC.i-
 $("acBack10").onclick=()=>acSkip(-10);
 $("acSeek").oninput=e=>{ AC.drag=true; $("acTime").textContent=`${fmtMin(+e.target.value)} of ${fmtMin(AC.left[0])}`; };
 $("acSeek").onchange=e=>{ AC.drag=false; acSeekTo(acLineAt(+e.target.value)); };
-function acRateUI(){ $("acRateBtn").textContent=AC.rate+"×"; $("acRates").innerHTML=[0.8,0.9,1,1.1,1.25].map(r=>`<button data-rate="${r}" aria-pressed="${r===AC.rate}">${r}×</button>`).join(""); }
+function acRateUI(){ $("acRateBtn").textContent=AC.rate+"×"; $("acRates").innerHTML=[0.7,0.85,1,1.15].map(r=>`<button data-rate="${r}" aria-pressed="${r===AC.rate}">${r}×</button>`).join(""); }
 acRateUI();
-$("acRates").onclick=e=>{ const b=e.target.closest("[data-rate]"); if(!b) return; AC.rate=+b.dataset.rate; LS.set("ac_rate",AC.rate); acRateUI(); $("acRates").querySelector("[aria-pressed=true]").focus(); if(AC.state==="playing") acPlay(AC.i); else if(AC.state==="paused") AC.dead=true; };
+$("acRates").onclick=e=>{ const b=e.target.closest("[data-rate]"); if(!b) return; AC.rate=+b.dataset.rate; LS.set("class_pace",AC.rate); acRateUI(); $("acRates").querySelector("[aria-pressed=true]").focus(); if(AC.state==="playing") acPlay(AC.i); else if(AC.state==="paused") AC.dead=true; };
 $("acVoice").onchange=e=>{ LS.set("ac_voice",e.target.value); acVoiceUI(); if(AC.state==="playing") acPlay(AC.i); };
 $("acShowEn").onchange=e=>{ LS.set("ac_show_en",e.target.checked); $("acTr").classList.toggle("no-en",!e.target.checked); $("acEn").hidden=!e.target.checked; };
 $("acPauses").checked=LS.get("ac_pauses",true);
@@ -1527,7 +1568,7 @@ function acPrompt(topic,level,kind){
   const short=AUDIO_CLASSES.find(c=>c.level===level&&(c.kind==="grammar")===gr)||AUDIO_CLASSES[0];
   const sample=JSON.stringify({...short,intro:short.intro.map(de),scene:de(short.scene),outro:short.outro.map(de),vocab:short.vocab.slice(0,2),dialogue:short.dialogue.slice(0,2),
     points:short.points.slice(0,1).map(p=>({...p,say:p.say.map(de)})),quiz:[...short.quiz.slice(0,2),...short.quiz.filter(q=>q.say)].map(({en,...q})=>q),...(gr?{notes:(short.notes||[]).slice(0,2)}:{repeat:(short.repeat||[]).slice(0,2)})});
-  const simple=`Everything the learner hears or reads is in simple, easy German at every level: intro, word explanations, rule explanations, outro, and the quiz with its questions, options and reasons. Short sentences (mostly under 12 words), common words, one idea per sentence; explain any difficult word or grammar term in easy German. ${L>2?`Only the scene itself is at ${level}. `:""}No English in any German field; English belongs only in the translation slots. The quiz never asks for a translation: spoken items give the building blocks, like "Bilden Sie einen Satz: ich / wohnen / in Berlin". Address the learner as Sie. Spell out numbers in spoken lines.`;
+  const simple=`Everything the learner hears or reads is in simple, easy German at every level: intro, word explanations, rule explanations, outro, and the quiz with its questions, options and reasons. Short sentences (mostly under 12 words), common words, one idea per sentence; explain any difficult word or grammar term in easy German. ${L>2?`Only the scene itself is at ${level}. `:""}No English in any German field; English belongs only in the translation slots. The quiz never asks for a translation: spoken items give the building blocks, like "Bilden Sie einen Satz: ich / wohnen / in Berlin". Address the learner as Sie. It must sound like a person talking calmly: complete sentences joined naturally with words like und, aber, dann, also, never a string of clipped fragments. Spell out numbers in spoken lines.`;
   if(gr) return `You write listen-along German grammar audio classes for a language app. The teacher is Frau Weber.
 Write one new grammar class on "${topic}" for CEFR level ${level}. If that grammar point is unusual for ${level}, still teach it, but keep vocabulary and sentences at ${level}. One grammar point only. It is listened to, not read: natural spoken German.
 ${simple}

@@ -1,5 +1,5 @@
 /* Audio classes: listen-along lessons, A1 to C2.
-   Each class is compact data; the app turns it into a 10–17 minute spoken lesson (see acBuild below):
+   Each class is compact data; the app turns it into a 10–20 minute spoken lesson (see acBuild below):
    Topic classes: intro → key words (with a pause to repeat) → listen to the scene → sentence by sentence (A1–B1) → spotlight
    → listen & repeat → the scene again → summary → optional quiz.
    Grammar classes (kind:"grammar", see grammar-classes.js) are fully passive and all in German:
@@ -1053,7 +1053,9 @@ const AUDIO_CLASSES = [
 
 /* Turns a class into its spoken script: a list of lines grouped in sections.
    Line: {s: section index, who: "n" (narrator) | "t" (narrator speaking German) | "A" | "B" | "C" (speakers),
-          text, lang: "en" | "de", en: translation shown in the transcript, gap: seconds to repeat after it, rate} */
+          text, lang: "en" | "de", en: translation shown in the transcript, gap: seconds to repeat after it,
+          rest: silence before it in ms, where the usual one is too short}
+   Every line has the same pace (the learner's setting): changing it from line to line breaks the rhythm. */
 const AC_LEVELS=["A1","A2","B1","B2","C1","C2"];
 function acBuild(c){
   const L=AC_LEVELS.indexOf(c.level);
@@ -1064,20 +1066,19 @@ function acBuild(c){
   const add=(s,who,text,lang,o)=>lines.push(Object.assign({s,who,text,lang},o||{}));
   const gapFor=t=>Math.round((1.2+t.length/12)*10)/10; // time to say it back
   if(c.kind==="grammar") return acBuildGrammar(c,L,S,lines,sec,add);
-  const nr=L<=0?0.88:L<=1?0.92:L<=2?0.96:1, slow=L<=1?0.85:L<=2?0.92:1;
   // Narrator text is a German string, or [German, English]; the English is only shown when asked for.
-  const nar=(s,x)=>{ const [t,en]=Array.isArray(x)?x:[x,""]; add(s,"n",t,nl,{en:en||"",rate:nr}); };
-  const own=(s,t,en)=>add(s,"n",t,"de",{en,rate:nr});
+  const nar=(s,x)=>{ const [t,en]=Array.isArray(x)?x:[x,""]; add(s,"n",t,nl,{en:en||""}); };
+  const own=(s,t,en)=>add(s,"n",t,"de",{en});
   let s=sec("Einführung"); c.intro.forEach(x=>nar(s,x));
   s=sec("Wortschatz");
   own(s,"Zuerst kommen die wichtigen Wörter. Sprechen Sie jedes Wort in der Pause nach.","First, the key words. Repeat each word in the pause.");
-  c.vocab.forEach(([de,mean,ex,en])=>{ add(s,"t",de,"de",{en:en||"",gap:gapFor(de)}); nar(s,mean); add(s,"t",ex,"de",{gap:L<=1?gapFor(ex)*0.8:0}); });
+  c.vocab.forEach(([de,mean,ex,en])=>{ add(s,"t",de,"de",{en:en||"",gap:gapFor(de),rest:900}); nar(s,mean); add(s,"t",ex,"de",{gap:L<=1?gapFor(ex)*0.8:0}); });
   s=sec("Hören"); nar(s,c.scene);
   if(L<=2) own(s,"Sie verstehen nicht alles? Das ist kein Problem. Hören Sie einfach zu.","You don't understand everything? No problem. Just listen.");
-  c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||"",rate:slow}));
+  c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
   if(L<=2){
     s=sec("Satz für Satz"); own(s,"Jetzt hören Sie jeden Satz noch einmal. Sprechen Sie ihn in der Pause nach.","Now you hear each sentence again. Repeat it in the pause.");
-    c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||"",rate:slow,gap:gapFor(de)}));
+    c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||"",gap:gapFor(de)}));
   }
   s=sec("Im Fokus");
   c.points.forEach(p=>{ p.say.forEach(x=>nar(s,x)); p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0})); });
@@ -1093,25 +1094,24 @@ function acBuild(c){
 // Grammar classes are passive and entirely in (simple) German:
 // intro → the rule, explained → key words → the scene → the grammar in the scene → summary → quiz (in the app).
 function acBuildGrammar(c,L,S,lines,sec,add){
-  const nr=L<=0?0.88:L<=1?0.92:L<=2?0.96:1, slow=L<=1?0.88:L<=2?0.94:1;
-  let s=sec("Einführung"); c.intro.forEach(t=>add(s,"n",t,"de",{rate:nr}));
+  let s=sec("Einführung"); c.intro.forEach(t=>add(s,"n",t,"de"));
   s=sec("Die Regel");
   const ord=["Teil eins","Teil zwei","Teil drei","Teil vier","Teil fünf","Teil sechs","Teil sieben","Teil acht"];
-  c.points.forEach((p,i)=>{ if(c.points.length>1&&p.title) add(s,"n",ord[i]+": "+p.title,"de",{rate:nr,head:true}); p.say.forEach(t=>add(s,"n",t,"de",{rate:nr})); p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr,rate:slow})); });
-  s=sec("Wortschatz"); add(s,"n","Jetzt hören Sie die wichtigsten Wörter für diese Stunde.","de",{rate:nr});
-  c.vocab.forEach(([de,mean,ex])=>{ add(s,"t",de,"de",{rate:slow}); add(s,"n",mean,"de",{rate:nr}); add(s,"t",ex,"de",{rate:slow}); });
-  s=sec("Hören"); add(s,"n",c.scene,"de",{rate:nr});
-  c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||"",rate:slow}));
+  c.points.forEach((p,i)=>{ if(c.points.length>1&&p.title) add(s,"n",ord[i]+": "+p.title,"de",{head:true,rest:1000}); p.say.forEach(t=>add(s,"n",t,"de")); p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr})); });
+  s=sec("Wortschatz"); add(s,"n","Jetzt hören Sie die wichtigsten Wörter für diese Stunde.","de");
+  c.vocab.forEach(([de,mean,ex])=>{ add(s,"t",de,"de",{rest:900}); add(s,"n",mean,"de"); add(s,"t",ex,"de"); });
+  s=sec("Hören"); add(s,"n",c.scene,"de");
+  c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
   if(c.notes&&c.notes.length){
-    s=sec("Im Gespräch"); add(s,"n","Schauen wir uns jetzt ein paar Sätze aus dem Gespräch genauer an.","de",{rate:nr});
-    c.notes.forEach(([q,e])=>{ add(s,"t",q,"de",{rate:slow}); add(s,"n",e,"de",{rate:nr}); });
+    s=sec("Im Gespräch"); add(s,"n","Schauen wir uns jetzt ein paar Sätze aus dem Gespräch genauer an.","de");
+    c.notes.forEach(([q,e])=>{ add(s,"t",q,"de",{rest:900}); add(s,"n",e,"de"); });
   }
-  s=sec("Zusammenfassung"); c.outro.forEach(t=>add(s,"n",t,"de",{rate:nr}));
+  s=sec("Zusammenfassung"); c.outro.forEach(t=>add(s,"n",t,"de"));
   return {sections:S, lines:lines.filter(l=>l.text)};
 }
-// Estimated seconds at 1x: speech ~13.5 characters/s in German, ~15 in English, plus a short breath per line and the gaps.
+// Estimated seconds at the default pace (0.85x): about 11.5 characters/s in German, 12.8 in English, plus the silence between lines and the gaps.
 function acSeconds(script, from){
-  let t=0; script.lines.slice(from||0).forEach(l=>{ t+=l.text.length/(l.lang==="de"?13.5:15)/(l.rate||1)+0.45+(l.gap||0); });
+  let t=0; script.lines.slice(from||0).forEach(l=>{ t+=l.text.length/(l.lang==="de"?11.5:12.8)+0.6+(l.gap||0); });
   return t;
 }
 if (typeof module !== "undefined") module.exports = {AUDIO_CLASSES, acBuild, acSeconds, AC_LEVELS};
