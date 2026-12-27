@@ -12,6 +12,15 @@ A single-file web app for learning **spoken German** with an AI teacher, Frau We
 - **Audio classes**: 10–15 minute listen-along lessons from A1 to C2 (12 built in, two per level), each with key words, a real-life scene in several voices, line-by-line help up to B1, a grammar spotlight, listen-and-repeat pauses and an optional quiz with one spoken answer. Plus a full grammar curriculum of 76 classes (A1 15, A2 15, B1 15, B2 13, C1 10, C2 8), covering the grammar inventory of the Goethe/telc exams (Profile deutsch) in teaching order, from the present tense and articles at A1 to Konjunktiv I phrases, participle clauses and formal prepositions at C2. The "Grammar classes" filter shows them as a numbered curriculum per level with progress. Grammar classes are entirely in simple German and fully passive (about 7–10 minutes each): the rule first, taught as a lesson in five to eight parts (what and why, how it is built, special cases, typical mistakes, with examples), then the key words, a scene that uses the form many times, and "Im Gespräch" notes that explain sentences from the scene. The learner only takes part in the quiz at the end. Select any words in a class transcript and tap "Explain in English" to get a short English explanation (the class pauses). Frau Weber can also write a new topic or grammar class at any level; those are saved in the browser.
 - **Pronunciation drill**: repeat-after-me, say-it-in-German and answer-the-question exercises with word-by-word feedback.
 
+## Interface
+Phone first, and it works the same on a computer:
+- Three places in a bottom bar (Talk, Listen, Pronounce). It steps aside during a lesson or class.
+- One large microphone button in thumb reach, always with a line in words: listening, thinking, speaking or your turn. Typing is always possible.
+- One suggested next step at the top, and secondary choices in bottom sheets.
+- Class player with a draggable position, back 10 seconds, speed and an English switch. Keys: Space plays or pauses, left and right move 10 seconds.
+- Quiz one question at a time, with a round for the ones you missed.
+- Blue means an action, yellow means your turn or where you are. Touch targets are at least 44 px, results never rely on colour alone, and light, dark and reduced motion are supported.
+
 ## Running it
 The AI teacher, Claude's voices and dictation come from the claude.ai Artifact runtime, so the full app runs when
 `index.html` is published as an Artifact on claude.ai (no API keys, no paid services).
