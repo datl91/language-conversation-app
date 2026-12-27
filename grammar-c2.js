@@ -9,9 +9,9 @@ const GRAMMAR_C2 = [
   en:"Konjunktiv I beyond reported speech: instructions, wishes and fixed phrases",
   topic:"Grammar · Verbs",
   intro:[
-    "Willkommen! Hier ist Frau Weber. Den Konjunktiv eins kennen Sie aus der indirekten Rede. Auf C2-Niveau begegnet er Ihnen auch an ganz anderen Stellen: in Rezepten, in der Mathematik, in Wünschen und in festen Redewendungen.",
-    "Man nehme drei Eier. Gegeben sei ein Dreieck. Es lebe die Freiheit. Gott sei Dank. Sei es, wie es sei. Diese Formen klingen gehoben, manchmal altmodisch, manchmal ironisch, und genau das macht sie stilistisch so wertvoll.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Hier ist Frau Weber. Den Konjunktiv eins kennen Sie aus den Nachrichten. Es gibt ihn aber auch in Rezepten, in Wünschen und in festen Sätzen.",
+    "Man nehme drei Eier. Es lebe die Freiheit! Gott sei Dank. Diese Sätze klingen schön, manchmal alt und manchmal lustig.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["Man nehme …","Anweisung, Rezeptsprache","Man nehme zwei Eier und etwas Zucker."],
@@ -23,7 +23,7 @@ const GRAMMAR_C2 = [
     ["koste es, was es wolle","um jeden Preis","Er will gewinnen, koste es, was es wolle."],
     ["wie dem auch sei","egal, jedenfalls","Wie dem auch sei, wir machen weiter."]
   ],
-  scene:"Jetzt hören Sie eine Hochzeitsrede. Der Trauzeuge, Herr Falk, spricht über das Brautpaar Clara und Simon, mit einem Augenzwinkern. Achten Sie auf die Formen des Konjunktiv eins.",
+  scene:"Jetzt hören Sie eine Rede auf einer Hochzeit. Herr Falk spricht über Clara und Simon. Er macht auch kleine Witze. Achten Sie auf den Konjunktiv eins.",
   speakers:{"A":"Herr Falk","B":"Gäste"},
   dialogue:[
     ["A","Liebe Gäste, liebes Brautpaar! Ich wurde gebeten, eine kurze Rede zu halten. Kurz sei sie also."],
@@ -73,9 +73,9 @@ const GRAMMAR_C2 = [
   en:"Participle clauses",
   topic:"Grammar · Style",
   intro:[
-    "Willkommen! Heute geht es um eine Konstruktion, die Texte verdichtet und literarisch wirken lässt: den Partizipialsatz. In Berlin angekommen, suchte sie zuerst ein Café. Vor Wut zitternd, verließ er den Raum.",
-    "Statt eines ganzen Nebensatzes steht nur ein Partizip mit seinen Ergänzungen. Sie hören diese Form in Literatur, Reportagen und anspruchsvollen Reden, und auf C2-Niveau sollten Sie sie selbst verwenden können.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Ich bin Frau Weber. Heute lernen Sie eine kurze Form aus Büchern: In Berlin angekommen, suchte sie ein Café. Das heißt: Als sie in Berlin angekommen war, suchte sie ein Café.",
+    "Man braucht also keinen ganzen Nebensatz. Ein Partizip reicht. Das nennt man Partizipialsatz. Sie hören ihn in Romanen und in Reden.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["In Berlin angekommen, …","Nachdem sie in Berlin angekommen war.","In Berlin angekommen, rief sie ihn an."],
@@ -86,7 +86,7 @@ const GRAMMAR_C2 = [
     ["verglichen mit","Im Vergleich zu.","Verglichen mit letztem Jahr ist das wenig."],
     ["vorausgesetzt, …","Unter der Bedingung.","Vorausgesetzt, das Wetter hält, fahren wir."]
   ],
-  scene:"Jetzt hören Sie den Anfang eines Hörbuchs. Ein Erzähler berichtet von der Ankunft einer jungen Fotografin in Lissabon. Achten Sie auf die Partizipialsätze.",
+  scene:"Jetzt hören Sie den Anfang von einem Hörbuch. Eine junge Fotografin kommt in Lissabon an. Achten Sie auf die Partizipialsätze.",
   speakers:{"A":"Erzähler","B":"Inês"},
   dialogue:[
     ["A","In Lissabon angekommen, stellte Lena fest, dass ihr Koffer in Frankfurt geblieben war."],
@@ -136,9 +136,9 @@ const GRAMMAR_C2 = [
   en:"Spoken German syntax: weil + V2, left dislocation, ellipsis, afterthoughts",
   topic:"Grammar · Spoken German",
   intro:[
-    "Willkommen! Lehrbücher beschreiben meistens die geschriebene Sprache. Muttersprachler sprechen aber anders. Sie sagen: weil, ich hatte keine Zeit, mit dem Verb auf Position zwei. Oder: Der Thomas, der kommt heute nicht.",
-    "Auf C2-Niveau müssen Sie diese Strukturen nicht nur verstehen, sondern bewusst entscheiden, wann sie passen. Heute lernen Sie die wichtigsten Muster der gesprochenen Syntax.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Ich bin Frau Weber. Im Buch steht oft anderes Deutsch als auf der Straße. Beim Sprechen sagen viele: weil, ich hatte keine Zeit. Oder: Der Thomas, der kommt heute nicht.",
+    "Heute lernen Sie, wie Menschen wirklich sprechen. Und Sie lernen, wann das passt und wann nicht.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["weil plus Verbzweitstellung","Eine Begründung als eigene Aussage, im Gespräch.","Ich komme nicht, weil, ich bin krank."],
@@ -148,7 +148,7 @@ const GRAMMAR_C2 = [
     ["Ellipse","Bekanntes wird weggelassen.","Kommst du mit? Klar, gern."],
     ["Nachfeld","Satzteile nach der Satzklammer.","Ich hab ihn getroffen gestern im Supermarkt."]
   ],
-  scene:"Jetzt hören Sie ein ganz natürliches Gespräch zwischen zwei Freundinnen, Maren und Deniz, in der Mittagspause. Achten Sie auf die Wortstellung.",
+  scene:"Jetzt hören Sie Maren und Deniz. Die Freundinnen machen Mittagspause und sprechen ganz normal. Achten Sie auf die Reihenfolge der Wörter.",
   speakers:{"A":"Maren","B":"Deniz"},
   dialogue:[
     ["A","Na, wie war's am Wochenende?"],
@@ -200,9 +200,9 @@ const GRAMMAR_C2 = [
   en:"Modal adverbs: expressing certainty, doubt and attitude",
   topic:"Grammar · Style",
   intro:[
-    "Willkommen! Auf C2-Niveau geht es nicht nur darum, was Sie sagen, sondern wie sicher Sie es sagen und wie Sie dazu stehen.",
-    "Modalwörter wie angeblich, vermutlich, zweifellos, offenbar, anscheinend, bedauerlicherweise und erfreulicherweise kommentieren den ganzen Satz. Ein einziges Wort zeigt, ob Sie etwas für sicher halten, ob Sie Zweifel haben, oder ob Sie sich von einer Behauptung distanzieren.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Ich bin Frau Weber. Heute lernen Sie Wörter, die zeigen: Wie sicher bin ich? Und wie finde ich das?",
+    "Zum Beispiel vermutlich, zweifellos, angeblich, offenbar und bedauerlicherweise. Ein einziges Wort ändert den ganzen Satz. Er ist zweifellos krank: Ich bin sicher. Er ist angeblich krank: Man sagt es, aber ich weiß es nicht.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["zweifellos, zweifelsohne","sicher","Das ist zweifellos ein Erfolg."],
@@ -213,7 +213,7 @@ const GRAMMAR_C2 = [
     ["anscheinend, scheinbar","es wirkt so oder es wirkt nur so","Anscheinend ist er weg. Er ist nur scheinbar ruhig."],
     ["bedauerlicherweise, erfreulicherweise","Bewertung des Sprechers","Erfreulicherweise sind die Zahlen gestiegen."]
   ],
-  scene:"Jetzt hören Sie einen Kommentar in einer Kultursendung über einen angeblich wiederentdeckten Brief einer berühmten Schriftstellerin. Achten Sie auf die Modalwörter.",
+  scene:"Jetzt hören Sie einen Text aus dem Radio. Man hat vielleicht einen alten Brief von einer berühmten Schriftstellerin gefunden. Ist er echt? Achten Sie auf Wörter wie angeblich und vermutlich.",
   speakers:{"A":"Moderator","B":"Literaturkritikerin"},
   dialogue:[
     ["A","Ein Antiquar in Weimar hat angeblich einen unbekannten Brief einer bedeutenden Dichterin gefunden. Frau Dr. Meinhardt, ist der Brief echt?"],
@@ -264,9 +264,9 @@ const GRAMMAR_C2 = [
   en:"Formal prepositions in written and official German",
   topic:"Grammar · Prepositions",
   intro:[
-    "Willkommen! Zum Abschluss lernen Sie Präpositionen, die man fast nur in gehobener Sprache findet: in Leitartikeln, Gesetzen, wissenschaftlichen Texten und offiziellen Reden.",
-    "Angesichts, mittels, zwecks, ungeachtet, kraft, zufolge, seitens, hinsichtlich, gemäß. Fast alle verlangen den Genitiv, einige auch den Dativ. Wer sie beherrscht, versteht und schreibt Deutsch auf höchstem Niveau.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Ich bin Frau Weber. Heute lernen Sie Präpositionen aus offiziellen Texten. Man findet sie in Gesetzen, in Zeitungen und in Reden.",
+    "Zum Beispiel angesichts, mittels, zwecks, ungeachtet und gemäß. Nach den meisten steht der Genitiv, nach einigen der Dativ. Im Alltag sagt man einfachere Wörter. Die lernen Sie heute auch.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["angesichts plus Genitiv","wenn man … betrachtet","Angesichts der Lage ist Eile geboten."],
@@ -278,7 +278,7 @@ const GRAMMAR_C2 = [
     ["seitens plus Genitiv","von Seiten","Seitens der Regierung gab es keine Stellungnahme."],
     ["hinsichtlich, gemäß","bezüglich; entsprechend","Gemäß Paragraf drei ist das erlaubt."]
   ],
-  scene:"Jetzt hören Sie den Ausschnitt einer Rede der Präsidentin eines Bundesgerichts bei einem Festakt, gefolgt von einer kurzen Reaktion. Achten Sie auf die gehobenen Präpositionen.",
+  scene:"Jetzt hören Sie einen Teil aus einer Rede. Die Präsidentin von einem Gericht spricht auf einer Feier. Danach hören Sie eine kurze Reaktion. Achten Sie auf die Präpositionen.",
   speakers:{"A":"Präsidentin","B":"Journalist"},
   dialogue:[
     ["A","Meine sehr verehrten Damen und Herren, angesichts der Herausforderungen unserer Zeit möchte ich heute über das Vertrauen in den Rechtsstaat sprechen."],

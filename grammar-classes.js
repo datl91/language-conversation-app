@@ -1,7 +1,7 @@
 /* Grammar classes: one grammar point per class, A1 to C2, entirely in simple German and fully passive.
    Topics cover the grammar inventory of the Goethe/telc exams (Profile deutsch), one class per point, in teaching order (n).
-   A class plays as: intro → the rule, explained with how and why, with examples → key words → a scene that uses
-   the form many times → "Im Gespräch": sentences from the scene, explained → summary. The only active part is the quiz.
+   A class plays as: intro → the rule, explained with how and why, with examples → a scene that uses
+   the form many times → "Im Gespräch": sentences from the scene, explained → key words → summary. The only active part is the quiz.
 
    Fields (see audio-classes.js for the shared ones; for grammar classes every narrator text is German):
    - kind: "grammar", n: position in the level's curriculum
@@ -63,12 +63,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Which article is always used in the plural?","o":["der","die","das"],"a":1,"why":"Plural nouns always take die."},
-    {"q":"Complete: Das ist ___ Lampe. (die Lampe)","o":["ein","eine","einen"],"a":1,"why":"Lampe is feminine, so eine."},
-    {"q":"How do you say: I have no time?","o":["Ich habe nicht Zeit.","Ich habe keine Zeit.","Ich habe kein Zeit."],"a":1,"why":"With a noun, use kein. Zeit is feminine: keine Zeit."},
-    {"q":"Mia doesn't have a table. What does she say?","o":["Ich habe keinen Tisch.","Ich habe nicht Tisch.","Ich habe ein Tisch."],"a":0,"why":"Ich habe keinen Tisch. After haben, der words take keinen."},
-    {"q":"Which ending makes a noun feminine?","o":["-chen","-ung","-er"],"a":1,"why":"Nouns ending in -ung are feminine: die Wohnung."},
-    {"say":"Say in German: That's not a sofa.","de":"Das ist kein Sofa."}
+    {"q":"Welcher Artikel steht immer im Plural?","o":["der","die","das"],"a":1,"why":"Im Plural ist der Artikel immer die.","en":{"q":"Which article is always used in the plural?","why":"Plural nouns always take die."}},
+    {"q":"Ergänzen Sie: Das ist ___ Lampe. (die Lampe)","o":["ein","eine","einen"],"a":1,"why":"Lampe ist feminin. Darum: eine Lampe.","en":{"q":"Complete: Das ist ___ Lampe. (die Lampe)","why":"Lampe is feminine, so eine."}},
+    {"q":"Sie haben keine Zeit. Was sagen Sie?","o":["Ich habe nicht Zeit.","Ich habe keine Zeit.","Ich habe kein Zeit."],"a":1,"why":"Vor einem Nomen steht kein. Zeit ist feminin: keine Zeit.","en":{"q":"How do you say: I have no time?","why":"With a noun, use kein. Zeit is feminine: keine Zeit."}},
+    {"q":"Mia hat keinen Tisch. Was sagt sie?","o":["Ich habe keinen Tisch.","Ich habe nicht Tisch.","Ich habe ein Tisch."],"a":0,"why":"Ich habe keinen Tisch. Nach haben wird kein bei der-Wörtern zu keinen.","en":{"q":"Mia doesn't have a table. What does she say?","why":"Ich habe keinen Tisch. After haben, der words take keinen."}},
+    {"q":"Welche Endung ist immer feminin?","o":["-chen","-ung","-er"],"a":1,"why":"Nomen auf -ung sind feminin: die Wohnung.","en":{"q":"Which ending makes a noun feminine?","why":"Nouns ending in -ung are feminine: die Wohnung."}},
+    {"say":"Bilden Sie einen Satz mit kein: das / sein / Sofa","de":"Das ist kein Sofa.","en":{"q":"Say in German: That's not a sofa."}}
   ],
   notes:[
     ["Ist das die Küche?","Die Küche: feminin. Gemeint ist die Küche in dieser Wohnung, also den bestimmten Artikel."],
@@ -129,12 +129,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Complete: Ich brauche ___ Stift. (der Stift)","o":["ein","einen","eine"],"a":1,"why":"Masculine object: einen."},
-    {"q":"'Den Mann sieht der Hund.' Who sees whom?","o":["The man sees the dog","The dog sees the man"],"a":1,"why":"Den Mann is the object; der Hund is the subject."},
-    {"q":"Complete: Ich nehme ___ Mütze. (die Mütze)","o":["den","die","der"],"a":1,"why":"Feminine words don't change in the accusative."},
-    {"q":"What did Paul NOT buy in the shop?","o":["A hat","An umbrella","A coat"],"a":1,"why":"Wir haben keinen Schirm. He'll buy it at the supermarket."},
-    {"q":"Replace the object: Ich finde den Mantel schön → Ich finde ___ schön.","o":["er","ihn","es"],"a":1,"why":"Masculine accusative pronoun: ihn."},
-    {"say":"Say in German: I don't have an umbrella.","de":"Ich habe keinen Schirm."}
+    {"q":"Ergänzen Sie: Ich brauche ___ Stift. (der Stift)","o":["ein","einen","eine"],"a":1,"why":"Der Stift ist maskulin und hier das Objekt: einen Stift.","en":{"q":"Complete: Ich brauche ___ Stift. (der Stift)","why":"Masculine object: einen."}},
+    {"q":"„Den Mann sieht der Hund.“ Wer sieht wen?","o":["Der Mann sieht den Hund.","Der Hund sieht den Mann."],"a":1,"why":"Den Mann ist das Objekt. Der Hund ist das Subjekt.","en":{"q":"'Den Mann sieht der Hund.' Who sees whom?","o":["The man sees the dog","The dog sees the man"],"why":"Den Mann is the object; der Hund is the subject."}},
+    {"q":"Ergänzen Sie: Ich nehme ___ Mütze. (die Mütze)","o":["den","die","der"],"a":1,"why":"Feminine Wörter ändern sich im Akkusativ nicht: die Mütze.","en":{"q":"Complete: Ich nehme ___ Mütze. (die Mütze)","why":"Feminine words don't change in the accusative."}},
+    {"q":"Was kauft Paul in diesem Geschäft nicht?","o":["Eine Mütze","Einen Regenschirm","Einen Mantel"],"a":1,"why":"Im Geschäft hört er: Wir haben keinen Schirm. Er kauft ihn im Supermarkt.","en":{"q":"What did Paul NOT buy in the shop?","o":["A hat","An umbrella","A coat"],"why":"Wir haben keinen Schirm. He'll buy it at the supermarket."}},
+    {"q":"Ich finde den Mantel schön. Kürzer: Ich finde ___ schön.","o":["er","ihn","es"],"a":1,"why":"Der Mantel ist maskulin. Im Akkusativ sagt man ihn.","en":{"q":"Replace the object: Ich finde den Mantel schön → Ich finde ___ schön.","why":"Masculine accusative pronoun: ihn."}},
+    {"say":"Bilden Sie einen Satz mit kein: ich / haben / Schirm","de":"Ich habe keinen Schirm.","en":{"q":"Say in German: I don't have an umbrella."}}
   ],
   notes:[
     ["Ich brauche einen Mantel.","Brauchen hat ein Objekt. Der Mantel ist maskulin, deshalb einen Mantel."],
@@ -194,12 +194,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz."
   ],
   quiz:[
-    {"q":"Which word order is correct?","o":["Ich muss arbeiten heute.","Ich muss heute arbeiten.","Ich heute muss arbeiten."],"a":1,"why":"Modal verb in position two, infinitive at the end."},
-    {"q":"Complete: ___ du mitkommen?","o":["Kann","Kannst","Können"],"a":1,"why":"du kannst."},
-    {"q":"Why can't they go swimming in the evening?","o":["Emma has to work","The pool closes at six","Lukas can't swim"],"a":1,"why":"Das Schwimmbad schließt um sechs."},
-    {"q":"'Hier darf man nicht rauchen' means…","o":["You must smoke here","You're not allowed to smoke here","You want to smoke here"],"a":1,"why":"dürfen nicht = not allowed."},
-    {"q":"Complete: Er ___ ein neues Auto kaufen. (wollen)","o":["will","wollt","willt"],"a":0,"why":"er will, without an ending."},
-    {"say":"Say in German: I have to work on Saturday.","de":"Ich muss am Samstag arbeiten."}
+    {"q":"Welcher Satz ist richtig?","o":["Ich muss arbeiten heute.","Ich muss heute arbeiten.","Ich heute muss arbeiten."],"a":1,"why":"Das Modalverb steht auf Position zwei. Der Infinitiv steht am Ende.","en":{"q":"Which word order is correct?","why":"Modal verb in position two, infinitive at the end."}},
+    {"q":"Ergänzen Sie: ___ du mitkommen?","o":["Kann","Kannst","Können"],"a":1,"why":"Mit du sagt man: du kannst.","en":{"q":"Complete: ___ du mitkommen?","why":"du kannst."}},
+    {"q":"Warum können sie am Abend nicht schwimmen gehen?","o":["Emma muss arbeiten.","Das Schwimmbad schließt um sechs.","Lukas kann nicht schwimmen."],"a":1,"why":"Das Schwimmbad schließt um sechs.","en":{"q":"Why can't they go swimming in the evening?","o":["Emma has to work","The pool closes at six","Lukas can't swim"]}},
+    {"q":"„Hier darf man nicht rauchen“ bedeutet:","o":["Sie müssen hier rauchen.","Rauchen ist hier verboten.","Sie möchten hier rauchen."],"a":1,"why":"Nicht dürfen heißt: Es ist verboten.","en":{"q":"'Hier darf man nicht rauchen' means…","o":["You must smoke here","You're not allowed to smoke here","You want to smoke here"],"why":"dürfen nicht = not allowed."}},
+    {"q":"Ergänzen Sie: Er ___ ein neues Auto kaufen. (wollen)","o":["will","wollt","willt"],"a":0,"why":"Er will. Das Verb hat hier keine Endung.","en":{"q":"Complete: Er ___ ein neues Auto kaufen. (wollen)","why":"er will, without an ending."}},
+    {"say":"Bilden Sie einen Satz: ich / müssen / am Samstag / arbeiten","de":"Ich muss am Samstag arbeiten.","en":{"q":"Say in German: I have to work on Saturday."}}
   ],
   notes:[
     ["Kannst du mitkommen?","Eine Frage: das Modalverb kannst am Anfang, mitkommen am Ende."],
@@ -219,7 +219,7 @@ const GRAMMAR_CLASSES = [
   topic:"Grammar · Past tense",
   intro:[
     "Hallo und willkommen! Ich bin Frau Weber. Heute lernen wir das Perfekt. Das Perfekt ist die wichtigste Zeitform, wenn man im Gespräch über die Vergangenheit spricht.",
-    "Zuerst erkläre ich Ihnen die ganze Regel, Schritt für Schritt. Danach hören Sie die wichtigen Wörter und ein Gespräch. Sie müssen nichts sagen, hören Sie einfach zu."
+    "Zuerst erkläre ich Ihnen die ganze Regel, Schritt für Schritt. Danach hören Sie ein Gespräch und die wichtigen Wörter. Sie müssen nichts sagen, hören Sie einfach zu."
   ],
   vocab:[
     ["machen, gemacht","Regelmäßig: ge plus Stamm plus t.","Was hast du gemacht?"],
@@ -263,12 +263,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Ich ___ nach Hause gegangen.","o":["habe","bin"],"a":1,"why":"Movement from A to B: sein."},
-    {"q":"What is the participle of einkaufen?","o":["geeinkauft","eingekauft","einkauft"],"a":1,"why":"Separable verbs: ge goes in the middle."},
-    {"q":"What is the participle of telefonieren?","o":["getelefoniert","telefoniert","telefonierte"],"a":1,"why":"Verbs in -ieren have no ge-."},
-    {"q":"What did Nora do with Lisa?","o":["They went shopping","They drank coffee, ate cake and saw a film","They went jogging"],"a":1,"why":"Wir haben Kaffee getrunken und Kuchen gegessen … wir haben einen Film gesehen."},
-    {"q":"Which sentence is about now?","o":["Er ist nach Hause gegangen.","Er ist zu Hause.","Er hat zu Hause gegessen."],"a":1,"why":"No participle: present tense."},
-    {"say":"Say in German: We went to the cinema.","de":"Wir sind ins Kino gegangen."}
+    {"q":"Ergänzen Sie: Ich ___ nach Hause gegangen.","o":["habe","bin"],"a":1,"why":"Gehen ist eine Bewegung von A nach B. Darum steht das Perfekt mit sein.","en":{"q":"Complete: Ich ___ nach Hause gegangen.","why":"Movement from A to B: sein."}},
+    {"q":"Wie heißt das Partizip von einkaufen?","o":["geeinkauft","eingekauft","einkauft"],"a":1,"why":"Das Verb ist trennbar. Ge steht in der Mitte: eingekauft.","en":{"q":"What is the participle of einkaufen?","why":"Separable verbs: ge goes in the middle."}},
+    {"q":"Wie heißt das Partizip von telefonieren?","o":["getelefoniert","telefoniert","telefonierte"],"a":1,"why":"Verben auf -ieren haben kein ge-: telefoniert.","en":{"q":"What is the participle of telefonieren?","why":"Verbs in -ieren have no ge-."}},
+    {"q":"Was hat Nora mit Lisa gemacht?","o":["Sie sind einkaufen gegangen.","Sie haben Kaffee getrunken, Kuchen gegessen und einen Film gesehen.","Sie sind joggen gegangen."],"a":1,"why":"Wir haben Kaffee getrunken und Kuchen gegessen … wir haben einen Film gesehen.","en":{"q":"What did Nora do with Lisa?","o":["They went shopping","They drank coffee, ate cake and saw a film","They went jogging"]}},
+    {"q":"Welcher Satz spricht über jetzt?","o":["Er ist nach Hause gegangen.","Er ist zu Hause.","Er hat zu Hause gegessen."],"a":1,"why":"Hier gibt es kein Partizip. Das ist das Präsens.","en":{"q":"Which sentence is about now?","why":"No participle: present tense."}},
+    {"say":"Sagen Sie es im Perfekt: Wir gehen ins Kino.","de":"Wir sind ins Kino gegangen.","en":{"q":"Say in German: We went to the cinema."}}
   ],
   notes:[
     ["Was hast du heute gemacht?","Eine Frage im Perfekt: hast auf Position zwei, gemacht am Ende."],
@@ -331,12 +331,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Das Buch liegt auf ___ Tisch.","o":["den","dem","der"],"a":1,"why":"Wo? Location → dative: dem Tisch."},
-    {"q":"Complete: Ich lege das Buch auf ___ Tisch.","o":["den","dem","der"],"a":0,"why":"Wohin? Direction → accusative: den Tisch."},
-    {"q":"Where is Sophie's phone?","o":["In the fridge","Under the cushion on the sofa","On the bed"],"a":1,"why":"Es liegt unter dem Kissen, auf dem Sofa."},
-    {"q":"Which sentence describes a direction?","o":["Sie ist in der Küche.","Sie geht in die Küche.","Sie kocht in der Küche."],"a":1,"why":"in die Küche: accusative, direction."},
-    {"q":"'in dem' is usually shortened to…","o":["ins","im","am"],"a":1,"why":"in dem → im. in das → ins."},
-    {"say":"Say in German: I put the glasses on the table.","de":"Ich stelle die Gläser auf den Tisch."}
+    {"q":"Ergänzen Sie: Das Buch liegt auf ___ Tisch.","o":["den","dem","der"],"a":1,"why":"Wo? Das ist ein Ort. Man benutzt den Dativ: dem Tisch.","en":{"q":"Complete: Das Buch liegt auf ___ Tisch.","why":"Wo? Location → dative: dem Tisch."}},
+    {"q":"Ergänzen Sie: Ich lege das Buch auf ___ Tisch.","o":["den","dem","der"],"a":0,"why":"Wohin? Das ist eine Richtung. Man benutzt den Akkusativ: den Tisch.","en":{"q":"Complete: Ich lege das Buch auf ___ Tisch.","why":"Wohin? Direction → accusative: den Tisch."}},
+    {"q":"Wo ist das Handy von Sophie?","o":["Im Kühlschrank","Unter dem Kissen auf dem Sofa","Auf dem Bett"],"a":1,"why":"Es liegt unter dem Kissen, auf dem Sofa.","en":{"q":"Where is Sophie's phone?","o":["In the fridge","Under the cushion on the sofa","On the bed"]}},
+    {"q":"Welcher Satz zeigt eine Richtung?","o":["Sie ist in der Küche.","Sie geht in die Küche.","Sie kocht in der Küche."],"a":1,"why":"Wohin? In die Küche. Das ist der Akkusativ.","en":{"q":"Which sentence describes a direction?","why":"in die Küche: accusative, direction."}},
+    {"q":"Wie sagt man „in dem“ kürzer?","o":["ins","im","am"],"a":1,"why":"In dem wird zu im. In das wird zu ins.","en":{"q":"'in dem' is usually shortened to…","why":"in dem → im. in das → ins."}},
+    {"say":"Bilden Sie einen Satz: ich / stellen / die Gläser / auf / der Tisch","de":"Ich stelle die Gläser auf den Tisch.","en":{"q":"Say in German: I put the glasses on the table."}}
   ],
   notes:[
     ["Im Schrank, im Flur. Neben dem Regal.","Wo ist der Staubsauger? Ein Ort, also Dativ: im, neben dem."],
@@ -393,12 +393,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Ich lerne Deutsch, weil ich in Berlin ___.","o":["wohne","wohnen","wohnt"],"a":0,"why":"ich wohne, at the end of the weil clause."},
-    {"q":"Which is correct?","o":["Wenn ich Zeit habe, ich lese.","Wenn ich Zeit habe, lese ich.","Wenn habe ich Zeit, lese ich."],"a":1,"why":"After the wenn clause, the verb comes first: lese ich."},
-    {"q":"Why does Jonas cycle to work?","o":["It's cheaper","It's faster","He likes the rain"],"a":1,"why":"Weil es schneller ist."},
-    {"q":"Which connector keeps normal word order?","o":["weil","denn","dass"],"a":1,"why":"denn: denn ich bin krank."},
-    {"q":"What's new from May?","o":["The company pays for a job ticket","More car parking","A new bus line"],"a":0,"why":"Die Firma bezahlt ab Mai ein Jobticket."},
-    {"say":"Say in German: When it rains, I take the bus.","de":"Wenn es regnet, nehme ich den Bus."}
+    {"q":"Ergänzen Sie: Ich lerne Deutsch, weil ich in Berlin ___.","o":["wohne","wohnen","wohnt"],"a":0,"why":"Nach weil steht das Verb am Ende: weil ich in Berlin wohne.","en":{"q":"Complete: Ich lerne Deutsch, weil ich in Berlin ___.","why":"ich wohne, at the end of the weil clause."}},
+    {"q":"Welcher Satz ist richtig?","o":["Wenn ich Zeit habe, ich lese.","Wenn ich Zeit habe, lese ich.","Wenn habe ich Zeit, lese ich."],"a":1,"why":"Zuerst kommt der wenn-Satz. Danach kommt sofort das Verb: lese ich.","en":{"q":"Which is correct?","why":"After the wenn clause, the verb comes first: lese ich."}},
+    {"q":"Warum fährt Jonas mit dem Fahrrad zur Arbeit?","o":["Es ist billiger.","Es ist schneller.","Er mag den Regen."],"a":1,"why":"Weil es schneller ist.","en":{"q":"Why does Jonas cycle to work?","o":["It's cheaper","It's faster","He likes the rain"]}},
+    {"q":"Nach welchem Wort ist die Wortstellung normal?","o":["weil","denn","dass"],"a":1,"why":"Nach denn steht das Verb auf Position zwei: denn ich bin krank.","en":{"q":"Which connector keeps normal word order?","why":"denn: denn ich bin krank."}},
+    {"q":"Was ist ab Mai neu?","o":["Die Firma bezahlt ein Jobticket.","Es gibt mehr Parkplätze.","Es gibt eine neue Buslinie."],"a":0,"why":"Die Firma bezahlt ab Mai ein Jobticket.","en":{"q":"What's new from May?","o":["The company pays for a job ticket","More car parking","A new bus line"]}},
+    {"say":"Verbinden Sie die Sätze und beginnen Sie mit Wenn: Es regnet. Ich nehme den Bus.","de":"Wenn es regnet, nehme ich den Bus.","en":{"q":"Say in German: When it rains, I take the bus."}}
   ],
   notes:[
     ["Ja, weil es schneller ist.","Weil gibt den Grund. Das Verb ist steht am Ende."],
@@ -418,7 +418,7 @@ const GRAMMAR_CLASSES = [
   topic:"Grammar · Past tense",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute geht es um das Erzählen. Wie erzählt man eine Geschichte auf Deutsch, so dass sie lebendig und klar klingt?",
-    "Sie lernen das Präteritum für Geschichten, das Plusquamperfekt für die Zeit davor, und die Konjunktionen als, wenn und nachdem. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen das Präteritum für Geschichten, das Plusquamperfekt für die Zeit davor, und die Konjunktionen als, wenn und nachdem. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["war, hatte","Präteritum von sein und haben. Auch im Gespräch sehr häufig.","Es war kalt, und ich hatte keine Jacke."],
@@ -461,12 +461,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Why couldn't Leonie get her key from the office?","o":["The office was closed because everyone had gone home","She lost her bag","Her neighbour had it"],"a":0,"why":"Das Büro war schon zu, weil alle Kollegen nach Hause gegangen waren."},
-    {"q":"Complete: Nachdem er ___, ging er schlafen.","o":["gegessen hat","gegessen hatte","isst"],"a":1,"why":"nachdem + Plusquamperfekt for the earlier action."},
-    {"q":"One event in the past: ___ ich in Berlin ankam, schien die Sonne.","o":["Wenn","Als","Wann"],"a":1,"why":"als = one single event in the past."},
-    {"q":"What is the Präteritum of 'gehen'?","o":["gehte","ging","gegangen"],"a":1,"why":"Irregular: ging."},
-    {"q":"Who helped Leonie in the end?","o":["Her colleague","Her neighbour's husband","A police officer"],"a":1,"why":"Es war der Mann meiner Nachbarin."},
-    {"say":"Say in German: When I arrived, it was raining.","de":"Als ich ankam, regnete es.","accept":["Als ich angekommen bin, hat es geregnet."]}
+    {"q":"Warum konnte Leonie ihren Schlüssel nicht aus dem Büro holen?","o":["Das Büro war zu, weil alle nach Hause gegangen waren.","Sie hatte ihre Tasche verloren.","Ihre Nachbarin hatte ihn."],"a":0,"why":"Das Büro war schon zu, weil alle Kollegen nach Hause gegangen waren.","en":{"q":"Why couldn't Leonie get her key from the office?","o":["The office was closed because everyone had gone home","She lost her bag","Her neighbour had it"]}},
+    {"q":"Ergänzen Sie: Nachdem er ___, ging er schlafen.","o":["gegessen hat","gegessen hatte","isst"],"a":1,"why":"Das Essen war zuerst. Nach nachdem steht dann das Plusquamperfekt: gegessen hatte.","en":{"q":"Complete: Nachdem er ___, ging er schlafen.","why":"nachdem + Plusquamperfekt for the earlier action."}},
+    {"q":"Es ist einmal passiert. Ergänzen Sie: ___ ich in Berlin ankam, schien die Sonne.","o":["Wenn","Als","Wann"],"a":1,"why":"Als benutzt man für einen einzelnen Moment in der Vergangenheit.","en":{"q":"One event in the past: ___ ich in Berlin ankam, schien die Sonne.","why":"als = one single event in the past."}},
+    {"q":"Wie heißt das Präteritum von „gehen“?","o":["gehte","ging","gegangen"],"a":1,"why":"Gehen ist unregelmäßig: ich ging.","en":{"q":"What is the Präteritum of 'gehen'?","why":"Irregular: ging."}},
+    {"q":"Wer hat Leonie am Ende geholfen?","o":["Ihr Kollege","Der Mann ihrer Nachbarin","Ein Polizist"],"a":1,"why":"Es war der Mann meiner Nachbarin.","en":{"q":"Who helped Leonie in the end?","o":["Her colleague","Her neighbour's husband","A police officer"]}},
+    {"say":"Verbinden Sie die Sätze und beginnen Sie mit Als: Ich kam an. Es regnete.","de":"Als ich ankam, regnete es.","accept":["Als ich angekommen bin, hat es geregnet."],"en":{"q":"Say in German: When I arrived, it was raining."}}
   ],
   notes:[
     ["Als ich vor der Haustür stand, merkte ich: Mein Schlüssel war weg.","Als für ein Mal in der Vergangenheit. Stand, merkte und war im Präteritum."],
@@ -486,7 +486,7 @@ const GRAMMAR_CLASSES = [
   topic:"Grammar · Sentence structure",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir Relativsätze. Zum Beispiel: Der Mann, der am Fenster steht, ist mein Kollege.",
-    "Mit Relativsätzen können Sie Personen und Dinge genauer beschreiben, ohne viele kurze Sätze. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Mit Relativsätzen können Sie Personen und Dinge genauer beschreiben, ohne viele kurze Sätze. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["der Mann, der …","Relativpronomen im Nominativ, maskulin.","Der Mann, der dort steht, ist mein Chef."],
@@ -527,12 +527,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Der Film, ___ ich gestern gesehen habe, war gut.","o":["der","den","dem"],"a":1,"why":"I saw the film: object, accusative masculine: den."},
-    {"q":"Complete: Die Kollegen, mit ___ ich arbeite, sind nett.","o":["die","denen","den"],"a":1,"why":"mit + dative plural: denen."},
-    {"q":"Who is Robert?","o":["Kerstin's boss","The colleague she did a project with in Vienna","A musician"],"a":1,"why":"Der Kollege, mit dem ich das Projekt in Wien gemacht habe."},
-    {"q":"'Das ist der Mann, den mein Bruder kennt.' Who knows whom?","o":["The man knows my brother","My brother knows the man"],"a":1,"why":"den = object; my brother is the subject."},
-    {"q":"Complete: Das ist alles, ___ ich weiß.","o":["das","was","den"],"a":1,"why":"After alles: was."},
-    {"say":"Say in German: The city I live in is small.","de":"Die Stadt, in der ich wohne, ist klein.","accept":["Die Stadt, wo ich wohne, ist klein."]}
+    {"q":"Ergänzen Sie: Der Film, ___ ich gestern gesehen habe, war gut.","o":["der","den","dem"],"a":1,"why":"Ich habe den Film gesehen. Der Film ist das Objekt: den.","en":{"q":"Complete: Der Film, ___ ich gestern gesehen habe, war gut.","why":"I saw the film: object, accusative masculine: den."}},
+    {"q":"Ergänzen Sie: Die Kollegen, mit ___ ich arbeite, sind nett.","o":["die","denen","den"],"a":1,"why":"Nach mit steht der Dativ. Im Plural heißt er: denen.","en":{"q":"Complete: Die Kollegen, mit ___ ich arbeite, sind nett.","why":"mit + dative plural: denen."}},
+    {"q":"Wer ist Robert?","o":["Der Chef von Kerstin","Der Kollege vom Projekt in Wien","Ein Musiker"],"a":1,"why":"Der Kollege, mit dem ich das Projekt in Wien gemacht habe.","en":{"q":"Who is Robert?","o":["Kerstin's boss","The colleague she did a project with in Vienna","A musician"]}},
+    {"q":"„Das ist der Mann, den mein Bruder kennt.“ Wer kennt wen?","o":["Der Mann kennt meinen Bruder.","Mein Bruder kennt den Mann."],"a":1,"why":"Den ist das Objekt. Mein Bruder ist das Subjekt.","en":{"q":"'Das ist der Mann, den mein Bruder kennt.' Who knows whom?","o":["The man knows my brother","My brother knows the man"],"why":"den = object; my brother is the subject."}},
+    {"q":"Ergänzen Sie: Das ist alles, ___ ich weiß.","o":["das","was","den"],"a":1,"why":"Nach alles steht was.","en":{"q":"Complete: Das ist alles, ___ ich weiß.","why":"After alles: was."}},
+    {"say":"Verbinden Sie die Sätze mit in der: Die Stadt ist klein. Ich wohne in der Stadt.","de":"Die Stadt, in der ich wohne, ist klein.","accept":["Die Stadt, wo ich wohne, ist klein."],"en":{"q":"Say in German: The city I live in is small."}}
   ],
   notes:[
     ["Wer ist der Mann, der am Fenster steht?","Der Mann steht: Nominativ, der."],
@@ -553,7 +553,7 @@ const GRAMMAR_CLASSES = [
   topic:"Grammar · Adjectives",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir die Adjektivendungen. Ein netter Mann, die nette Frau, mit kaltem Wasser.",
-    "Viele Lernende haben Angst vor diesem Thema. Aber es gibt ein klares System, und heute verstehen Sie es. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Viele Lernende haben Angst vor diesem Thema. Aber es gibt ein klares System, und heute verstehen Sie es. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["der neue Kollege","Nach der: e.","Der neue Kollege heißt Max."],
@@ -592,12 +592,12 @@ const GRAMMAR_CLASSES = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Das ist ein ___ Tisch. (rund)","o":["runde","runder","runden"],"a":1,"why":"ein + masculine nominative: the adjective shows der → -er."},
-    {"q":"Complete: Ich nehme den ___ Sessel. (blau)","o":["blaue","blauen","blauer"],"a":1,"why":"Accusative masculine: -en."},
-    {"q":"Complete: Er hat ein ___ Auto. (alt)","o":["alte","alter","altes"],"a":2,"why":"ein + neuter: -es."},
-    {"q":"What is Tobias looking for?","o":["A blue armchair","A small table for his balcony","An old lamp"],"a":1,"why":"Ich suche einen kleinen Tisch für meinen schmalen Balkon."},
-    {"q":"Complete: Ich trinke ___ Kaffee. (frisch, no article)","o":["frische","frischen","frisches"],"a":1,"why":"No article, accusative masculine: frischen (like den)."},
-    {"say":"Say in German: I'm looking for a small table.","de":"Ich suche einen kleinen Tisch."}
+    {"q":"Ergänzen Sie: Das ist ein ___ Tisch. (rund)","o":["runde","runder","runden"],"a":1,"why":"Ein zeigt das Genus nicht. Darum zeigt es das Adjektiv: der Tisch, ein runder Tisch.","en":{"q":"Complete: Das ist ein ___ Tisch. (rund)","why":"ein + masculine nominative: the adjective shows der → -er."}},
+    {"q":"Ergänzen Sie: Ich nehme den ___ Sessel. (blau)","o":["blaue","blauen","blauer"],"a":1,"why":"Maskulin im Akkusativ: Die Endung ist -en.","en":{"q":"Complete: Ich nehme den ___ Sessel. (blau)","why":"Accusative masculine: -en."}},
+    {"q":"Ergänzen Sie: Er hat ein ___ Auto. (alt)","o":["alte","alter","altes"],"a":2,"why":"Das Auto ist neutral. Nach ein ist die Endung -es.","en":{"q":"Complete: Er hat ein ___ Auto. (alt)","why":"ein + neuter: -es."}},
+    {"q":"Was sucht Tobias?","o":["Einen blauen Sessel","Einen kleinen Tisch für seinen Balkon","Eine alte Lampe"],"a":1,"why":"Ich suche einen kleinen Tisch für meinen schmalen Balkon.","en":{"q":"What is Tobias looking for?","o":["A blue armchair","A small table for his balcony","An old lamp"]}},
+    {"q":"Ergänzen Sie ohne Artikel: Ich trinke ___ Kaffee. (frisch)","o":["frische","frischen","frisches"],"a":1,"why":"Es gibt keinen Artikel. Das Adjektiv bekommt die Endung von den: frischen.","en":{"q":"Complete: Ich trinke ___ Kaffee. (frisch, no article)","why":"No article, accusative masculine: frischen (like den)."}},
+    {"say":"Bilden Sie einen Satz: ich / suchen / ein / klein / Tisch","de":"Ich suche einen kleinen Tisch.","en":{"q":"Say in German: I'm looking for a small table."}}
   ],
   notes:[
     ["Schau mal, der blaue Sessel da!","Nach der, Nominativ: e."],
@@ -618,7 +618,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen zur Grammatikstunde auf B2-Niveau. Ich bin Frau Weber. Heute geht es um das Passiv, das in Nachrichten, Anleitungen und Berichten überall vorkommt.",
     "Wir lernen das Vorgangspassiv in allen wichtigen Zeiten, das Passiv mit Modalverben, das Zustandspassiv und typische Ersatzformen wie man, sich lassen und sein plus zu.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["wird gebaut","Präsens Passiv: Der Vorgang passiert gerade.","Die Brücke wird gebaut."],
@@ -685,7 +685,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Willkommen! Hier ist Frau Weber. Heute geht es um Konnektoren, die Wörter, die Ihre Argumente verbinden. Auf B2-Niveau sollten Sie Gegensätze, Folgen und Ziele präzise ausdrücken können.",
     "Das Schwierige ist nicht die Bedeutung, sondern die Wortstellung. Es gibt drei Gruppen: Konjunktionen ohne Einfluss auf die Wortstellung, wie aber und denn; Subjunktionen mit Verb am Ende, wie obwohl, sodass und damit; und Adverbien mit Verb direkt danach, wie trotzdem, deshalb und folglich. Dazu kommen zweiteilige Konnektoren.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["obwohl","Ein Gegensatz. Das Verb steht am Ende.","Obwohl es teuer ist, kaufe ich es."],
@@ -755,7 +755,7 @@ const GRAMMAR_CLASSES = [
   intro:[
     "Hallo, hier ist Frau Weber. Heute geht es um den Konjunktiv zwei, die Form für alles, was nicht real ist: Wünsche, Träume, irreale Bedingungen, Ratschläge und höfliche Bitten.",
     "Wir lernen die Gegenwart, also ich hätte, ich wäre, ich würde, und die Vergangenheit, also ich hätte gemacht, ich wäre gegangen. Und wir hören, wie man mit als ob einen falschen Eindruck beschreibt.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["ich hätte","Konjunktiv zwei von haben.","Wenn ich Zeit hätte, würde ich reisen."],
@@ -802,7 +802,7 @@ const GRAMMAR_CLASSES = [
     {"q":"Was schlägt Ben zuerst vor?","o":["Nach Hause zu fahren","Erst mal etwas zu essen","Eine Versicherung abzuschließen"],"a":1,"why":"Ich würde vorschlagen, dass wir erst mal etwas essen."},
     {"q":"Welcher Satz ist am höflichsten?","o":["Ruf an!","Du rufst an.","Könntest du bitte anrufen?"],"a":2,"why":"Konjunktiv II macht Bitten höflich."},
     {"q":"Ergänzen Sie: Wir hätten früher losfahren ___.","o":["gemusst","müssen","musste"],"a":1,"why":"Modalverb in der Vergangenheit: zwei Infinitive am Ende."},
-    {"say":"Sagen Sie: „If I had time, I would travel.“","de":"Wenn ich Zeit hätte, würde ich reisen."}
+    {"say":"Das ist nur ein Traum. Bilden Sie einen Satz mit Wenn: ich / Zeit haben / ich / reisen","de":"Wenn ich Zeit hätte, würde ich reisen."}
   ],
   notes:[
     ["Wenn wir den früheren Flug genommen hätten, wären wir jetzt schon in Lissabon.","Die Bedingung in der Vergangenheit, die Folge jetzt."],
@@ -822,9 +822,9 @@ const GRAMMAR_CLASSES = [
   en:"Reported speech with Konjunktiv I",
   topic:"Grammar · Verbs",
   intro:[
-    "Willkommen zur C1-Grammatik. Ich bin Frau Weber. Heute geht es um die indirekte Rede, die in Nachrichten, Berichten, Protokollen und wissenschaftlichen Texten allgegenwärtig ist.",
-    "Wir klären, wie der Konjunktiv eins gebildet wird, wann man auf den Konjunktiv zwei ausweicht, wie man Vergangenheit, Zukunft, Fragen und Aufforderungen wiedergibt, und welche Rolle die indirekte Rede für die journalistische Distanz spielt.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Ich bin Frau Weber. Heute lernen Sie: Wie gibt man wieder, was andere gesagt haben? Das nennt man indirekte Rede. Man hört sie oft in Nachrichten.",
+    "Wir lernen, wie man den Konjunktiv eins bildet und wann man den Konjunktiv zwei nimmt. Wir üben auch Vergangenheit, Zukunft, Fragen und Bitten.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["er sei","Konjunktiv I von sein","Der Minister sagte, die Lage sei ernst."],
@@ -836,7 +836,7 @@ const GRAMMAR_CLASSES = [
     ["solle oder möge","indirekte Aufforderung","Sie forderte, man solle sofort handeln."],
     ["laut oder zufolge","Quellenangabe","Laut dem Bericht sei die Zahl gestiegen."]
   ],
-  scene:"Jetzt hören Sie eine Nachrichtensendung. Die Sprecherin berichtet über eine Pressekonferenz zu einem Datenleck bei einer Krankenkasse. Danach spricht ein Korrespondent.",
+  scene:"Jetzt hören Sie Nachrichten. Bei einer Krankenkasse gab es ein Problem mit Daten. Zuerst spricht die Sprecherin, dann ein Reporter.",
   speakers:{"A":"Sprecherin","B":"Korrespondent"},
   dialogue:[
     ["A","Nach dem Datenleck bei der Krankenkasse Nordwest hat sich heute der Vorstandsvorsitzende Michael Hartung geäußert."],
@@ -886,9 +886,9 @@ const GRAMMAR_CLASSES = [
   en:"Nominal style and extended participle phrases",
   topic:"Grammar · Style",
   intro:[
-    "Willkommen. Hier ist Frau Weber. Auf C1-Niveau müssen Sie offizielle, wissenschaftliche und journalistische Sprache verstehen und selbst produzieren. Zwei Werkzeuge sind dafür zentral: der Nominalstil und das erweiterte Partizipialattribut.",
-    "Wir schauen heute in beide Richtungen: von verbal zu nominal, also vom Gesprochenen ins Formelle, und zurück, denn beim Hören hilft es enorm, einen komprimierten Satz im Kopf schnell aufzulösen.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Hier ist Frau Weber. Offizielle Texte benutzen oft viele Nomen und wenige Verben. Das nennt man Nominalstil. Er ist am Anfang schwer zu verstehen.",
+    "Heute lernen Sie zwei Dinge: Wie macht man aus einem Verb ein Nomen? Und wie macht man einen langen, schweren Satz wieder einfach?",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["die Einführung","nominal für: etwas wird eingeführt","Nach der Einführung des Systems sanken die Kosten."],
@@ -900,7 +900,7 @@ const GRAMMAR_CLASSES = [
     ["die seit Jahren steigenden Preise","Partizip I: die Preise, die seit Jahren steigen","Die seit Jahren steigenden Preise belasten viele Familien."],
     ["das im Jahr 2020 eingeführte Gesetz","Partizip II: das Gesetz, das 2020 eingeführt wurde","Das im Jahr 2020 eingeführte Gesetz wird überprüft."]
   ],
-  scene:"Jetzt hören Sie zuerst einen kurzen Bericht aus einem Fachmagazin, in typischem Nominalstil. Danach erklärt eine Kollegin denselben Inhalt in einfacher, verbaler Sprache.",
+  scene:"Jetzt hören Sie zuerst einen kurzen Bericht mit vielen Nomen. Danach erklärt eine Kollegin das Gleiche in einfacher Sprache.",
   speakers:{"A":"Bericht","B":"Kollegin"},
   dialogue:[
     ["A","Nach Abschluss der zweijährigen Pilotphase liegen nun die Ergebnisse der in zwölf Kommunen durchgeführten Studie zur Wirkung autofreier Innenstädte vor."],
@@ -950,9 +950,9 @@ const GRAMMAR_CLASSES = [
   en:"Modal verbs for assumptions and claims",
   topic:"Grammar · Verbs",
   intro:[
-    "Willkommen zur C1-Grammatik. Ich bin Frau Weber. Heute geht es um eine Verwendung der Modalverben, die viele Lernende überrascht: den subjektiven Gebrauch.",
-    "Er soll reich sein bedeutet nicht: Er muss reich sein, sondern: Man sagt, er ist reich. Er will alles allein geschafft haben bedeutet: Er behauptet es, aber ich bin skeptisch. Mit diesen Formen drückt man aus, wie sicher man sich ist und woher eine Information kommt.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Ich bin Frau Weber. Sie kennen die Modalverben schon. Heute lernen Sie eine zweite Bedeutung. Sie überrascht viele Lernende.",
+    "Er soll reich sein. Das heißt hier: Die Leute sagen, er ist reich. Er will alles allein geschafft haben. Das heißt: Er sagt es, aber ich glaube es nicht ganz. So zeigt man, wie sicher eine Information ist.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["muss","fast sicher: Ich schließe es aus Fakten","Das muss ein Fehler sein."],
@@ -964,7 +964,7 @@ const GRAMMAR_CLASSES = [
     ["muss gewesen sein","Vermutung über die Vergangenheit","Sie muss den Zug verpasst haben."],
     ["wird wohl","Vermutung mit Futur","Er wird wohl krank sein."]
   ],
-  scene:"Jetzt hören Sie: In einem Büro ist über Nacht ein wertvolles Gemälde verschwunden. Zwei Kolleginnen spekulieren, was passiert ist.",
+  scene:"Jetzt hören Sie zwei Kolleginnen. In ihrem Büro ist in der Nacht ein teures Bild verschwunden. Was ist passiert?",
   speakers:{"A":"Frau Kühn","B":"Frau Aydin"},
   dialogue:[
     ["A","Haben Sie schon gehört? Das Bild im Konferenzraum ist weg. Es soll über fünfzigtausend Euro wert gewesen sein."],
@@ -1017,9 +1017,9 @@ const GRAMMAR_CLASSES = [
   en:"Word order, emphasis and information flow",
   topic:"Grammar · Style",
   intro:[
-    "Willkommen zur C2-Grammatik. Hier ist Frau Weber. Auf diesem Niveau ist Wortstellung keine Frage von richtig oder falsch mehr, sondern von Wirkung.",
-    "Das Deutsche erlaubt viele Varianten desselben Satzes. Welche man wählt, hängt davon ab, was bekannt ist, was neu ist, was man betonen oder kontrastieren will. Wir sprechen heute über das Vorfeld, die Reihenfolge im Mittelfeld, die Ausklammerung ins Nachfeld und die Satzmelodie.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Hier ist Frau Weber. Heute geht es um die Reihenfolge der Wörter. Oft sind mehrere Sätze richtig. Aber sie klingen verschieden.",
+    "Was ist schon bekannt? Was ist neu? Was möchte man betonen? Danach wählt man die Reihenfolge. Wir schauen uns den Anfang, die Mitte und das Ende vom Satz an.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["das Vorfeld","die Position vor dem konjugierten Verb","Im Vorfeld steht meist das Thema oder ein Kontrast."],
@@ -1031,7 +1031,7 @@ const GRAMMAR_CLASSES = [
     ["das Platzhalter-es","ein es, das nur das Vorfeld füllt","Es kamen viele Gäste."],
     ["die Spitzenstellung","ein Satzteil wird für den Effekt ganz nach vorn gestellt","Verstanden habe ich es trotzdem nicht."]
   ],
-  scene:"Jetzt hören Sie einen Ausschnitt aus einem Interview mit einer Schriftstellerin, die über ihre Kindheit und ihr Schreiben spricht. Achten Sie darauf, was jeweils am Satzanfang steht.",
+  scene:"Jetzt hören Sie ein Interview. Eine Schriftstellerin erzählt von ihrer Kindheit und vom Schreiben. Achten Sie darauf, was am Anfang der Sätze steht.",
   speakers:{"A":"Interviewer","B":"Autorin"},
   dialogue:[
     ["A","Ihr neuer Roman spielt in einem Dorf an der Ostsee. Ist das Ihr eigenes Dorf?"],
@@ -1085,9 +1085,9 @@ const GRAMMAR_CLASSES = [
   en:"Noun-verb collocations (Funktionsverbgefüge)",
   topic:"Grammar · Style",
   intro:[
-    "Willkommen. Ich bin Frau Weber. Heute geht es um Funktionsverbgefüge: feste Verbindungen aus einem Nomen und einem Verb, das seine eigentliche Bedeutung weitgehend verloren hat. In Frage stellen, zur Verfügung stehen, Kritik üben, in Kraft treten.",
-    "Sie prägen die Sprache von Politik, Verwaltung, Recht und Wissenschaft. Auf C2-Niveau sollten Sie sie nicht nur verstehen, sondern präzise verwenden, und wissen, wann sie mehr ausdrücken als das einfache Verb und wann sie nur aufblähen.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Ich bin Frau Weber. Heute lernen Sie feste Paare aus einem Nomen und einem Verb: in Frage stellen, zur Verfügung stehen, Kritik üben. Das Nomen ist hier wichtig. Das Verb sagt nicht mehr viel.",
+    "Man nennt diese Paare Funktionsverbgefüge. Man hört sie in der Politik, im Amt und in der Wissenschaft. Sie lernen heute auch, wann ein einfaches Verb besser ist.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["zur Sprache bringen","ein Thema ansprechen","Sie brachte das Problem in der Sitzung zur Sprache."],
@@ -1101,7 +1101,7 @@ const GRAMMAR_CLASSES = [
     ["zum Abschluss bringen","beenden","Wir wollen das Projekt bis März zum Abschluss bringen."],
     ["unter Druck geraten oder setzen","in eine schwierige Lage kommen oder bringen","Die Regierung gerät zunehmend unter Druck."]
   ],
-  scene:"Jetzt hören Sie einen Bericht aus dem Landtag über ein neues Gesetz zum Mieterschutz. Achten Sie auf die festen Verbindungen aus Nomen und Verb.",
+  scene:"Jetzt hören Sie einen Bericht über ein neues Gesetz. Es soll Mietern helfen. Achten Sie auf die festen Paare aus Nomen und Verb.",
   speakers:{"A":"Berichterstatterin","B":"Ministerin","C":"Abgeordneter"},
   dialogue:[
     ["A","Im Landtag ist heute das neue Mieterschutzgesetz zur Abstimmung gekommen. Es soll im Juli in Kraft treten."],
@@ -1150,9 +1150,9 @@ const GRAMMAR_CLASSES = [
   en:"Advanced connectors and argument structure",
   topic:"Grammar · Connectors",
   intro:[
-    "Willkommen zur letzten Grammatikstunde dieser Reihe. Ich bin Frau Weber. Heute geht es um die Feinmechanik der Argumentation: Konnektoren und Partikeln, die im gehobenen Deutsch Nuancen tragen.",
-    "Zwar, aber. Allerdings. Vielmehr. Insofern, als. Zu, als dass. Indes, gleichwohl, mithin. Viele dieser Wörter hört man im Alltag selten, aber in Leitartikeln, Reden und Essays ständig. Wer sie beherrscht, kann feine Unterschiede zwischen Einräumen, Einschränken, Korrigieren und Folgern ausdrücken.",
-    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
+    "Willkommen! Ich bin Frau Weber. Heute lernen Sie besondere Wörter, die Sätze und Argumente verbinden.",
+    "Zwar, aber. Allerdings. Vielmehr. Insofern, als. Gleichwohl. Mithin. Im Alltag hört man manche von ihnen selten. In Reden und Zeitungen hört man sie oft. Mit ihnen kann man genau zeigen, wie zwei Gedanken zusammengehören.",
+    "Zuerst erkläre ich Ihnen die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu. Am Ende kommt ein kurzes Quiz."
   ],
   vocab:[
     ["zwar …, aber","einräumen und dann widersprechen","Die Idee ist zwar gut, aber kaum umsetzbar."],
@@ -1166,7 +1166,7 @@ const GRAMMAR_CLASSES = [
     ["geschweige denn","noch viel weniger","Er kann kaum lesen, geschweige denn schreiben."],
     ["sofern","vorausgesetzt, dass","Sofern nichts dazwischenkommt, beginnen wir im Mai."]
   ],
-  scene:"Jetzt hören Sie einen Ausschnitt aus einem Radioessay über die Frage, ob künstliche Intelligenz die Sprache der Menschen verändert. Achten Sie darauf, wie der Sprecher seine Argumente verknüpft.",
+  scene:"Jetzt hören Sie einen Text aus dem Radio. Die Frage ist: Verändert künstliche Intelligenz unsere Sprache? Achten Sie auf die Wörter, die die Argumente verbinden.",
   speakers:{"A":"Essayist"},
   dialogue:[
     ["A","Man hört derzeit oft, künstliche Intelligenz werde unsere Sprache verarmen lassen. Diese Sorge ist zwar verständlich, aber sie greift in einem entscheidenden Punkt zu kurz."],

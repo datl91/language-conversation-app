@@ -10,7 +10,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute geht es um die Zukunft. Wie spricht man auf Deutsch über Pläne, Versprechen und Vorhersagen?",
-    "Sie lernen, wann man einfach das Präsens benutzt, wann man werden braucht, und wie man mit werden eine Vermutung ausdrückt. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen, wann man einfach das Präsens benutzt, wann man werden braucht, und wie man mit werden eine Vermutung ausdrückt. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["Ich werde … machen","Das Futur eins: werden plus Infinitiv.","Ich werde dich anrufen."],
@@ -50,12 +50,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"The most natural: 'Tomorrow I'm going to Hamburg'","o":["Morgen werde ich nach Hamburg fahren werden.","Morgen fahre ich nach Hamburg.","Morgen ich fahre nach Hamburg."],"a":1,"why":"With a time word, the present is normal."},
-    {"q":"'Er wird wohl krank sein' means…","o":["He will be ill.","He's probably ill.","He was ill."],"a":1,"why":"werden + wohl = a guess about now."},
-    {"q":"Where is Lukas moving?","o":["Hamburg","Leipzig","Berlin"],"a":1,"why":"Im Sommer ziehe ich nach Leipzig."},
-    {"q":"What is Elif's resolution?","o":["More sport","Stop smoking","Move cities"],"a":1,"why":"Ich werde mit dem Rauchen aufhören."},
-    {"q":"Complete: Ich ___ dich anrufen.","o":["wird","werde","würde"],"a":1,"why":"ich werde."},
-    {"say":"Say in German: I'll miss you. (dich)","de":"Ich werde dich vermissen."}
+    {"q":"Morgen, Hamburg: Welcher Satz ist richtig und ganz normal?","o":["Morgen werde ich nach Hamburg fahren werden.","Morgen fahre ich nach Hamburg.","Morgen ich fahre nach Hamburg."],"a":1,"why":"Morgen zeigt schon die Zukunft. Dann reicht das Präsens.","en":{"q":"The most natural: 'Tomorrow I'm going to Hamburg'","why":"With a time word, the present is normal."}},
+    {"q":"„Er wird wohl krank sein“ bedeutet:","o":["Er wird nächste Woche krank.","Er ist wahrscheinlich krank.","Er war krank."],"a":1,"why":"Werden mit wohl ist eine Vermutung über jetzt.","en":{"q":"'Er wird wohl krank sein' means…","o":["He will be ill.","He's probably ill.","He was ill."],"why":"werden + wohl = a guess about now."}},
+    {"q":"Wohin zieht Lukas?","o":["Nach Hamburg","Nach Leipzig","Nach Berlin"],"a":1,"why":"Im Sommer ziehe ich nach Leipzig.","en":{"q":"Where is Lukas moving?","o":["Hamburg","Leipzig","Berlin"]}},
+    {"q":"Was hat Elif sich vorgenommen?","o":["Mehr Sport machen","Mit dem Rauchen aufhören","In eine andere Stadt ziehen"],"a":1,"why":"Ich werde mit dem Rauchen aufhören.","en":{"q":"What is Elif's resolution?","o":["More sport","Stop smoking","Move cities"]}},
+    {"q":"Ergänzen Sie: Ich ___ dich anrufen.","o":["wird","werde","würde"],"a":1,"why":"Mit ich sagt man: ich werde.","en":{"q":"Complete: Ich ___ dich anrufen.","why":"ich werde."}},
+    {"say":"Bilden Sie einen Satz im Futur: ich / dich / vermissen","de":"Ich werde dich vermissen.","en":{"q":"Say in German: I'll miss you. (dich)"}}
   ],
   notes:[
     ["ich werde endlich mit dem Rauchen aufhören. Diesmal wirklich!","Ein festes Versprechen, darum das Futur."],
@@ -75,7 +75,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Sentence structure",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir den Infinitiv mit zu. Zum Beispiel: Ich habe vergessen, dich anzurufen.",
-    "Sie lernen, nach welchen Verben und Ausdrücken zu kommt, wo zu bei trennbaren Verben steht, und wann man kein zu braucht. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen, nach welchen Verben und Ausdrücken zu kommt, wo zu bei trennbaren Verben steht, und wann man kein zu braucht. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["vergessen, … zu …","Ein Verb, nach dem zu kommt.","Ich habe vergessen, den Müll rauszubringen."],
@@ -114,12 +114,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Ich habe vergessen, dich ___.","o":["zu anrufen","anzurufen","anrufen"],"a":1,"why":"Separable verb: an-zu-rufen."},
-    {"q":"Which is correct?","o":["Ich muss zu arbeiten.","Ich muss arbeiten.","Ich muss arbeiten zu."],"a":1,"why":"No zu after modal verbs."},
-    {"q":"What did Kemal forget?","o":["To clean the kitchen","To take out the rubbish","To call Nina"],"a":1,"why":"Du hast vergessen, den Müll rauszubringen."},
-    {"q":"What will they do on Saturday?","o":["Tidy up together and eat out","Move out","Cook at home"],"a":1,"why":"Zusammen aufräumen … danach essen gehen."},
-    {"q":"Complete: Es ist wichtig, genug ___.","o":["schlafen","zu schlafen","zum schlafen"],"a":1,"why":"es ist wichtig + zu."},
-    {"say":"Say in German: I forgot to call you. (dich)","de":"Ich habe vergessen, dich anzurufen."}
+    {"q":"Ergänzen Sie: Ich habe vergessen, dich ___.","o":["zu anrufen","anzurufen","anrufen"],"a":1,"why":"Anrufen ist trennbar. Zu steht in der Mitte: anzurufen.","en":{"q":"Complete: Ich habe vergessen, dich ___.","why":"Separable verb: an-zu-rufen."}},
+    {"q":"Welcher Satz ist richtig?","o":["Ich muss zu arbeiten.","Ich muss arbeiten.","Ich muss arbeiten zu."],"a":1,"why":"Nach Modalverben steht kein zu.","en":{"q":"Which is correct?","why":"No zu after modal verbs."}},
+    {"q":"Was hat Kemal vergessen?","o":["Die Küche zu putzen","Den Müll rauszubringen","Nina anzurufen"],"a":1,"why":"Du hast vergessen, den Müll rauszubringen.","en":{"q":"What did Kemal forget?","o":["To clean the kitchen","To take out the rubbish","To call Nina"]}},
+    {"q":"Was machen sie am Samstag?","o":["Sie räumen zusammen auf und gehen essen.","Sie ziehen aus.","Sie kochen zu Hause."],"a":1,"why":"Zusammen aufräumen … danach essen gehen.","en":{"q":"What will they do on Saturday?","o":["Tidy up together and eat out","Move out","Cook at home"]}},
+    {"q":"Ergänzen Sie: Es ist wichtig, genug ___.","o":["schlafen","zu schlafen","zum schlafen"],"a":1,"why":"Nach es ist wichtig steht zu und der Infinitiv.","en":{"q":"Complete: Es ist wichtig, genug ___.","why":"es ist wichtig + zu."}},
+    {"say":"Bilden Sie einen Satz: ich / haben / vergessen / dich / anrufen","de":"Ich habe vergessen, dich anzurufen.","en":{"q":"Say in German: I forgot to call you. (dich)"}}
   ],
   notes:[
     ["du hast schon wieder vergessen, den Müll rauszubringen.","Vergessen mit zu. Rausbringen ist trennbar, also rauszubringen."],
@@ -139,7 +139,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Connectors",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute geht es um Ziele und Zwecke. Wie sagt man, warum man etwas macht, mit welchem Ziel?",
-    "Sie lernen um zu und damit, und dazu ohne zu und statt zu. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen um zu und damit, und dazu ohne zu und statt zu. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["um … zu","Ein Ziel, wenn es die gleiche Person ist.","Ich lerne Deutsch, um in Wien zu arbeiten."],
@@ -178,12 +178,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Same subject: Ich spare, ___ ein Auto ___ kaufen.","o":["damit … zu","um … zu","ohne … zu"],"a":1,"why":"Same person: um zu."},
-    {"q":"Different subjects: Ich erkläre es, ___ du es verstehst.","o":["um","damit","statt"],"a":1,"why":"Different people: damit."},
-    {"q":"Why does Adrian take the course? (one reason)","o":["Better chances at work","To move abroad","To pass his driving test"],"a":0,"why":"Um bessere Chancen im Job zu haben."},
-    {"q":"What did the boss ask Adrian to do?","o":["Speak louder","Speak more slowly","Write a report"],"a":1,"why":"Langsamer zu sprechen, damit alle mitschreiben können."},
-    {"q":"'Er ging, ohne Tschüss zu sagen' means…","o":["He left in order to say bye.","He left without saying bye.","He said bye instead of leaving."],"a":1,"why":"ohne zu = without."},
-    {"say":"Say in German: I'm learning German to work in Germany.","de":"Ich lerne Deutsch, um in Deutschland zu arbeiten."}
+    {"q":"Eine Person, ein Ziel: Ich spare, ___ ein Auto ___ kaufen.","o":["damit … zu","um … zu","ohne … zu"],"a":1,"why":"Es ist die gleiche Person. Dann benutzt man um und zu.","en":{"q":"Same subject: Ich spare, ___ ein Auto ___ kaufen.","why":"Same person: um zu."}},
+    {"q":"Zwei Personen: Ich erkläre es, ___ du es verstehst.","o":["um","damit","statt"],"a":1,"why":"Es sind zwei Personen: ich und du. Dann benutzt man damit.","en":{"q":"Different subjects: Ich erkläre es, ___ du es verstehst.","why":"Different people: damit."}},
+    {"q":"Warum macht Adrian den Kurs? Nennen Sie einen Grund.","o":["Er möchte bessere Chancen im Job.","Er möchte ins Ausland ziehen.","Er möchte den Führerschein machen."],"a":0,"why":"Um bessere Chancen im Job zu haben.","en":{"q":"Why does Adrian take the course? (one reason)","o":["Better chances at work","To move abroad","To pass his driving test"]}},
+    {"q":"Worum hat der Chef Adrian gebeten?","o":["Lauter zu sprechen","Langsamer zu sprechen","Einen Bericht zu schreiben"],"a":1,"why":"Langsamer zu sprechen, damit alle mitschreiben können.","en":{"q":"What did the boss ask Adrian to do?","o":["Speak louder","Speak more slowly","Write a report"]}},
+    {"q":"„Er ging, ohne Tschüss zu sagen“ bedeutet:","o":["Er ging und sagte Tschüss.","Er ging und sagte nicht Tschüss.","Er sagte Tschüss, aber er ging nicht."],"a":1,"why":"Ohne zu heißt: Er hat es nicht gemacht.","en":{"q":"'Er ging, ohne Tschüss zu sagen' means…","o":["He left in order to say bye.","He left without saying bye.","He said bye instead of leaving."],"why":"ohne zu = without."}},
+    {"say":"Verbinden Sie die Sätze mit um und zu: Ich lerne Deutsch. Ich möchte in Deutschland arbeiten.","de":"Ich lerne Deutsch, um in Deutschland zu arbeiten.","en":{"q":"Say in German: I'm learning German to work in Germany."}}
   ],
   notes:[
     ["wozu machst du eigentlich den Abendkurs?","Wozu fragt nach dem Zweck."],
@@ -203,7 +203,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir den Konjunktiv zwei für Träume, Wünsche und Ratschläge. Zum Beispiel: Wenn ich mehr Zeit hätte, würde ich reisen.",
-    "Sie kennen schon die höfliche Form: Ich hätte gern. Heute geht es um Situationen, die nicht real sind. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie kennen schon die höfliche Form: Ich hätte gern. Heute geht es um Situationen, die nicht real sind. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["Wenn ich … hätte","Eine irreale Bedingung mit haben.","Wenn ich Geld hätte, würde ich ein Haus kaufen."],
@@ -241,12 +241,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Unreal: Wenn ich reich ___, würde ich reisen.","o":["bin","wäre","war"],"a":1,"why":"Unreal present: wäre."},
-    {"q":"Real: Wenn ich Zeit ___, komme ich.","o":["habe","hätte","würde"],"a":0,"why":"A real possibility: present tense."},
-    {"q":"What would Tarek do with a million?","o":["Buy a house","Quit and travel for a year","Work four days a week"],"a":1,"why":"Kündigen … ein Jahr lang reisen."},
-    {"q":"What does Anja advise?","o":["Win the lottery","Apply elsewhere and talk to the boss","Work more"],"a":1,"why":"An deiner Stelle würde ich mich woanders bewerben … mit deinem Chef sprechen."},
-    {"q":"'An deiner Stelle' means…","o":["In your place","At your house","On your behalf"],"a":0,"why":"An deiner Stelle = in your place."},
-    {"say":"Say in German: If I had more time, I'd travel.","de":"Wenn ich mehr Zeit hätte, würde ich reisen.","accept":["Wenn ich mehr Zeit hätte, würde ich verreisen."]}
+    {"q":"Das ist nur ein Traum: Wenn ich reich ___, würde ich reisen.","o":["bin","wäre","war"],"a":1,"why":"Es ist jetzt nicht real. Darum: wäre.","en":{"q":"Unreal: Wenn ich reich ___, würde ich reisen.","why":"Unreal present: wäre."}},
+    {"q":"Das ist wirklich möglich: Wenn ich Zeit ___, komme ich.","o":["habe","hätte","würde"],"a":0,"why":"Es ist wirklich möglich. Darum steht das Präsens.","en":{"q":"Real: Wenn ich Zeit ___, komme ich.","why":"A real possibility: present tense."}},
+    {"q":"Was würde Tarek mit einer Million machen?","o":["Ein Haus kaufen","Kündigen und ein Jahr lang reisen","Vier Tage pro Woche arbeiten"],"a":1,"why":"Kündigen … ein Jahr lang reisen.","en":{"q":"What would Tarek do with a million?","o":["Buy a house","Quit and travel for a year","Work four days a week"]}},
+    {"q":"Was rät Anja?","o":["Im Lotto zu gewinnen","Sich woanders zu bewerben und mit dem Chef zu sprechen","Mehr zu arbeiten"],"a":1,"why":"An deiner Stelle würde ich mich woanders bewerben … mit deinem Chef sprechen.","en":{"q":"What does Anja advise?","o":["Win the lottery","Apply elsewhere and talk to the boss","Work more"]}},
+    {"q":"„An deiner Stelle“ bedeutet:","o":["Wenn ich du wäre","Bei dir zu Hause","Mit dir zusammen"],"a":0,"why":"Man gibt einen Rat und denkt: Was würde ich in deiner Situation tun?","en":{"q":"'An deiner Stelle' means…","o":["In your place","At your house","On your behalf"],"why":"An deiner Stelle = in your place."}},
+    {"say":"Das ist nur ein Traum. Bilden Sie einen Satz mit Wenn: ich / mehr Zeit haben / ich / reisen","de":"Wenn ich mehr Zeit hätte, würde ich reisen.","accept":["Wenn ich mehr Zeit hätte, würde ich verreisen."],"en":{"q":"Say in German: If I had more time, I'd travel."}}
   ],
   notes:[
     ["Stell dir vor, du würdest im Lotto gewinnen.","Eine Fantasie, darum würde."],
@@ -266,7 +266,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Connectors",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir Konjunktionen für die Zeit: bevor, während, seitdem, bis und sobald.",
-    "Mit diesen Wörtern können Sie genau sagen, wann etwas passiert, im Vergleich zu etwas anderem. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Mit diesen Wörtern können Sie genau sagen, wann etwas passiert, im Vergleich zu etwas anderem. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["bevor","Die Handlung im Hauptsatz kommt früher.","Bevor ich ins Bett gehe, lese ich."],
@@ -305,12 +305,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"'As soon as I arrive, I'll call':","o":["Bevor ich ankomme, rufe ich an.","Sobald ich ankomme, rufe ich an.","Während ich ankomme, rufe ich an."],"a":1,"why":"as soon as = sobald."},
-    {"q":"Complete: ___ ich koche, höre ich Musik. (same time)","o":["Bevor","Während","Bis"],"a":1,"why":"Same time: während."},
-    {"q":"What does Katrin do before breakfast?","o":["Read","Run ten kilometres","Swim"],"a":1,"why":"Bevor ich frühstücke, laufe ich zehn Kilometer."},
-    {"q":"What will she do after the marathon?","o":["Sleep","Eat chocolate cake","Run again"],"a":1,"why":"Sobald ich im Ziel bin, esse ich … Schokoladenkuchen!"},
-    {"q":"Which happens first? 'Bevor ich gehe, esse ich.'","o":["Going","Eating"],"a":1,"why":"The bevor clause happens second."},
-    {"say":"Say in German: Before I go to bed, I read.","de":"Bevor ich ins Bett gehe, lese ich."}
+    {"q":"Sie kommen an und rufen sofort an. Welcher Satz passt?","o":["Bevor ich ankomme, rufe ich an.","Sobald ich ankomme, rufe ich an.","Während ich ankomme, rufe ich an."],"a":1,"why":"Sofort danach: sobald.","en":{"q":"'As soon as I arrive, I'll call':","why":"as soon as = sobald."}},
+    {"q":"Beides passiert zur gleichen Zeit: ___ ich koche, höre ich Musik.","o":["Bevor","Während","Bis"],"a":1,"why":"Zur gleichen Zeit: während.","en":{"q":"Complete: ___ ich koche, höre ich Musik. (same time)","why":"Same time: während."}},
+    {"q":"Was macht Katrin vor dem Frühstück?","o":["Sie liest.","Sie läuft zehn Kilometer.","Sie schwimmt."],"a":1,"why":"Bevor ich frühstücke, laufe ich zehn Kilometer.","en":{"q":"What does Katrin do before breakfast?","o":["Read","Run ten kilometres","Swim"]}},
+    {"q":"Was macht sie nach dem Marathon?","o":["Sie schläft.","Sie isst Schokoladenkuchen.","Sie läuft noch einmal."],"a":1,"why":"Sobald ich im Ziel bin, esse ich … Schokoladenkuchen!","en":{"q":"What will she do after the marathon?","o":["Sleep","Eat chocolate cake","Run again"]}},
+    {"q":"„Bevor ich gehe, esse ich.“ Was passiert zuerst?","o":["Das Gehen","Das Essen"],"a":1,"why":"Der Satz mit bevor passiert als Zweites.","en":{"q":"Which happens first? 'Bevor ich gehe, esse ich.'","o":["Going","Eating"],"why":"The bevor clause happens second."}},
+    {"say":"Zuerst lese ich, dann gehe ich ins Bett. Bilden Sie einen Satz und beginnen Sie mit Bevor.","de":"Bevor ich ins Bett gehe, lese ich.","en":{"q":"Say in German: Before I go to bed, I read."}}
   ],
   notes:[
     ["Bevor ich frühstücke, laufe ich zehn Kilometer.","Zuerst laufen, dann frühstücken."],
@@ -330,7 +330,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Cases",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir den Genitiv, den vierten Fall im Deutschen. Und die Präpositionen wegen, trotz und während.",
-    "Den Genitiv hören Sie besonders in Durchsagen, Nachrichten und in der Schriftsprache. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Den Genitiv hören Sie besonders in Durchsagen, Nachrichten und in der Schriftsprache. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["des Mannes, der Frau","Genitiv: des und s am Nomen, oder der bei feminin.","Das ist das Auto des Mannes."],
@@ -367,12 +367,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Das ist das Auto ___ Vaters.","o":["meinem","meines","meiner"],"a":1,"why":"Masculine genitive: meines Vaters."},
-    {"q":"Complete: ___ des Regens gehen wir raus. (contrast)","o":["Wegen","Trotz","Während"],"a":1,"why":"Contrast: trotz."},
-    {"q":"Why is the ICE delayed?","o":["A strike","A fault on the train","Bad weather"],"a":1,"why":"Wegen eines Defekts am Zug."},
-    {"q":"Why is Ben worried?","o":["The train won't stop in Hanover","He'll miss the wedding","He lost his ticket"],"a":0,"why":"Während der Bauarbeiten hält der Zug nicht in Hannover."},
-    {"q":"Genitive of 'die Frau':","o":["der Frau","des Frau","die Frauen"],"a":0,"why":"Feminine genitive: der, with no ending."},
-    {"say":"Say in German: Because of the weather, the game is cancelled.","de":"Wegen des Wetters fällt das Spiel aus."}
+    {"q":"Ergänzen Sie: Das ist das Auto ___ Vaters.","o":["meinem","meines","meiner"],"a":1,"why":"Vater ist maskulin. Im Genitiv: meines Vaters.","en":{"q":"Complete: Das ist das Auto ___ Vaters.","why":"Masculine genitive: meines Vaters."}},
+    {"q":"Es regnet, aber wir gehen raus. Ergänzen Sie: ___ des Regens gehen wir raus.","o":["Wegen","Trotz","Während"],"a":1,"why":"Das ist ein Kontrast. Darum: trotz.","en":{"q":"Complete: ___ des Regens gehen wir raus. (contrast)","why":"Contrast: trotz."}},
+    {"q":"Warum hat der ICE Verspätung?","o":["Es gibt einen Streik.","Der Zug hat einen Defekt.","Das Wetter ist schlecht."],"a":1,"why":"Wegen eines Defekts am Zug.","en":{"q":"Why is the ICE delayed?","o":["A strike","A fault on the train","Bad weather"]}},
+    {"q":"Warum macht Ben sich Sorgen?","o":["Der Zug hält nicht in Hannover.","Er verpasst die Hochzeit.","Er hat sein Ticket verloren."],"a":0,"why":"Während der Bauarbeiten hält der Zug nicht in Hannover.","en":{"q":"Why is Ben worried?","o":["The train won't stop in Hanover","He'll miss the wedding","He lost his ticket"]}},
+    {"q":"Wie heißt der Genitiv von „die Frau“?","o":["der Frau","des Frau","die Frauen"],"a":0,"why":"Feminin im Genitiv: der Frau. Das Nomen hat keine Endung.","en":{"q":"Genitive of 'die Frau':","why":"Feminine genitive: der, with no ending."}},
+    {"say":"Das Spiel fällt aus. Der Grund ist das Wetter. Bilden Sie einen Satz und beginnen Sie mit Wegen.","de":"Wegen des Wetters fällt das Spiel aus.","en":{"q":"Say in German: Because of the weather, the game is cancelled."}}
   ],
   notes:[
     ["Wegen eines Defekts am Zug verzögert sich die Abfahrt","Typisch für Durchsagen: wegen plus Genitiv."],
@@ -392,7 +392,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Connectors",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir zweiteilige Konnektoren: entweder oder, weder noch, sowohl als auch, nicht nur sondern auch, zwar aber, und je desto.",
-    "Mit diesen Paaren klingt Ihr Deutsch viel eleganter und klarer. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Mit diesen Paaren klingt Ihr Deutsch viel eleganter und klarer. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["entweder … oder","Eine von zwei Möglichkeiten.","Entweder wir fahren ans Meer oder in die Berge."],
@@ -428,12 +428,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"'neither … nor':","o":["entweder … oder","weder … noch","sowohl … als auch"],"a":1,"why":"weder … noch."},
-    {"q":"Complete: Je mehr ich übe, ___ besser spreche ich.","o":["als","desto","so"],"a":1,"why":"je … desto."},
-    {"q":"How will Sophie and Mehmet travel?","o":["By plane","By car","By night train"],"a":2,"why":"Dann nehmen wir den Nachtzug."},
-    {"q":"Why does Mehmet prefer a holiday flat?","o":["It has service","They can cook themselves","It's by the beach"],"a":1,"why":"Aber wir können selbst kochen."},
-    {"q":"'Ich trinke weder Kaffee noch Tee' means…","o":["I drink coffee and tea.","I drink neither coffee nor tea.","I drink coffee or tea."],"a":1,"why":"weder … noch = neither … nor."},
-    {"say":"Say in German: The more I practise, the better I speak.","de":"Je mehr ich übe, desto besser spreche ich."}
+    {"q":"Nicht A und auch nicht B. Was passt?","o":["entweder … oder","weder … noch","sowohl … als auch"],"a":1,"why":"Weder und noch heißt: Beides nicht.","en":{"q":"'neither … nor':","why":"weder … noch."}},
+    {"q":"Ergänzen Sie: Je mehr ich übe, ___ besser spreche ich.","o":["als","desto","so"],"a":1,"why":"Je und desto gehören zusammen.","en":{"q":"Complete: Je mehr ich übe, ___ besser spreche ich.","why":"je … desto."}},
+    {"q":"Wie reisen Sophie und Mehmet?","o":["Mit dem Flugzeug","Mit dem Auto","Mit dem Nachtzug"],"a":2,"why":"Dann nehmen wir den Nachtzug.","en":{"q":"How will Sophie and Mehmet travel?","o":["By plane","By car","By night train"]}},
+    {"q":"Warum möchte Mehmet lieber eine Ferienwohnung?","o":["Es gibt dort Service.","Sie können selbst kochen.","Sie liegt am Strand."],"a":1,"why":"Aber wir können selbst kochen.","en":{"q":"Why does Mehmet prefer a holiday flat?","o":["It has service","They can cook themselves","It's by the beach"]}},
+    {"q":"„Ich trinke weder Kaffee noch Tee“ bedeutet:","o":["Ich trinke Kaffee und Tee.","Ich trinke keinen Kaffee und keinen Tee.","Ich trinke Kaffee oder Tee."],"a":1,"why":"Weder und noch heißt: Beides nicht.","en":{"q":"'Ich trinke weder Kaffee noch Tee' means…","o":["I drink coffee and tea.","I drink neither coffee nor tea.","I drink coffee or tea."],"why":"weder … noch = neither … nor."}},
+    {"say":"Ich übe viel. Ich spreche besser. Bilden Sie einen Satz mit je mehr und desto besser.","de":"Je mehr ich übe, desto besser spreche ich.","en":{"q":"Say in German: The more I practise, the better I speak."}}
   ],
   notes:[
     ["Entweder wir fahren ans Meer oder in die Berge.","Zwei Möglichkeiten, nur eine geht."],
@@ -453,7 +453,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Adjectives",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir Partizipien als Adjektive. Zum Beispiel: das kochende Wasser, der gekochte Reis.",
-    "Diese Formen hört man oft in Rezepten, Anleitungen, Nachrichten und Beschreibungen. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Diese Formen hört man oft in Rezepten, Anleitungen, Nachrichten und Beschreibungen. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["kochend","Partizip eins: gerade jetzt, aktiv.","das kochende Wasser"],
@@ -490,12 +490,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"'the boiling water':","o":["das gekochte Wasser","das kochende Wasser","das kochen Wasser"],"a":1,"why":"Happening now: Partizip I."},
-    {"q":"'the cooked rice':","o":["der kochende Reis","der gekochte Reis","der gekocht Reis"],"a":1,"why":"Already done: Partizip II + ending."},
-    {"q":"What dish is Marco cooking?","o":["Pasta","Risotto","Soup"],"a":1,"why":"Heute kochen wir ein schnelles Risotto."},
-    {"q":"What can you make with leftover risotto?","o":["Soup","Fried rice balls","Salad"],"a":1,"why":"Frittierte Reisbällchen."},
-    {"q":"'ein geliebter Vater' means…","o":["a loving father","a beloved father"],"a":1,"why":"Partizip II: loved by others."},
-    {"say":"Say in German: the sleeping child","de":"das schlafende Kind","accept":["ein schlafendes Kind"]}
+    {"q":"Das Wasser kocht gerade. Was ist richtig?","o":["das gekochte Wasser","das kochende Wasser","das kochen Wasser"],"a":1,"why":"Es passiert gerade. Darum: Partizip eins.","en":{"q":"'the boiling water':","why":"Happening now: Partizip I."}},
+    {"q":"Der Reis ist fertig. Was ist richtig?","o":["der kochende Reis","der gekochte Reis","der gekocht Reis"],"a":1,"why":"Es ist schon fertig. Darum: Partizip zwei mit Endung.","en":{"q":"'the cooked rice':","why":"Already done: Partizip II + ending."}},
+    {"q":"Was kocht Marco?","o":["Nudeln","Risotto","Suppe"],"a":1,"why":"Heute kochen wir ein schnelles Risotto.","en":{"q":"What dish is Marco cooking?","o":["Pasta","Risotto","Soup"]}},
+    {"q":"Was kann man aus dem Rest Risotto machen?","o":["Suppe","Frittierte Reisbällchen","Salat"],"a":1,"why":"Frittierte Reisbällchen.","en":{"q":"What can you make with leftover risotto?","o":["Soup","Fried rice balls","Salad"]}},
+    {"q":"„Ein geliebter Vater“ bedeutet:","o":["Der Vater liebt andere.","Andere lieben den Vater."],"a":1,"why":"Partizip zwei ist hier passiv: Der Vater wird geliebt.","en":{"q":"'ein geliebter Vater' means…","o":["a loving father","a beloved father"],"why":"Partizip II: loved by others."}},
+    {"say":"Das Kind schläft gerade. Sagen Sie es kürzer, mit Partizip eins: das … Kind","de":"das schlafende Kind","accept":["ein schlafendes Kind"],"en":{"q":"Say in German: the sleeping child"}}
   ],
   notes:[
     ["Wir brauchen gehackte Zwiebeln, geriebenen Parmesan und eine heiße Gemüsebrühe.","Partizip zwei: Jemand hat die Zwiebeln gehackt und den Käse gerieben."],
@@ -515,7 +515,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir das Verb lassen. Es ist ein kleines Wort mit vielen Bedeutungen.",
-    "Sie lernen: etwas machen lassen, jemanden etwas machen lassen, etwas liegen lassen, und lass uns. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Sie lernen: etwas machen lassen, jemanden etwas machen lassen, etwas liegen lassen, und lass uns. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["etwas machen lassen","Eine andere Person macht es für mich.","Ich lasse mir die Haare schneiden."],
@@ -552,12 +552,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"'I'm having my car repaired':","o":["Ich repariere mein Auto.","Ich lasse mein Auto reparieren.","Ich lasse mein Auto zu reparieren."],"a":1,"why":"lassen + infinitive, no zu."},
-    {"q":"Perfekt: Ich habe mir die Haare schneiden ___.","o":["gelassen","lassen","lässt"],"a":1,"why":"With another verb: infinitive lassen."},
-    {"q":"What is Jakob having repaired?","o":["His car","His bike","His phone"],"a":1,"why":"Heute lasse ich mein Fahrrad reparieren."},
-    {"q":"Where did Lina leave her phone?","o":["On the bus","In the café","At home"],"a":1,"why":"Ich habe es im Café liegen lassen."},
-    {"q":"'Lass uns gehen!' means…","o":["Let us go! (Let's go!)","Leave us!","Let them go!"],"a":0,"why":"lass uns = let's."},
-    {"say":"Say in German: I'm having my car repaired.","de":"Ich lasse mein Auto reparieren."}
+    {"q":"Ihr Auto ist in der Werkstatt. Was sagen Sie?","o":["Ich repariere mein Auto.","Ich lasse mein Auto reparieren.","Ich lasse mein Auto zu reparieren."],"a":1,"why":"Nach lassen steht der Infinitiv ohne zu.","en":{"q":"'I'm having my car repaired':","why":"lassen + infinitive, no zu."}},
+    {"q":"Ergänzen Sie im Perfekt: Ich habe mir die Haare schneiden ___.","o":["gelassen","lassen","lässt"],"a":1,"why":"Es gibt schon ein anderes Verb: schneiden. Darum steht der Infinitiv lassen.","en":{"q":"Perfekt: Ich habe mir die Haare schneiden ___.","why":"With another verb: infinitive lassen."}},
+    {"q":"Was lässt Jakob reparieren?","o":["Sein Auto","Sein Fahrrad","Sein Handy"],"a":1,"why":"Heute lasse ich mein Fahrrad reparieren.","en":{"q":"What is Jakob having repaired?","o":["His car","His bike","His phone"]}},
+    {"q":"Wo hat Lina ihr Handy liegen lassen?","o":["Im Bus","Im Café","Zu Hause"],"a":1,"why":"Ich habe es im Café liegen lassen.","en":{"q":"Where did Lina leave her phone?","o":["On the bus","In the café","At home"]}},
+    {"q":"„Lass uns gehen!“ bedeutet:","o":["Wir gehen jetzt zusammen!","Geh weg!","Die anderen sollen gehen!"],"a":0,"why":"Mit lass uns macht man einen Vorschlag für beide.","en":{"q":"'Lass uns gehen!' means…","o":["Let us go! (Let's go!)","Leave us!","Let them go!"],"why":"lass uns = let's."}},
+    {"say":"Das Auto ist in der Werkstatt. Bilden Sie einen Satz mit lassen: ich / mein Auto / reparieren","de":"Ich lasse mein Auto reparieren.","en":{"q":"Say in German: I'm having my car repaired."}}
   ],
   notes:[
     ["Hast du dir die Haare schneiden lassen?","Ein Friseur hat es gemacht. Perfekt mit lassen am Ende."],
@@ -577,7 +577,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Nouns",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir die n-Deklination. Den Kollegen, dem Studenten, Herrn Schmidt.",
-    "Das ist eine kleine Gruppe von maskulinen Nomen, die eine besondere Endung haben. Wenn Sie sie kennen, klingt Ihr Deutsch viel korrekter. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Das ist eine kleine Gruppe von maskulinen Nomen, die eine besondere Endung haben. Wenn Sie sie kennen, klingt Ihr Deutsch viel korrekter. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["der Kollege, den Kollegen","Nomen auf e: n im Akkusativ.","Ich frage meinen Kollegen."],
@@ -614,12 +614,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Complete: Ich helfe dem ___.","o":["Student","Studenten","Studentes"],"a":1,"why":"n-declension: dem Studenten."},
-    {"q":"Complete: Ich rufe ___ Müller an.","o":["Herr","Herrn","Herren"],"a":1,"why":"Herr → Herrn."},
-    {"q":"Who is Herr Schmidt?","o":["A colleague","An important customer","The neighbour"],"a":1,"why":"Er ist ein wichtiger Kunde."},
-    {"q":"Where is the intern from?","o":["Cologne","Munich","Berlin"],"a":0,"why":"Ein Student aus Köln."},
-    {"q":"Which noun is NOT in the n-declension?","o":["der Kollege","der Lehrer","der Polizist"],"a":1,"why":"der Lehrer, den Lehrer: normal."},
-    {"say":"Say in German: I'm asking my colleague.","de":"Ich frage meinen Kollegen."}
+    {"q":"Ergänzen Sie: Ich helfe dem ___.","o":["Student","Studenten","Studentes"],"a":1,"why":"Student hat die n-Deklination: dem Studenten.","en":{"q":"Complete: Ich helfe dem ___.","why":"n-declension: dem Studenten."}},
+    {"q":"Ergänzen Sie: Ich rufe ___ Müller an.","o":["Herr","Herrn","Herren"],"a":1,"why":"Im Akkusativ wird Herr zu Herrn.","en":{"q":"Complete: Ich rufe ___ Müller an.","why":"Herr → Herrn."}},
+    {"q":"Wer ist Herr Schmidt?","o":["Ein Kollege","Ein wichtiger Kunde","Der Nachbar"],"a":1,"why":"Er ist ein wichtiger Kunde.","en":{"q":"Who is Herr Schmidt?","o":["A colleague","An important customer","The neighbour"]}},
+    {"q":"Woher kommt der Praktikant?","o":["Aus Köln","Aus München","Aus Berlin"],"a":0,"why":"Ein Student aus Köln.","en":{"q":"Where is the intern from?","o":["Cologne","Munich","Berlin"]}},
+    {"q":"Welches Nomen hat keine n-Deklination?","o":["der Kollege","der Lehrer","der Polizist"],"a":1,"why":"Der Lehrer ist normal: der Lehrer, den Lehrer.","en":{"q":"Which noun is NOT in the n-declension?","why":"der Lehrer, den Lehrer: normal."}},
+    {"say":"Bilden Sie einen Satz: ich / fragen / mein Kollege","de":"Ich frage meinen Kollegen.","en":{"q":"Say in German: I'm asking my colleague."}}
   ],
   notes:[
     ["können Sie bitte Herrn Schmidt anrufen?","Akkusativ: Herrn."],
@@ -640,7 +640,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Vocabulary",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute lernen wir, wie man im Deutschen Wörter bildet. Freiheit, Zeitung, unmöglich, kostenlos.",
-    "Wenn Sie die wichtigsten Endungen und Vorsilben kennen, verstehen Sie viele neue Wörter sofort. Und Sie wissen oft auch den Artikel. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Wenn Sie die wichtigsten Endungen und Vorsilben kennen, verstehen Sie viele neue Wörter sofort. Und Sie wissen oft auch den Artikel. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["-ung (die)","Macht aus einem Verb ein Nomen. Immer feminin.","wohnen, die Wohnung"],
@@ -677,12 +677,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"Noun of 'gesund':","o":["die Gesundung","die Gesundheit","die Gesundkeit"],"a":1,"why":"gesund + heit."},
-    {"q":"Noun of 'möglich':","o":["die Möglichheit","die Möglichkeit","die Möglichung"],"a":1,"why":"-lich + keit."},
-    {"q":"What gender are all nouns ending in -ung?","o":["der","die","das"],"a":1,"why":"-ung is always feminine."},
-    {"q":"According to the podcast, what is more important than money above a certain limit?","o":["Work","Friendship and gratitude","Freedom"],"a":1,"why":"Danach sind Freundschaft und Dankbarkeit wichtiger."},
-    {"q":"'kostenlos' means…","o":["expensive","free of charge","priceless"],"a":1,"why":"Kosten + los = without cost."},
-    {"say":"Say the noun of 'frei', with its article.","de":"die Freiheit"}
+    {"q":"Wie heißt das Nomen zu „gesund“?","o":["die Gesundung","die Gesundheit","die Gesundkeit"],"a":1,"why":"Gesund und -heit: die Gesundheit.","en":{"q":"Noun of 'gesund':","why":"gesund + heit."}},
+    {"q":"Wie heißt das Nomen zu „möglich“?","o":["die Möglichheit","die Möglichkeit","die Möglichung"],"a":1,"why":"Nach -lich steht -keit: die Möglichkeit.","en":{"q":"Noun of 'möglich':","why":"-lich + keit."}},
+    {"q":"Welchen Artikel haben alle Nomen auf -ung?","o":["der","die","das"],"a":1,"why":"Nomen auf -ung sind immer feminin.","en":{"q":"What gender are all nouns ending in -ung?","why":"-ung is always feminine."}},
+    {"q":"Man hat genug Geld. Was ist dann wichtiger, sagt der Podcast?","o":["Arbeit","Freundschaft und Dankbarkeit","Freiheit"],"a":1,"why":"Danach sind Freundschaft und Dankbarkeit wichtiger.","en":{"q":"According to the podcast, what is more important than money above a certain limit?","o":["Work","Friendship and gratitude","Freedom"]}},
+    {"q":"„Kostenlos“ bedeutet:","o":["Es ist teuer.","Man bezahlt nichts.","Es ist sehr wertvoll."],"a":1,"why":"Kosten und -los: ohne Kosten.","en":{"q":"'kostenlos' means…","o":["expensive","free of charge","priceless"],"why":"Kosten + los = without cost."}},
+    {"say":"Sagen Sie das Nomen zu „frei“ mit Artikel.","de":"die Freiheit","en":{"q":"Say the noun of 'frei', with its article."}}
   ],
   notes:[
     ["Für mich ist Freiheit das Wichtigste. Und Gesundheit natürlich.","Frei plus heit, gesund plus heit. Beide feminin."],
@@ -702,7 +702,7 @@ const GRAMMAR_B1 = [
   topic:"Grammar · Verbs",
   intro:[
     "Hallo und willkommen zu einer neuen Grammatikstunde! Heute geht es um Pflicht, Verbot und keine Pflicht. Müssen, nicht müssen, nicht dürfen und nicht brauchen zu.",
-    "Hier gibt es eine wichtige Falle, besonders für Menschen, die Englisch sprechen. Hören Sie gut zu. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie die wichtigen Wörter und ein Gespräch. Hören Sie einfach zu."
+    "Hier gibt es eine wichtige Falle, besonders für Menschen, die Englisch sprechen. Hören Sie gut zu. Zuerst erkläre ich die Regel ganz genau, mit vielen Beispielen. Danach hören Sie ein Gespräch und die wichtigen Wörter. Hören Sie einfach zu."
   ],
   vocab:[
     ["müssen","Eine Pflicht.","Ich muss morgen arbeiten."],
@@ -739,12 +739,12 @@ const GRAMMAR_B1 = [
     "Jetzt kommt das Quiz. Viel Erfolg!"
   ],
   quiz:[
-    {"q":"'Du musst nicht kommen' means…","o":["You mustn't come.","You don't have to come.","You must come."],"a":1,"why":"nicht müssen = not necessary."},
-    {"q":"'You mustn't smoke here':","o":["Hier musst du nicht rauchen.","Hier darfst du nicht rauchen.","Hier brauchst du nicht zu rauchen."],"a":1,"why":"Forbidden: nicht dürfen."},
-    {"q":"When does Lars need to be in the office?","o":["At eight","By ten","At nine"],"a":1,"why":"Sie brauchen erst um zehn da zu sein."},
-    {"q":"Where is eating forbidden?","o":["At the desk","In the server room","In the kitchen"],"a":1,"why":"Im Serverraum dürfen Sie nicht essen."},
-    {"q":"Complete: Sie brauchen nur ___.","o":["anrufen","anzurufen","zu anrufen"],"a":1,"why":"brauchen + zu; separable: anzurufen."},
-    {"say":"Say in German: You don't need to be afraid. (du)","de":"Du brauchst keine Angst zu haben."}
+    {"q":"„Du musst nicht kommen“ bedeutet:","o":["Kommen ist verboten.","Es ist nicht nötig.","Du sollst unbedingt kommen."],"a":1,"why":"Nicht müssen heißt: Es ist nicht nötig.","en":{"q":"'Du musst nicht kommen' means…","o":["You mustn't come.","You don't have to come.","You must come."],"why":"nicht müssen = not necessary."}},
+    {"q":"Rauchen ist hier verboten. Was sagen Sie?","o":["Hier musst du nicht rauchen.","Hier darfst du nicht rauchen.","Hier brauchst du nicht zu rauchen."],"a":1,"why":"Etwas ist verboten: nicht dürfen.","en":{"q":"'You mustn't smoke here':","why":"Forbidden: nicht dürfen."}},
+    {"q":"Wann muss Lars im Büro sein?","o":["Um acht","Bis zehn","Um neun"],"a":1,"why":"Sie brauchen erst um zehn da zu sein.","en":{"q":"When does Lars need to be in the office?","o":["At eight","By ten","At nine"]}},
+    {"q":"Wo ist Essen verboten?","o":["Am Schreibtisch","Im Serverraum","In der Küche"],"a":1,"why":"Im Serverraum dürfen Sie nicht essen.","en":{"q":"Where is eating forbidden?","o":["At the desk","In the server room","In the kitchen"]}},
+    {"q":"Ergänzen Sie: Sie brauchen nur ___.","o":["anrufen","anzurufen","zu anrufen"],"a":1,"why":"Brauchen steht mit zu. Anrufen ist trennbar: anzurufen.","en":{"q":"Complete: Sie brauchen nur ___.","why":"brauchen + zu; separable: anzurufen."}},
+    {"say":"Beruhigen Sie einen Freund. Bilden Sie einen Satz mit brauchen: du / keine Angst / haben","de":"Du brauchst keine Angst zu haben.","en":{"q":"Say in German: You don't need to be afraid. (du)"}}
   ],
   notes:[
     ["Nein, das müssen Sie nicht. Wir haben Gleitzeit.","Nicht müssen: Es ist nicht nötig."],
