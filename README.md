@@ -9,18 +9,24 @@ A single-file web app for learning **spoken German** with an AI teacher, Frau We
   - 🎭 *Situation roleplay*: the teacher plays the other person in a real-life scene.
 - Level selector (A1–B2), corrections shown as feedback, optional English translation and tips.
 - **Reading text**: the teacher writes a short text on the lesson topic, with a read-along player (sentence and word highlighting, speed, voice).
+- **Audio classes**: 10–15 minute listen-along lessons from A1 to C2 (12 built in, two per level), each with key words, a real-life scene in several voices, line-by-line help up to B1, a grammar spotlight, listen-and-repeat pauses and an optional quiz with one spoken answer. Plus a full grammar curriculum of 76 classes (A1 15, A2 15, B1 15, B2 13, C1 10, C2 8), covering the grammar inventory of the Goethe/telc exams (Profile deutsch) in teaching order, from the present tense and articles at A1 to Konjunktiv I phrases, participle clauses and formal prepositions at C2. The "Grammar classes" filter shows them as a numbered curriculum per level with progress. Grammar classes are entirely in simple German and fully passive (about 7–10 minutes each): the rule first, taught as a lesson in five to eight parts (what and why, how it is built, special cases, typical mistakes, with examples), then the key words, a scene that uses the form many times, and "Im Gespräch" notes that explain sentences from the scene. The learner only takes part in the quiz at the end. Select any words in a class transcript and tap "Explain in English" to get a short English explanation (the class pauses). Frau Weber can also write a new topic or grammar class at any level; those are saved in the browser.
 - **Pronunciation drill**: repeat-after-me, say-it-in-German and answer-the-question exercises with word-by-word feedback.
 
 ## Running it
 The AI teacher, Claude's voices and dictation come from the claude.ai Artifact runtime, so the full app runs when
 `index.html` is published as an Artifact on claude.ai (no API keys, no paid services).
 
-Opened locally, the pronunciation drill and read-along still work with the browser's own speech:
+Publish `index.html`, `audio-classes.js`, `grammar-classes.js` and `grammar-a1.js` … `grammar-c2.js` together. The artifact needs the `tts`, `dictation` and `sample` capabilities.
+
+Opened locally, the pronunciation drill, read-along and audio classes still work with the browser's own speech:
 
     python3 -m http.server 8000
 
 Then open http://localhost:8000 in Chrome or Edge (built-in German speech recognition) and allow the microphone.
 
 ## Layout
-- `index.html` — the current app (conversation + read-along + pronunciation drill).
+- `index.html` — the current app (conversation + read-along + audio classes + pronunciation drill).
+- `grammar-classes.js` — the first 18 grammar classes and the grammar-class format (same as topic classes plus `n` for the curriculum order and `notes`; `points` hold the rule lesson).
+- `grammar-a1.js` … `grammar-c2.js` — the rest of each level's grammar curriculum, one file per level.
+- `audio-classes.js` — the topic class content and the function that turns a class into its spoken script. Add a class by adding one object to `AUDIO_CLASSES` (the fields are described at the top of the file).
 - `prototype/` — the first speaking-practice prototype, kept for reference.
