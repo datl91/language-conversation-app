@@ -5,8 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sprechen Practice</title>
 <meta name="claude:search" content="A German speaking-practice app with an AI teacher, listen-along audio classes from A1 to C2 with quizzes, a read-along player and a pronunciation drill. You talk or type in German, listen to lessons and repeat out loud, and get corrections. Calm cards on a warm off-white page with a bottom audio player.">
+<!-- Class content loads in the background (defer), so the page is usable before it arrives; see acInit(). -->
+<script defer src="audio-classes.js"></script>
+<script defer src="grammar-classes.js"></script>
+<script defer src="grammar-a1.js"></script>
+<script defer src="grammar-a2.js"></script>
+<script defer src="grammar-b1.js"></script>
+<script defer src="grammar-b2.js"></script>
+<script defer src="grammar-c1.js"></script>
+<script defer src="grammar-c2.js"></script>
 <style>
-
 :root{
   --bg:#f7f5f0;--card:#ffffff;--ink:#1d1b18;--muted:#6b665d;--line:#e4dfd5;
   --accent:#2f5d50;--accent-ink:#ffffff;--ok:#2e7d4f;--ok-bg:#e3f3e8;
@@ -22,7 +30,7 @@
   --near:#e6c26a;--near-bg:#3a3020;--bad:#f09090;--bad-bg:#3d2222;--soft:#2a2925;}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 h1{font-size:22px;margin:0}
 .stats{color:var(--muted);font-size:14px}
@@ -60,7 +68,6 @@ button:disabled{opacity:.5;cursor:default}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 
 [hidden]{display:none!important}
-main{max-width:720px}
 .tabs{display:flex;gap:4px;margin:14px 0 0;border-bottom:1px solid var(--line)}
 .tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--muted);font-weight:600}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -231,7 +238,7 @@ body.acplay main{padding-bottom:150px}
       <p class="ac-intro">10–15 minute classes you can simply listen to. <b>Topic classes</b> teach the words and phrases for a real-life situation. <b>Grammar classes</b> take one grammar point per class, following the CEFR progression. They are entirely in simple German and fully passive: first the rule, explained step by step with how and why, then the key words, a scene that uses the form, and a walk through sentences from the scene. You only take part at the end, in a short quiz.</p>
       <div class="chips" id="acKinds" role="group" aria-label="Class type"></div>
       <div class="chips" id="acLevels" role="group" aria-label="Level"></div>
-      <div class="ac-grid" id="acList"></div>
+      <div class="ac-grid" id="acList"><p class="muted">Loading classes…</p></div>
       <div class="card ac-gen" id="acGen">
         <h2>✨ A new class on any topic or grammar point</h2>
         <div class="muted">Frau Weber writes a fresh class for you. It takes about a minute and is saved here.</div>
@@ -324,7 +331,7 @@ body.acplay main{padding-bottom:150px}
   <div class="reader-in">
     <div class="reader-ctl">
       <button id="acPrev" aria-label="Previous part"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5.5v13a.8.8 0 0 1-1.25.66l-9.3-6.5a.8.8 0 0 1 0-1.32l9.3-6.5A.8.8 0 0 1 20 5.5z"/></svg></button>
-      <button class="main" id="acToggle" aria-label="Play"><svg viewBox="0 0 24 24" id="acIcon"></svg></button>
+      <button class="main" id="acToggle" aria-label="Play"><svg viewBox="0 0 24 24" id="acIcon"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>
       <button id="acNext" aria-label="Next part"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5.5v13a.8.8 0 0 0 1.25.66l9.3-6.5a.8.8 0 0 0 0-1.32l-9.3-6.5A.8.8 0 0 0 4 5.5z"/></svg></button>
     </div>
     <div class="reader-info"><b id="acBarTitle"></b><span id="acBarPos" aria-live="polite"></span></div>
@@ -333,14 +340,6 @@ body.acplay main{padding-bottom:150px}
   </div>
 </div>
 
-<script src="audio-classes.js"></script>
-<script src="grammar-classes.js"></script>
-<script src="grammar-a1.js"></script>
-<script src="grammar-a2.js"></script>
-<script src="grammar-b1.js"></script>
-<script src="grammar-b2.js"></script>
-<script src="grammar-c1.js"></script>
-<script src="grammar-c2.js"></script>
 <script>
 /* ---------------- Content (level guess: A1–A2) ---------------- */
 // mode: repeat = hear and repeat; translate = English shown, say German; answer = German question, reply.
@@ -418,7 +417,9 @@ function align(targetRaw, heardRaw){
   return {ops,score};
 }
 function bestMatch(item, heard){
-  const targets = item.m==="repeat" ? [item.de] : (item.accept||[item.de]);
+  return bestOf(item.m==="repeat" ? [item.de] : (item.accept||[item.de]), heard);
+}
+function bestOf(targets, heard){
   let best=null;
   for(const t of targets){const r=align(t,heard); r.target=t; if(!best||r.score>best.score) best=r;}
   return best;
@@ -453,6 +454,23 @@ function tipsFor(ops){
 /* ================= Shared helpers ================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// New element with a class, text and (optionally) the language of the text.
+function el(tag,cls,text,lang){
+  const e=document.createElement(tag);
+  if(cls) e.className=cls; if(text!=null) e.textContent=text; if(lang) e.lang=lang;
+  return e;
+}
+// Scroll to a line that is being read, unless it is already comfortably in view above the player bar.
+const REDUCED_MOTION=matchMedia("(prefers-reduced-motion: reduce)");
+function keepInView(e,bottom){
+  const r=e.getBoundingClientRect();
+  if(r.top<90||r.bottom>innerHeight-bottom) e.scrollIntoView({block:"center",behavior:REDUCED_MOTION.matches?"auto":"smooth"});
+}
+const ICON_PLAY='<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>', ICON_PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+function setPlayBtn(btn,icon,playing){
+  const label=playing?"Pause":"Play"; if(btn.getAttribute("aria-label")===label) return;
+  btn.setAttribute("aria-label",label); icon.innerHTML=playing?ICON_PAUSE:ICON_PLAY;
+}
 const LS={
   get(k,d){ try{ const v=localStorage.getItem("sprechen_"+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem("sprechen_"+k,JSON.stringify(v)); }catch(e){} },
@@ -475,9 +493,11 @@ function vScore(v){
   if(/de[-_]DE/i.test(v.lang)) s+=4;
   return s;
 }
-function germanVoice(){
+function deviceVoice(lang){ // lang: "de" or "en"
   if(!("speechSynthesis" in window)) return null;
-  return speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).map(v=>({v,s:vScore(v)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s).map(x=>x.v)[0]||null;
+  let best=null, top=-1;
+  for(const v of speechSynthesis.getVoices()){ if(!v.lang.toLowerCase().startsWith(lang)) continue; const s=vScore(v); if(s>top){ top=s; best=v; } }
+  return best;
 }
 const CLAUDE_VOICES=["buttery","airy","glassy","rounded"];
 let voicePref=LS.get("voice","");
@@ -490,6 +510,8 @@ function renderVoiceSel(){
   const sel=$("voiceSel"); sel.innerHTML="";
   voiceOptions().forEach(([v,l])=>{ const op=document.createElement("option"); op.value=v; op.textContent=l; sel.append(op); });
   sel.value=currentVoice();
+  $("acVoice").innerHTML=(ctts?'<option value="claude">Claude</option>':"")+'<option value="device">Device</option>';
+  acVoiceUI();
 }
 
 /* ================= Speech engine =================
@@ -501,7 +523,7 @@ const SP={token:0,h:null,mode:null,cur:-1,rate:1,lines:[],paused:false};
 const CPS=14; // German characters per second at 1x, for the word estimate with Claude's voice
 function spEnd(my,reason){ if(my!==SP.token) return; const h=SP.h; SP.h=null; SP.token++; h&&h.onEnd&&h.onEnd(reason); }
 function speakLines(lines, h, rate){
-  if(typeof AC!=="undefined"&&(AC.state==="playing"||AC.state==="gap")) acPause();
+  if(AC.state==="playing"||AC.state==="gap") acPause();
   const old=SP.h; SP.h=null; SP.token++; old&&old.onEnd&&old.onEnd("replaced");
   try{ speechSynthesis.cancel(); }catch(e){}
   const my=++SP.token; Object.assign(SP,{h,cur:-1,rate:rate||1,lines,paused:false});
@@ -513,7 +535,7 @@ function speakLines(lines, h, rate){
       .catch(e=>{
         if(my!==SP.token) return;
         const c=e&&e.code;
-        if(c==="stopped"){ spEnd(my,e.reason==="viewer_stopped"?"stopped":"stopped"); return; }
+        if(c==="stopped"){ spEnd(my,"stopped"); return; }
         // The viewer turned Claude's voice off: respect it and don't read the text another way.
         if(c==="not_granted"){ ctts=null; renderVoiceSel(); updateEngineNote(); spEnd(my,"not_granted"); return; }
         if(c==="busy"||c==="rate_limited"||c==="invalid_argument"){ spEnd(my,"error"); return; }
@@ -527,7 +549,7 @@ function deviceSpeak(my, from){
   SP.mode="device";
   if(!("speechSynthesis" in window)){ spEnd(my,"error"); return; }
   speechSynthesis.cancel();
-  const v=germanVoice(), lines=SP.lines;
+  const v=deviceVoice("de"), lines=SP.lines;
   for(let i=from;i<lines.length;i++){
     const u=new SpeechSynthesisUtterance(lines[i]); u.lang="de-DE"; if(v){u.voice=v;u.lang=v.lang;} u.rate=SP.rate*0.95;
     u.onstart=()=>{ if(my!==SP.token) return; SP.cur=i; SP.h&&SP.h.onLine&&SP.h.onLine(i); };
@@ -568,11 +590,11 @@ function rdFill(el, text){
     el.append(span); el.append(" ");
   });
 }
-const RD={flat:[],root:null,title:"",state:"idle",tok:0,base:0,i:0,word:null};
+const RD={flat:[],root:null,title:"",state:"idle",tok:0,i:0,word:null};
 function rdIndex(root){
   const flat=[]; [...root.querySelectorAll(".rd-p")].forEach((p,pi)=>[...p.querySelectorAll(".rd-s")].forEach(s=>{
-    const words=[]; let off=0; [...s.querySelectorAll(".rd-w")].forEach(w=>{ const t=s.textContent; const st=t.indexOf(w.textContent,off); words.push({el:w,start:st,end:st+w.textContent.length}); off=st+w.textContent.length; });
-    flat.push({p:pi,pEl:p,el:s,text:s.textContent.replace(/\s+/g," ").trim(),words});
+    const words=[], t=s.textContent; let off=0; s.querySelectorAll(".rd-w").forEach(w=>{ const start=t.indexOf(w.textContent,off); words.push({el:w,start}); off=start+w.textContent.length; });
+    flat.push({p:pi,pEl:p,el:s,text:t.replace(/\s+/g," ").trim(),words});
   }));
   return flat;
 }
@@ -580,7 +602,7 @@ function rdClear(){ document.querySelectorAll(".rd-s.now,.rd-w.now,.rd-p.now").f
 function rdMark(k){
   const f=RD.flat[k]; if(!f) return;
   RD.i=k; rdClear(); f.el.classList.add("now"); f.pEl.classList.add("now"); RD.word=null;
-  const r=f.el.getBoundingClientRect(); if(r.top<90||r.bottom>innerHeight-140) f.el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  keepInView(f.el,140);
   rdUI();
 }
 function rdWord(k,ci){
@@ -590,7 +612,7 @@ function rdWord(k,ci){
 }
 function rdPlay(from){
   from=Math.max(0,Math.min(from,RD.flat.length-1));
-  const tok=++RD.tok; RD.base=from; RD.state="playing"; rdMark(from);
+  const tok=++RD.tok; RD.state="playing"; rdMark(from);
   speakLines(RD.flat.slice(from).map(x=>x.text),{
     onLine:i=>{ if(tok===RD.tok) rdMark(from+i); },
     onWord:(i,ci)=>{ if(tok===RD.tok&&RD.i===from+i) rdWord(from+i,ci); },
@@ -617,8 +639,7 @@ function rdUI(){
   const f=RD.flat[RD.i]||{p:0}, nP=RD.flat.length?RD.flat[RD.flat.length-1].p+1:0;
   $("rdTitle").textContent=RD.title;
   $("rdPos").textContent=`Paragraph ${f.p+1} of ${nP} · sentence ${RD.i+1} of ${RD.flat.length}`+(RD.state==="paused"?" · paused":"");
-  const playing=RD.state==="playing"; $("rdToggle").setAttribute("aria-label",playing?"Pause":"Play");
-  $("rdIcon").innerHTML=playing?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>';
+  setPlayBtn($("rdToggle"),$("rdIcon"),RD.state==="playing");
 }
 $("rdPrev").onclick=rdPrev; $("rdNext").onclick=rdNext; $("rdToggle").onclick=rdToggle; $("rdStop").onclick=rdStop;
 $("rdRate").onchange=e=>{ const r=+e.target.value; LS.set("rate",r); setSpeechRate(r); if(SP.mode==="device"&&RD.state==="playing") rdPlay(RD.i); };
@@ -738,13 +759,13 @@ function showChat(){
 function showSetup(){ rdStop(); stopMic(); if(busy) busy.abort(); talkScreen="setup"; $("chatView").hidden=true; $("setupView").hidden=false; renderSetup(); }
 function msgEl(m, idx){
   const d=document.createElement("div");
-  if(m.who==="u"){ d.className="msg u"; d.innerHTML=`<div class="who">You</div>`; const p=document.createElement("div"); p.lang="de"; p.textContent=m.text; d.append(p); return d; }
+  if(m.who==="u"){ d.className="msg u"; d.innerHTML=`<div class="who">You</div>`; d.append(el("div","",m.text,"de")); return d; }
   if(m.who==="r"){
     d.className="msg t reading"; d.dataset.rd="Reading: "+m.data.title;
     d.innerHTML=`<div class="who">Reading text · click a sentence to start there</div><h3></h3>`; d.querySelector("h3").textContent=m.data.title;
-    m.data.paragraphs.forEach(p=>{ const de=document.createElement("p"); de.className="rd-p"; de.lang="de"; rdFill(de,p.de); d.append(de);
-      if(p.en){ const en=document.createElement("p"); en.className="en"; en.textContent=p.en; en.hidden=!$("optEn").checked; d.append(en); } });
-    const acts=document.createElement("div"); acts.className="acts";
+    m.data.paragraphs.forEach(p=>{ const de=el("p","rd-p",null,"de"); rdFill(de,p.de); d.append(de);
+      if(p.en){ const en=el("p","en",p.en); en.hidden=!$("optEn").checked; d.append(en); } });
+    const acts=el("div","acts");
     acts.innerHTML=`<button data-act="read">▶ Read along</button><button data-act="quiz">Ask me about it</button>`; d.append(acts);
     return d;
   }
@@ -752,15 +773,15 @@ function msgEl(m, idx){
   const p=m.raw!=null?parseTeacher(m.raw):{fb:"",say:"",en:"",tip:""};
   d.className="msg t"; d.dataset.rd="Frau Weber"; d.dataset.idx=idx;
   d.innerHTML=`<div class="who">Frau Weber</div>`;
-  if(p.fb){ const f=document.createElement("div"); f.className="fb"; f.textContent="✏️ "+p.fb; d.append(f); }
-  const say=document.createElement("div"); say.className="say rd-p"; say.lang="de";
+  if(p.fb) d.append(el("div","fb","✏️ "+p.fb));
+  const say=el("div","say rd-p",null,"de");
   if(m.pending&&!p.say) { say.className="say thinking"; say.textContent=m.raw?"…":"Frau Weber is thinking…"; }
   else if(m.pending) say.textContent=p.say; else rdFill(say,p.say);
   d.append(say);
-  if(p.en){ const en=document.createElement("div"); en.className="en"; en.lang="en"; en.textContent=p.en; en.hidden=!$("optEn").checked; d.append(en); }
-  if(p.tip){ const t=document.createElement("div"); t.className="tip"; t.textContent="💡 "+p.tip; d.append(t); }
-  if(m.error){ const er=document.createElement("div"); er.className="muted"; er.textContent=m.error; d.append(er); }
-  if(!m.pending&&p.say){ const acts=document.createElement("div"); acts.className="acts"; acts.innerHTML=`<button data-act="read">▶ Listen</button>`; d.append(acts); }
+  if(p.en){ const en=el("div","en",p.en,"en"); en.hidden=!$("optEn").checked; d.append(en); }
+  if(p.tip) d.append(el("div","tip","💡 "+p.tip));
+  if(m.error) d.append(el("div","muted",m.error));
+  if(!m.pending&&p.say){ const acts=el("div","acts"); acts.innerHTML=`<button data-act="read">▶ Listen</button>`; d.append(acts); }
   return d;
 }
 function renderChat(){
@@ -904,12 +925,12 @@ function evaluate(text, alts){
   if(r.score>=0.9){cls="ok";label="Richtig! ✓";} else if(r.score>=0.6){cls="near";label="Fast! Almost there";} else {cls="bad";label="Nochmal – try again";}
   v.className="verdict "+cls; v.textContent=`${label}  (${pct}%)`;
   const words=$("words"); words.innerHTML="";
-  r.ops.forEach(o=>{ const s=document.createElement("span"); s.className="w "+o.type;
-    s.textContent=o.type==="ok"?o.target:o.type==="near"?`${o.target} → heard “${o.heard}”`:o.type==="miss"?o.target:"+"+o.heard; words.append(s); });
+  r.ops.forEach(o=>words.append(el("span","w "+o.type,
+    o.type==="ok"?o.target:o.type==="near"?`${o.target} → heard “${o.heard}”`:o.type==="miss"?o.target:"+"+o.heard)));
   const tips=$("tips"); tips.innerHTML="";
-  if(srConfidence!=null&&srConfidence>0){ const li=document.createElement("li"); li.textContent=`Recognizer confidence: ${Math.round(srConfidence*100)}%${srConfidence<0.6?" — speak a bit slower and clearer.":""}`; tips.append(li); }
-  if(r.alt){ const li=document.createElement("li"); li.textContent=`Matched on a second-best hearing (“${r.alt}”) – your pronunciation was ambiguous.`; tips.append(li); }
-  tipsFor(r.ops).forEach(({w,tip})=>{const li=document.createElement("li"); const b=document.createElement("b"); b.textContent=w+": "; li.append(b,tip); tips.append(li);});
+  if(srConfidence!=null&&srConfidence>0)tips.append(el("li","",`Recognizer confidence: ${Math.round(srConfidence*100)}%${srConfidence<0.6?" — speak a bit slower and clearer.":""}`));
+  if(r.alt)tips.append(el("li","",`Matched on a second-best hearing (“${r.alt}”) – your pronunciation was ambiguous.`));
+  tipsFor(r.ops).forEach(({w,tip})=>{ const li=el("li"); li.append(el("b","",w+": "),tip); tips.append(li); });
   $("answer").textContent=(cur.m!=="repeat")?`Model answer: ${cur.de}`+(cur.m==="answer"?` (${cur.hint||""})`:""):"";
   $("result").style.display="block";
   stats.tried++; if(r.score>=0.9){stats.correct++;stats.streak++;} else stats.streak=0; saveStats();
@@ -940,19 +961,30 @@ document.addEventListener("keydown",e=>{ if($("drillView").hidden) return; const
 
 /* ================= Audio classes =================
    Listen-along lessons from audio-classes.js (plus classes Frau Weber writes on request).
-   The script plays line by line with Claude's voices (narrator + one voice per speaker, English or German per line),
+   The script plays line by line with Claude's voice (English or German per line),
    stopping after "repeat" lines for the learner to speak. Falls back to the device voice. */
-const AC_VOICES={n:"buttery",t:"buttery",A:"buttery",B:"buttery",C:"buttery"}; // one voice for the whole class (Daniel asked for the narrator's voice throughout)
-const AC={c:null,sc:null,i:0,state:"idle",tok:0,mode:null,timer:null,gapLeft:0,gapEnd:0,rate:+LS.get("ac_rate",1)||1,dead:false,note:""};
+const AC_VOICE="buttery"; // one voice for the whole class (Daniel asked for the narrator's voice throughout)
+// c: open class, sc: its script, left[i]: seconds from line i to the end, els[i]: transcript line, now: the marked one, sec: chapter shown as current
+const AC={c:null,sc:null,left:[],els:[],now:null,sec:-1,i:0,state:"idle",tok:0,mode:null,timer:null,gapLeft:0,gapEnd:0,rate:+LS.get("ac_rate",1)||1,dead:false,note:""};
 const acPos=()=>LS.get("ac_pos",{}), acScores=()=>LS.get("ac_scores",{});
-function acAll(){ const lv=c=>AC_LEVELS.indexOf(c.level); return [...AUDIO_CLASSES.slice().sort((a,b)=>lv(a)-lv(b)||(a.kind==="grammar")-(b.kind==="grammar")||(a.n||99)-(b.n||99)), ...LS.get("ac_custom",[])]; }
+let acReady=false, acBuiltin=[]; // set by acInit once the class files are loaded
+function acSort(list){
+  const lv=c=>AC_LEVELS.indexOf(c.level), gr=c=>c.kind==="grammar"?1:0;
+  return list.slice().sort((a,b)=>lv(a)-lv(b)||gr(a)-gr(b)||(a.n||99)-(b.n||99));
+}
+function acAll(){ return [...acBuiltin,...LS.get("ac_custom",[])]; }
 function acFind(id){ return acAll().find(c=>c.id===id); }
 const fmtMin=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
-function acTotalMin(c){ return Math.max(1,Math.round(acSeconds(acBuild(c))/60)); }
+const acMins=new Map(); // class id → minutes; a class never changes once it exists
+function acTotalMin(c){
+  if(!acMins.has(c.id)) acMins.set(c.id,Math.max(1,Math.round(acSeconds(acBuild(c))/60)));
+  return acMins.get(c.id);
+}
 
 /* ---- Library ---- */
 let acLevel=LS.get("ac_level","all"), acKind=LS.get("ac_kind","all");
 function acRenderLib(){
+  if(!acReady) return;
   $("acLevels").innerHTML=["all",...AC_LEVELS].map(l=>`<button data-ac-level="${l}" aria-pressed="${l===acLevel}">${l==="all"?"All levels":l}</button>`).join("");
   const pos=acPos(), sc=acScores(), custom=new Set(LS.get("ac_custom",[]).map(c=>c.id));
   $("acKinds").innerHTML=[["all","All classes"],["topic","Topic classes"],["grammar","Grammar classes"]].map(([k,l])=>`<button data-ac-kind="${k}" aria-pressed="${k===acKind}">${l}</button>`).join("");
@@ -973,7 +1005,7 @@ function acRenderLib(){
 }
 function acGenUI(){
   const busyGen=!!acGenCtl;
-  $("acGenBtn").disabled=busyGen||!csample; $("acGenBtn").textContent=busyGen?"Writing…":"Write class";
+  $("acGenBtn").disabled=busyGen||!csample||!acReady; $("acGenBtn").textContent=busyGen?"Writing…":"Write class";
   if(!csample&&capsChecked&&!busyGen) $("acGenStatus").textContent="Needs the AI teacher: open the app as an artifact on claude.ai.";
 }
 
@@ -987,48 +1019,47 @@ function acOpen(id){
   $("acShowEn").checked=LS.get("ac_en",L<=3);
   $("acPausesL").hidden=c.kind==="grammar";
   const names=Object.assign({n:"Frau Weber",t:"Frau Weber"},c.speakers||{});
-  const tr=$("acTr"); tr.innerHTML=""; tr.classList.toggle("no-en",!$("acShowEn").checked);
-  let sec=-1;
-  AC.sc.lines.forEach((l,i)=>{
-    if(l.s!==sec){ sec=l.s; const h=document.createElement("h3"); h.textContent=AC.sc.sections[sec]; h.id="acSec"+sec; tr.append(h); }
-    const d=document.createElement("div"); d.className="ac-line"+(l.lang==="de"?" de":"")+(/[ABC]/.test(l.who)?" sp":""); d.dataset.acLine=i;
-    const prev=AC.sc.lines[i-1];
-    const spk=x=>x.who==="t"?"n":x.who;
-    if(!prev||spk(prev)!==spk(l)||prev.s!==l.s){ const w=document.createElement("div"); w.className="who"; w.textContent=names[l.who]||l.who; d.append(w); }
-    const t=document.createElement("div"); t.className="tx"; t.lang=l.lang; t.textContent=l.text; d.append(t);
-    if(l.en){ const e=document.createElement("div"); e.className="en"; e.lang="en"; e.textContent=l.en; d.append(e); }
-    tr.append(d);
+  const lines=AC.sc.lines, spk=l=>l.who==="t"?"n":l.who;
+  AC.left=[]; let left=0; for(let i=lines.length-1;i>=0;i--) AC.left[i]=left+=acSeconds({lines:[lines[i]]});
+  AC.els=lines.map((l,i)=>{
+    const d=el("div","ac-line"+(l.lang==="de"?" de":"")+(/[ABC]/.test(l.who)?" sp":"")), prev=lines[i-1]; d.dataset.acLine=i;
+    if(!prev||spk(prev)!==spk(l)||prev.s!==l.s) d.append(el("div","who",names[l.who]||l.who));
+    d.append(el("div","tx",l.text,l.lang));
+    if(l.en) d.append(el("div","en",l.en,"en"));
+    return d;
   });
+  AC.now=null; AC.sec=-1;
+  const tr=$("acTr"); tr.classList.toggle("no-en",!$("acShowEn").checked);
+  tr.replaceChildren(...AC.els.flatMap((d,i)=>i&&lines[i-1].s===lines[i].s?[d]:[el("h3","",AC.sc.sections[lines[i].s]),d]));
+  $("acChaps").innerHTML=AC.sc.sections.map((t,k)=>`<button data-ac-sec="${k}">${esc(t)}</button>`).join("");
+  $("acBarTitle").textContent=c.title;
   acRenderQuiz(); acMark(AC.i,false); acUI(); scrollTo({top:0});
 }
 function acBackToLib(){ $("acExplain").hidden=true; $("acAsk").hidden=true; acStop(); AC.c=null; AC.sc=null; acUI(); LS.set("ac_open",null); $("acPlayer").hidden=true; $("acLib").hidden=false; acRenderLib(); }
 function acSavePos(done){
   if(!AC.c) return; const p=acPos(); p[AC.c.id]={i:done?0:AC.i,n:AC.sc.lines.length,done:!!(done||(p[AC.c.id]&&p[AC.c.id].done))}; LS.set("ac_pos",p);
 }
+function acUnmark(){ if(AC.now) AC.now.classList.remove("now","turn","think"); AC.now=null; }
 function acMark(i,scroll=true){
-  document.querySelectorAll(".ac-line.now,.ac-line.turn").forEach(e=>e.classList.remove("now","turn","think"));
-  const el=document.querySelector(`[data-ac-line="${i}"]`); if(!el) return;
-  el.classList.add("now");
-  if(scroll){ const r=el.getBoundingClientRect(); if(r.top<90||r.bottom>innerHeight-150) el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
+  acUnmark(); const e=AC.els[i]; if(!e) return;
+  AC.now=e; e.classList.add("now"); if(scroll) keepInView(e,150);
 }
 function acUI(){
   if(!AC.sc) { $("acBar").hidden=true; document.body.classList.remove("acplay"); return; }
   const on=!$("classesView").hidden&&!$("acPlayer").hidden; $("acBar").hidden=!on; document.body.classList.toggle("acplay",on);
-  const total=acSeconds(AC.sc), done=total-acSeconds(AC.sc,AC.i), cur=AC.sc.lines[AC.i]||{s:0};
+  const total=AC.left[0], done=total-(AC.left[AC.i]||0), cur=AC.sc.lines[AC.i]||{s:0};
   $("acProgBar").style.width=(done/total*100)+"%";
   $("acTime").textContent=`${fmtMin(done)} / ~${fmtMin(total)}`+(AC.note?" · "+AC.note:"");
-  $("acChaps").innerHTML=AC.sc.sections.map((t,k)=>`<button data-ac-sec="${k}" class="${k===cur.s?"now":k<cur.s?"past":""}">${esc(t)}</button>`).join("");
-  $("acBarTitle").textContent=AC.c.title;
+  if(cur.s!==AC.sec){ AC.sec=cur.s; [...$("acChaps").children].forEach((b,k)=>{ b.className=k===cur.s?"now":k<cur.s?"past":""; }); }
   const turn=AC.state==="gap"||(AC.state==="paused"&&AC.gapLeft>0);
   $("acBarPos").className=turn?"turn":"";
   $("acBarPos").textContent=turn?((AC.sc.lines[AC.i]||{}).think?"🤔 Think: what does it mean?":"🎙 Your turn: say it out loud")+(AC.state==="paused"?" · paused":"")
     :`${AC.sc.sections[cur.s]} · ${fmtMin(done)} / ~${fmtMin(total)}`+(AC.state==="paused"?" · paused":AC.state==="idle"?(AC.i>0?" · press play to continue":" · press play to start"):"")+(AC.note&&AC.state!=="idle"?" · "+AC.note:"");
-  const playing=AC.state==="playing"||AC.state==="gap"; $("acToggle").setAttribute("aria-label",playing?"Pause":"Play");
-  $("acIcon").innerHTML=playing?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>';
-  $("acRate").value=String(AC.rate);
-  const sel=$("acVoice"), opts=[...(ctts?[["claude","Claude"]]:[]),["device","Device"]];
-  sel.innerHTML=opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join(""); sel.value=acVoiceMode();
-  $("acEngine").textContent=acVoiceMode()==="claude"?"":"Voice: your device's German and English voices.";
+  setPlayBtn($("acToggle"),$("acIcon"),AC.state==="playing"||AC.state==="gap");
+}
+function acVoiceUI(){
+  const v=acVoiceMode(); $("acVoice").value=v;
+  $("acEngine").textContent=v==="claude"?"":"Voice: your device's German and English voices.";
 }
 function acVoiceMode(){ return ctts&&LS.get("ac_voice","claude")!=="device"?"claude":"device"; }
 
@@ -1067,24 +1098,28 @@ function acGroupEnd(i){ // a reading runs until a line the learner repeats (or 1
   while(j<L.length-1&&j-i<11&&!(pauses&&L[j].gap)) j++;
   return j;
 }
-function acAfter(end,tok){
+// Line `end` has been read: wait for the learner if it is a "repeat" line, then go on with `run` (acRun or acDevice).
+function acAfter(end,tok,run=acRun){
   if(tok!==AC.tok) return;
-  const l=AC.sc.lines[end]; AC.i=end+1;
-  if(AC.i>=AC.sc.lines.length){ acFinish(); return; }
+  const l=AC.sc.lines[end];
   if($("acPauses").checked&&l.gap){ AC.i=end; AC.state="gap"; acGap(l.gap/Math.min(AC.rate,1),tok,true); return; }
-  acMark(AC.i); acUI(); acRun(tok);
+  acNextLine(end+1,tok,run);
+}
+function acNextLine(i,tok,run){
+  AC.i=i; if(i>=AC.sc.lines.length){ acFinish(); return; }
+  acMark(i); acUI(); run(tok);
 }
 function acGap(sec,tok,fresh){
-  if(fresh){ const el=document.querySelector(`[data-ac-line="${AC.i}"]`); el&&el.classList.add("turn"); el&&AC.sc.lines[AC.i].think&&el.classList.add("think"); }
+  if(fresh){ AC.els[AC.i].classList.add("turn"); if(AC.sc.lines[AC.i].think) AC.els[AC.i].classList.add("think"); }
   AC.gapEnd=Date.now()+sec*1000; AC.gapLeft=0; acUI();
-  AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="gap") return; AC.state="playing"; AC.i++; if(AC.i>=AC.sc.lines.length){ acFinish(); return; } acMark(AC.i); acUI(); acRun(tok); },sec*1000);
+  AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="gap") return; AC.state="playing"; acNextLine(AC.i+1,tok,acRun); },sec*1000);
 }
 function acRun(tok){
   if(tok!==AC.tok||AC.state!=="playing") return;
   const i=AC.i, end=acGroupEnd(i), group=AC.sc.lines.slice(i,end+1);
   if(acVoiceMode()==="claude"){
     AC.mode="claude"; AC.dead=false;
-    ctts.speak(group.map((l,k)=>({text:l.text,id:`ac:${tok}:${i+k}`,voice:AC_VOICES[l.who]||"buttery",language:l.lang==="de"?"de-DE":"en",rate:Math.max(0.7,Math.min(1.5,(l.rate||1)*AC.rate))})))
+    ctts.speak(group.map((l,k)=>({text:l.text,id:`ac:${tok}:${i+k}`,voice:AC_VOICE,language:l.lang==="de"?"de-DE":"en",rate:Math.max(0.7,Math.min(1.5,(l.rate||1)*AC.rate))})))
       .then(()=>acAfter(end,tok))
       .catch(e=>{
         if(tok!==AC.tok) return;
@@ -1100,28 +1135,22 @@ function acRun(tok){
   AC.mode="device"; acDevice(tok);
 }
 function acOnLine(tok,i){ if(+tok!==AC.tok||AC.state!=="playing") return; AC.i=+i; acMark(AC.i); acUI(); }
-// Device voice: one line at a time, German or English voice per line, pitch tells the speakers apart.
-function acDeviceVoice(lang){
-  if(lang==="de") return germanVoice();
-  const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).map(v=>({v,s:vScore(v)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s);
-  return v.length?v[0].v:null;
-}
 // Some in-app browsers (e.g. the Android Claude app) have no working speech at all: then the class
 // runs silently at reading pace, so it can still be followed on screen.
 const AC_SILENT_NOTE="no voice in this app, showing the text at reading pace (open the link in Chrome for sound)";
 function acLineSec(l){ return l.text.length/(l.lang==="de"?13.5:15)/((l.rate||1)*AC.rate)+0.6; }
 function acSilentLine(tok){
   AC.mode="silent"; if(!AC.note) AC.note=AC_SILENT_NOTE; acUI();
-  AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="playing") return; acAfterDevice(tok); },acLineSec(AC.sc.lines[AC.i])*1000);
+  AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="playing") return; acAfter(AC.i,tok,acDevice); },acLineSec(AC.sc.lines[AC.i])*1000);
 }
 function acDevice(tok){
   if(tok!==AC.tok||AC.state!=="playing") return;
   if(AC.silent||!("speechSynthesis" in window)){ AC.silent=true; acSilentLine(tok); return; }
-  const l=AC.sc.lines[AC.i], u=new SpeechSynthesisUtterance(l.text), v=acDeviceVoice(l.lang), at=AC.i;
+  const l=AC.sc.lines[AC.i], u=new SpeechSynthesisUtterance(l.text), v=deviceVoice(l.lang), at=AC.i;
   u.lang=l.lang==="de"?"de-DE":"en-US"; if(v){ u.voice=v; u.lang=v.lang; }
   u.rate=(l.rate||1)*AC.rate*0.95; u.pitch=1;
   let started=false, done=false;
-  const next=()=>{ if(done||tok!==AC.tok||AC.state!=="playing"||AC.i!==at) return; done=true; clearTimeout(AC.timer); acAfterDevice(tok); };
+  const next=()=>{ if(done||tok!==AC.tok||AC.state!=="playing"||AC.i!==at) return; done=true; clearTimeout(AC.timer); acAfter(AC.i,tok,acDevice); };
   u.onstart=()=>{ started=true; AC.deviceOk=true;
     clearTimeout(AC.timer); AC.timer=setTimeout(next,acLineSec(l)*2500+4000); }; // onend sometimes never fires
   u.onend=next;
@@ -1130,25 +1159,19 @@ function acDevice(tok){
   // Nothing started after a few seconds: this browser can't speak.
   AC.timer=setTimeout(()=>{ if(started||done||tok!==AC.tok||AC.state!=="playing") return; done=true;
     try{speechSynthesis.cancel();}catch(x){}
-    if(AC.deviceOk){ acAfterDevice(tok); return; } AC.silent=true; acSilentLine(tok); },3500);
-}
-function acAfterDevice(tok){
-  const l=AC.sc.lines[AC.i];
-  if($("acPauses").checked&&l.gap){ AC.state="gap"; acGap(l.gap/Math.min(AC.rate,1),tok,true); return; }
-  AC.i++; if(AC.i>=AC.sc.lines.length){ acFinish(); return; }
-  acMark(AC.i); acUI(); acDevice(tok);
+    if(AC.deviceOk){ acAfter(AC.i,tok,acDevice); return; } AC.silent=true; acSilentLine(tok); },3500);
 }
 function acFinish(){
   acHalt(); AC.state="idle"; AC.i=0; acSavePos(true); AC.note="class finished";
-  document.querySelectorAll(".ac-line.now,.ac-line.turn").forEach(e=>e.classList.remove("now","turn"));
-  acUI(); $("acQuiz").scrollIntoView({block:"start",behavior:"smooth"});
+  acUnmark(); acUI(); $("acQuiz").scrollIntoView({block:"start",behavior:"smooth"});
 }
 $("acToggle").onclick=acToggle;
 $("acPrev").onclick=()=>{ if(!AC.sc) return; const s=(AC.sc.lines[AC.i]||{s:0}).s, first=AC.sc.lines.findIndex(l=>l.s===s);
   const k=AC.i>first+1?first:Math.max(0,AC.sc.lines.findIndex(l=>l.s===s-1)); acPlay(k<0?0:k); };
 $("acNext").onclick=()=>{ if(!AC.sc) return; const s=(AC.sc.lines[AC.i]||{s:0}).s, k=AC.sc.lines.findIndex(l=>l.s===s+1); if(k>=0) acPlay(k); else acFinish(); };
+$("acRate").value=String(AC.rate);
 $("acRate").onchange=e=>{ AC.rate=+e.target.value||1; LS.set("ac_rate",AC.rate); if(AC.state==="playing") acPlay(AC.i); };
-$("acVoice").onchange=e=>{ LS.set("ac_voice",e.target.value); if(AC.state==="playing") acPlay(AC.i); else acUI(); };
+$("acVoice").onchange=e=>{ LS.set("ac_voice",e.target.value); acVoiceUI(); if(AC.state==="playing") acPlay(AC.i); };
 $("acShowEn").onchange=e=>{ LS.set("ac_en",e.target.checked); $("acTr").classList.toggle("no-en",!e.target.checked); };
 $("acPauses").checked=LS.get("ac_pauses",true);
 $("acPauses").onchange=e=>LS.set("ac_pauses",e.target.checked);
@@ -1213,23 +1236,23 @@ document.addEventListener("keydown",e=>{
 /* ---- Quiz ---- */
 const AC_QZ={answers:{}};
 function acRenderQuiz(){
-  const c=AC.c, box=$("acQuiz"), L=AC_LEVELS.indexOf(c.level), de=L>=3; AC_QZ.answers={};
+  const c=AC.c, box=$("acQuiz"), de=AC_LEVELS.indexOf(c.level)>=3; AC_QZ.answers={};
   box.innerHTML=`<h2>${de?"Quiz":"Quick quiz"}</h2><div class="muted">${c.quiz.length} questions about this class. Take it whenever you like, even before the end.</div>`;
   c.quiz.forEach((q,qi)=>{
-    const d=document.createElement("div"); d.className="ac-q"; d.dataset.q=qi;
-    const t=document.createElement("div"); t.className="qt"; t.lang=de?"de":"en"; t.textContent=`${qi+1}. `+(q.say||q.q); d.append(t);
+    const d=el("div","ac-q"); d.dataset.q=qi;
+    d.append(el("div","qt",`${qi+1}. `+(q.say||q.q),de?"de":"en"));
     if(q.say){
       d.innerHTML+=`<div class="row" style="margin-top:6px"><button class="primary" data-qmic>🎤 Speak</button></div>
         <div class="typed"><input placeholder="…or type it" autocomplete="off" spellcheck="false" lang="de"><button data-qcheck>Check</button></div><div class="heard"></div><div class="why"></div>`;
     } else {
-      const o=document.createElement("div"); o.className="opts";
-      q.o.forEach((txt,oi)=>{ const b=document.createElement("button"); b.dataset.qopt=oi; b.textContent=txt; o.append(b); }); d.append(o);
-      const w=document.createElement("div"); w.className="why"; d.append(w);
+      const o=el("div","opts");
+      q.o.forEach((txt,oi)=>{ const b=el("button","",txt); b.dataset.qopt=oi; o.append(b); }); d.append(o);
+      d.append(el("div","why"));
     }
     box.append(d);
   });
-  const sc=document.createElement("div"); sc.className="ac-score"; sc.id="acScore"; box.append(sc);
-  const again=document.createElement("button"); again.id="acRetry"; again.textContent="Try the quiz again"; again.hidden=true; again.onclick=acRenderQuiz; box.append(again);
+  const sc=el("div","ac-score"); sc.id="acScore"; box.append(sc);
+  const again=el("button","","Try the quiz again"); again.id="acRetry"; again.hidden=true; again.onclick=acRenderQuiz; box.append(again);
 }
 function acAnswer(qi,ok,why){
   if(qi in AC_QZ.answers) return; AC_QZ.answers[qi]=ok;
@@ -1243,7 +1266,7 @@ function acAnswer(qi,ok,why){
 }
 function acSayCheck(qi,text){
   const q=AC.c.quiz[qi], d=document.querySelector(`.ac-q[data-q="${qi}"]`);
-  let best=null; for(const t of [q.de,...(q.accept||[])]){ const r=align(t,text); if(!best||r.score>best.score){ best=r; best.target=t; } }
+  const best=bestOf([q.de,...(q.accept||[])],text);
   const pct=Math.round(best.score*100);
   d.querySelector(".heard").textContent=`“${text}” · ${pct}%`;
   acAnswer(qi,best.score>=0.85,(best.score>=0.85?"Richtig! ":best.score>=0.6?"Almost. ":"")+`Model answer: ${q.de}`);
@@ -1313,7 +1336,7 @@ function acClean(raw,level,topic,kind){
   return c;
 }
 async function acGenerate(){
-  if(!csample||acGenCtl) return;
+  if(!csample||!acReady||acGenCtl) return;
   const topic=$("acTopic").value.trim(), level=$("acGenLevel").value;
   if(!topic){ $("acTopic").focus(); $("acGenStatus").textContent="Type a topic first."; return; }
   const ctl=new AbortController(); acGenCtl=ctl; acGenUI(); $("acGenStatus").textContent="Frau Weber is writing your class…";
@@ -1340,9 +1363,14 @@ function updateEngineNote(){
   $("engineNote").textContent=`Voice: ${tts} · Listening: ${stt} · AI teacher: ${ai}.`+(cv.startsWith("claude:")?" With Claude's voice the word highlight is estimated from timing; sentences are exact.":"");
 }
 renderStats(); renderVoiceSel(); renderSetup(); updateEngineNote(); next(false);
-acRenderLib(); if(LS.get("ac_open",null)&&acFind(LS.get("ac_open",null))) acOpen(LS.get("ac_open",null));
 setView(LS.get("view","talk"));
-if("speechSynthesis" in window) speechSynthesis.onvoiceschanged=()=>{};
+// Runs once the deferred class files have loaded.
+function acInit(){
+  if(typeof AUDIO_CLASSES==="undefined"){ $("acList").innerHTML='<p class="muted">The classes could not be loaded. Reload the page to try again.</p>'; return; }
+  acBuiltin=acSort(AUDIO_CLASSES); acReady=true;
+  acRenderLib(); acOpen(LS.get("ac_open",null));
+}
+document.addEventListener("DOMContentLoaded",acInit);
 function initCaps(){
   if(!(window.claude&&window.claude.use)){ capsChecked=true; aiNotice(); updateEngineNote(); acGenUI(); return; }
   const w=window.claude;
