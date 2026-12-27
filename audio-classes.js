@@ -1,9 +1,10 @@
 /* Audio classes: listen-along lessons, A1 to C2.
    Each class is compact data; the app turns it into a 10–20 minute spoken lesson (see acBuild below):
-   Topic classes: intro → key words (with a pause to repeat) → listen to the scene → sentence by sentence (A1–B1) → spotlight
-   → listen & repeat → the scene again → summary → optional quiz.
+   Topic classes: intro → key words → the scene → spotlight → the scene again → summary → optional quiz.
    Grammar classes (kind:"grammar", see grammar-classes.js) are fully passive and all in German:
    intro → the rule as a lesson in parts → key words → the scene → "Im Gespräch" notes → summary → quiz.
+
+   The learner only listens; the quiz at the end is the only active part. There are no pauses to repeat after the voice.
 
    Everything a learner hears or reads is in simple German, at every level: short sentences and common words.
    Only the scene itself is at the level of the class. English is never spoken; it is kept next to the German
@@ -16,7 +17,6 @@
    - speakers: {A:"Name", B:"Name", C:"Name"}
    - dialogue: [speaker key, German line, English translation (optional from B2)]
    - points: [{title, say:[narrator lines], ex:[[German, English], ...]}]
-   - repeat: [[German phrase, English], ...] for listen & repeat
    - quiz: {q, o:[options], a:index of the right option, why} or a spoken item {say:"prompt", de:"model answer", accept:[more answers]};
      en:{q, o, why} holds the English for "Explain in English" (o and why only where they differ from the German)
 */
@@ -28,7 +28,7 @@ const AUDIO_CLASSES = [
   intro:[
     ["Hallo und willkommen! Ich bin Frau Weber. Heute lernen Sie: Wie stelle ich mich vor?","Hello and welcome to your German audio class. I'm Frau Weber, and today we learn how to introduce yourself in German."],
     ["Sie sagen Ihren Namen, Ihr Land, Ihre Stadt und Ihren Beruf. Und Sie fragen andere Personen.","By the end of this class you can say your name, where you come from, where you live and what you do, and you can ask other people the same questions."],
-    ["Hören Sie zu. In der Pause sprechen Sie laut nach. Fehler sind kein Problem. Los geht's!","Just listen and repeat out loud whenever there is a pause. Don't worry about mistakes. Let's begin."]
+    ["Hören Sie zu. Sie müssen noch nichts sagen. Los geht's!","Just listen. You don't have to say anything yet. Let's begin."]
   ],
   vocab:[
     ["Hallo","Das sagt man am Anfang. Es ist freundlich und informell.","Hallo, ich bin Lena.","Hello"],
@@ -83,18 +83,6 @@ const AUDIO_CLASSES = [
           ["Für Frauen hat der Beruf oft ein i n am Ende. Der Mann ist Lehrer. Die Frau ist Lehrerin.","Many jobs have a female form ending in i n. Lehrer is a male teacher, Lehrerin is a female teacher."]],
      ex:[["Ich bin Lehrer.","I'm a teacher (male)."],["Ich bin Lehrerin.","I'm a teacher (female)."],["Ich bin Ärztin.","I'm a doctor (female)."]]}
   ],
-  repeat:[
-    ["Hallo, ich heiße Anna.","Hello, my name is Anna."],
-    ["Wie heißt du?","What's your name?"],
-    ["Ich komme aus England.","I come from England."],
-    ["Woher kommst du?","Where are you from?"],
-    ["Ich wohne in München.","I live in Munich."],
-    ["Wo wohnst du?","Where do you live?"],
-    ["Ich bin Ingenieur.","I'm an engineer."],
-    ["Ich spreche ein bisschen Deutsch.","I speak a little German."],
-    ["Freut mich!","Nice to meet you!"],
-    ["Bis später!","See you later!"]
-  ],
   outro:[
     ["Sehr gut! Sie können jetzt Ihren Namen, Ihr Land, Ihre Stadt und Ihren Beruf sagen. Und Sie können fragen: Wie heißt du? Woher kommst du? Wo wohnst du?","Wonderful. Today you learned how to say your name, where you come from, where you live and what you do, and how to ask: Wie heißt du? Woher kommst du? Wo wohnst du?"],
     ["Jetzt sind Sie dran: Sagen Sie laut vier Sätze über sich. Dann kommt das Quiz. Tschüss!","Try it now: introduce yourself out loud in four sentences. Then take the short quiz to check what you remember. Tschüss!"]
@@ -114,7 +102,7 @@ const AUDIO_CLASSES = [
   intro:[
     ["Hallo! Schön, dass Sie wieder da sind. Ich bin Frau Weber. Heute gehen wir zusammen ins Café.","Hello and welcome back. I'm Frau Weber. Today we go to a café together."],
     ["Sie lernen: Wie bestelle ich Essen und Trinken? Was kostet das? Und wie bezahle ich?","You'll learn how to order something to drink and to eat, how to ask what something costs, and how to pay."],
-    ["In der Pause sprechen Sie laut nach. Sprechen hilft sehr. Los geht's!","Remember: when you hear a pause, say the words out loud. Speaking is the fastest way to learn. Los geht's, let's go!"]
+    ["Hören Sie einfach in Ruhe zu. Los geht's!","Just listen and relax. Let's go!"]
   ],
   vocab:[
     ["der Kaffee","Ein Getränk. Es ist heiß und schwarz. Viele Leute trinken es am Morgen.","Ein Kaffee, bitte.","coffee"],
@@ -170,17 +158,6 @@ const AUDIO_CLASSES = [
           ["Sie geben etwas mehr Geld und sagen: Stimmt so. Dann ist der Rest für die Kellnerin. Das heißt Trinkgeld.","And when you pay a little more and say Stimmt so, the waiter keeps the rest as a tip."]],
      ex:[["zwei Euro achtzig","two euros eighty"],["vier Euro fünfzig","four euros fifty"],["zehn Euro","ten euros"]]}
   ],
-  repeat:[
-    ["Ich möchte einen Kaffee, bitte.","I'd like a coffee, please."],
-    ["Mit Milch, ohne Zucker.","With milk, without sugar."],
-    ["Was kostet der Kuchen?","How much is the cake?"],
-    ["Ich nehme ein Stück Käsekuchen.","I'll have a piece of cheesecake."],
-    ["Das ist alles, danke.","That's all, thanks."],
-    ["Zahlen, bitte!","The bill, please!"],
-    ["Zusammen, bitte.","Together, please."],
-    ["Stimmt so.","Keep the change."],
-    ["Der Kuchen ist lecker!","The cake is tasty!"]
-  ],
   outro:[
     ["Sehr gut! Jetzt können Sie im Café bestellen: Ich möchte einen Kaffee. Ich nehme ein Stück Kuchen. Was kostet das? Zahlen, bitte!","Sehr gut! Now you can order in a German café: Ich möchte einen Kaffee, ich nehme ein Stück Kuchen, was kostet das, and zahlen, bitte."],
     ["Gehen Sie bald in ein Café? Dann sprechen Sie Deutsch! Jetzt kommt das Quiz. Bis bald!","Next time you're in a café, try it in German. Now, if you like, take the quiz. Bis bald!"]
@@ -201,7 +178,7 @@ const AUDIO_CLASSES = [
   intro:[
     ["Hallo und willkommen! Ich bin Frau Weber.","Hallo! Welcome to your A2 audio class. I'm Frau Weber."],
     ["Am Montag fragen viele Leute: Wie war dein Wochenende? Heute lernen Sie die Antwort. Dafür brauchen Sie das Perfekt. So sprechen wir über die Vergangenheit.","On Monday morning, Germans love to ask: Wie war dein Wochenende? How was your weekend? Today you'll learn to answer that question, using the past tense people actually speak: the Perfekt."],
-    ["Hören Sie zu und sprechen Sie in den Pausen nach. Am Ende können Sie von Ihrem Wochenende erzählen.","Listen, repeat in the pauses, and by the end you'll be able to tell a short story about your weekend."]
+    ["Hören Sie einfach zu. Am Ende können Sie von Ihrem Wochenende erzählen.","Just listen, and by the end you'll be able to tell a short story about your weekend."]
   ],
   vocab:[
     ["das Wochenende","Samstag und Sonntag. Viele Leute arbeiten dann nicht.","Wie war dein Wochenende?","the weekend"],
@@ -256,18 +233,6 @@ const AUDIO_CLASSES = [
           ["Das Verb bleibt also auf Position zwei. So klingt eine Geschichte ganz natürlich.","This is the verb-second rule again. Starting with a time expression sounds very natural when you tell a story."]],
      ex:[["Am Sonntag habe ich ausgeschlafen.","On Sunday I slept in."],["Danach haben wir Pizza gegessen.","After that we ate pizza."],["Am Abend bin ich ins Kino gegangen.","In the evening I went to the cinema."]]}
   ],
-  repeat:[
-    ["Wie war dein Wochenende?","How was your weekend?"],
-    ["Was hast du gemacht?","What did you do?"],
-    ["Am Samstag habe ich Freunde getroffen.","On Saturday I met friends."],
-    ["Wir haben zusammen gekocht.","We cooked together."],
-    ["Am Sonntag bin ich gewandert.","On Sunday I went hiking."],
-    ["Leider hat es geregnet.","Unfortunately it rained."],
-    ["Danach bin ich ins Kino gegangen.","After that I went to the cinema."],
-    ["Ich habe lange ausgeschlafen.","I slept in for a long time."],
-    ["Das Wochenende war sehr entspannt.","The weekend was very relaxed."],
-    ["Das klingt toll!","That sounds great!"]
-  ],
   outro:[
     ["Super gemacht! Sie kennen jetzt das Perfekt. Haben oder sein steht auf Position zwei, das Partizip steht am Ende. Bei Bewegung, zum Beispiel bei gehen und fahren, benutzt man sein.","Super gemacht! You now know the Perfekt: haben or sein in position two, and the participle at the end. With movement, like gehen or fahren, use sein."],
     ["Ihre Aufgabe: Sagen Sie laut drei Sätze über Ihr Wochenende. Am Samstag habe ich … Am Sonntag bin ich … Dann kommt das Quiz. Bis zum nächsten Mal!","Your task: say three sentences about your last weekend, out loud. Am Samstag habe ich … Am Sonntag bin ich … Then take the quiz. Bis zum nächsten Mal!"]
@@ -287,7 +252,7 @@ const AUDIO_CLASSES = [
   intro:[
     ["Hallo, ich bin Frau Weber. Herzlich willkommen! Heute gehen wir zum Arzt. Das macht keinen Spaß, aber es ist manchmal wichtig.","Hello, I'm Frau Weber, and welcome to today's class. Today's topic is something nobody likes, but everybody needs: going to the doctor."],
     ["Sie lernen: Wie mache ich einen Termin? Wie sage ich, was wehtut? Was fragt der Arzt? Und Sie lernen Wörter für die Apotheke.","You'll learn how to make an appointment, how to say what hurts, how to understand the doctor's questions, and some important words for the pharmacy."],
-    ["Hören Sie in Ruhe zu und sprechen Sie in den Pausen nach.","Get comfortable, listen, and repeat in the pauses."]
+    ["Machen Sie es sich bequem und hören Sie in Ruhe zu.","Get comfortable and just listen."]
   ],
   vocab:[
     ["der Termin","Ein fester Tag und eine feste Uhrzeit für ein Treffen.","Ich möchte einen Termin machen.","appointment"],
@@ -342,17 +307,6 @@ const AUDIO_CLASSES = [
      say:[["Der Arzt sagt höflich, was Sie machen sollen. Zuerst kommt das Verb, dann Sie: Nehmen Sie eine Tablette. Bleiben Sie im Bett. Trinken Sie viel Tee.","The doctor gives instructions with the polite imperative: the verb first, then Sie. Nehmen Sie eine Tablette. Bleiben Sie im Bett. Trinken Sie viel Tee."],
           ["Das Verb steht am Anfang und danach kommt Sie? Dann sollen Sie meistens etwas machen.","When you hear a verb at the start followed by Sie, it's usually an instruction."]],
      ex:[["Nehmen Sie dreimal täglich eine Tablette.","Take one tablet three times a day."],["Bleiben Sie zu Hause.","Stay at home."],["Kommen Sie nächste Woche wieder.","Come back next week."]]}
-  ],
-  repeat:[
-    ["Ich brauche einen Termin.","I need an appointment."],
-    ["Ich bin krank.","I'm ill."],
-    ["Mir tut der Kopf weh.","My head hurts."],
-    ["Ich habe Fieber.","I have a fever."],
-    ["Seit drei Tagen habe ich Husten.","I've had a cough for three days."],
-    ["Muss ich zu Hause bleiben?","Do I have to stay at home?"],
-    ["Brauche ich eine Krankmeldung?","Do I need a sick note?"],
-    ["Wo ist die nächste Apotheke?","Where is the nearest pharmacy?"],
-    ["Gute Besserung!","Get well soon!"]
   ],
   outro:[
     ["Sehr gut! Sie können jetzt in der Praxis anrufen und einen Termin machen. Sie können sagen: Mir tut der Hals weh. Oder: Ich habe Fieber. Und Sie verstehen: Nehmen Sie eine Tablette.","Very good! Now you can call the Praxis, ask for a Termin, say Mir tut der Hals weh or Ich habe Fieber, and understand instructions like Nehmen Sie eine Tablette."],
@@ -430,17 +384,6 @@ const AUDIO_CLASSES = [
           ["Fragen Sie immer nach der Warmmiete. So viel bezahlen Sie wirklich jeden Monat.","Always ask for the Warmmiete, because that's what you really pay every month."]],
      ex:[["Wie hoch ist die Warmmiete?","How high is the total rent?"],["Sind die Nebenkosten in der Miete enthalten?","Are the utilities included in the rent?"]]}
   ],
-  repeat:[
-    ["Ich interessiere mich für die Wohnung.","I'm interested in the flat."],
-    ["Wann kann ich die Wohnung besichtigen?","When can I view the flat?"],
-    ["Wie hoch sind die Nebenkosten?","How high are the utilities?"],
-    ["Darf ich fragen, wie hoch die Kaution ist?","May I ask how high the deposit is?"],
-    ["Ich wollte fragen, ob Haustiere erlaubt sind.","I wanted to ask whether pets are allowed."],
-    ["Ab wann ist die Wohnung frei?","From when is the flat available?"],
-    ["Ich hoffe, dass ich eine Chance habe.","I hope that I have a chance."],
-    ["Ich schicke Ihnen meine Unterlagen.","I'll send you my documents."],
-    ["Die Wohnung gefällt mir sehr gut.","I like the flat very much."]
-  ],
   outro:[
     ["Toll! Sie kennen jetzt die wichtigsten Wörter für die Wohnungssuche. Sie können Gründe mit weil nennen, Ihre Meinung mit dass sagen und höflich mit ob fragen. Denken Sie daran: Das Verb steht am Ende.","Toll! You now know the key words for renting a flat, and you can give reasons with weil, state opinions with dass and ask polite questions with ob. Remember: in all of them, the verb goes to the end."],
     ["Ihre Aufgabe: Sie sehen sich eine Wohnung an. Stellen Sie laut drei höfliche Fragen. Dann kommt das Quiz. Viel Glück bei der Wohnungssuche!","Imagine you're at a viewing: ask three polite questions out loud. Then try the quiz. Viel Glück bei der Wohnungssuche!"]
@@ -516,17 +459,6 @@ const AUDIO_CLASSES = [
      say:[["Was machen Sie in Ihrem Job? Sagen Sie: Ich bin zuständig für. Oder: Ich bin verantwortlich für. Zum Beispiel: Ich bin für die Gruppenreisen zuständig.","To describe your job, use zuständig für, responsible for, or verantwortlich für. Ich bin für die Gruppenreisen zuständig."],
           ["Nützlich ist auch: Zu meinen Aufgaben gehört die Planung. Und: Ich habe Erfahrung mit Kunden.","Also useful: Zu meinen Aufgaben gehört … Among my tasks is … And: Ich habe Erfahrung mit, I have experience with."]],
      ex:[["Ich bin für zwölf Kunden zuständig.","I'm responsible for twelve clients."],["Zu meinen Aufgaben gehört die Planung von Events.","My tasks include planning events."],["Ich habe viel Erfahrung mit Kundenberatung.","I have a lot of experience with customer advice."]]}
-  ],
-  repeat:[
-    ["Ich habe mich auf die Stelle beworben.","I applied for the position."],
-    ["Zurzeit bin ich für den Vertrieb zuständig.","At the moment I'm responsible for sales."],
-    ["Meine größte Stärke ist meine Organisation.","My greatest strength is my organisation."],
-    ["Ich arbeite gern im Team.","I like working in a team."],
-    ["Ich möchte mich beruflich weiterentwickeln.","I want to develop professionally."],
-    ["Ich würde gern mehr Verantwortung übernehmen.","I'd like to take on more responsibility."],
-    ["Ich könnte am ersten Juni anfangen.","I could start on the first of June."],
-    ["Ich hätte gern ein Gehalt von fünfzigtausend Euro.","I'd like a salary of fifty thousand euros."],
-    ["Gibt es Möglichkeiten zur Weiterbildung?","Are there opportunities for further training?"]
   ],
   outro:[
     ["Ausgezeichnet! Sie haben ein ganzes Vorstellungsgespräch gehört. Sie kennen jetzt wichtige Sätze: Ich bin zuständig für. Meine Stärke ist. Ich würde gern. Ich könnte. Und Sie kennen musste, konnte und wollte.","Ausgezeichnet! You've heard a full job interview and practised the key phrases: zuständig für, meine Stärke ist, ich würde gern, ich könnte, and the past forms musste, konnte and wollte."],
@@ -604,17 +536,6 @@ const AUDIO_CLASSES = [
           "Manche Verben haben eine feste Präposition: verzichten auf, umsteigen auf, sich engagieren in. Lernen Sie das Verb immer zusammen mit der Präposition."],
      ex:[["Wer regional einkauft, unterstützt die Landwirtschaft vor Ort.","Whoever buys locally supports local farming."],["Ich verzichte auf Plastiktüten.","I do without plastic bags."],["Sie ist auf das Fahrrad umgestiegen.","She switched to the bike."]]}
   ],
-  repeat:[
-    ["Am Anfang war es mühsam.","At the start it was hard work."],
-    ["Einerseits ist das teurer, andererseits ist es nachhaltiger.","On the one hand it's more expensive, on the other more sustainable."],
-    ["Das ist nur ein Tropfen auf den heißen Stein.","That's just a drop in the ocean."],
-    ["Ich verzichte seit einem Jahr auf Flüge.","I haven't flown for a year."],
-    ["Die Infrastruktur muss ausgebaut werden.","The infrastructure has to be expanded."],
-    ["Da haben Sie völlig recht.","You're completely right about that."],
-    ["Es lohnt sich, weniger Fleisch zu essen.","It's worth eating less meat."],
-    ["Wer aufs Fahrrad umsteigt, spart viel CO₂ ein.","Whoever switches to the bike saves a lot of CO2."],
-    ["Fangen Sie mit einer Sache an.","Start with one thing."]
-  ],
   outro:[
     "Sehr gut! Sie haben heute das Passiv geübt: wird produziert, wurde eingeführt, muss ausgebaut werden. Und Sie können mit einerseits und andererseits zwei Seiten zeigen.",
     "Ihre Aufgabe: Was machen Sie für die Umwelt? Was finden Sie schwierig? Sprechen Sie laut mit einerseits und andererseits. Dann kommt das Quiz. Bis zum nächsten Mal!"
@@ -689,17 +610,6 @@ const AUDIO_CLASSES = [
           "Mit wenn steht das Verb am Ende: Wenn ich das gewusst hätte. Ohne wenn steht es am Anfang: Hätte ich das gewusst."],
      ex:[["Das hätte ich nicht gedacht.","I wouldn't have thought that."],["Wenn ich das gewusst hätte, wäre ich früher gekommen.","If I'd known that, I would have come earlier."],["Hätten wir mehr Zeit gehabt, hätten wir mehr besprochen.","If we'd had more time, we'd have discussed more."]]}
   ],
-  repeat:[
-    ["Ich pendle jeden Tag über eine Stunde.","I commute over an hour every day."],
-    ["Obwohl ich zu Hause arbeite, bin ich produktiver.","Although I work from home, I'm more productive."],
-    ["Mir fehlt der Austausch mit den Kollegen.","I miss the exchange with colleagues."],
-    ["Im Großraumbüro lasse ich mich leicht ablenken.","In an open-plan office I get distracted easily."],
-    ["Wie bringst du das alles unter einen Hut?","How do you juggle it all?"],
-    ["Das hätte ich nicht gedacht.","I wouldn't have thought that."],
-    ["Was wäre denn ein fairer Kompromiss?","What would be a fair compromise?"],
-    ["Damit könnte ich leben.","I could live with that."],
-    ["Zu Hause kann man schlecht abschalten.","At home it's hard to switch off."]
-  ],
   outro:[
     "Prima! Sie kennen jetzt viele Wörter zum Homeoffice. Sie haben obwohl, trotzdem und während geübt. Und Sie kennen den Satz: Das hätte ich nicht gedacht.",
     "Ihre Aufgabe: Was denken Sie über das Homeoffice? Sagen Sie laut einen Satz mit obwohl und einen Satz mit trotzdem. Dann kommt das Quiz. Bis bald!"
@@ -773,17 +683,6 @@ const AUDIO_CLASSES = [
           "Hat der andere in einem Punkt recht? Dann sagen Sie: Das räume ich ein. Oder: Ich gebe zu, dass ich skeptisch war. Das klingt fair. Darum hören die anderen besser zu."],
      ex:[["Das mag zwar stimmen, allerdings sollte man bedenken, dass …","That may be true, but one should consider that …"],["Ich räume ein, dass die Ergebnisse beeindruckend sind.","I admit that the results are impressive."],["Dieses Argument greift meiner Ansicht nach zu kurz.","In my view this argument falls short."]]}
   ],
-  repeat:[
-    ["Das greift meiner Meinung nach zu kurz.","In my opinion that falls short."],
-    ["Ich möchte das nicht pauschal in Frage stellen.","I don't want to question that across the board."],
-    ["Teilweise ja, das räume ich ein.","Partly yes, I concede that."],
-    ["Die Kehrseite der Medaille ist die Arbeitsverdichtung.","The flip side is the intensification of work."],
-    ["Unterm Strich hat es sich gelohnt.","All things considered, it was worth it."],
-    ["Es gibt keine pauschale Lösung für alle Branchen.","There's no one-size-fits-all solution for every sector."],
-    ["Die Befürworter berufen sich auf mehrere Studien.","The supporters cite several studies."],
-    ["Darüber kann man reden.","We can talk about that."],
-    ["Die Lösung muss gemeinsam entwickelt werden.","The solution has to be developed together."]
-  ],
   outro:[
     "Ausgezeichnet! Das war eine schwierige Diskussion. Sie kennen jetzt den Nominalstil und lange Ausdrücke vor dem Nomen. Und Sie können höflich widersprechen.",
     "Ihre Aufgabe: Was denkt Frau Roth? Was denkt Herr Lehmann? Wer hat recht? Antworten Sie laut in drei Sätzen. Dann kommt das Quiz."
@@ -854,16 +753,6 @@ const AUDIO_CLASSES = [
      say:["Manchmal ist man ganz sicher, manchmal nicht. Hören Sie die Wörter von sehr sicher bis sehr unsicher: mit Sicherheit, mit großer Wahrscheinlichkeit, vermutlich, es ist denkbar, es ist kaum anzunehmen.",
           "Auch dürfte zeigt eine Vermutung. Das dürfte schwierig sein heißt: Das ist wahrscheinlich schwierig."],
      ex:[["Mit großer Wahrscheinlichkeit hören Sie in Bayern Dialekt.","You will very probably hear dialect in Bavaria."],["Das dürfte für Lernende schwierig sein.","That's probably difficult for learners."],["Es ist kaum anzunehmen, dass alle Dialekte verschwinden.","It's hardly likely that all dialects will disappear."]]}
-  ],
-  repeat:[
-    ["Das kann man so pauschal nicht sagen.","You can't say that across the board."],
-    ["Viele Dialekte werden immer seltener gesprochen.","Many dialects are spoken less and less."],
-    ["Man erkennt sofort, woher sie kommt.","You immediately recognise where she's from."],
-    ["Dialekte erleben gerade eine Renaissance.","Dialects are currently experiencing a revival."],
-    ["Sie sagt, der Dialekt sei identitätsstiftend.","She says the dialect creates identity."],
-    ["Das dürfte für viele schwierig sein.","That's probably hard for many."],
-    ["Selbst Deutsche verstehen nicht jeden Dialekt.","Even Germans don't understand every dialect."],
-    ["Moin! Servus! Grüezi!","Hello in Hamburg, Vienna and Zurich."]
   ],
   outro:[
     "Sehr schön! Sie wissen jetzt, was ein Regiolekt ist und warum die Schweiz anders ist. Und Sie können wiedergeben, was andere sagen.",
@@ -944,21 +833,9 @@ const AUDIO_CLASSES = [
           "Ein Tipp zur Aussprache: Sprechen Sie diese kleinen Wörter leise und kurz. Betonen Sie das wichtige Wort danach: Das wird schon klappen."],
      ex:[["Schau mal!","Have a look!"],["Setz dich ruhig!","Go ahead and sit down!"],["Das wird schon gutgehen.","It'll be fine."],["Sie ist wohl krank.","She's probably ill."]]}
   ],
-  repeat:[
-    ["Hast du mal kurz Zeit?","Have you got a moment?"],
-    ["Was ist denn los?","What's up?"],
-    ["Das hab ich dir doch gesagt!","I told you so!"],
-    ["Das ist halt so.","That's just how it is."],
-    ["Dann bleiben wir eben hier.","Then we'll just stay here."],
-    ["Das wird schon klappen.","It'll work out."],
-    ["Das stimmt wohl.","That's probably true."],
-    ["Lass uns doch einfach mal hinfahren.","Why don't we just go there."],
-    ["Nimm dir ruhig Zeit.","Take all the time you need."],
-    ["Wo habe ich bloß meinen Schlüssel?","Where on earth is my key?"]
-  ],
   outro:[
     "Wunderbar! Sie kennen jetzt die wichtigsten kleinen Wörter. Mit ihnen klingt Ihr Deutsch sehr natürlich.",
-    "Ihre Aufgabe: Hören Sie das Gespräch noch einmal. Sprechen Sie einige Sätze laut nach, zuerst mit dem kleinen Wort und dann ohne. Hören Sie den Unterschied? Dann kommt das Quiz."
+    "Ihre Aufgabe: Hören Sie das Gespräch noch einmal. Achten Sie nur auf die kleinen Wörter. Wie klingen sie? Dann kommt das Quiz."
   ],
   quiz:[
     {q:"Warum muss Jana nicht überredet werden?",o:["Sie will unbedingt nach München","Sie sieht es gelassen und würde notfalls auch in Leipzig bleiben","Sie hat schon eine Stelle in München"],a:1,why:"Das wird schon klappen … und wenn es uns nicht gefällt, dann bleiben wir eben hier."},
@@ -1025,16 +902,6 @@ const AUDIO_CLASSES = [
           "Zwiespältig heißt: Man hat zwei Gefühle gleichzeitig. Man ist zum Beispiel dankbar und auch verletzt."],
      ex:[["Seine Sorgen wurden belächelt.","His worries were smiled at condescendingly."],["Sie war gekränkt, weil niemand ihre Arbeit würdigte.","She was hurt because no one appreciated her work."],["Ich habe ein zwiespältiges Verhältnis zu dieser Stadt.","I have mixed feelings about this city."]]}
   ],
-  repeat:[
-    ["Wo einst die Mauer stand, stehen heute Stahlstangen.","Where the Wall once stood, there are now steel rods."],
-    ["Was folgte, war ein Umbruch.","What followed was an upheaval."],
-    ["Im Nachhinein sieht vieles anders aus.","In hindsight, much looks different."],
-    ["Sie hat das nie verwunden.","She never got over it."],
-    ["Ihr Verhältnis zur Einheit ist zwiespältig.","Her relationship to unity is ambivalent."],
-    ["Über manches ist Gras gewachsen, über anderes nicht.","Some things have been forgotten, others not."],
-    ["Die Teilung hat tiefe Spuren hinterlassen.","The division has left deep marks."],
-    ["Und doch stellt sich die Frage, ob sie wirklich verschwunden ist.","And yet the question is whether it has really disappeared."]
-  ],
   outro:[
     "Vielen Dank fürs Zuhören! Das war ein schwieriger Text. Sie kennen jetzt besondere Wörter, starke Bilder und genaue Wörter für Gefühle.",
     "Ihre Aufgabe: Welches Ereignis war wichtig für Ihr Land oder Ihre Familie? Erzählen Sie laut in fünf Sätzen. Benutzen Sie ein Bild aus dieser Stunde. Dann kommt das Quiz."
@@ -1053,10 +920,18 @@ const AUDIO_CLASSES = [
 
 /* Turns a class into its spoken script: a list of lines grouped in sections.
    Line: {s: section index, who: "n" (narrator) | "t" (narrator speaking German) | "A" | "B" | "C" (speakers),
-          text, lang: "en" | "de", en: translation shown in the transcript, gap: seconds to repeat after it,
+          text, lang: "en" | "de", en: translation shown in the transcript, word: the part of text shown in bold,
           rest: silence before it in ms, where the usual one is too short}
    Every line has the same pace (the learner's setting): changing it from line to line breaks the rhythm. */
 const AC_LEVELS=["A1","A2","B1","B2","C1","C2"];
+// A word, its explanation and its example are one line, so the voice says them in one breath instead of three clipped pieces.
+const acEnd=t=>/[.!?…:]$/.test(t)?t:t+".";
+function acWord(add,s,word,mean,ex,en){
+  add(s,"t",[/[.!?…]$/.test(word)?word:word+":",acEnd(mean),ex].filter(Boolean).join(" "),"de",{word,en:en||"",rest:1100});
+}
+function acExamples(add,s,ex){
+  if(ex.length) add(s,"t",ex.map(([de])=>acEnd(de)).join(" "),"de",{en:ex.map(x=>x[1]).filter(Boolean).join(" / ")});
+}
 function acBuild(c){
   const L=AC_LEVELS.indexOf(c.level);
   // Classes Frau Weber wrote before lessons became all-German still have an English narrator up to B1.
@@ -1064,27 +939,20 @@ function acBuild(c){
   const S=[], lines=[];
   const sec=t=>{ S.push(t); return S.length-1; };
   const add=(s,who,text,lang,o)=>lines.push(Object.assign({s,who,text,lang},o||{}));
-  const gapFor=t=>Math.round((1.2+t.length/12)*10)/10; // time to say it back
   if(c.kind==="grammar") return acBuildGrammar(c,L,S,lines,sec,add);
   // Narrator text is a German string, or [German, English]; the English is only shown when asked for.
   const nar=(s,x)=>{ const [t,en]=Array.isArray(x)?x:[x,""]; add(s,"n",t,nl,{en:en||""}); };
   const own=(s,t,en)=>add(s,"n",t,"de",{en});
   let s=sec("Einführung"); c.intro.forEach(x=>nar(s,x));
   s=sec("Wortschatz");
-  own(s,"Zuerst kommen die wichtigen Wörter. Sprechen Sie jedes Wort in der Pause nach.","First, the key words. Repeat each word in the pause.");
-  c.vocab.forEach(([de,mean,ex,en])=>{ add(s,"t",de,"de",{en:en||"",gap:gapFor(de),rest:900}); nar(s,mean); add(s,"t",ex,"de",{gap:L<=1?gapFor(ex)*0.8:0}); });
+  own(s,"Zuerst kommen die wichtigen Wörter.","First, the key words.");
+  if(nl==="de") c.vocab.forEach(v=>acWord(add,s,...v));
+  else c.vocab.forEach(([de,mean,ex])=>{ add(s,"t",de,"de",{rest:900}); nar(s,mean); add(s,"t",ex,"de"); });
   s=sec("Hören"); nar(s,c.scene);
   if(L<=2) own(s,"Sie verstehen nicht alles? Das ist kein Problem. Hören Sie einfach zu.","You don't understand everything? No problem. Just listen.");
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
-  if(L<=2){
-    s=sec("Satz für Satz"); own(s,"Jetzt hören Sie jeden Satz noch einmal. Sprechen Sie ihn in der Pause nach.","Now you hear each sentence again. Repeat it in the pause.");
-    c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||"",gap:gapFor(de)}));
-  }
   s=sec("Im Fokus");
-  c.points.forEach(p=>{ p.say.forEach(x=>nar(s,x)); p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr,gap:L<=2?gapFor(de)*0.8:0})); });
-  s=sec("Nachsprechen");
-  own(s,"Jetzt sind Sie dran. Hören Sie zu und sprechen Sie jeden Satz in der Pause laut nach. Danach hören Sie ihn noch einmal.","Now it's your turn. Listen and say each sentence out loud in the pause. Then you hear it once more.");
-  c.repeat.forEach(([de,tr])=>{ add(s,"t",de,"de",{en:tr,gap:gapFor(de)}); add(s,"t",de,"de",{en:tr,gap:0.8}); });
+  c.points.forEach(p=>{ p.say.forEach(x=>nar(s,x)); acExamples(add,s,p.ex); });
   s=sec("Noch einmal hören");
   own(s,"Hören Sie das Gespräch jetzt noch einmal. Sie verstehen jetzt viel mehr.","Now listen to the conversation once more. You'll understand much more now.");
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
@@ -1097,21 +965,21 @@ function acBuildGrammar(c,L,S,lines,sec,add){
   let s=sec("Einführung"); c.intro.forEach(t=>add(s,"n",t,"de"));
   s=sec("Die Regel");
   const ord=["Teil eins","Teil zwei","Teil drei","Teil vier","Teil fünf","Teil sechs","Teil sieben","Teil acht"];
-  c.points.forEach((p,i)=>{ if(c.points.length>1&&p.title) add(s,"n",ord[i]+": "+p.title,"de",{head:true,rest:1000}); p.say.forEach(t=>add(s,"n",t,"de")); p.ex.forEach(([de,tr])=>add(s,"t",de,"de",{en:tr})); });
+  c.points.forEach((p,i)=>{ if(c.points.length>1&&p.title) add(s,"n",ord[i]+": "+p.title,"de",{head:true,rest:1000}); p.say.forEach(t=>add(s,"n",t,"de")); acExamples(add,s,p.ex); });
   s=sec("Wortschatz"); add(s,"n","Jetzt hören Sie die wichtigsten Wörter für diese Stunde.","de");
-  c.vocab.forEach(([de,mean,ex])=>{ add(s,"t",de,"de",{rest:900}); add(s,"n",mean,"de"); add(s,"t",ex,"de"); });
+  c.vocab.forEach(v=>acWord(add,s,...v));
   s=sec("Hören"); add(s,"n",c.scene,"de");
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
   if(c.notes&&c.notes.length){
     s=sec("Im Gespräch"); add(s,"n","Schauen wir uns jetzt ein paar Sätze aus dem Gespräch genauer an.","de");
-    c.notes.forEach(([q,e])=>{ add(s,"t",q,"de",{rest:900}); add(s,"n",e,"de"); });
+    c.notes.forEach(([q,e])=>acWord(add,s,q,e));
   }
   s=sec("Zusammenfassung"); c.outro.forEach(t=>add(s,"n",t,"de"));
   return {sections:S, lines:lines.filter(l=>l.text)};
 }
-// Estimated seconds at the default pace (0.85x): about 11.5 characters/s in German, 12.8 in English, plus the silence between lines and the gaps.
+// Estimated seconds at the default pace (1x): about 10 characters/s in German, 11.3 in English, plus the silence between lines.
 function acSeconds(script, from){
-  let t=0; script.lines.slice(from||0).forEach(l=>{ t+=l.text.length/(l.lang==="de"?11.5:12.8)+0.6+(l.gap||0); });
+  let t=0; script.lines.slice(from||0).forEach(l=>{ t+=l.text.length/(l.lang==="de"?10:11.3)+0.7+0.4*((l.text.match(/[.!?] /g)||[]).length); });
   return t;
 }
 if (typeof module !== "undefined") module.exports = {AUDIO_CLASSES, acBuild, acSeconds, AC_LEVELS};
