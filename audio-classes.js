@@ -1013,26 +1013,29 @@ const AUDIO_CLASSES = [
    Line: {s: section index, who: "n" (narrator) | "t" (narrator speaking German) | "A" | "B" | "C" (speakers),
           text, lang: "en" | "de", en: translation shown in the transcript, word: the part of text shown in bold,
           rest: silence before it in ms, where the usual one is too short,
-          pic: a picture shown under the line (see visuals.js)}
+          pic: a picture shown under the line (see visuals.js),
+          v: what the line is, for the video (see acTag)}
    Every line has the same pace (the learner's setting): changing it from line to line breaks the rhythm. */
 const AC_LEVELS=["A1","A2","B1","B2","C1","C2"];
 // A word, its explanation and its example are one line, so the voice says them in one breath instead of three clipped pieces.
 const acEnd=t=>/[.!?…:]$/.test(t)?t:t+".";
 function acWord(add,s,word,mean,ex,en){
-  add(s,"t",[/[.!?…]$/.test(word)?word:word+":",acEnd(mean),ex].filter(Boolean).join(" "),"de",{word,en:en||"",rest:1100});
+  return add(s,"t",[/[.!?…]$/.test(word)?word:word+":",acEnd(mean),ex].filter(Boolean).join(" "),"de",{word,en:en||"",rest:1100});
 }
 function acExamples(add,s,ex){
-  if(ex.length) add(s,"t",ex.map(([de])=>acEnd(de)).join(" "),"de",{en:ex.map(x=>x[1]).filter(Boolean).join(" / ")});
+  if(ex.length) return add(s,"t",ex.map(([de])=>acEnd(de)).join(" "),"de",{en:ex.map(x=>x[1]).filter(Boolean).join(" / ")});
 }
+// What a line is, for the video (video.js): v.k = "head", "say", "ex", "use" (v.p: number of the part), "word" (v.v: the entry) or "note".
+const acTag=(l,v)=>{ if(l) l.v=v; };
 const AC_ORD=["Teil eins","Teil zwei","Teil drei","Teil vier","Teil fünf","Teil sechs","Teil sieben","Teil acht"];
 // The rule in parts: title, explanation, examples, then everyday situations in which to use it.
 // pics: the pictures of the class, by number of the part (see visuals.js). A picture belongs to the title line of its part.
 const acPics=c=>(typeof CLASS_VISUALS!=="undefined"&&CLASS_VISUALS[c.id])||{};
 function acPoints(add,s,points,say,pics){
   points.forEach((p,i)=>{
-    if(points.length>1&&p.title&&AC_ORD[i]) add(s,"n",AC_ORD[i]+": "+p.title,"de",{head:true,rest:1000,pic:p.pic||pics[i]});
-    p.say.forEach(say); acExamples(add,s,p.ex);
-    if(p.use&&p.use.length){ add(s,"n","Und so benutzen Sie das:","de",{en:"And this is how you use it:"}); p.use.forEach(([de,en])=>add(s,"t",de,"de",{en:en||""})); }
+    if(points.length>1&&p.title&&AC_ORD[i]) add(s,"n",AC_ORD[i]+": "+p.title,"de",{head:true,rest:1000,pic:p.pic||pics[i],v:{k:"head",p:i}});
+    p.say.forEach(x=>acTag(say(x),{k:"say",p:i})); acTag(acExamples(add,s,p.ex),{k:"ex",p:i});
+    if(p.use&&p.use.length){ add(s,"n","Und so benutzen Sie das:","de",{en:"And this is how you use it:",v:{k:"use",p:i}}); p.use.forEach(([de,en])=>add(s,"t",de,"de",{en:en||"",v:{k:"use",p:i}})); }
   });
 }
 function acBuild(c){
@@ -1041,10 +1044,10 @@ function acBuild(c){
   const nl=c.kind!=="grammar"&&/^ai-/.test(c.id)&&!c.german&&L<=2?"en":"de";
   const S=[], lines=[];
   const sec=t=>{ S.push(t); return S.length-1; };
-  const add=(s,who,text,lang,o)=>lines.push(Object.assign({s,who,text,lang},o||{}));
+  const add=(s,who,text,lang,o)=>{ const l=Object.assign({s,who,text,lang},o||{}); lines.push(l); return l; };
   if(c.kind==="grammar") return acBuildGrammar(c,L,S,lines,sec,add);
   // Narrator text is a German string, or [German, English]; the English is only shown when asked for.
-  const nar=(s,x)=>{ const [t,en]=Array.isArray(x)?x:[x,""]; add(s,"n",t,nl,{en:en||""}); };
+  const nar=(s,x)=>{ const [t,en]=Array.isArray(x)?x:[x,""]; return add(s,"n",t,nl,{en:en||""}); };
   const own=(s,t,en)=>add(s,"n",t,"de",{en});
   let s=sec("Einführung"); c.intro.forEach(x=>nar(s,x));
   // The grammar comes first, with examples and situations in which to use it; the words come at the end, before the summary.
@@ -1057,7 +1060,7 @@ function acBuild(c){
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
   s=sec("Wortschatz");
   own(s,"Jetzt kommen die wichtigen Wörter aus dieser Stunde.","Now the key words from this class.");
-  if(nl==="de") c.vocab.forEach(v=>acWord(add,s,...v));
+  if(nl==="de") c.vocab.forEach(v=>acTag(acWord(add,s,...v),{k:"word",v}));
   else c.vocab.forEach(([de,mean,ex])=>{ add(s,"t",de,"de",{rest:900}); nar(s,mean); add(s,"t",ex,"de"); });
   s=sec("Zusammenfassung"); c.outro.forEach(x=>nar(s,x));
   return {sections:S, lines:lines.filter(l=>l.text)};
@@ -1072,10 +1075,10 @@ function acBuildGrammar(c,L,S,lines,sec,add){
   c.dialogue.forEach(([k,de,tr])=>add(s,k,de,"de",{en:tr||""}));
   if(c.notes&&c.notes.length){
     s=sec("Im Gespräch"); add(s,"n","Schauen wir uns jetzt ein paar Sätze aus dem Gespräch genauer an.","de");
-    c.notes.forEach(([q,e])=>acWord(add,s,q,e));
+    c.notes.forEach(([q,e])=>acTag(acWord(add,s,q,e),{k:"note",q}));
   }
   s=sec("Wortschatz"); add(s,"n","Jetzt hören Sie die wichtigsten Wörter für diese Stunde.","de");
-  c.vocab.forEach(v=>acWord(add,s,...v));
+  c.vocab.forEach(v=>acTag(acWord(add,s,...v),{k:"word",v}));
   s=sec("Zusammenfassung"); c.outro.forEach(t=>add(s,"n",t,"de"));
   return {sections:S, lines:lines.filter(l=>l.text)};
 }
