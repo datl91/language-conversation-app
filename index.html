@@ -534,6 +534,7 @@ dialog .seg{margin:4px 0 12px}dialog .note{color:var(--muted);font-size:14px;mar
   <div class="sheet-h"><h2 id="acSheetT">Class settings</h2><button class="round" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
   <h3 class="label" style="margin-top:8px">Speed</h3>
   <div class="seg" id="acRates" role="group" aria-label="Speed"></div>
+  <p class="note" id="acRateNote" role="status" style="margin:0 0 8px"></p>
   <label class="set"><span>Always show English<small>When off, tap “EN?” when you need it</small></span><input type="checkbox" id="acShowEn"></label>
   <label class="set"><span>Voice<small>Choose one to hear it</small></span><select id="acVoice"></select></label>
   <p class="note" id="acEngine"></p>
@@ -849,9 +850,9 @@ function pauseSpeech(){ SP.paused=true; if(SP.mode==="claude"&&ctts) ctts.pause(
 function resumeSpeech(){ SP.paused=false; if(SP.mode==="claude"&&ctts) ctts.resume().catch(()=>{}); else try{speechSynthesis.resume();}catch(e){} }
 function setSpeechRate(r){ SP.rate=r*BASE; if(SP.mode==="claude"&&ctts&&ctts.setRate) ctts.setRate(SP.rate).catch(()=>{}); }
 function wireClaudeVoice(){
-  ctts.onLine(({id})=>{ if(String(id||"").startsWith("ac:")){ const [,t,k]=String(id).split(":"); acOnLine(t,k); return; }
+  ctts.onLine(({id})=>{ if(String(id||"").startsWith("ac:")){ const [,t,i,n,k]=String(id).split(":"); acOnLine(t,i,n,k); return; }
     const [tok,i]=String(id||"").split(":"); if(+tok!==SP.token||!SP.chunks[+i]) return; if(+i) spLearn(SP.chunks[+i-1]); SP.ms=0; spAt(SP.chunks[+i],0); });
-  ctts.onPosition(({ms,id})=>{ if(String(id||"").startsWith("ac:")){ const [,t,k]=id.split(":"); if(+t===AC.tok&&+k===AC.i&&AC.state==="playing") vHeard(ms); return; }
+  ctts.onPosition(({ms,id})=>{ if(String(id||"").startsWith("ac:")){ const [,t,i,n,k]=String(id).split(":"); acOnPos(t,i,n,k,ms); return; }
     const [tok,i]=String(id||"").split(":"); const c=SP.chunks[+i]; if(+tok!==SP.token||!SP.h||!c) return; SP.ms=ms; spAt(c,spGuess(c,ms)); });
 }
 // One-off phrase (pronunciation drill).
@@ -1411,7 +1412,7 @@ function acUI(){
 function acVoiceUI(){
   if(AC.c) acMetaUI();
   const v=acVoiceMode(); $("acVoice").value=$("voiceSel").value=currentVoice();
-  $("acEngine").textContent=v==="claude"?"":"Voice: your device's German and English voices.";
+  acRateUI(); $("acEngine").textContent=v==="claude"?"":"Voice: your device's German and English voices.";
 }
 function acMetaUI(){ const c=AC.c; $("acMeta").textContent=`${c.level} · ${acTotalMin(c)} min · ${acVoiceMode()==="claude"?"Claude voice "+currentVoice().slice(7):"Device voice"}`; }
 function acVoiceMode(){ return currentVoice().startsWith("claude:")?"claude":"device"; }
@@ -1444,7 +1445,12 @@ function acResume(){
   AC.state="playing"; ctts.resume().catch(()=>acPlay(AC.i)); acUI();
 }
 function acToggle(){ if(AC.state==="playing") acPause(); else if(AC.state==="paused") acResume(); else acPlay(AC.i); }
-const acGroupEnd=i=>Math.min(i+29,AC.sc.lines.length-1); // 30 lines per reading: each new one starts with a short wait
+// How fast the voice itself speaks. Claude's voices go no slower than 0.7 of their own pace, which is 0.875x here; what is
+// missing at 0.8x and 0.7x becomes silence between the sentences (and at 0.7x also at commas). Device voices do slow down.
+const vPace=()=>AC.mode==="claude"?Math.max(.7,AC.rate*BASE):AC.rate*BASE;
+const acBreaks=()=>acVoiceMode()==="claude"&&AC.rate<.75;
+const acPieces=l=>vSegs(l.text,acBreaks()).segs, acSay=(l,p)=>l.lang==="de"?clearText(p.text):p.text;
+const acSlack=p=>p.sec*vFactor(p.text,p.sec)*(1/(AC.rate*BASE)-1/vPace())*1000; // ms of silence owed after a piece
 // Line `end` has been read: go on with `run` (acRun or acDevice).
 function acAfter(end,tok,run=acRun){
   if(tok!==AC.tok) return;
@@ -1460,11 +1466,15 @@ function acNextLine(i,tok,run){
 function acRest(a,b){ return a.s!==b.s?1300:b.rest||(/[ABC]/.test(a.who+b.who)?600:800); }
 function acRun(tok){
   if(tok!==AC.tok||AC.state!=="playing") return;
-  const i=AC.i, end=acGroupEnd(i), group=AC.sc.lines.slice(i,end+1);
   if(acVoiceMode()==="claude"){
     AC.mode="claude"; AC.dead=false;
-    ctts.speak(group.map((l,k)=>({text:l.lang==="de"?clearText(l.text):l.text,...(k?{gapBeforeMs:acRest(group[k-1],l)}:{}),id:`ac:${tok}:${i+k}`,voice:currentVoice().slice(7),language:l.lang==="de"?"de-DE":"en",rate:AC.rate*BASE})))
-      .then(()=>acAfter(end,tok))
+    // One reading is at most 30 lines and 90 pieces (the voice takes 100): each new one starts with a short wait.
+    const L=AC.sc.lines, q=[]; let end=AC.i-1;
+    while(end+1<L.length&&end-AC.i<29){ const ps=acPieces(L[end+1]); if(q.length&&q.length+ps.length>90) break; end++; ps.forEach((p,n)=>q.push({...p,i:end,n})); }
+    AC.q=q; AC.p=-1;
+    ctts.speak(q.map((p,k)=>{ const l=L[p.i], b=q[k-1]; return {text:acSay(l,p),...(b?{gapBeforeMs:Math.min(2000,Math.round((b.i!==p.i?acRest(L[b.i],l):b.cut?60:450)+acSlack(b)))}:{}),
+        id:`ac:${tok}:${p.i}:${p.n}:${k}`,voice:currentVoice().slice(7),language:l.lang==="de"?"de-DE":"en",rate:vPace()}; }))
+      .then(()=>{ if(tok===AC.tok) acHeardAll(q.length); acAfter(end,tok); })
       .catch(e=>{
         if(tok!==AC.tok) return;
         const c=e&&e.code; AC.dead=true;
@@ -1478,34 +1488,47 @@ function acRun(tok){
   }
   AC.mode="device"; acDevice(tok);
 }
-function acOnLine(tok,i){ if(+tok!==AC.tok||AC.state!=="playing") return; vLearn(); if(AC.i!==+i||V.i!==+i){ AC.i=+i; acMark(AC.i); acUI(); } vStart(0); }
+// Claude's voice begins piece n of line i, number k of the reading.
+function acOnLine(tok,i,n,k){
+  if(+tok!==AC.tok||AC.state!=="playing") return; acHeardAll(+k); AC.p=+k; AC.ms=0;
+  if(AC.i!==+i||(V.on&&V.i!==+i)){ AC.i=+i; acMark(AC.i); acUI(); } if(V.on) vStart(+n);
+}
+function acOnPos(tok,i,n,k,ms){ if(+tok!==AC.tok||+i!==AC.i||+k!==AC.p||AC.state!=="playing") return; AC.ms=ms; if(V.on&&V.i===AC.i) vHeard(ms,+n); }
+function acHeardAll(k){ const p=AC.q&&AC.q[AC.p]; if(p&&AC.p===k-1&&AC.ms) vLearn(p.text,p.sec,AC.ms+50); } // the piece before k is over
 // Some in-app browsers (e.g. the Android Claude app) have no working speech at all: then the class
 // runs silently at reading pace, so it can still be followed on screen.
 const AC_SILENT_NOTE="No voice in this app, so the text moves at reading pace. Open the link in Chrome for sound.";
-function acLineSec(l){ return l.text.length/(l.lang==="de"?13.5:15)/(AC.rate*BASE)+0.6; }
-function acSilentLine(tok){
-  AC.mode="silent"; if(!AC.note) AC.note=AC_SILENT_NOTE; acUI();
-  vSilent(acLineSec(AC.sc.lines[AC.i]));
-  AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="playing") return; acAfter(AC.i,tok,acDevice); },acLineSec(AC.sc.lines[AC.i])*1000);
+const acPieceSec=p=>(p.sec*1.1+V_LEAD)/vPace();
+// Piece n of the line is over: the next piece, or the next line.
+function acPieceDone(tok,n,last){
+  if(n>=last){ acAfter(AC.i,tok,acDevice); return; }
+  AC.timer=setTimeout(()=>acDevice(tok,n+1),250);
 }
-function acDevice(tok){
+function acSilentLine(tok,n=0){
+  AC.mode="silent"; if(!AC.note) AC.note=AC_SILENT_NOTE; acUI();
+  const ps=acPieces(AC.sc.lines[AC.i]), p=ps[n]; if(!p){ acAfter(AC.i,tok,acDevice); return; }
+  if(V.on) vStart(n);
+  AC.timer=setTimeout(()=>{ if(tok!==AC.tok||AC.state!=="playing") return; acPieceDone(tok,n,ps.length-1); },acPieceSec(p)*1000);
+}
+function acDevice(tok,n=0){
   if(tok!==AC.tok||AC.state!=="playing") return;
-  if(AC.silent||!("speechSynthesis" in window)){ AC.silent=true; acSilentLine(tok); return; }
-  const l=AC.sc.lines[AC.i], u=new SpeechSynthesisUtterance(l.lang==="de"?spoken(l.text):l.text), v=deviceVoice(l.lang), at=AC.i;
+  if(AC.silent||!("speechSynthesis" in window)){ AC.silent=true; acSilentLine(tok,n); return; }
+  const l=AC.sc.lines[AC.i], ps=acPieces(l), p=ps[n]; if(!p){ acAfter(AC.i,tok,acDevice); return; }
+  const u=new SpeechSynthesisUtterance(l.lang==="de"?spoken(p.text):p.text), v=deviceVoice(l.lang), at=AC.i, mine=()=>tok===AC.tok&&AC.i===at&&AC.state==="playing"&&!done;
   u.lang=l.lang==="de"?"de-DE":"en-US"; if(v){ u.voice=v; u.lang=v.lang; }
   u.rate=AC.rate*BASE; u.pitch=1;
-  let started=false, done=false;
-  const next=()=>{ if(done||tok!==AC.tok||AC.state!=="playing"||AC.i!==at) return; done=true; clearTimeout(AC.timer); acAfter(AC.i,tok,acDevice); };
-  u.onboundary=e=>{ if(tok===AC.tok&&AC.i===at&&AC.state==="playing"&&(!e.name||e.name==="word")) vChar(e.charIndex,u.text); };
-  u.onstart=()=>{ started=true; AC.deviceOk=true; if(tok===AC.tok&&AC.i===at) vStart(0);
-    clearTimeout(AC.timer); AC.timer=setTimeout(next,acLineSec(l)*2500+4000); }; // onend sometimes never fires
-  u.onend=next;
-  u.onerror=e=>{ if(tok!==AC.tok||e.error==="interrupted"||e.error==="canceled") return; if(!started&&!AC.deviceOk){ done=true; try{speechSynthesis.cancel();}catch(x){} AC.silent=true; acSilentLine(tok); return; } next(); };
-  try{ speechSynthesis.speak(u); }catch(e){ AC.silent=true; acSilentLine(tok); return; }
+  let started=0, done=false;
+  const next=ok=>{ if(!mine()) return; done=true; clearTimeout(AC.timer); if(ok===true&&started) vLearn(p.text,p.sec,performance.now()-started); acPieceDone(tok,n,ps.length-1); };
+  u.onboundary=e=>{ if(mine()&&V.on&&(!e.name||e.name==="word")) vChar(e.charIndex,u.text); };
+  u.onstart=()=>{ if(!mine()) return; started=performance.now(); AC.deviceOk=true; if(V.on) vStart(n);
+    clearTimeout(AC.timer); AC.timer=setTimeout(next,acPieceSec(p)*2500+4000); }; // onend sometimes never fires
+  u.onend=()=>next(true);
+  u.onerror=e=>{ if(tok!==AC.tok||e.error==="interrupted"||e.error==="canceled") return; if(!started&&!AC.deviceOk){ done=true; try{speechSynthesis.cancel();}catch(x){} AC.silent=true; acSilentLine(tok,n); return; } next(); };
+  try{ speechSynthesis.speak(u); }catch(e){ AC.silent=true; acSilentLine(tok,n); return; }
   // Nothing started after a few seconds: this browser can't speak.
   AC.timer=setTimeout(()=>{ if(started||done||tok!==AC.tok||AC.state!=="playing") return; done=true;
     try{speechSynthesis.cancel();}catch(x){}
-    if(AC.deviceOk){ acAfter(AC.i,tok,acDevice); return; } AC.silent=true; acSilentLine(tok); },3500);
+    if(AC.deviceOk){ acPieceDone(tok,n,ps.length-1); return; } AC.silent=true; acSilentLine(tok,n); },3500);
 }
 function acFinish(){
   acHalt(); AC.state="idle"; AC.i=0; acSavePos(true); AC.note="Class finished. Here is the quiz.";
@@ -1526,7 +1549,8 @@ const acSkip=d=>acSeekTo(Math.max(0,Math.min(AC.left.length-1,d<0?Math.min(AC.i-
 $("acBack10").onclick=()=>acSkip(-10);
 $("acSeek").oninput=e=>{ AC.drag=true; $("acTime").textContent=`${fmtMin(+e.target.value)} of ${fmtMin(AC.left[0])}`; };
 $("acSeek").onchange=e=>{ AC.drag=false; acSeekTo(acLineAt(+e.target.value)); };
-function acRateUI(){ $("acRateBtn").textContent=AC.rate+"×"; $("acRates").innerHTML=[0.9,1,1.15,1.3].map(r=>`<button data-rate="${r}" aria-pressed="${r===AC.rate}">${r}×</button>`).join(""); }
+function acRateUI(){ $("acRateBtn").textContent=AC.rate+"×"; $("acRates").innerHTML=[0.7,0.8,0.9,1,1.15,1.3].map(r=>`<button data-rate="${r}" aria-pressed="${r===AC.rate}">${r}×</button>`).join("");
+  $("acRateNote").textContent=AC.rate<.85&&acVoiceMode()==="claude"?"Claude's voice is at its slowest here. Longer pauses between the sentences do the rest.":""; }
 acRateUI();
 $("acRates").onclick=e=>{ const b=e.target.closest("[data-rate]"); if(!b) return; AC.rate=+b.dataset.rate; LS.set("class_speed",AC.rate); acRateUI(); $("acRates").querySelector("[aria-pressed=true]").focus(); if(AC.state==="playing") acPlay(AC.i); else if(AC.state==="paused") AC.dead=true; };
 $("acShowEn").onchange=e=>{ LS.set("ac_show_en",e.target.checked); $("acTr").classList.toggle("no-en",!e.target.checked); $("acEn").hidden=!e.target.checked; $("vStage").classList.toggle("no-en",!e.target.checked); };

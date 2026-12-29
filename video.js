@@ -4,25 +4,63 @@
 
    One line of the class = one shot (vShot). The player calls
      vOpen()        a class was opened            vShow(i)         line i is the current one
-     vStart(ms)     the voice began the line      vHeard(ms)       the voice says how far it is (Claude's voice)
+     vStart(n)      the voice begins piece n      vHeard(ms,n)     it is ms into piece n (Claude's voice)
      vChar(c,text)  the voice is at a letter (device voice)        vState(playing)  play or pause
    Where the voice is between two reports is estimated from the length of the words. */
-const V={on:true,i:-1,shot:null,words:[],caps:[],cap:-1,w:-1,len:0,ms:0,t:0,live:false,playing:false,keys:{},forms:new Set(),heard:0,scale:1,timer:null,full:false,cue:null};
+const V={on:true,i:-1,shot:null,words:[],caps:[],cap:-1,w:-1,segs:[],seg:0,f:1,ms:0,t:0,live:false,playing:false,keys:{},forms:new Set(),timer:null,full:false,cue:null};
 const vSvg=(id,cls="")=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${VID_THINGS[id]}</svg>`;
 const vNorm=t=>String(t).toLowerCase().replace(/[^\p{L}\p{N}₂-]/gu,"");
 const vThing=w=>{ const n=vNorm(w); if(n.length<2) return null; const f=VID_WORDS.find(([,re,noun])=>re.test(n)&&(!noun||/^\P{L}*\p{Lu}/u.test(w))); return f?f[0]:null; };
 const vWhere=t=>{ const f=VID_WHERE.find(([,re])=>re.test(t)); return f?f[0]:null; };
 const vDe=x=>Array.isArray(x)?x[0]:x||"";
 
-/* ---- When is which word spoken? ---- */
-// Words of a line with their start in seconds at the voice's own pace.
+/* ---- When is which word spoken? ----
+   The voices say when a text begins and how long they have been speaking, never which word they are at. So the voice gets
+   a line in pieces of one sentence: the subtitles are exactly right at the start of every sentence, and only the words
+   inside one are estimated, from their syllables and letters. How long a piece really took corrects the estimate, and is
+   remembered, so the same sentence fits even better the next time it is heard. */
+const vEnds=(w,next)=>/[.!?…]["“”»')]*$/.test(w)&&!/^(Dr|Prof|Nr|\p{L}|\d+)\.$/u.test(w)&&(!next||/^\P{L}*[\p{Lu}\d]/u.test(next));
+// Seconds a word takes at the voice's own pace.
+function vWordSec(w){
+  const say=w.replace(/\d+/g,d=>d.length>2?"neunzehnhundertelf".slice(0,d.length*4+2):d.length>1?"dreizehn":"vier").replace(/€/g,"Euro").replace(/%/g,"Prozent"), letters=(say.match(/\p{L}/gu)||[]).length;
+  if(!letters) return 0;
+  const syl=(say.toLowerCase().match(/(aa|ee|oo|ie|ei|ai|au|eu|äu|[aeiouyäöü])/g)||[]).length||letters; // no vowel: an abbreviation, spelled out
+  return .05+.095*syl+.024*letters;
+}
+// Words of a line: at = place in the text, seg = piece, t = start inside its piece, d = duration.
 function vWords(text){
-  const out=[]; let t=0; const re=/\S+/g; let m;
-  while((m=re.exec(text))){
-    const w=m[0], n=spoken(w).length; out.push({w,at:m.index,t,d:(n+1)/CPS});
-    t+=(n+1)/CPS; if(/[.!?…]["“”»')]*$/.test(w)&&!/^(Dr|\d+)\.$/.test(w)){ out[out.length-1].end=1; t+=SENT_REST; } else if(/[,;:]$/.test(w)) t+=.12;
-  }
+  const m=[...String(text).matchAll(/\S+/g)], out=[]; let t=0, seg=0, len=0;
+  m.forEach((x,k)=>{
+    const w=x[0], next=m[k+1]&&m[k+1][0], d=vWordSec(w), end=vEnds(w,next); out.push({w,at:x.index,seg,t,d,end}); t+=d; len+=w.length+1;
+    if(end){ if(len<9&&next) t+=.45; else { seg++; t=0; len=0; } } // "Ja!" alone is too short for a voice: it stays with the next sentence
+    else if(/[,;:–]$/.test(w)||w==="…") t+=.2;
+  });
   return out;
+}
+// The pieces of a line for the voice. breaks: also pause at a comma (for the slowest speed).
+function vSegs(text,breaks){
+  const ws=vWords(text), out=[]; let from=0;
+  if(breaks){ let seg=0, n=0, off=0, old=0; ws.forEach((x,k)=>{ if(x.seg!==old){ old=x.seg; if(n){ seg++; n=0; } off=0; } if(!n) off=x.t; x.t-=off; n++; x.nseg=seg; if(/[,;:]$/.test(x.w)&&n>3&&ws[k+1]&&ws[k+1].seg===x.seg&&ws.slice(k+1).filter(y=>y.seg===x.seg).length>2){ x.cut=1; seg++; n=0; } }); ws.forEach(x=>{ x.seg=x.nseg; }); }
+  ws.forEach((x,k)=>{ const n=ws[k+1]; if(!n||n.seg!==x.seg){ out.push({from,to:k+1,text:text.slice(ws[from].at,x.at+x.w.length),sec:x.t+x.d,cut:!!x.cut}); from=k+1; } });
+  return {words:ws,segs:out};
+}
+/* What was learned, for each voice: how a piece's real length t follows from the estimated one, x. t = rest + f * x, where rest is
+   the silence around the words (a line through all pieces heard so far, newer ones count more). And t of each sentence itself. */
+const V_LEAD=.08; // a piece of sound begins with a breath of silence
+const vMem=LS.get("ac_fit",{}), vSaid=new Map(Object.entries(vMem.said||{}));
+const vVoiceKey=()=>AC.mode==="claude"?currentVoice():AC.mode, vHash=t=>vidHash(t).toString(36);
+let vSaveT=0;
+function vLine(v){
+  const m=(vMem.fit||{})[v]||[1,2.5,2.7,8.5,9]; // no voice heard yet: f 1, rest 0.2. [n, x, t, x², x·t]
+  const [n,x,t,xx,xt]=m, f=Math.max(.5,Math.min(2.2,(n*xt-x*t)/Math.max(.1,n*xx-x*x))), rest=Math.max(V_LEAD,Math.min(1,(t-f*x)/n));
+  return {f,rest,m};
+}
+function vFactor(text,sec){ const v=vVoiceKey(), {f,rest}=vLine(v), t=vSaid.get(v+vHash(text)); return t?Math.max(.4,(t-rest)/sec):f; }
+function vLearn(text,sec,ms){ // a piece was heard to its end in ms
+  const t=ms/1000*vPace(), v=vVoiceKey(); if(!(sec>.2)||t<sec*.4||t>sec*3+1) return;
+  const m=vLine(v).m.map(z=>z*.97); [1,sec,t,sec*sec,sec*t].forEach((z,k)=>m[k]+=z); (vMem.fit=vMem.fit||{})[v]=m.map(z=>+z.toFixed(4));
+  const k=v+vHash(text); vSaid.delete(k); vSaid.set(k,+t.toFixed(2)); if(vSaid.size>3000) vSaid.delete(vSaid.keys().next().value);
+  if(!vSaveT) vSaveT=setTimeout(()=>{ vSaveT=0; vMem.said=Object.fromEntries(vSaid); LS.set("ac_fit",vMem); },4000);
 }
 // Subtitles: one sentence at a time; a long one is cut at a comma or before "und", "aber", "dass" …
 function vCaps(words){
@@ -36,23 +74,19 @@ function vCaps(words){
 }
 function vNow(){ return V.ms+(V.live&&V.playing?performance.now()-V.t:0); }
 function vAnchor(ms){ V.ms=ms; V.t=performance.now(); V.live=true; }
-const vPace=()=>AC.rate*BASE;
-// A line is over: how long it really took corrects the estimate for the next ones.
-function vLearn(){
-  const x=V.words, t=V.heard/1000*vPace(), n=x.reduce((s,w)=>s+(w.end?1:0),0)-1, len=x.reduce((s,w)=>s+w.w.length+1,0); V.heard=0;
-  if(len>60&&t>2) CPS=Math.max(9,Math.min(20,(CPS+len/Math.max(1,t-Math.max(0,n)*SENT_REST))/2));
-}
-function vStart(ms){ vAnchor(ms||0); vTick(); }
-function vHeard(ms){ V.heard=ms; if(Math.abs(vNow()-ms)>150||!V.live) vAnchor(ms); }
+// The voice begins piece n of the line.
+function vStart(n){ if(!V.segs[n]) return; V.seg=n; V.f=vFactor(V.segs[n].text,V.segs[n].sec); vAnchor(0); vTick(); }
+function vHeard(ms,n){ if(!V.live||n!==V.seg) vStart(n); if(Math.abs(vNow()-ms)>60) vAnchor(ms); }
+// The device voice is at letter c of what it was given for this piece.
 function vChar(c,text){
-  const x=c/Math.max(1,text.length)*(AC.sc.lines[AC.i]||{text:""}).text.length; let k=0; while(k<V.words.length-1&&V.words[k+1].at<=x+1) k++;
-  if(V.words[k]) vAnchor(V.words[k].t/vPace()*1000);
+  const g=V.segs[V.seg]; if(!g) return; const x=c/Math.max(1,text.length)*g.text.length+V.words[g.from].at; let k=g.from; while(k<g.to-1&&V.words[k+1].at<=x+1) k++;
+  vAnchor((V.words[k].t*V.f+V_LEAD)/vPace()*1000);
 }
 function vTick(){
-  if(!V.shot) return;
-  const s=vNow()/1000*vPace()*V.scale; let k=0; while(k<V.words.length-1&&V.words[k+1].t<=s) k++;
-  const x=V.words[k], talk=V.live&&V.playing&&x&&s<x.t+x.d; $("vStage").classList.toggle("talking",!!talk);
-  if(V.live&&k!==V.w) vWord(k);
+  const g=V.segs[V.seg]; if(!V.shot||!V.live||!g) return;
+  const s=(vNow()/1000*vPace()-V_LEAD)/V.f+.04; let k=g.from; while(k<g.to-1&&V.words[k+1].t<=s) k++; // a touch early looks right, late does not
+  const x=V.words[k]; $("vStage").classList.toggle("talking",V.playing&&s<x.t+x.d);
+  if(k!==V.w) vWord(k);
 }
 // The voice is at word k: subtitle, picture for the word, and whatever the board shows for it.
 function vWord(k,quiet){
@@ -187,8 +221,7 @@ function vOpen(){
 }
 function vShow(i){
   const l=AC.sc&&AC.sc.lines[i]; if(!l||!V.on) return; V.i=i;
-  const s=V.shot=vShot(i); V.words=vWords(l.text); V.caps=vCaps(V.words); V.cap=-1; V.w=-1; V.live=false; V.ms=0;
-  const x=V.words[V.words.length-1]; V.len=x?x.t+x.d:1; V.scale=1;
+  const s=V.shot=vShot(i); { const x=vSegs(l.text,acBreaks()); V.words=x.words; V.segs=x.segs; } V.seg=0; V.caps=vCaps(V.words); V.cap=-1; V.w=-1; V.live=false; V.ms=0;
   const role=l.v&&l.v.k; if(/^[ABC]$/.test(l.who)||role==="use"||role==="ex") V.words.forEach(w=>{ w.form=V.forms.has(vNorm(w.w)); });
   s.cues=s.nothing?[]:vCues(V.words).filter(q=>s.thing!=="corner"||!/^(frage|sprechen|schule|deutsch)$/.test(q.id)); // words about the lesson itself need no picture
   const st=$("vStage"); st.className=st.className.replace(/ ?shot-\S+/g,"")+" shot-"+(s.board?s.cls?"word":"board":"scene");
@@ -199,7 +232,6 @@ function vShow(i){
   $("vWho").textContent=/^[ABC]$/.test(l.who)?AC.c.speakers[l.who]||"":""; $("vEn").textContent=l.en||"";
   vCaption(0); vWord(0,true);
 }
-function vSilent(sec){ V.scale=V.len/vPace()/Math.max(1,sec-.6); vStart(0); } // no voice at all: the words follow the reading pace
 function vState(playing){
   if(playing!==V.playing){ V.ms=vNow(); V.t=performance.now(); V.playing=playing; }
   const st=$("vStage"); st.classList.toggle("on",playing); if(!playing) st.classList.remove("talking");
